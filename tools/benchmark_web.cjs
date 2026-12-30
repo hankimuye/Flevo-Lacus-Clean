@@ -34,6 +34,13 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
   page.on('response',r=>{if(r.status()>=400)log('HTTP '+r.status()+' '+r.url());});
   const shot=async label=>{
     console.log(new Date().toISOString(),label);
+    if(phone || process.argv.includes('--play')){
+      const cdp=await page.context().newCDPSession(page);
+      const image=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});
+      fs.writeFileSync(path.join(dir,label+'.png'),Buffer.from(image.data,'base64'));
+      await cdp.detach();
+      return;
+    }
     await page.screenshot({path:path.join(dir,label+'.png'),timeout:65000});
   };
   const get=()=>page.evaluate(()=>JSON.parse(window.flevoProbe));
@@ -86,15 +93,20 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
     await shot('01-ice');
     if(phone || process.argv.includes('--play')){
       const click=rect=>page.mouse.click(rect.x+rect.w/2,rect.y+rect.h/2);
+      const tap=async id=>{
+        const r=await page.locator(id).boundingBox();
+        if(!r)throw Error('Missing touch target '+id);
+        await page.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);
+      };
       const play=async()=>{
-        if(phone)await page.locator('#start').tap();
+        if(phone)await tap('#start');
         else await click((await get()).play);
       };
       const playing=on=>waitFor(v=>{
         const s=JSON.parse(window.flevoProbe);
         const label=v?'Pauze':'Afspelen';
         return !s.atlas && s.moving===v && s.label===label &&
-          (!window.flevoControls || document.querySelector('#start').textContent===label);
+          (!window.flevoControls.active || document.querySelector('#start').textContent===label);
       },on);
       const layout=async name=>{
         const rects=await page.evaluate(()=>['canvas','start','back'].map(id=>{
@@ -123,7 +135,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
         await playing(true);
         await play();
         await playing(false);
-        await page.locator('#back').tap();
+        await tap('#back');
       }else{
         await page.evaluate(()=>{window.flevoYear=1570;});
         await waitFor(()=>JSON.parse(window.flevoProbe).year===1570);

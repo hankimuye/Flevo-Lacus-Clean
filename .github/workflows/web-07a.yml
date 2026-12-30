@@ -88,17 +88,17 @@ jobs:
           opts=()
           if [[ "$COMMIT_SUBJECT" == *"[atlas]"* ]]; then opts+=(--atlas); fi
           if [[ "$COMMIT_SUBJECT" == *"[play]"* ]]; then
-            timeout 380s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results" --play
-            desktop=$?
             timeout 380s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results/phone" --phone
-            echo "$((desktop + $?))" >"$RUNNER_TEMP/exit-code"
+            phone=$?
+            timeout 430s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results" --play
+            echo "$((phone + $?))" >"$RUNNER_TEMP/exit-code"
           else
             timeout 820s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results" "${opts[@]}"
             echo "$?" >"$RUNNER_TEMP/exit-code"
           fi
           ) </dev/null >"$RUNNER_TEMP/results/driver.log" 2>&1 &
           for _ in {1..18}; do
-            if [[ -f "$RUNNER_TEMP/exit-code" || -s "$RUNNER_TEMP/results/01-ice.png" ]]; then break; fi
+            if [[ -f "$RUNNER_TEMP/exit-code" || -s "$RUNNER_TEMP/results/01-ice.png" || -s "$RUNNER_TEMP/results/phone/01-ice.png" ]]; then break; fi
             sleep 5
           done
           mkdir "$RUNNER_TEMP/early"
@@ -111,7 +111,7 @@ jobs:
       - name: Capture interaction checkpoint
         run: |
           for _ in {1..20}; do
-            if [[ -s "$RUNNER_TEMP/exit-code" || -s "$RUNNER_TEMP/results/06-urk.png" ]]; then break; fi
+            if [[ -s "$RUNNER_TEMP/exit-code" || -s "$RUNNER_TEMP/results/06-urk.png" || -s "$RUNNER_TEMP/results/phone/03-landscape.png" ]]; then break; fi
             sleep 5
           done
           mkdir "$RUNNER_TEMP/middle"
