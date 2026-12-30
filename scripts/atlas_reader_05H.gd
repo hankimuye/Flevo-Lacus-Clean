@@ -9,7 +9,7 @@ Sleep over de kaart om te draaien en te kantelen. Met het muiswiel zoom je in en
 
 Vergelijk de twee ijstijden of bekijk twee landschappen rond Urk naast elkaar. Let op wat er bij het gele punt verandert.
 
-Met Regio 3D ga je terug naar het bewegende landschap. Je kunt ook via Ga naar periode… een andere plek op de tijdlijn kiezen."""
+Kies linksboven Terug naar 3D of druk op Esc. Je gaat verder bij het gekozen jaar. Je kunt ook via Ga naar periode… een andere plek op de tijdlijn kiezen."""
 
 func _ready()->void:
 	super._ready()
@@ -35,7 +35,20 @@ func _ready()->void:
 	source_credits_button.tooltip_text="Bekijk de naamsvermeldingen en licenties."
 	zoom_reset_button.tooltip_text="Terug naar het overzicht (1×)."
 	zoom_in_button.tooltip_text="Inzoomen tot 2×."
-	east_button.tooltip_text="Volg de veranderingen in het landschap in 3D."
+	# The return action belongs at the start of the navigation, independent
+	# of the changing caption height and the attribution row.
+	var navigation:=chapter_choice.get_parent()
+	east_button.reparent(navigation,false)
+	navigation.move_child(east_button,0)
+	east_button.text="Terug naar 3D"
+	east_button.tooltip_text="Terug naar het landschap bij het gekozen jaar (Esc)"
+	east_button.custom_minimum_size=Vector2(133,34)
+	for state in ["normal","hover","pressed"]:
+		var bg:=StyleBoxFlat.new()
+		bg.set_corner_radius_all(5)
+		bg.bg_color=Color("#9dded0") if state=="normal" else Color("#c4f5e9")
+		east_button.add_theme_stylebox_override(state,bg)
+		east_button.add_theme_color_override("font_"+("" if state=="normal" else state+"_")+"color",Color("#112934"))
 	scale_option.tooltip_text="Vergelijk Urk op verschillende momenten vanaf dezelfde afstand."
 	milestone_choice.tooltip_text="Kies een moment in de geschiedenis van de Zuiderzee."
 	milestone_choice.set_item_text(0,"1850 · de Zuiderzee")

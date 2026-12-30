@@ -41,6 +41,9 @@ func _after_draw() -> void:
 
 func _snapshot(app) -> Dictionary:
     var size := get_viewport().get_visible_rect().size
+    if not app.canvas.visible:
+        return {"frame": _draws, "year": app.selected_date, "atlas": true,
+                "back": _area(app.east_button), "backLabel": app.east_button.text}
     var expanded: bool = app.presentation.active
     var timeline: HSlider = app.presentation.slider if expanded else app.interface.slider
     var slider := _area(timeline)
@@ -50,6 +53,7 @@ func _snapshot(app) -> Dictionary:
     var town = app.board.buurten
     return {
         "frame": _draws, "ticks": Time.get_ticks_msec(), "width": size.x, "height": size.y,
+        "atlas": false, "openAtlas": _area(app.atlas_button),
         "year": app.selected_date, "modern": app.MODERN_DATE, "bearing": app.bearing,
         "board": local, "detail": town.detail, "moving": app.moving_time, "expanded": expanded,
         "camera": [camera.position.x, camera.position.y, camera.position.z, camera.size],

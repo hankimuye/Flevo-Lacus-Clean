@@ -91,7 +91,6 @@ func _show_selected_date()->void:
 	super._show_selected_date()
 	if unified and corrected_active and not canvas.visible and is_instance_valid(board) and board.view_ready:
 		east_button.visible=true
-		east_button.text="Regio 3D"
 
 func _open_east()->void:
 	if unified and corrected_active and not canvas.visible:

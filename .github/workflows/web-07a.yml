@@ -9,6 +9,7 @@ on:
       - tools/benchmark_web.cjs
       - tools/web_static.py
       - tools/web_07a.html
+      - tools/web_meter.*
       - scripts/**
       - project.godot
       - export_presets.cfg
@@ -59,7 +60,9 @@ jobs:
           ls -lh "$out"
           godot --headless --main-pack "$out/index.pck" --script "$PWD/tests/check_export.gd"
       - name: Split oversized static files and check byte-for-byte recovery
-        run: python3 tools/web_static.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/preview"
+        run: |
+          python3 tools/web_static.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/preview"
+          python3 tools/web_meter.py "$RUNNER_TEMP/preview"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Flevo-Lacus-07A-web
@@ -67,6 +70,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Measure Chrome on the complete WebAssembly export
+        env:
+          COMMIT_SUBJECT: ${{ github.event.head_commit.message }}
         timeout-minutes: 15
         run: |
           set -euo pipefail
@@ -80,7 +85,9 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8073/revision.txt
-          timeout 820s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results"
+          opts=()
+          if [[ "$COMMIT_SUBJECT" == *"[atlas]"* ]]; then opts+=(--atlas); fi
+          timeout 820s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results" "${opts[@]}"
           echo "$?" >"$RUNNER_TEMP/exit-code"
           ) </dev/null >"$RUNNER_TEMP/results/driver.log" 2>&1 &
           for _ in {1..18}; do

@@ -1,0 +1,62 @@
+<style>
+#meter{position:fixed;z-index:2;right:2.3%;top:12%;max-width:95%;display:flex;align-items:center;gap:10px;
+  background:#0b2733f5;color:#eef9f7;border-radius:8px;padding:6px 8px 6px 12px;
+  font:500 clamp(11px,1.14vw,16px)/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  box-shadow:0 3px 16px #071f2940;pointer-events:none}
+#meter[hidden]{display:none}#meter strong{font-size:1.16em;color:#a4ead7}
+#meter small{display:block;color:#e6e7db;font-size:.92em}
+#meter button{font:inherit;border:none;border-radius:5px;cursor:pointer;padding:7px 9px;
+  background:#23505d;color:white;pointer-events:auto}
+#meter button:focus-visible{outline:2px solid #ecc886}
+#meter button:hover{background:#366877}
+</style>
+<aside id="meter" aria-label="Lokale prestatiemeting" hidden>
+  <div><strong id="fps">Meting gestart</strong><small id="timing"></small></div>
+  <button id="reset" type="button">Meet opnieuw</button>
+  <button id="hide" type="button" aria-label="Meting verbergen" title="Meting verbergen">×</button>
+</aside>
+<script>
+(() => {
+  // Only this page enables the same post-draw probe as the automated test.
+  const url = new URL(location.href);
+  url.searchParams.set('probe', '1');
+  history.replaceState(history.state, '', url.href);
+  const panel = document.querySelector('#meter'), out = document.querySelector('#fps');
+  const timing = document.querySelector('#timing'), canvas = document.querySelector('#canvas');
+  const decimal = new Intl.NumberFormat('nl-NL', {minimumFractionDigits:1,maximumFractionDigits:1});
+  const seconds = ms => decimal.format(ms/1000) + ' s';
+  let data, startup = null, start = null, previous, longest, count, updated, closed = false;
+  function reset() {
+    start = null;
+    out.textContent = 'Meting gestart';
+    timing.textContent = startup === null ? '' : 'Opstart ' + seconds(startup);
+  }
+  function sample(timestamp) {
+    if (closed || document.hidden) return;
+    if (start === null) {
+      startup ??= timestamp;
+      panel.hidden = false;
+      start = previous = updated = timestamp;
+      count = longest = 0;
+      timing.textContent = 'Opstart ' + seconds(startup);
+      return;
+    }
+    longest = Math.max(longest, timestamp - previous);
+    previous = timestamp;
+    count++;
+    if (timestamp - updated < 500) return;
+    updated = timestamp;
+    const elapsed = timestamp - start;
+    out.textContent = decimal.format(1000 * count / elapsed) + ' fps · ' + seconds(elapsed);
+    timing.textContent = 'Opstart ' + seconds(startup) + ' · Langste pauze ' + (longest < 1000 ? Math.round(longest) + ' ms' : seconds(longest));
+  }
+  document.addEventListener('visibilitychange', reset);
+  document.querySelector('#reset').onclick = () => { reset(); canvas.focus(); };
+  document.querySelector('#hide').onclick = () => { closed = panel.hidden = true; canvas.focus(); };
+  canvas.addEventListener('webglcontextlost', () => { closed = panel.hidden = true; });
+  Object.defineProperty(window, 'flevoProbe', {
+    get() { return data; },
+    set(value) { data = value; if (value) sample(performance.now()); }
+  });
+})();
+</script>

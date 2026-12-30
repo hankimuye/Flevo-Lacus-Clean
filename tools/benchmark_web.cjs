@@ -61,7 +61,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
       window.samples=[];
       window.first=null;
       let probe;
-      Object.defineProperty(window,'flevoProbe',{get(){return probe;},set(v){
+      Object.defineProperty(window,'flevoProbe',{configurable:true,get(){return probe;},set(v){
         probe=v;
         if(v){const t=performance.now();window.first??=t;window.samples.push(t);}
       }});
@@ -81,6 +81,39 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
     }));
     const initial=await get();record('opening',initial);
     await shot('01-ice');
+    if(process.argv.includes('--atlas')){
+      const click = rect => page.mouse.click(rect.x+rect.w/2,rect.y+rect.h/2);
+      await click(initial.openAtlas);
+      await waitFor(()=>JSON.parse(window.flevoProbe).atlas);
+      await frames(2);
+      const atlas=await get();
+      record('atlas',atlas);
+      await shot('02-atlas');
+      await click(atlas.back);
+      await waitFor(()=>!JSON.parse(window.flevoProbe).atlas);
+      const restored=await get();
+      record('returned', restored);
+      if(restored.year!==initial.year || !atlas.back.visible || atlas.backLabel!=='Terug naar 3D')
+        throw Error('Atlas did not return to the opening date');
+      await page.keyboard.press('End');
+      await waitFor(()=>{const s=JSON.parse(window.flevoProbe);return s.year===s.modern&&s.board;},null,180000);
+      record('present',await get());
+      // Record four timestamps independently of the cost of a screenshot.
+      const times=await page.evaluate(()=>new Promise(resolve=>{
+        const samples=[];
+        const old=Object.getOwnPropertyDescriptor(window,'flevoProbe');
+        Object.defineProperty(window,'flevoProbe',{...old,set(v){
+          old.set(v);
+          samples.push(performance.now());
+          if(samples.length===4){Object.defineProperty(window,'flevoProbe',old);resolve(samples);}
+        }});
+      }));
+      const intervals=times.slice(1).map((t,i)=>Math.round(t-times[i]));
+      record('presentTiming',{intervals_ms:intervals,fps:+(3000/(times[3]-times[0])).toFixed(3)});
+      await page.screenshot({path:path.join(dir,'06-urk.png'),timeout:200000});
+      if(report.errors.length)process.exitCode=1;
+      return;
+    }
     await phase('opening-still',async()=>{},5);
     const drag=async(s,slider)=>{
       const a=slider?s.slider:s.map, y=Math.round(a.y+a.h*.5);
