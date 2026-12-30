@@ -1,4 +1,5 @@
 uniform bool local_village=false;
+uniform bool expanded_sea=false;
 uniform bool hide_habitation=false;
 uniform float stone_time=0.;
 uniform vec4 crossing;
@@ -7,6 +8,12 @@ vec3 local_water(vec3 base,vec2 p,float edge){
 	vec2 atten=-CORNER-abs(p);
 	float inside=smoothstep(.0,.205,min(atten.x,atten.y));
 	float sweep=pigment(p/.34);
+	// In the taller mobile view the full water mesh is visible. Dissolve
+	// the local ripple tint into the surrounding wash before its edge.
+	if(expanded_sea){
+		float distance_from_village=length(p/CORNER)+.13*sweep;
+		inside*=1.-smoothstep(.42,.96,distance_from_village);
+	}
 	float breeze=pigment(vec2(p.x+.13*p.y,p.y-.096*p.x)/vec2(.197,.034)+sweep*.66);
 	vec3 ripple=vec3(.073,.121,.13)*(breeze+.61*sweep);
 	vec3 sea_ink=mix(base,vec3(.029,.222,.339),.42)+ripple;

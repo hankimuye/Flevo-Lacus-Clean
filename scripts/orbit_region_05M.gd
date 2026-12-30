@@ -11,15 +11,15 @@ var _after_ice:=1.
 # Project the four corners on the source axes. At height h, their centre
 # shifts towards the camera by h*cot(pitch). The two extremes also bound
 # every intermediate plane. Rect2 and Vector2 here refer to east and south.
-func _span(at:Vector2,pitch:float,yaw:float,bounds:Rect2,height:float)->float:
+func _span(at:Vector2,pitch:float,yaw:float,bounds:Rect2,height:float,half_width:float=HALF_WIDTH)->float:
 	var dx:=sin(yaw)
 	var dz:=cos(yaw)
 	var rise:=height*cos(pitch)/sin(pitch)
 	var high:=at+Vector2(dx,dz)*rise
 	var space:Vector2=(high.min(at)-bounds.position).min(bounds.end-high.max(at))
 	var reach:=.5/sin(pitch)
-	var w:=HALF_WIDTH*absf(dz)+reach*absf(dx)
-	var h:=HALF_WIDTH*absf(dx)+reach*absf(dz)
+	var w:=half_width*absf(dz)+reach*absf(dx)
+	var h:=half_width*absf(dx)+reach*absf(dz)
 	return minf((space.x-1.)/w,(space.y-1.)/h)
 
 func _regional_fit(frame:Vector3,pitch:float,yaw:float,grid:Vector4)->float:

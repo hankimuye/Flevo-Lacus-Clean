@@ -64,7 +64,7 @@ func _place_names()->void:
 	var strength:=smoothstep(0.,.12,absf(regional.bearing))
 	for l:Label3D in [close.church_label,close.fort.get_node("Label"),close.replacement.get_node("Label"),close.street_label,close.coast_label]:
 		if not l.is_visible_in_tree() or l.modulate.a<=.001:continue
-		var at:=cam.unproject_position(l.global_position)*size/Vector2(detail.viewport.size)
+		var at:Vector2=cam.unproject_position(l.global_position)*size/detail.viewport.get_visible_rect().size
 		var width:=ThemeDB.fallback_font.get_string_size(l.text,HORIZONTAL_ALIGNMENT_LEFT,-1,24).x+12.
 		var clearance:=minf(minf(at.x,size.x-at.x)-width*.5,minf(at.y-61.,size.y-69.-at.y))
 		var alpha:=smoothstep(-4.,8.,clearance)

@@ -56,7 +56,7 @@ func _study_weight()->float:
 	return smoothstep(.70,1.,field.regional.lock_amount)*(1.-smoothstep(-1499.,-1439.,field.regional.year))
 
 func _study_center()->Vector2:
-	return field.regional.camera.unproject_position(STUDY)*field.size/Vector2(field.wide.size)
+	return field.regional.camera.unproject_position(STUDY)*field.size/field.wide.get_visible_rect().size
 
 func _draw_study()->void:
 	var a:=_study_weight()

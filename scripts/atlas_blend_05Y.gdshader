@@ -3,6 +3,7 @@ render_mode unshaded;
 uniform sampler2D wide_view : filter_linear,repeat_disable;
 uniform sampler2D closeup : filter_linear,repeat_disable;
 uniform sampler2D registered_terrain : filter_linear,repeat_disable;
+uniform float map_aspect = 1.77777778;
 uniform bool guided_crossing = false;
 uniform float local_part : hint_range(0,1);
 uniform float map_part : hint_range(0,1);
@@ -22,7 +23,7 @@ float cover(sampler2D view_tex,vec2 uv){
 		float radius=j==0?.009:(j==1?.024:.057);
 		for(int i=0;i<8;i++){
 			float a=float(i)*.78539816+float(j)*.29;
-			vec2 delta=vec2(.5625*cos(a),sin(a))*radius;
+			vec2 delta=vec2(cos(a)/map_aspect,sin(a))*radius;
 			sum+=land_tone(textureLod(view_tex,uv+delta,0.).rgb);
 		}
 	}

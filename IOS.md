@@ -6,7 +6,9 @@ POC-07B gebruikt de bestaande Godot-scène met dezelfde tijdlijn en alle 48 kaar
 
 De [telefoon in staande stand](docs/poc-07b/telefoon.png) toont het begin van de reis. [In liggende stand](docs/poc-07b/liggend.png) zie je de Zuiderzee in 1570. Vergelijk ook het huidige Urk op de [tablet met uitleg](docs/poc-07b/tablet.png) en de [grotere kaart](docs/poc-07b/grote-kaart.png).
 
-![De mobiele weergave van de Zuiderzee in 1570](docs/poc-07b/liggend.png)
+Op de iPad van 1024 × 768 punten vult de kaart de hele hoogte naast de uitleg. Het kaartvak groeit van ongeveer 703 × 395 naar 728 × 646 punten, ruim 69% meer oppervlak. In het huidige Urk zie je nu meer van het Urkerbos en de dijk ten zuiden van het dorp. Met de uitleg ingeklapt is de kaart 1004 × 646 punten.
+
+![Urk met het Urkerbos en de dijk op de iPad](docs/poc-07b/tablet.png)
 
 Deze voorbeelden komen uit de Godot-scène op Linux, met een gesimuleerde schermindeling en één pixel per punt. Je kunt ze opnieuw maken met `godot --path . --script tests/preview_ios.gd -- --ios-preview`. Gebruik daarvoor een grafische omgeving die groot genoeg is voor de testvensters.
 
@@ -46,7 +48,7 @@ De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon
 
 ## Controle en prestaties
 
-Voor iOS is de bovengrens op 60 beelden per seconde ingesteld. De tekst en bediening volgen de schermdichtheid. Voor het 3D-beeld blijft de logische projectie 1280 × 720. De drie 3D-weergaven gebruiken een schaalfactor van 0,75 bij een korte zijde onder 600 punten en 0,875 op grotere schermen. MSAA staat daar uit. Dit verlaagt het aantal te tekenen pixels. De werkelijke beeldsnelheid en het geheugengebruik moeten op fysieke apparaten worden gemeten.
+Voor iOS is de bovengrens op 60 beelden per seconde ingesteld. De tekst en bediening volgen de schermdichtheid. De plaatsnamen en cameraroutes gebruiken een rekenvlak van 1280 × 720. De 3D-kaart volgt de vorm van het kaartvak. Het aantal pixels blijft vrijwel gelijk. Bij historische kaarten met een beperkt bereik past de camera de uitsnede aan de beschikbare gegevens aan. De drie 3D-weergaven gebruiken een schaalfactor van 0,75 bij een korte zijde onder 600 punten en 0,875 op grotere schermen. MSAA staat daar uit. Dit verlaagt het aantal te tekenen pixels. De werkelijke beeldsnelheid en het geheugengebruik moeten op fysieke apparaten worden gemeten.
 
 Een snelle controle op de computer kan met `godot --path . -- --ios-preview`. Dit toont de mobiele interface. Voor de geautomatiseerde scherm- en aanraakproeven gebruik je na import de volgende opdracht.
 

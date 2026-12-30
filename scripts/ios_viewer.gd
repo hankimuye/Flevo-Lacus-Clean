@@ -10,6 +10,7 @@ const MINT := Color("#99dfd0")
 const GOLD := Color("#f1c87d")
 var app
 var gestures := Gestures.new()
+var surface := preload("res://scripts/ios_map.gd").new()
 var content := Control.new()
 var info := Panel.new()
 var controls := HBoxContainer.new()
@@ -35,6 +36,9 @@ var heading: Label
 var description: Label
 var credit: Label
 var title: Label
+var summary: VBoxContainer
+var small_date: Label
+var small_elapsed: Label
 var panel_title: Label
 var panel_close: Button
 var area := Rect2()
@@ -136,6 +140,9 @@ func _build_info() -> void:
 	var head := HBoxContainer.new()
 	col.add_child(head)
 	title = _label(head, "FLEVO LACUS", 16, MINT)
+	summary = _stack(head, 0)
+	small_date = _label(summary, "", 18, GOLD)
+	small_elapsed = _label(summary, "", 13, MINT)
 	home = _button(head, "Atlas", _home, 68)
 	date = _label(col, "", 23, GOLD)
 	elapsed = _label(col, "", 14, MINT)
@@ -177,6 +184,7 @@ func _build_drawer() -> void:
 
 func install(viewer) -> void:
 	app = viewer
+	surface.install(app)
 	_original_transform = app.interface.transform
 	layer = app.interface.layer + 5
 	process_priority = 5
@@ -278,19 +286,27 @@ func layout(pixels: Vector2, safe: Rect2, density: float) -> void:
 	mini_date.visible = wide
 	mini_date.size = Vector2(192.,36.)
 	if _landscape and not wide:
-		var col := clampf(width * .29, 222., 340.)
+		var col := clampf(roundf(width * .265), 222., 310.)
 		pane.x = width - col - gap
 		info.position = Vector2(gap + pane.x + gap, gap)
 		info.size = Vector2(col, room.y)
 	elif not _landscape:
-		pane.y = minf(width * 9. / 16., room.y - gap - 217.)
+		# Keep the story readable while giving the remaining height to Urk.
+		var story_height := clampf(roundf(room.y * .38), 224., 302.)
+		pane.y = maxf(1., minf(width, room.y - gap - story_height))
 		info.position = Vector2(gap, pane.y + gap * 2.)
 		info.size = Vector2(width, room.y - pane.y - gap)
-	elapsed.visible = info.size.y >= 308.
+	var compact := info.size.y < 380.
+	title.visible = not compact
+	summary.visible = compact
+	date.visible = not compact
+	elapsed.visible = not compact
+	small_elapsed.visible = info.size.x >= 278.
+	small_date.add_theme_font_size_override("font_size", 14 if info.size.x < 260. else 18)
 	directions.visible = info.size.y >= 430.
-	var k := maxf(.01, minf(pane.x / 16., pane.y / 9.))
-	map.size = Vector2(16., 9.) * k
-	map.position = Vector2.ONE * gap + (pane - map.size) * .5
+	map.size = pane
+	map.position = Vector2.ONE * gap
+	surface.resize(pane)
 	map_rect = map.get_global_rect()
 	credit.position = Vector2(4., map.size.y - 58.)
 	credit.size = Vector2(map.size.x - 10., 54.)
@@ -308,6 +324,7 @@ func _fit_surface() -> void:
 		return
 	app.interface.transform = _original_transform
 	if not app.presentation.active: return
+	surface.sync()
 	var zoom: Vector2 = map_rect.size / app.field.size
 	app.ui.scale = zoom
 	app.ui.position = map_rect.position - app.field.position * zoom
@@ -352,8 +369,10 @@ func tick() -> void:
 	if date.text != stamp:
 		date.text = stamp
 		mini_date.text = stamp
+		small_date.text = stamp
 		date.add_theme_font_size_override("font_size", 17 if stamp.length() > 17 else 22)
 	elapsed.text = app.presentation.elapsed.text
+	small_elapsed.text = elapsed.text
 	var above: bool = app.board.overhead if app.board.visible else app.field.angle == "top"
 	angle.text = "Schuin" if above else "Boven"
 	credit.visible = app.board.visible and app.board.in_works and app.board.buurten.is_visible_in_tree() and app.board.camera.get_cull_mask_value(19)

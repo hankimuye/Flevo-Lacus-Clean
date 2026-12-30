@@ -15,12 +15,21 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 		check(limits.encloses(rect) and ctl.size.y >= 44., "Reachable " + str(points) + " " + str(ctl.name))
 	check(limits.encloses(shell.map_rect) and not shell.map_rect.intersects(shell.info.get_global_rect()) and not shell.map_rect.intersects(shell.controls.get_global_rect()),"Safe map " + str(points))
 	check(app.field.get_global_rect().is_equal_approx(shell.map_rect), "Aligned map " + str(points))
+	if points.x > points.y:
+		check(is_equal_approx(shell.map.size.y,shell.info.size.y) and is_equal_approx(shell.map.position.y,shell.info.position.y), "Full height " + str(points))
+	else:
+		check(shell.map.size.y > shell.map.size.x * .68, "Use portrait space " + str(points))
+	if points == Vector2i(1024,768):
+		check(shell.map.size.x >= 720. and shell.map.size.y >= 640., "Full iPad map with story")
+	for view: SubViewport in [app.field.wide,app.field.detail.viewport,app.field.chart]:
+		check(absf(Vector2(view.size).aspect() - shell.map.size.aspect()) < .004, "Render aspect " + str(points))
+		check(view.get_visible_rect().size == Vector2(1280,720) and absi(view.size.x * view.size.y - 1280 * 720) < 2100, "Reference and pixel budget " + str(points))
 	print("Layout ",points," map ",shell.map_rect, " controls ", shell.controls.size, " info ",shell.info.size)
 	await click(shell.menu)
 	check(shell.drawer.visible and limits.encloses(shell.panel_close.get_global_rect()), "Drawer fits " + str(points))
 	await click(shell.panel_close)
 	if points.x == 568: await exercise_touch_scroll()
-	if points.x == 844:
+	if points.x == 844 or points == Vector2i(1024,768):
 		var old_width: float = shell.map.size.x
 		await click(shell.menu)
 		await click(shell.rows.get_child(3))
@@ -40,6 +49,12 @@ func finger(id: int, position: Vector2, drag := false, down := true) -> void:
 	event.position = position
 	root.push_input(event,true)
 
+func check_projection(anchor: Vector3, marker: Vector2, label: String) -> void:
+	var lens: Camera3D = shell.surface.lenses[0]
+	var relative: Vector3 = lens.to_local(anchor)
+	var screen: Vector2 = shell.map_rect.get_center() + Vector2(relative.x,-relative.y) * shell.map_rect.size.y / lens.size
+	check(lens.get_viewport().get_camera_3d() == lens and marker.distance_to(screen) < .1, label + " aligned with 3D terrain")
+
 func run() -> void:
 	root.size = Vector2i(1170,2532)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
@@ -55,12 +70,18 @@ func run() -> void:
 	check(home() and app.presentation.active, "Start still in the Ice Age")
 	for args in [[Vector2i(320,568),Vector4(0,20,0,0),2], [Vector2i(568,320),Vector4.ZERO,2],
 				[Vector2i(390,844),Vector4(0,47,0,34),3], [Vector2i(844,390),Vector4(47,0,47,21),3],
-				[Vector2i(768,1024),Vector4(0,24,0,20),2], [Vector2i(1366,1024),Vector4(0,24,0,20),2]]:
+				[Vector2i(768,1024),Vector4(0,24,0,20),2], [Vector2i(1024,768),Vector4(0,24,0,20),2],
+				[Vector2i(1024,1366),Vector4(0,24,0,20),2], [Vector2i(1366,1024),Vector4(0,24,0,20),2]]:
 		await exercise_layout(args[0],args[1],args[2])
 	await click(shell.play)
 	check(app.moving_time and shell.play.text=="Pauze","Begin playback")
 	await click(shell.play)
 	check(not app.moving_time,"Pause at current year")
+	app.pick_year(-5769)
+	await settle()
+	var regional = app.field.regional
+	check(regional.marker_weight > 0., "Urk marker in the prehistoric landscape")
+	check_projection(Vector3.ZERO, app.field.point.get_global_transform() * (regional.marker_at * app.field.size / Vector2(1280,720)), "Urk marker")
 	app.pick_year(1570)
 	await settle()
 	var center: Vector2 = shell.map_rect.get_center()
@@ -86,6 +107,9 @@ func run() -> void:
 	check(shell.rows.get_child_count()>=app.book.item_count-2,"Retain period and chapter choices")
 	await click(shell.rows.get_child(1))
 	check(app.board.visible and app.selected_date==app.MODERN_DATE,"Modern Urk")
+	var anchor := Vector3(2080,0,-86)
+	check_projection(anchor, app.board.names.get_global_transform() * app.board.project(anchor), "Modern map")
+	check(is_equal_approx(shell.surface.lenses[0].size * shell.map.size.aspect(), app.board.camera.size * 16. / 9.), "Keep the width of Urk in view")
 	check(app.board.mobile_credits and shell.credit.is_visible_in_tree() and shell.credit.text.contains("openstreetmap.org/copyright"), "Attribution at display resolution")
 	shell._building_detail()
 	await settle()
