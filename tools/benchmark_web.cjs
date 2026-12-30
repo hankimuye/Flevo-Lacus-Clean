@@ -70,9 +70,17 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
     await page.addInitScript(()=>{
       window.samples=[];
       window.first=null;
+      window.dateChecks={frames:0,differences:0};
       let probe;
       Object.defineProperty(window,'flevoProbe',{configurable:true,get(){return probe;},set(v){
         probe=v;
+        if(v && window.flevoControls?.active){
+          const s=JSON.parse(v);
+          if(s.moving){
+            window.dateChecks.frames++;
+            if(s.stamp!==document.querySelector('#stamp').textContent)window.dateChecks.differences++;
+          }
+        }
         if(v){const t=performance.now();window.first??=t;window.samples.push(t);}
       }});
       document.addEventListener('webglcontextlost',()=>console.error('context lost'),true);
@@ -93,15 +101,11 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
     await shot('01-ice');
     if(phone || process.argv.includes('--play')){
       const click=rect=>page.mouse.click(rect.x+rect.w/2,rect.y+rect.h/2);
-      const tap=async id=>{
-        const r=await page.locator(id).boundingBox();
-        if(!r)throw Error('Missing touch target '+id);
-        await page.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);
-      };
-      const play=async()=>{
-        if(phone)await tap('#start');
-        else await click((await get()).play);
-      };
+      let targets;
+      const tap=rect=>page.touchscreen.tap(rect.x+rect.width/2,rect.y+rect.height/2);
+      // The transport stays in the same place. Reuse its measured position
+      // so a busy WebGL frame cannot delay the next tap for a layout query.
+      const play=()=>phone?tap(targets[1]):click(initial.play);
       const playing=on=>waitFor(v=>{
         const s=JSON.parse(window.flevoProbe);
         const label=v?'Pauze':'Afspelen';
@@ -113,6 +117,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
           const {x,y,width,height,bottom,right}=document.getElementById(id).getBoundingClientRect();
           return {x,y,width,height,bottom,right};
         }));
+        targets=rects;
         record(name,rects);
         const [canvas,...buttons]=rects, screen=page.viewportSize();
         if(!canvas.width || !canvas.height || buttons.some(b=>b.height<44 || b.y<canvas.bottom-1 ||
@@ -123,7 +128,6 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
       await playing(true);
       await waitFor(y=>JSON.parse(window.flevoProbe).year>y,initial.year);
       record('running',await get());
-      await shot('02-playing');
       await play();
       await playing(false);
       if(phone){
@@ -135,7 +139,10 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
         await playing(true);
         await play();
         await playing(false);
-        await tap('#back');
+        const dates=await page.evaluate(()=>window.dateChecks);
+        record('dates',dates);
+        if(!dates.frames || dates.differences)throw Error('Date on the touch bar differs from Godot');
+        await tap(targets[2]);
       }else{
         await page.evaluate(()=>{window.flevoYear=1570;});
         await waitFor(()=>JSON.parse(window.flevoProbe).year===1570);
@@ -150,7 +157,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
         await click((await get()).openMaps);
         await waitFor(()=>JSON.parse(window.flevoProbe).atlas);
         await frames(2);
-        await play();
+        await click(archive.play);
         await playing(true);
         await play();
         await playing(false);

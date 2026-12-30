@@ -4,6 +4,9 @@ var _controls
 var _last := ""
 
 func _ready() -> void:
+	# Autoloads normally run before the scene. Read the date only after
+	# the scene has advanced its clock and updated the label for this frame.
+	process_priority = 1
 	if OS.has_feature("web"):
 		_controls = JavaScriptBridge.get_interface("flevoControls")
 	set_process(_controls != null)

@@ -55,7 +55,7 @@ func _snapshot(app) -> Dictionary:
     return {
         "frame": _draws, "ticks": Time.get_ticks_msec(), "width": size.x, "height": size.y,
         "atlas": false, "home": _area(app.atlas_button), "openMaps": _area(app.map_archive),
-        "year": app.selected_date, "modern": app.MODERN_DATE, "bearing": app.bearing,
+        "year": app.selected_date, "stamp": app.interface.date_label.text, "modern": app.MODERN_DATE, "bearing": app.bearing,
         "play": _area(app.presentation.play if expanded else app.play), "label": app.play.text,
         "board": local, "detail": town.detail, "moving": app.moving_time or app.work_playing, "expanded": expanded,
         "camera": [camera.position.x, camera.position.y, camera.position.z, camera.size],
