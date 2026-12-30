@@ -1,0 +1,83 @@
+name: POC-07A full browser benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [poc-07a-web]
+    paths:
+      - .github/workflows/web-07a.yml
+      - tools/benchmark_web.cjs
+      - scripts/**
+      - project.godot
+      - export_presets.cfg
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-07a-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'hankimuye/Flevo-Lacus-Clean' && github.ref == 'refs/heads/poc-07a-web'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download verified Godot 4.8 editor and templates
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+          curl -fsSL --retry 4 "$base/Godot_v4.8-stable_linux.x86_64.zip" -o editor.zip
+          curl -fsSL --retry 4 "$base/Godot_v4.8-stable_export_templates.tpz" -o templates.tpz
+          echo 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  editor.zip' | sha256sum -c -
+          echo 'b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  templates.tpz' | sha256sum -c -
+          unzip -q editor.zip
+          install -m 755 Godot_v4.8-stable_linux.x86_64 "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          unzip -q templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          mv templates "$HOME/.local/share/godot/export_templates/4.8.stable"
+      - name: Export WebGL viewer with all offline maps
+        run: |
+          set -euo pipefail
+          python3 tools/map_packs.py check
+          out="$RUNNER_TEMP/site"
+          mkdir -p "$out" "$RUNNER_TEMP/results"
+          godot --headless --path . --import
+          godot --headless --path . --export-release "Web 07A" "$out/index.html"
+          git rev-parse HEAD > "$out/revision.txt"
+          for f in LICENSE NOTICE.md DATA.md notices/Godot.txt data_oost_06X2/LICENSE.md data_urk_alignment/LICENSE.md; do
+            cp --parents "$f" "$out/"
+          done
+          ls -lh "$out"
+          godot --headless --main-pack "$out/index.pck" --script "$PWD/tests/check_export.gd"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Flevo-Lacus-07A-web
+          path: ${{ runner.temp }}/site
+          if-no-files-found: error
+          retention-days: 14
+      - name: Measure Chrome on the complete WebAssembly export
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          export CHROME_BIN="$(command -v google-chrome)"
+          google-chrome --version
+          python3 -u -m http.server 8073 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" >"$RUNNER_TEMP/results/http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8073/revision.txt
+          node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Flevo-Lacus-07A-measurements
+          path: ${{ runner.temp }}/results
+          retention-days: 14
