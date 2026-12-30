@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flevo Lacus · Urk door de tijd</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffaf0;background:#092c37;font:16px/1.55 system-ui,sans-serif}
+#canvas{display:block;position:fixed;inset:0;outline:none;touch-action:none}
+main{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:clamp(20px,5vw,72px);background:radial-gradient(ellipse at 80% 24%,#175665,#092e3c 59%,#072631)}
+article{width:min(100%,640px);position:relative}
+h1{font:normal clamp(50px,10vw,94px)/1.12 Georgia,serif;letter-spacing:-.048em;margin:14px 0 0}
+header{display:flex;align-items:center;gap:16px;font-size:13px;color:#eaca85;letter-spacing:.14em;font-weight:600;text-transform:uppercase}
+header:before{content:"";width:38px;border-top:2px solid}
+h2{font-size:clamp(17px,3vw,23px);color:#c4dde0;font-weight:400;margin:6px 0 38px}
+p{max-width:52ch;margin:12px 0}progress{display:block;width:100%;height:6px;accent-color:#e8c080;border:none;background:#336170}
+progress::-webkit-progress-bar{background:#336170}progress::-webkit-progress-value{background:#e8c080}
+a{color:#eaca85;text-underline-offset:4px}a:focus-visible{outline:2px solid white;outline-offset:6px}
+footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px;font-size:14px}
+[hidden]{display:none!important}#rings{position:fixed;right:-20%;top:-30%;width:max(84vw,930px);color:#8ad5cf;opacity:.17;pointer-events:none}
+</style></head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Interactieve 3D-kaart van Urk door de tijd"></canvas>
+<main id="cover">
+<svg id="rings" aria-hidden="true" viewBox="-500 -500 1000 1000" fill="none" stroke="currentColor"><defs><path id="coast" d="M-61 -89 Q-40 -108 18 -126 T68 -78 Q76 -18 103 -8 T137 28 Q136 44 70 46 T6 96 Q-21 139 -75 97 T-99 27 Q-75 11 -91 -24 T-61 -89Z"/></defs>
+<g id="contours"></g></svg>
+<article>
+<header>Urk door de tijd</header>
+<h1>Flevo Lacus</h1>
+<h2>Van de ijstijden tot het Urk van nu</h2>
+<progress id="bar" max="1" value="0" aria-label="Voortgang"></progress>
+<p id="message" role="status">De atlas wordt geopend…</p>
+<noscript>Voor de 3D-kaart heb je JavaScript en WebGL 2 nodig.</noscript>
+<footer><a href="https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.48-test.1">Desktopversie downloaden</a><a href="https://github.com/hankimuye/Flevo-Lacus-Clean/tree/__COMMIT__">Broncode en kaarten</a></footer>
+</article></main>
+<script src="index.js"></script>
+<script>
+const config=__CONFIG__, parts=__PARTS__;
+const cover=document.querySelector('#cover'), text=document.querySelector('#message'), bar=document.querySelector('#bar');
+for(let i=1;i<30;i++){
+ const c=document.createElementNS('http://www.w3.org/2000/svg','use');
+ c.setAttribute('href','#coast'); c.setAttribute('transform','rotate('+i*1.1+') scale('+(0.65+i*.16)+')');
+ c.setAttribute('vector-effect','non-scaling-stroke'); c.setAttribute('stroke-width',1/(.65+i*.16)); document.querySelector('#contours').appendChild(c);
+}
+function notice(message){bar.hidden=true;cover.hidden=false;text.textContent=message}
+window.flevoAsset=async function(file){
+ const list=parts[file];
+ if(!list)return fetch(file);
+ const mime=file.endsWith('.wasm')?'application/wasm':'application/octet-stream';
+ const stream=new ReadableStream({async start(controller){
+    try{
+      for(const [name,length] of list){
+        const response=await fetch(name);
+        if(!response.ok)throw Error(name);
+        const data=new Uint8Array(await response.arrayBuffer());
+        if(data.byteLength!==length)throw Error(name);
+        controller.enqueue(data);
+      }
+      controller.close();
+    }catch(error){controller.error(error)}
+ }});
+ return new Response(stream,{headers:{'Content-Type':mime,'Content-Length':String(config.fileSizes[file])}});
+};
+async function openAtlas(){
+ if(!window.Engine){notice('De atlas kon niet laden. Controleer je verbinding en vernieuw de pagina.');return}
+ const missing=Engine.getMissingFeatures({threads:false});
+ if(missing.length){
+   notice('Deze browser kan de 3D-kaart niet openen. Gebruik een browser met WebGL 2 en WebAssembly, of kies de desktopversie voor Mac, Windows of Linux.');return;
+ }
+ const engine=new Engine(config);
+ document.querySelector('#canvas').addEventListener('webglcontextlost',()=>notice('De weergave is onderbroken. Vernieuw de pagina of gebruik de desktopversie.'));
+ try{
+   await engine.startGame({onProgress(current,total){
+     if(total>0){bar.value=current/total;text.textContent=current===total?'De kaarten worden ingelezen…':'Atlas laden · '+Math.floor(current/1e6)+' van '+Math.round(total/1e6)+' MB';}
+   }});
+   cover.hidden=true;
+ }catch(error){console.error(error);notice('Het laden is onderbroken. Probeer het opnieuw of kies de desktopversie.')}
+}
+openAtlas();
+</script>
+</body></html>

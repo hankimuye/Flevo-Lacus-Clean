@@ -25,6 +25,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
   }
   page.on('console',e=>log(e.type()+' '+e.text()));
   page.on('pageerror',e=>log('PAGEERROR '+String(e)));
+  page.on('dialog',async dlg=>{log('PAGEERROR dialog '+dlg.message());await dlg.dismiss();});
   page.on('crash',()=>log('PAGEERROR tab crashed'));
   page.on('requestfailed',e=>log('ERROR: '+e.url()+' '+e.failure().errorText));
   page.on('response',r=>{if(r.status()>=400)log('HTTP '+r.status()+' '+r.url());});
@@ -71,7 +72,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
       return {ready_ms:Math.round(first),canvas:[c.width,c.height],gl:g.getParameter(g.VERSION),
         renderer:g.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:g.RENDERER),maxTexture:g.getParameter(g.MAX_TEXTURE_SIZE),
         samplers:[g.MAX_TEXTURE_IMAGE_UNITS,g.MAX_VERTEX_TEXTURE_IMAGE_UNITS,g.MAX_COMBINED_TEXTURE_IMAGE_UNITS].map(k=>g.getParameter(k)),
-        floatFiltering:!!g.getExtension('OES_texture_float_linear'),resources:performance.getEntriesByType('resource').filter(e=>/\.(pck|wasm|js)$/.test(e.name)).map(e=>[e.name.split('/').pop(),e.transferSize,Math.round(e.responseEnd)]),
+        floatFiltering:!!g.getExtension('OES_texture_float_linear'),resources:performance.getEntriesByType('resource').filter(e=>/\.(pck|wasm|js|bin)$/.test(e.name)).map(e=>[e.name.split('/').pop(),e.transferSize,Math.round(e.responseEnd)]),
         largestTask_ms:Math.max(0,...longTasks.map(t=>t[1]))};
     }));
     const initial=await get();record('opening',initial);
@@ -82,7 +83,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
       const x=slider?a.x+a.w*.08:a.x+a.w*.37;
       const to=slider?a.x+a.w*.65:a.x+a.w*.64;
       await page.mouse.move(x,y);await page.mouse.down();
-      try{for(let i=1;i<=24;i++){await page.mouse.move(x+(to-x)*i/24,y);await sleep(60);}}
+      try{for(let i=1;i<=12;i++){await page.mouse.move(x+(to-x)*i/12,y);await sleep(120);}}
       finally{await page.mouse.up();}
     };
     const orbit=await phase('regional-camera',s=>drag(s,false));

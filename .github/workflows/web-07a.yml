@@ -7,6 +7,8 @@ on:
     paths:
       - .github/workflows/web-07a.yml
       - tools/benchmark_web.cjs
+      - tools/web_static.py
+      - tools/web_07a.html
       - scripts/**
       - project.godot
       - export_presets.cfg
@@ -15,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: web-07a-${{ github.ref }}
+  group: web-07a-static-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -56,10 +58,12 @@ jobs:
           done
           ls -lh "$out"
           godot --headless --main-pack "$out/index.pck" --script "$PWD/tests/check_export.gd"
+      - name: Split oversized static files and check byte-for-byte recovery
+        run: python3 tools/web_static.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/preview"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Flevo-Lacus-07A-web
-          path: ${{ runner.temp }}/site
+          path: ${{ runner.temp }}/preview
           if-no-files-found: error
           retention-days: 14
       - name: Measure Chrome on the complete WebAssembly export
@@ -70,11 +74,36 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
           export CHROME_BIN="$(command -v google-chrome)"
           google-chrome --version
-          python3 -u -m http.server 8073 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" >"$RUNNER_TEMP/results/http.log" 2>&1 &
+          (
+          set +e
+          python3 -u -m http.server 8073 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" >"$RUNNER_TEMP/results/http.log" 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8073/revision.txt
-          node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results"
+          timeout 820s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results"
+          echo "$?" >"$RUNNER_TEMP/exit-code"
+          ) </dev/null >"$RUNNER_TEMP/results/driver.log" 2>&1 &
+          for _ in {1..18}; do
+            if [[ -f "$RUNNER_TEMP/exit-code" || -s "$RUNNER_TEMP/results/01-ice.png" ]]; then break; fi
+            sleep 5
+          done
+          mkdir "$RUNNER_TEMP/early"
+          cp -a "$RUNNER_TEMP/results/." "$RUNNER_TEMP/early/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-startup
+          path: ${{ runner.temp }}/early
+          retention-days: 3
+      - name: Check camera, slider, timeline and detailed buildings
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          for _ in {1..168}; do
+            if [[ -s "$RUNNER_TEMP/exit-code" ]]; then break; fi
+            sleep 5
+          done
+          tail -100 "$RUNNER_TEMP/results/driver.log"
+          test "$(cat "$RUNNER_TEMP/exit-code")" = "0"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
