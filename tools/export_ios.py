@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "FlevoLacus"
 PRESET = "iOS Native"
-SDKS = {"simulator": ("iphonesimulator", "iOS Simulator"), "device": ("iphoneos", "iOS")}
+SDKS = {"device": ("iphoneos", "iOS"), "simulator": ("iphonesimulator", "iOS Simulator")}
 
 
 def run(*args):
@@ -37,7 +37,23 @@ def clean_team(project):
             opts.write_bytes(plistlib.dumps(values))
 
 
+def simulator_available(project):
+    # The 4.8-stable framework Info.plist can claim arm64 even when the
+    # simulator archive contains only x86_64. Check the actual binary.
+    framework = project.with_suffix(".xcframework")
+    binaries = list(framework.glob("*-simulator/libgodot.a"))
+    for binary in binaries:
+        archs = subprocess.check_output(["xcrun", "lipo", "-archs", binary], text=True).split()
+        print("Godot simulator architectures:", *archs, flush=True)
+        if "arm64" in archs:
+            return True
+    return False
+
+
 def check_build(project, target):
+    if target == "simulator" and not simulator_available(project):
+        raise SystemExit("No arm64 Godot simulator library. Use --check device or a compatible iOS template. See IOS.md.")
+
     sdk, platform = SDKS[target]
     out = project.parent
     derived = out.with_name(out.name + "-build") / target
@@ -49,8 +65,14 @@ def check_build(project, target):
     plist = plistlib.loads((app / "Info.plist").read_bytes())
     if set(plist.get("UIDeviceFamily", ())) != {1, 2}:
         raise SystemExit(f"{sdk} did not build for both iPhone and iPad.")
+    print("Family", plist["UIDeviceFamily"], "minimum OS", plist.get("MinimumOSVersion"),
+          "orientations", plist.get("UISupportedInterfaceOrientations"), flush=True)
     if not (app / plist["CFBundleExecutable"]).is_file():
         raise SystemExit(f"{sdk} executable missing.")
+    archs = subprocess.check_output(["xcrun", "lipo", "-archs", app / plist["CFBundleExecutable"]], text=True)
+    if "arm64" not in archs.split():
+        raise SystemExit(f"Unexpected {sdk} architecture: {archs}")
+    print("Executable architectures:", archs.strip(), flush=True)
     if not filecmp.cmp(app / f"{NAME}.pck", out / f"{NAME}.pck", shallow=False):
         raise SystemExit(f"{sdk} changed the bundled Godot data.")
     print("Verified", sdk, plist["CFBundleIdentifier"], app, flush=True)

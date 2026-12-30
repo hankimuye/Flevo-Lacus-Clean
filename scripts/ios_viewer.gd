@@ -28,6 +28,8 @@ var back: Button
 var clock := HSlider.new()
 var scenario := HSlider.new()
 var date: Label
+var elapsed: Label
+var directions: Label
 var category: Label
 var heading: Label
 var description: Label
@@ -40,12 +42,14 @@ var map_rect := Rect2()
 var _last_bounds := Rect2()
 var _last_size := Vector2.ZERO
 var _last_scale := -1.0
+var _changing_density := false
 var _archive := false
 var _original_transform := Transform2D.IDENTITY
 var _first := true
 var _last_story := ""
-var _page := ""
-var _ready_printed := false
+var _landscape := false
+var _wide_map := false
+var mini_date: Label
 
 func _box(fill: Color, radius: int = 0, inset: int = 0) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -60,6 +64,9 @@ func _button(parent: Control, caption: String, callback: Callable, w: int = 0) -
 	btn.custom_minimum_size = Vector2(w, 46)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	# Let a swipe over a list entry reach its ScrollContainer.
+	if parent == rows or rows.is_ancestor_of(parent):
+		btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn.add_theme_stylebox_override("normal", _box(TEAL, 10, 8))
 	for style in ["pressed", "hover", "hover_pressed"]:
@@ -131,6 +138,7 @@ func _build_info() -> void:
 	title = _label(head, "FLEVO LACUS", 16, MINT)
 	home = _button(head, "Atlas", _home, 68)
 	date = _label(col, "", 23, GOLD)
+	elapsed = _label(col, "", 14, MINT)
 	story_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	story_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(story_scroll)
@@ -138,6 +146,7 @@ func _build_info() -> void:
 	category = _label(text, "", 13, MINT, true)
 	heading = _label(text, "", 20, LIGHT, true)
 	description = _label(text, "", 16, Color("#deeeea"), true)
+	directions = _label(col, "Veeg om te draaien. Beweeg twee vingers uit elkaar om in te zoomen.", 14, MINT, true)
 	var row := HBoxContainer.new()
 	col.add_child(row)
 	row.add_theme_constant_override("separation", 7)
@@ -180,13 +189,26 @@ func install(viewer) -> void:
 	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	credit.add_theme_constant_override("outline_size", 4)
 	credit.add_theme_color_override("font_outline_color", INK)
+	mini_date = _label(map, "", 16, GOLD)
+	mini_date.add_theme_stylebox_override("normal", _box(INK, 7, 6))
+	mini_date.position = Vector2(6., 6.)
+	mini_date.hide()
 	_build_info()
 	_transport()
 	_build_drawer()
+	var hud: Control = app.presentation.hud
+	hud.modulate.a = 0.
+	hud.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	hud.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	get_window().focus_exited.connect(_suspend)
 	get_viewport().size_changed.connect(_resize)
 	_resize()
 	tick()
+	if DisplayServer.get_name() != "headless":
+		RenderingServer.frame_post_draw.connect(_first_draw, CONNECT_ONE_SHOT)
+
+func _first_draw() -> void:
+	print("FLEVO_IOS_READY ", content.size, " ", map_rect)
 
 func _suspend() -> void:
 	gestures.reset()
@@ -201,7 +223,7 @@ func _notification(what: int) -> void:
 		_resize.call_deferred()
 
 func _resize() -> void:
-	if not is_instance_valid(app): return
+	if _changing_density or not is_instance_valid(app): return
 	var pixels := Vector2(get_window().size)
 	var safe := Rect2(Vector2.ZERO, pixels)
 	var density := 1.0
@@ -220,6 +242,14 @@ func layout(pixels: Vector2, safe: Rect2, density: float) -> void:
 	_last_size = pixels
 	_last_bounds = safe
 	_last_scale = density
+	# The atlas stretches a 1280 × 720 canvas. The text is laid out in
+	# points instead, so rasterise fonts at the display's actual density.
+	# Changing oversampling emits size_changed synchronously. A second
+	# layout here would discard the safe rectangle supplied by the caller.
+	if not is_equal_approx(get_viewport().oversampling_override, density):
+		_changing_density = true
+		get_viewport().oversampling_override = density
+		_changing_density = false
 	# All dimensions below are in points. Keep the system's safe area on
 	# all four sides, including landscape cutouts and the home indicator.
 	var points := (safe.size / density).floor()
@@ -239,16 +269,22 @@ func layout(pixels: Vector2, safe: Rect2, density: float) -> void:
 	sheet.position = (points - sheet.size) * .5
 	var room := Vector2(width, height - 48. - gap)
 	var pane := room
-	var landscape := points.x > points.y
-	if landscape:
+	_landscape = points.x > points.y
+	var wide := _landscape and _wide_map
+	info.visible = not _archive and not wide
+	mini_date.visible = wide
+	mini_date.size = Vector2(192.,36.)
+	if _landscape and not wide:
 		var col := clampf(width * .29, 222., 340.)
 		pane.x = width - col - gap
 		info.position = Vector2(gap + pane.x + gap, gap)
 		info.size = Vector2(col, room.y)
-	else:
+	elif not _landscape:
 		pane.y = minf(width * 9. / 16., room.y - gap - 217.)
 		info.position = Vector2(gap, pane.y + gap * 2.)
 		info.size = Vector2(width, room.y - pane.y - gap)
+	elapsed.visible = info.size.y >= 308.
+	directions.visible = info.size.y >= 430.
 	var k := maxf(.01, minf(pane.x / 16., pane.y / 9.))
 	map.size = Vector2(16., 9.) * k
 	map.position = Vector2.ONE * gap + (pane - map.size) * .5
@@ -284,7 +320,8 @@ func _resize_if_needed() -> void:
 	var size := Vector2(get_window().size)
 	var frame := Rect2(Vector2.ZERO, size)
 	r = r.intersection(frame) if r.intersects(frame) else frame
-	if _last_size != size or r != _last_bounds: _resize()
+	if _last_size != size or r != _last_bounds or _last_scale != maxf(1.,DisplayServer.screen_get_scale()):
+		_resize()
 
 func tick() -> void:
 	if not is_instance_valid(app): return
@@ -293,17 +330,13 @@ func tick() -> void:
 		_close()
 		_archive = archive
 		_first = false
-		info.visible = not archive
+		info.visible = not archive and not (_landscape and _wide_map)
 		map.visible = not archive
 		menu.visible = not archive
 		back.visible = archive
 		_fit_surface()
 	if not archive and not app.presentation.active and app._can_turn():
 		app.presentation.toggle()
-	var hud: Control = app.presentation.hud
-	hud.modulate.a = 0.
-	hud.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
-	hud.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	_fit_surface()
 	var future: bool = not archive and app.board.morgen.lesson and app.on_bult
 	clock.visible = not archive and not future
@@ -313,8 +346,11 @@ func tick() -> void:
 	if archive: return
 	var stamp: String = app.interface.date_label.text
 	if future: stamp += " · toekomstbeeld"
-	date.text = stamp
-	date.add_theme_font_size_override("font_size", 17 if stamp.length() > 17 else 22)
+	if date.text != stamp:
+		date.text = stamp
+		mini_date.text = stamp
+		date.add_theme_font_size_override("font_size", 17 if stamp.length() > 17 else 22)
+	elapsed.text = app.presentation.elapsed.text
 	var above: bool = app.board.overhead if app.board.visible else app.field.angle == "top"
 	angle.text = "Schuin" if above else "Boven"
 	credit.visible = app.board.visible and app.board.buurten.is_visible_in_tree() and app.board.camera.get_cull_mask_value(19)
@@ -326,11 +362,12 @@ func tick() -> void:
 	category.text = app.evidence.text
 	heading.text = story
 	description.text = app.intro.text
-	if not _ready_printed:
-		_ready_printed = true
-		print("FLEVO_IOS_READY ", content.size, " ", map_rect)
 
 func _input(event: InputEvent) -> void:
+	if drawer.visible and event is InputEventKey:
+		if event.pressed and event.keycode == KEY_ESCAPE: _close()
+		get_viewport().set_input_as_handled()
+		return
 	if not is_instance_valid(app) or drawer.visible or _archive or not app._can_turn(): return
 	if not (event is InputEventScreenTouch or event is InputEventScreenDrag): return
 	var touch = event.duplicate()
@@ -358,8 +395,13 @@ func _look() -> void:
 	var above: bool = app.board.overhead if app.board.visible else app.field.angle == "top"
 	app.presentation._look(not above)
 
+func _toggle_wide() -> void:
+	_wide_map = not _wide_map
+	layout(_last_size, _last_bounds, _last_scale)
+
 func _home() -> void:
 	_close()
+	if _wide_map: _toggle_wide()
 	app._atlas_home()
 	tick()
 
@@ -372,12 +414,10 @@ func _return_to_map() -> void:
 func _close() -> void:
 	gestures.reset()
 	drawer.hide()
-	_page = ""
 
 func _open(caption: String) -> void:
 	gestures.reset()
 	app._cancel_orbit()
-	_page = caption
 	panel_title.text = caption
 	for child in rows.get_children():
 		rows.remove_child(child)
@@ -419,6 +459,11 @@ func _show_menu() -> void:
 	if app.journey != app.Leg.OFF: _item("10 seconden terug", app._rewind)
 	_item("Kaarten vergelijken", app._show_original)
 	_item("Periodes", _show_periods)
+	if _landscape:
+		_item("Kaart met uitleg" if _wide_map else "Grotere kaart", _toggle_wide)
+		if _wide_map:
+			_item("Atlas · naar het begin", _home)
+			_item(angle.text, _look)
 	_section("Afspeeltempo")
 	var tempos := HBoxContainer.new()
 	rows.add_child(tempos)
@@ -465,6 +510,7 @@ func _sources() -> void:
 	refs.bbcode_enabled = true
 	refs.fit_content = true
 	refs.scroll_active = false
+	refs.mouse_filter = Control.MOUSE_FILTER_PASS
 	refs.add_theme_font_size_override("normal_font_size", 16)
 	refs.add_theme_font_size_override("bold_font_size", 17)
 	refs.text = app.refs_text.text

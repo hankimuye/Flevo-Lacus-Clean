@@ -19,6 +19,16 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	await click(shell.menu)
 	check(shell.drawer.visible and limits.encloses(shell.panel_close.get_global_rect()), "Drawer fits " + str(points))
 	await click(shell.panel_close)
+	if points.x == 568: await exercise_touch_scroll()
+	if points.x == 844:
+		var old_width: float = shell.map.size.x
+		await click(shell.menu)
+		await click(shell.rows.get_child(3))
+		check(shell.map.size.x > old_width and shell.mini_date.is_visible_in_tree() and not shell.info.visible, "Larger map keeps year visible")
+		await click(shell.menu)
+		await click(shell.rows.get_child(3))
+		print("Map width restored ",shell.map.size.x, " original ",old_width," story ",shell.info.visible)
+		check(shell.info.visible and is_equal_approx(shell.map.size.x, old_width), "Restore story panel")
 
 func finger(id: int, position: Vector2, drag := false, down := true) -> void:
 	var event
@@ -32,6 +42,7 @@ func finger(id: int, position: Vector2, drag := false, down := true) -> void:
 
 func run() -> void:
 	root.size = Vector2i(1170,2532)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	app = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	root.add_child(app)
 	current_scene = app
@@ -93,3 +104,52 @@ func run() -> void:
 	check(home(),"Opening after guided journey")
 	print("Native viewer failures: ",failed)
 	quit(1 if failed else 0)
+
+func touch_path(start: Vector2, delta := Vector2.ZERO) -> void:
+	# Use the input parser, not push_input. The parser also generates the
+	# mouse events that let a touchscreen press a normal Godot Button.
+	var transform := root.get_final_transform()
+	var p := transform * start
+	var step := transform.basis_xform(delta / 5.)
+	for i in ([0, 6] if delta == Vector2.ZERO else range(7)):
+		var e
+		if i == 0 or i == 6:
+			e = InputEventScreenTouch.new()
+			e.pressed = i == 0
+		else:
+			e = InputEventScreenDrag.new()
+			e.relative = step
+			e.screen_relative = step
+			p += step
+		e.index = 0
+		e.position = p
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await settle()
+
+func exercise_touch_scroll() -> void:
+	# Headless DisplayServer has no touchscreen until emulation is enabled.
+	var previous := Input.is_emulating_touch_from_mouse()
+	Input.set_emulate_touch_from_mouse(true)
+	for opener in [shell.menu, shell.chapters]:
+		await touch_path(opener.get_global_rect().get_center())
+		check(shell.drawer.visible, "Touch opened " + opener.text)
+		if not shell.drawer.visible: break
+		# Begin on a button, not in the gutter between two controls.
+		var row: Button = shell.rows.get_child(1)
+		var start: Vector2 = row.get_global_rect().get_center()
+		check(shell.scroll.get_global_rect().has_point(start), "Swipe begins on visible drawer row")
+		await touch_path(start, Vector2(0., -60. * shell.content.scale.y))
+		check(shell.drawer.visible and shell.scroll.scroll_vertical > 0 and home(),
+				"Swipe on " + opener.text + " scrolls without activating row")
+		await touch_path(shell.panel_close.get_global_rect().get_center())
+		check(not shell.drawer.visible, "Touch closed drawer")
+	await touch_path(shell.play.get_global_rect().get_center())
+	check(app.moving_time, "Tap Play with the touch parser")
+	await touch_path(shell.play.get_global_rect().get_center())
+	check(not app.moving_time, "Tap Pause with the touch parser")
+	await touch_path(shell.clock.get_global_rect().get_center())
+	check(shell.clock.value == app.interface.slider.value and app.selected_date > app._opening_year(), "Scrub the shared clock")
+	await touch_path(shell.home.get_global_rect().get_center())
+	check(home(), "Tap Atlas after scrubbing")
+	Input.set_emulate_touch_from_mouse(previous)

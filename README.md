@@ -4,9 +4,11 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-**Webproef POC-07A** · Op deze branch testen we de volledige atlas in de browser. [Bekijk de metingen, schermafbeeldingen en bouwinstructies](docs/poc-07a/).
+**iPhone en iPad · POC-07B** · Deze branch bevat de native Godot-app voor iOS en iPadOS. [Open de handleiding voor Xcode en de aanraakbediening](IOS.md).
 
-## Testen zonder Godot
+**Webproef POC-07A** · De eerdere browserproef staat apart. [Bekijk de metingen, schermafbeeldingen en bouwinstructies](docs/poc-07a/).
+
+## Desktopversies testen zonder Godot
 
 [Download de testversie](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.49-test.2) of kies je computer hieronder. De kaarten zitten in de download. Je kunt de atlas daarna zonder internet gebruiken.
 
@@ -23,7 +25,7 @@ Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-L
 ## Zelf starten in Godot
 
 1. Installeer de standaardversie van [Godot 4.8 stable](https://godotengine.org/download/archive/).
-2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/main.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
+2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/poc-07b-ios.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
 3. Kies **Import** in Godot, open [project.godot](project.godot) en wacht tot het inlezen klaar is.
 4. Druk op **F5** om de atlas te starten.
 

@@ -1,5 +1,6 @@
 """Smoke-test one new iPhone and one new iPad simulator, leaving existing devices alone."""
 import argparse
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import platform
@@ -33,6 +34,21 @@ def select_model(inventory, family):
     raise RuntimeError(f"No installed iOS runtime with a compatible {family} model.")
 
 
+@contextmanager
+def attached(stream, *args):
+    proc = subprocess.Popen(["xcrun", "simctl", *args], stdout=stream, stderr=subprocess.STDOUT)
+    try:
+        yield proc
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+
+
 def capture(inventory, family, app, bundle, output):
     runtime, model = select_model(inventory, family)
     print(f"Testing {model} on {runtime}", flush=True)
@@ -44,32 +60,26 @@ def capture(inventory, family, app, bundle, output):
         sim("install", udid, app)
         log = output / f"{family}.log"
         with log.open("wb") as stream:
-            # --console stays attached until the app exits. A launch failure
-            # or crash therefore ends the child process before the screenshot.
-            proc = subprocess.Popen(["xcrun", "simctl", "launch", "--console", udid, bundle],
-                                    stdout=stream, stderr=subprocess.STDOUT)
-            try:
-                start = time.monotonic()
-                while proc.poll() is None and time.monotonic() - start < 35:
-                    time.sleep(1)
-                    if b"FLEVO_IOS_READY" in log.read_bytes():
-                        time.sleep(3)
-                        break
-                sim("io", udid, "screenshot", output / f"{family}.png")
-                if proc.poll() is not None:
-                    raise RuntimeError(f"{family} exited early. See {log.name}.")
-                ready = b"FLEVO_IOS_READY" in log.read_bytes()
-                print(f"{family}: alive for {time.monotonic()-start:.1f}s, first draw marker={ready}")
-                if not ready:
-                    raise RuntimeError(f"{family} failed to display the viewer. See {log.name}.")
-            finally:
-                if proc.poll() is None:
-                    proc.terminate()
-                    try:
-                        proc.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        proc.kill()
-                        proc.wait()
+            # Godot 4.8 iOS logs print() via os_log at Info, outside stdout.
+            # Subscribe before launching. --console separately tracks app exit.
+            predicate = f'subsystem == "{bundle}"'
+            with attached(stream, "spawn", udid, "log", "stream", "--level", "info",
+                          "--style", "compact", "--predicate", predicate):
+                time.sleep(1)
+                with attached(stream, "launch", "--console", udid, bundle) as proc:
+                    start = time.monotonic()
+                    while proc.poll() is None and time.monotonic() - start < 95:
+                        time.sleep(1)
+                        if b"FLEVO_IOS_READY" in log.read_bytes():
+                            time.sleep(3)
+                            break
+                    sim("io", udid, "screenshot", output / f"{family}.png")
+                    if proc.poll() is not None:
+                        raise RuntimeError(f"{family} exited early. See {log.name}.")
+                    ready = b"FLEVO_IOS_READY" in log.read_bytes()
+                    print(f"{family}: alive for {time.monotonic()-start:.1f}s, first draw marker={ready}")
+                    if not ready:
+                        raise RuntimeError(f"{family} first draw unconfirmed. See {log.name}.")
     finally:
         try:
             sim("shutdown", udid, check=False)

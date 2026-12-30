@@ -46,6 +46,11 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
+          # Prefer the iOS 26 SDK when the runner also has Xcode 16 installed.
+          for xcode in /Applications/Xcode_26*.app; do
+            if [[ -d "$xcode" ]]; then export DEVELOPER_DIR="$xcode/Contents/Developer"; fi
+          done
+          if [[ -n "${DEVELOPER_DIR:-}" ]]; then echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"; fi
           xcodebuild -version
           xcrun simctl list devices available | sed -n '1,40p'
           base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
@@ -66,13 +71,18 @@ jobs:
           folder="$HOME/Library/Application Support/Godot/export_templates/4.8.stable"
           mkdir -p "$folder"
           unzip -jo templates.tpz templates/ios.zip -d "$folder"
-      - name: Export Xcode and build for Simulator and iOS
-        run: python3 tools/export_ios.py "$RUNNER_TEMP/FlevoLacusXcode" --check both
+      - name: Export Xcode and verify the arm64 iPhone and iPad build
+        run: python3 tools/export_ios.py "$RUNNER_TEMP/FlevoLacusXcode" --check device
       - name: Package the unsigned project with build instructions and notices
         run: |
           set -eu
           folder="$RUNNER_TEMP/FlevoLacusXcode"
           cp NOTICE.md LICENSE DATA.md "$folder/"
+          cp -R notices "$folder/"
+          for dir in data_urk_alignment data_oost_06X2; do
+            mkdir -p "$folder/$dir"
+            cp "$dir"/*.md "$folder/$dir/"
+          done
           if [ -f IOS.md ]; then cp IOS.md "$folder/"; fi
           git rev-parse HEAD > "$folder/revision.txt"
           cd "$RUNNER_TEMP"
@@ -84,13 +94,32 @@ jobs:
           retention-days: 14
           if-no-files-found: error
           compression-level: 0
+      - name: Check actual simulator support in the installed template
+        id: sim
+        run: |
+          cd tools
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from export_ios import simulator_available, check_build
+          project = Path(os.environ["RUNNER_TEMP"]) / "FlevoLacusXcode/FlevoLacus.xcodeproj"
+          if simulator_available(project):
+              check_build(project, "simulator")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("built=yes", file=out)
+          else:
+              print("::warning::Simulator skipped. Godot 4.8 template has no arm64 simulator library. See godotengine/godot#126450.")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as note:
+                  print("Simulator unavailable in this Godot template. Only the device build was verified.", file=note)
+          PYTHON
       - name: Launch on iPhone and iPad simulators
+        if: steps.sim.outputs.built == 'yes'
         timeout-minutes: 14
         run: |
           app="$RUNNER_TEMP/FlevoLacusXcode-build/simulator/Build/Products/Release-iphonesimulator/FlevoLacus.app"
           python3 tools/ios_simulator.py "$app" "$RUNNER_TEMP/screens"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
+        if: always() && steps.sim.outputs.built == 'yes'
         with:
           name: Flevo-Lacus-Simulator
           path: ${{ runner.temp }}/screens/
