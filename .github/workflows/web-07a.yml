@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: web-07a-static-${{ github.ref }}
+  group: web-07a-checks-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -93,6 +93,19 @@ jobs:
         with:
           name: browser-startup
           path: ${{ runner.temp }}/early
+          retention-days: 3
+      - name: Capture interaction checkpoint
+        run: |
+          for _ in {1..20}; do
+            if [[ -s "$RUNNER_TEMP/exit-code" || -s "$RUNNER_TEMP/results/06-urk.png" ]]; then break; fi
+            sleep 5
+          done
+          mkdir "$RUNNER_TEMP/middle"
+          cp -a "$RUNNER_TEMP/results/." "$RUNNER_TEMP/middle/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-midpoint
+          path: ${{ runner.temp }}/middle
           retention-days: 3
       - name: Check camera, slider, timeline and detailed buildings
         timeout-minutes: 15

@@ -29,17 +29,21 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
   page.on('crash',()=>log('PAGEERROR tab crashed'));
   page.on('requestfailed',e=>log('ERROR: '+e.url()+' '+e.failure().errorText));
   page.on('response',r=>{if(r.status()>=400)log('HTTP '+r.status()+' '+r.url());});
-  const shot=async label=>page.screenshot({path:path.join(dir,label+'.png'),timeout:45000});
+  const shot=async label=>{
+    console.log(new Date().toISOString(),label);
+    await page.screenshot({path:path.join(dir,label+'.png'),timeout:65000});
+  };
   const get=()=>page.evaluate(()=>JSON.parse(window.flevoProbe));
   const waitFor=async (test,arg,timeout=90000)=>{const h=await page.waitForFunction(test,arg,{timeout});await h.dispose();};
   const frames=async n=>{const s=await get();await waitFor(f=>JSON.parse(window.flevoProbe).frame>=f,s.frame+n);};
   const phase = async (name, action, seconds=3)=>{
+    console.log(new Date().toISOString(),name);
     const before=await get();
     const start=await page.evaluate(()=>{window.samples=[];return performance.now();});
     await action(before);
     const elapsed=await page.evaluate(t=>performance.now()-t,start);
     if(elapsed<seconds*1000)await sleep(seconds*1000-elapsed);
-    await frames(2);
+    await frames(3);
     const data=await page.evaluate(()=>window.samples);
     const s=await get();
     const dt=data.slice(1).map((t,i)=>t-data[i]);
@@ -83,7 +87,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
       const x=slider?a.x+a.w*.08:a.x+a.w*.37;
       const to=slider?a.x+a.w*.65:a.x+a.w*.64;
       await page.mouse.move(x,y);await page.mouse.down();
-      try{for(let i=1;i<=12;i++){await page.mouse.move(x+(to-x)*i/12,y);await sleep(120);}}
+      try{for(let i=1;i<=6;i++){await page.mouse.move(x+(to-x)*i/6,y);await sleep(230);}}
       finally{await page.mouse.up();}
     };
     const orbit=await phase('regional-camera',s=>drag(s,false));

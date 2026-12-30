@@ -132,7 +132,7 @@ func configure()->void:
 	add_child(extension_label)
 	coast_label=label3d("Keileemklif")
 	add_child(coast_label)
-	north=label3d("N ↑")
+	north=label3d("N")
 	north.position=Vector3(2.83,.08,-1.69)
 	add_child(north)
 	camera=Camera3D.new()
