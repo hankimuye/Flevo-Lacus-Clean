@@ -1,0 +1,94 @@
+name: Flevo Lacus desktop test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/desktop-test.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-test-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'hankimuye/Flevo-Lacus-Clean' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download verified Godot 4.8 editor and templates
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+          curl -fsSL --retry 4 "$base/Godot_v4.8-stable_linux.x86_64.zip" -o editor.zip
+          curl -fsSL --retry 4 "$base/Godot_v4.8-stable_export_templates.tpz" -o templates.tpz
+          echo 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  editor.zip' | sha256sum -c -
+          echo 'b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  templates.tpz' | sha256sum -c -
+          unzip -q editor.zip
+          install -m 755 Godot_v4.8-stable_linux.x86_64 "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          unzip -q templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          mv templates "$HOME/.local/share/godot/export_templates/4.8.stable"
+      - name: Export the viewer and check every data package
+        run: python3 tools/desktop_release.py build "$RUNNER_TEMP/desktop"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop
+          path: ${{ runner.temp }}/desktop/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  launch:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: desktop
+          path: ${{ runner.temp }}/desktop
+      - name: Extract and start the standalone application
+        shell: bash
+        run: python3 tools/desktop_release.py launch "$RUNNER_TEMP/desktop"
+
+  publish:
+    needs: [build, launch]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: desktop
+          path: desktop
+      - name: Publish a new GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd desktop
+          sha256sum -c SHA256SUMS.txt
+          version="$(cat version.txt)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version-test.${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --title "Flevo Lacus $version · Testversie $GITHUB_RUN_NUMBER" \
+            --notes-file release.md ./*.zip ./*.tar.gz SHA256SUMS.txt
