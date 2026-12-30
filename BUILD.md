@@ -65,3 +65,24 @@ godot --headless --path . --script res://tests/test_leven_06Y.gd
 De controle van het [exportpakket](MACOS.md) test daarnaast of alle kaartarchieven en vermeldingen de export hebben gehaald. Een visuele proef op het doelapparaat blijft nodig. Controleer met name de oude kerk, het sluiten van de polderdijk, de haven en de oostelijke wijken. Vergelijk bij **Heden** ook de twee standen van **B**.
 
 Het script `tools/engine_notices.gd` schrijft de meegeleverde Godot-vermeldingen opnieuw. Gebruik het alleen bij een bewuste update van de engine. Lees vóór verspreiding [NOTICE.md](NOTICE.md).
+
+## Zelf een zelfstandige versie maken
+
+Installeer bij **Editor → Manage Export Templates** de exporttemplates voor Godot 4.8 stable. Open **Project → Export** en kies het profiel dat bij je computer past. Exporteer met **Export With Debug** uitgeschakeld naar een nieuwe, lege map buiten de projectmap.
+
+| Profiel | Bestandsnaam |
+| --- | --- |
+| macOS Local | `Flevo Lacus.app` |
+| Windows x86_64 | `Flevo-Lacus.exe` |
+| Linux x86_64 | `Flevo-Lacus` |
+
+Kopieer bij Windows en Linux de hele uitvoermap wanneer je de viewer verplaatst. In het bijbehorende bestand `Flevo-Lacus.pck` staan de kaarten en scripts.
+
+De [testversies op GitHub](https://github.com/hankimuye/Flevo-Lacus-Clean/releases) worden gemaakt met [desktop_release.py](tools/desktop_release.py) en de [GitHub Actions-workflow](.github/workflows/desktop-test.yml). Vanuit een schone Git-kopie op Linux met Godot, de templates, Python 3.10 of hoger, zip en tar kun je de drie archieven zelf maken. Geef een nieuwe uitvoermap op en zorg dat `godot` op het zoekpad staat.
+
+```sh
+python3 tools/desktop_release.py build ../flevo-test
+python3 tools/desktop_release.py launch ../flevo-test
+```
+
+De tweede opdracht test alleen het pakket voor de computer waarop je werkt. Ze controleert de SHA-256-waarde, pakt het archief uit en start de viewer kort zonder venster. De grafische weergave, bediening en eventuele waarschuwingen bij de eerste start controleer je op de computer zelf.
