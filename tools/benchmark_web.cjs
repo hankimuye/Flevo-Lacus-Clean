@@ -87,7 +87,7 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
     };
     const orbit=await phase('regional-camera',s=>drag(s,false));
     const scrub=await phase('time-slider',s=>drag(s,true));
-    const dates=[[-5770,'02-holocene'],[1570,'03-kerk'],[1832,'04-island'],[1942,'05-polder']];
+    const dates=[[-5769,'02-holocene'],[1570,'03-kerk'],[1832,'04-island'],[1942,'05-polder']];
     for(const [year,label] of dates){
       const start=await page.evaluate(y=>{window.flevoYear=y;return performance.now();},year);
       await waitFor(()=>window.flevoYear===null);
