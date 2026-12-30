@@ -32,3 +32,53 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           compression-level: 0
+  native:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install verified Godot 4.8 and iOS templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          xcodebuild -version
+          xcrun simctl list devices available | head -40
+          base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+          arch=$(uname -m)
+          case "$arch" in
+            arm64) sum=dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a ;;
+            x86_64) sum=257f25b6b488a922db01ada7bb417284d77b8655cde27bb7f52a2835db39fdde ;;
+            *) exit 1 ;;
+          esac
+          curl -fsSL --retry 4 "$base/Godot_v4.8-stable_macos.$arch.zip" -o editor.zip
+          echo "$sum  editor.zip" | shasum -a 256 -c -
+          curl -fsSL --retry 4 "$base/Godot_v4.8-stable_export_templates.tpz" -o templates.tpz
+          echo "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  templates.tpz" | shasum -a 256 -c -
+          ditto -x -k editor.zip editor
+          binary=$(find "$RUNNER_TEMP/editor" -type f -path '*/Contents/MacOS/Godot' -print -quit)
+          test -x "$binary"
+          echo "GODOT=$binary" >> "$GITHUB_ENV"
+          folder="$HOME/Library/Application Support/Godot/export_templates/4.8.stable"
+          mkdir -p "$folder"
+          unzip -jo templates.tpz templates/ios.zip -d "$folder"
+      - name: Export Xcode and build for Simulator and iOS
+        run: python3 tools/export_ios.py "$RUNNER_TEMP/FlevoLacusXcode" --check both
+      - name: Package the unsigned project with build instructions and notices
+        run: |
+          set -eu
+          folder="$RUNNER_TEMP/FlevoLacusXcode"
+          cp NOTICE.md LICENSE DATA.md "$folder/"
+          if [ -f IOS.md ]; then cp IOS.md "$folder/"; fi
+          git rev-parse HEAD > "$folder/revision.txt"
+          cd "$RUNNER_TEMP"
+          ditto -c -k --keepParent FlevoLacusXcode FlevoLacusXcode.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Flevo-Lacus-Xcode
+          path: ${{ runner.temp }}/FlevoLacusXcode.zip
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0

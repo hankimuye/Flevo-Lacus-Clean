@@ -80,6 +80,8 @@ var amstel:=preload("res://scripts/amsterdam_06P.gd").new()
 func attach(field)->void:
 	if attached:return
 	super.attach(field)
+	if OS.has_feature("ios"):
+		preload("res://scripts/ios_render.gd").configure(field, DisplayServer.screen_get_size(), DisplayServer.screen_get_scale())
 	region.add_child(amstel)
 	amstel.install()
 	region.add_child(pilot)
