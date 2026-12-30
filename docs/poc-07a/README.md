@@ -2,7 +2,9 @@
 
 Kan een leerling de volledige 3D-atlas in een browser verkennen? **De atlas start in Chrome en reageert op de camera en de tijdschuif. Op onze testcomputer gaat dat te langzaam voor gebruik in de klas.** Deze computer tekende elk beeld met de processor. Voor een oordeel over een schoollaptop of een Mac moeten we dezelfde proef met grafische versnelling herhalen.
 
-![De nieuwe openingskaart in Chrome met links onderaan de knoppen Atlas, Kaarten en Bronvermelding](06-home.png)
+![De kaart op een liggend telefoonscherm met Afspelen, het jaar en Atlas onder de kaart](10-liggend.png)
+
+[Staand telefoonscherm](09-telefoon.png) · [Eerdere openingskaart in Chrome](06-home.png)
 
 ## Wat zit er in de proef?
 
@@ -53,10 +55,13 @@ In de regiobeelden staat het noorden links doordat de camera tijdens de test ged
 
 ![Urk aan het IJsselmeer met de oude kern, haven en uitbreidingswijken in Chrome](08-urk.png)
 
-Kaartgegevens © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright) en BAG. Op 1280 × 720 pixels vallen de lokale schuif en het kompas deels over de bronvermelding. Controleer de vrije ruimte onderaan de kaart voor een publieke webuitgave.
+Kaartgegevens © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright) en BAG. In deze eerdere opname vallen de lokale schuif en het kompas deels over de bronvermelding. In 0.99.49 staat de bronvermelding in de gewone kaartweergave 58 pixels hoger.
 
-## Bediening na de proef
+## Bediening in 0.99.49
 
+- **Afspelen** staat links van het jaartal. Tijdens het afspelen verandert de knop in **Pauze**. Op een vergelijkingskaart start je met **Afspelen** de 3D-weergave bij het gekozen jaar.
+- Op een telefoon staat er een extra balk onder de kaart, met een grote afspeelknop, het jaartal en **Atlas**. Bij een vergelijkingskaart verandert **Atlas** in **Terug naar 3D**. Draai je telefoon voor een grotere kaart.
+- In de kaartvullende weergave blijven de knoppen zichtbaar zolang de tijd stilstaat. Tik tijdens het afspelen op de kaart of beweeg de muis om de knoppen terug te halen.
 - **Atlas** brengt je terug naar de openingskaart rond 200.000 v.Chr. De kaart staat stil en je kijkt weer in de oorspronkelijke richting.
 - **Hele reis** start de rondleiding. Tijdens de reis kun je op **Atlas** klikken om te stoppen en naar het begin te gaan.
 - **Kaarten** opent de vergelijkingskaarten. Kies **Terug naar 3D** of druk op **Esc** om bij het gekozen jaar verder te gaan. Staat er een vergelijking open, dan sluit de eerste druk op Esc die vergelijking.
@@ -67,7 +72,15 @@ De [navigatietest](../../tests/test_atlas_return_07A.gd) stuurt muisklikken en t
 
 Bij een kaartvullend hoofdstuk ga je eerst met **Terug** of **Esc** naar de gewone bediening. De [17 controles van de hoofdstukken en tijdschuif](../../tests/test_atlas_chapters_07A.gd) slaagden op 1024 × 768 pixels. We controleerden onder meer de loodsdienst, de groei van de vloot, de woonwijken en het toekomstbeeld.
 
-De aanvullende tests voor de [viewer](../../tests/test_viewer_06A.gd) en de [kaartvullende weergave](../../tests/test_presentatie_05Z.gd) slaagden ook. Ze bevatten samen 33 controles op onder meer de schaalbalk, de camerahoek, de tijdlijn en de rondleiding.
+In [de desktoptest van 0.99.49](https://github.com/hankimuye/Flevo-Lacus-Clean/actions/runs/52736742139) slaagden ook de 57 controles op [afspelen en pauzeren](../../tests/test_play_07A.gd) en de 23 controles op [kaartvullende weergave](../../tests/test_presentatie_05Z.gd). Daarna is het programma op macOS, Windows en Linux zonder venster gestart.
+
+### Afspelen op een telefoon
+
+De [balk onder de kaart](../../tools/web_07a.html) heeft knoppen van 48 CSS-pixels hoog. De [verbinding met Godot](../../scripts/browser_controls.gd) gebruikt de bestaande tijdlijn. Daardoor houden de kaart en de telefoon dezelfde jaartelling aan, ook tijdens een fase zonder precies jaartal.
+
+De afbeeldingen van de telefoon komen uit Chrome met gesimuleerde aanraakinvoer, bij 390 × 844 en 844 × 390 CSS-pixels. Ze tonen de volledige webexport. De kaarttekst is in portretstand klein. Liggend krijgt de kaart meer ruimte. De opnamen zeggen niets over de prestaties van Safari op een iPhone.
+
+Bij de eerste proef las de telefoonbalk de datum uit voordat de kaart naar het volgende beeld ging. De balk liep daardoor één beeld achter. De [test in Godot](../../tests/test_browser_controls_07A.gd) liet dat verschil zien. Nadat we de volgorde hebben aangepast, slaagden alle 43 controles. De test vergelijkt onder meer twaalf opeenvolgende beelden en controleert of **Terug naar 3D** het gekozen jaar behoudt.
 
 ## De proef herhalen
 
@@ -97,4 +110,4 @@ Draai de kaart met de muis en sleep de tijdschuif. Kies **Heden · Heel Urk** en
 
 De [automatische proef](../../.github/workflows/web-07a.yml) gebruikt [Playwright](../../tools/benchmark_web.cjs) met softwarematige weergave om deze testomgeving te reproduceren. De [meetfunctie](../../scripts/browser_probe.gd) is alleen actief met `?probe=1`. De prestatiemeter bewaart de metingen alleen in de geopende pagina. De automatische test schrijft de resultaten naar bestanden voor GitHub Actions. Het script leest de camera en de schuif na elk getekend beeld uit. Voor de vier historische opnamen kiest het script rechtstreeks een jaar in Godot. Bij de brede proef bedient het de camera en de tijdschuif met de muis en gebruikt het de toets **End** om het heden te kiezen.
 
-Op de branch `poc-07a-web` draait de workflow bij relevante wijzigingen standaard de brede proef. Met `[atlas]` in het commitbericht kiest de workflow de kortere navigatieproef. Lokaal kun je de navigatie in Godot testen met `godot --headless --path . --script tests/test_atlas_return_07A.gd`.
+Op de branch `poc-07a-web` draait de workflow bij relevante wijzigingen standaard de brede proef. Met `[atlas]` in het commitbericht kiest de workflow de kortere navigatieproef. Met `[play]` test de workflow eerst de aanraakknoppen in Chrome en daarna de muisbediening. De opties voor het browserprogramma zijn respectievelijk `--phone` en `--play`. Lokaal kun je de navigatie in Godot testen met `godot --headless --path . --script tests/test_atlas_return_07A.gd`.
