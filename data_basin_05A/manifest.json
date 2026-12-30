@@ -1,0 +1,54 @@
+{
+  "format": "flevo-lacus-basin-v1",
+  "grid": {
+    "nx": 1025,
+    "nz": 865,
+    "step": 128,
+    "x0": -73728,
+    "z0": -61824
+  },
+  "region_offset": [
+    480,
+    318
+  ],
+  "inputs": {
+    "gis/100.npy": "08faf69ac380a714fddd08add2e7e6788d067010d91399a42049004bea190fa1",
+    "gis/800.npy": "6b1fbec1d61419ff10df2eb199697be792271e3b24fc45aeb374c1e56603252f",
+    "gis/1250.npy": "fe0cac71c40e9f8a38c2cdf2b7324b3f3ccbd518789d68813bfb08deaf69ecd2",
+    "gis/poptareg.npy": "fbf72a411f7f151da1032493ab8e70ac03c77a9e15a3650ad0de7022934eeb84",
+    "paleovideo_v3/popta_derived_masks.npz": "d31164917e82ddd905275ea1927bf8b103a9ea02cd885a563e467e5e9a81bfd5"
+  },
+  "frame_800_sha256": "1e1e21046fcc000de0acbd89b855944a558a4b8c31be9da1725d2e2345d6b353",
+  "frame_900_sha256": "f33c607a0c352dabb82e375ee92845eab7a6ea09a9f06954ff10007adaa28a9c",
+  "source_archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "source": "Vos e.a. 2018, RCE/TNO/Deltares GIS 2021 en Van Popta (2020) rond 900, CC BY 4.0. Projectrasters uit Urk_door_de_tijd_bronpakket.zip",
+  "convention": "X east, Z south, EPSG:3035 nominal local axes at Urk. R = signed shore field, G = peat class, B = drowned peat weight where available. No surveyed elevation or salinity.",
+  "frames": [
+    {
+      "year": 100,
+      "file": "100.rgbf",
+      "sha256": "dd4a2ff79b9477e1c10b59ac02dea354134e73cc195ac0331f846bc678f470e5",
+      "source_pitch": 160.0,
+      "member": "gis/100.npy",
+      "member_sha256": "08faf69ac380a714fddd08add2e7e6788d067010d91399a42049004bea190fa1",
+      "central_land": 47381,
+      "central_peat": 46132
+    },
+    {
+      "year": 800,
+      "file": "800.rgbf",
+      "sha256": "a13788cc773021241b408d318c2007584950644b9fd74279ba236c879b2cb699",
+      "source_pitch": 70.0,
+      "member": "gis/800.npy",
+      "member_sha256": "6b1fbec1d61419ff10df2eb199697be792271e3b24fc45aeb374c1e56603252f",
+      "central_land": 38570,
+      "central_peat": 37039
+    },
+    {
+      "year": 900,
+      "file": "900.rgbf",
+      "sha256": "9277963ed3607e0a8fecae9e843ddbd46172acb9ab2dce80d2aefc53b690f352",
+      "method": "04V expanded. Original 04V samples retained in shared window."
+    }
+  ]
+}

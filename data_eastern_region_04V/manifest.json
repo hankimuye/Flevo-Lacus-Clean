@@ -1,0 +1,307 @@
+{
+  "format": "flevo-lacus-eastern-region-v1",
+  "years": [
+    800,
+    1500
+  ],
+  "grid": {
+    "nx": 321,
+    "nz": 241,
+    "step": 128,
+    "x0": -12288,
+    "z0": -21120,
+    "frame": "Urk atlas, EPSG:3035 nominal local axes, +X east, +Z south. Display sampling, not historical precision."
+  },
+  "source_archive": "Urk_door_de_tijd_bronpakket.zip",
+  "sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "inputs": {
+    "gis/poptareg.npy": "fbf72a411f7f151da1032493ab8e70ac03c77a9e15a3650ad0de7022934eeb84",
+    "paleovideo_v3/popta_derived_masks.npz": "d31164917e82ddd905275ea1927bf8b103a9ea02cd885a563e467e5e9a81bfd5",
+    "story.py": "c234fe37da5411defde95a0f0054e3efeb566c3567340f5f7c9310c427084657",
+    "gis/800.npy": "6b1fbec1d61419ff10df2eb199697be792271e3b24fc45aeb374c1e56603252f",
+    "gis/1250.npy": "fe0cac71c40e9f8a38c2cdf2b7324b3f3ccbd518789d68813bfb08deaf69ecd2",
+    "gis/1500.npy": "53306a37278ff313715d3714024d3b1b68c7f3ecd1c0f427a2dfaa7ad440aa72"
+  },
+  "local_reference_sha256": "ecdcd4994122a02c6ea81b9fa8b2cc496ea50b0e52f4cc005fdda1dfd0f9ef0f",
+  "method": "RCE 800,1250,1500 outside the approximate Van Popta registration. Clip polygon and guard against invalid pixels, blend over 2048 m. Regional anchors 900,1100,1400. 1500 regional estimate halfway to 1600. Reuse 04T signed values at shared 800, 900 and 1100 nodes. Use central 04T island model for intermediate stages, excluding its cropped eastern edge. All in-between years, peat margins and relief are illustrative.",
+  "channels": [
+    "signed shoreline field in display metres, positive = land",
+    "peatland weight on dry surface",
+    "drowned peat weight on water"
+  ],
+  "region_coverage": {
+    "file": "region_weight.u8",
+    "sha256": "80bd52109536cc89ea5fe51a9704b1c8f429599b03402fa2f461a5bdf2029a19"
+  },
+  "frames": [
+    {
+      "year": 800,
+      "dry": 38570,
+      "file": "800.rgbf",
+      "sha256": "1e1e21046fcc000de0acbd89b855944a558a4b8c31be9da1725d2e2345d6b353"
+    },
+    {
+      "year": 900,
+      "dry": 40760,
+      "file": "900.rgbf",
+      "sha256": "f33c607a0c352dabb82e375ee92845eab7a6ea09a9f06954ff10007adaa28a9c"
+    },
+    {
+      "year": 1100,
+      "dry": 27991,
+      "file": "1100.rgbf",
+      "sha256": "83edb46fb193018eb63139d792e9aefdea5a97341fcdbf9ad865c340566ba207"
+    },
+    {
+      "year": 1150,
+      "dry": 26339,
+      "file": "1150.rgbf",
+      "sha256": "ef188be6ddc17cd5b11ea7d4ea423a5fe078aa5d1a7631724bf911e03d137cf2"
+    },
+    {
+      "year": 1200,
+      "dry": 24908,
+      "file": "1200.rgbf",
+      "sha256": "b66c6ab74471deeb5fcb28ef2c010855d20e3a4eef4bfe0f1f0c7099b1c9f76a"
+    },
+    {
+      "year": 1250,
+      "dry": 23372,
+      "file": "1250.rgbf",
+      "sha256": "4360ae08d3dd048df5fc67a7d7f18f74fdb7f4274a27d1ae63b211c592a84453"
+    },
+    {
+      "year": 1280,
+      "dry": 22682,
+      "file": "1280.rgbf",
+      "sha256": "f6027b59a2574736a87e3e8133718feed895a8abec049439aba2355425c7c18a"
+    },
+    {
+      "year": 1300,
+      "dry": 22145,
+      "file": "1300.rgbf",
+      "sha256": "7e87a16670b0656eb063045878b491075b92ae6923994bc53d4525f06d37027a"
+    },
+    {
+      "year": 1310,
+      "dry": 21913,
+      "file": "1310.rgbf",
+      "sha256": "2ede1cade77c17a635da9043853dc6e2b564fe7f07394c83d7c4b3c3d939e33e"
+    },
+    {
+      "year": 1330,
+      "dry": 21443,
+      "file": "1330.rgbf",
+      "sha256": "0d57d6af0e755e9dc4598ecb389f6aa11c7679aa62bc20c38ca117483710198f"
+    },
+    {
+      "year": 1350,
+      "dry": 20951,
+      "file": "1350.rgbf",
+      "sha256": "9cfad124fb2da234e9e6df5e6332b12b71d18f8ffbfc1de1ed6bd8421b8cca58"
+    },
+    {
+      "year": 1370,
+      "dry": 20464,
+      "file": "1370.rgbf",
+      "sha256": "ba4eb00c663a02f8a81fa99194833a0cdd0243f578f5c59b70dea3d86d52aec6"
+    },
+    {
+      "year": 1380,
+      "dry": 20163,
+      "file": "1380.rgbf",
+      "sha256": "4f8e5c69b35b484649cbe43ec6eab4334cc3ae763650389a52b49b94a4ef68c9"
+    },
+    {
+      "year": 1400,
+      "dry": 19599,
+      "file": "1400.rgbf",
+      "sha256": "1307539014b5f53380acd0754b7b573a9425d9284806075124ef7d5fe2e5f035"
+    },
+    {
+      "year": 1500,
+      "dry": 18103,
+      "file": "1500.rgbf",
+      "sha256": "b27f89382c5aa11b6a7f156635312780db4853aa963f25915ba6f4433b9a405c"
+    }
+  ],
+  "sources": [
+    "Y.T. van Popta, K.M. Cohen, P.C. Vos & T. Spek (2020), Landscape History 41(2), 27–56, figs. 7–10, https://doi.org/10.1080/01433768.2020.1835180",
+    "Vos et al., Atlas van Nederland in het Holoceen, RCE 2021 derivative grids.",
+    "Y.T. van Popta (2020), When the Shore Becomes the Sea, ch. 4, pp. 61–75, especially figs. 4.6 and 4.13. https://pure.rug.nl/ws/portalfiles/portal/135931309/Chapter_4.pdf",
+    "Van den Biggelaar et al. (2014), Storms in a lagoon, doi:10.1017/njg.2014.14. Alternative chronology of Schokland separation."
+  ],
+  "rights": "Regional derivation used under CC BY 4.0 as confirmed by project owner. Retain all original attributions. Figures and publications not embedded.",
+  "settlement_note": "Illustrative slots and symbol visibility windows only. No survey coordinates or exact resettlement dates. Fenehuysen I is tentative, II in the Kuinderbos area is better evidenced. No migration route inferred. Northern and southern labels on Schokland represent historical settlement areas, not modern towns.",
+  "places": [
+    {
+      "id": "urk",
+      "name": "Urk",
+      "x": 0,
+      "z": 0,
+      "start": 800,
+      "stop": 1501,
+      "kind": "core",
+      "offset": [
+        -1.6,
+        -1.7
+      ]
+    },
+    {
+      "id": "nag",
+      "name": "Nagele?",
+      "x": 4800,
+      "z": -2368,
+      "start": 1050,
+      "stop": 1310,
+      "kind": "hamlet",
+      "offset": [
+        1.45,
+        -1.35
+      ]
+    },
+    {
+      "id": "mar",
+      "name": "Marcnesse?",
+      "x": 5504,
+      "z": -4544,
+      "start": 1050,
+      "stop": 1350,
+      "kind": "hamlet",
+      "offset": [
+        -0.85,
+        1.35
+      ]
+    },
+    {
+      "id": "sch",
+      "name": "Schokland",
+      "x": 12032,
+      "z": 2176,
+      "start": 800,
+      "stop": 1501,
+      "kind": "region",
+      "offset": [
+        -3.85,
+        -0.9
+      ]
+    },
+    {
+      "id": "kuin",
+      "name": "Kuinre",
+      "x": 16900,
+      "z": -14100,
+      "start": 1050,
+      "stop": 1501,
+      "kind": "hamlet",
+      "offset": [
+        1.95,
+        -0.65
+      ]
+    },
+    {
+      "id": "f1",
+      "name": "Fenehuysen I?",
+      "x": 14000,
+      "z": -10880,
+      "start": 1050,
+      "stop": 1310,
+      "kind": "uncertain",
+      "offset": [
+        -2.95,
+        -0.6
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "Fenehuysen II",
+      "x": 13568,
+      "z": -15488,
+      "start": 1325,
+      "stop": 1501,
+      "kind": "hamlet",
+      "offset": [
+        -3.5,
+        0.2
+      ]
+    },
+    {
+      "id": "north",
+      "name": "Emmeloord",
+      "x": 12288,
+      "z": 512,
+      "start": 1375,
+      "stop": 1501,
+      "kind": "mound",
+      "offset": [
+        3.3,
+        0.25
+      ]
+    },
+    {
+      "id": "south",
+      "name": "Ens",
+      "x": 11904,
+      "z": 3584,
+      "start": 1375,
+      "stop": 1501,
+      "kind": "mound",
+      "offset": [
+        1.75,
+        -0.1
+      ]
+    },
+    {
+      "id": "f-a",
+      "name": "",
+      "x": 11800,
+      "z": -600,
+      "start": 1050,
+      "stop": 1375,
+      "kind": "farm",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f-b",
+      "name": "",
+      "x": 10752,
+      "z": 700,
+      "start": 1050,
+      "stop": 1375,
+      "kind": "farm",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f-c",
+      "name": "",
+      "x": 12300,
+      "z": 2560,
+      "start": 1050,
+      "stop": 1375,
+      "kind": "farm",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "f-d",
+      "name": "",
+      "x": 11200,
+      "z": 4096,
+      "start": 1050,
+      "stop": 1375,
+      "kind": "farm",
+      "offset": [
+        0,
+        0
+      ]
+    }
+  ]
+}

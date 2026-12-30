@@ -1,0 +1,121 @@
+{
+  "format": "flevo-lacus-learning-notices-v1",
+  "baseline": "POC-03X v0.63",
+  "policy": "Evidence types, not confidence grades. Original technical notices retained in detail dialog. No geographic changes.",
+  "sources": {
+    "scripts/late_scale_comparison.gd": "4525eec40844b7252f7482130da61dcd45392e624b0edc257cb3946b36973552",
+    "scripts/late_camera_continuity.gd": "3a80a896ec02e388837b35edaa2ae7ed349159c149158d97b49f4db9503e34cd",
+    "scripts/espelo_learning_timeline.gd": "a83526e8691bc674c3689ced6d2abd87eede6757d2a16e19bd94ef321e134279",
+    "scripts/saalien_education_timeline.gd": "a74bf401384b10cdda8459f12f27ef457e79974f2fd403781fa9bda8cf743042",
+    "scripts/ice_age_learning_timeline.gd": "0fef21e9eebaed30fd1d77d28ac09e550eed5b34c5027edbed1fe372adfc0084",
+    "scripts/holocene_learning_timeline.gd": "21a1d996ebe9fb0ffdae96f9d873b0c9056aebe6b28cbd85f700bf21d88cfcf5",
+    "scripts/main.gd": "da6c43eb7eba7876a54d615bfc130041cb9a3fd430e67c85e0f073f54b2d4272",
+    "data_legends/manifest.json": "be0ccafb98831732d217e5c2bc35dc94bcd13022ce3a19f02faebc5434d0e78e",
+    "data_late_scale/manifest.json": "c2573c6546d08480ea50d67464a4fda1aa93cd37a4145706163b6d636597b9f4",
+    "data_espelo_evidence/constraints.json": "385d645970437d989050b2215a8098924f6a61ac1c18f38d76d5dbdc15cdf374"
+  },
+  "profiles": {
+    "ice_model": {
+      "title": "Klimaatmodel",
+      "summary": "We zien een model van het landschap en de ijsgrens. Kleine details zijn onbekend.",
+      "explanation": "Wetenschappers reconstrueren het klimaat op basis van onderzoek. Het model toont grote gebieden; het is geen opmeting van het landschap. De hoogte van het ijs is vereenvoudigd.",
+      "source": "Krapp-klimaatmodel; bestaande regionale bronkaarten."
+    },
+    "ice_maximum": {
+      "title": "Grootste uitbreiding van het ijs",
+      "summary": "De kaart toont de geschatte grootste uitbreiding. Het precieze tijdstip en de ijshoogte zijn onzeker.",
+      "explanation": "Dit is de gereconstrueerde maximale uitbreiding voor deze ijstijd, geen kaart van een exact jaar. Land, water en ijsreliëf zijn vereenvoudigd.",
+      "source": "Batchelor MIS 6 voor het ijs; Krapp-klimaatmodel voor de achtergrond."
+    },
+    "ice_episode": {
+      "title": "Schematische ijsanimatie",
+      "summary": "Zo kan het groeien en krimpen van het landijs eruit hebben gezien. Het verloop heeft geen exacte jaartallen.",
+      "explanation": "De animatie laat een mogelijke ontwikkeling zien, geen gemeten reeks ijsgrenzen. Ook de hoogte van het ijs is vereenvoudigd. De bronkaart van het maximum is apart te bekijken.",
+      "source": "Batchelor MIS 6; Krapp-achtergrond; schematische Saalien-animatie."
+    },
+    "ice_motion_model": {
+      "title": "Geschatte overgang",
+      "summary": "De ijsrand beweegt tussen twee modelkaarten. De tussenliggende vorm en datum zijn niet gemeten.",
+      "explanation": "De beweging is een berekende illustratie tussen beschikbare modelmomenten. De achtergrond voor land, water en vegetatie blijft die van één bronmoment. De ijshoogte is vereenvoudigd.",
+      "source": "Krapp-klimaatmodel; bestaande schematische ijsrandanimatie."
+    },
+    "ice_motion_dated": {
+      "title": "Geschatte overgang",
+      "summary": "De ijsrand beweegt tussen twee gereconstrueerde kaarten. De tussenliggende grens is niet gemeten.",
+      "explanation": "De beweging toont een mogelijke overgang tussen twee gereconstrueerde ijsranden, niet een jaarlijkse reeks waarnemingen. De achtergrond van het landschap blijft die van één Krapp-modelmoment; ijshoogte is vereenvoudigd.",
+      "source": "DATED-1 voor de ijsrand; Krapp voor land, water en vegetatie."
+    },
+    "ice_dated": {
+      "title": "Gereconstrueerde ijsgrens",
+      "summary": "De ligging van het landijs is geschat uit onderzoek. Het landschap en de ijshoogte zijn vereenvoudigd.",
+      "explanation": "DATED-1 reconstrueert de ijsrand; de achtergrond komt uit een klimaatmodel. Er zijn geen exacte lokale hoogtes of grenzen gemeten voor deze periode. Bij de wissel tussen 30.000 en 25.000 jaar geleden verandert de bron; er is geen tussenanimatie.",
+      "source": "DATED-1; Krapp-klimaatmodel."
+    },
+    "ice_held": {
+      "title": "Dezelfde bronkaart",
+      "summary": "De camera komt dichterbij, maar het landschap blijft hetzelfde. Een nieuwe kaart ontbreekt.",
+      "explanation": "De kaart van circa 11.000 jaar geleden blijft staan tot de overgang naar de landschapskaart voor 9.000 v.Chr. De camera verbeeldt geen verandering in de ijsgrens.",
+      "source": "DATED-1 en Krapp; kaart van circa 11.000 jaar geleden."
+    },
+    "rce_map": {
+      "title": "Gereconstrueerde landschapskaart",
+      "summary": "Onderzoek laat zien waar ongeveer land en water waren. De hoogte en kustlijn zijn niet exact bekend.",
+      "explanation": "De kaart is een reconstructie, niet een foto uit het verleden. De bron geeft landschapstypen of land en water; het 3D-model toont vereenvoudigde hoogte, geen gemeten historische hoogtes of vegetatiekaart.",
+      "source": "Rijksdienst voor het Cultureel Erfgoed (RCE); bestaande paleogeografische kaarten."
+    },
+    "rce_transition": {
+      "title": "Geschatte overgang",
+      "summary": "De kust verandert tussen twee bekende reconstructies. Voor dit jaar hebben we geen aparte kaart.",
+      "explanation": "De app berekent een mogelijke tussenstap zodat je de grote verandering goed kunt volgen. Deze tussenkaart is geen afzonderlijke historische bron. De precieze ligging van de kust en de hoogte zijn onzeker.",
+      "source": "De twee bestaande reconstructies rond de gekozen datum (RCE en, waar van toepassing, Van Popta)."
+    },
+    "regional_map": {
+      "title": "Gereconstrueerde regionale kaart",
+      "summary": "De kaart geeft een mogelijke vorm van het gebied rond Urk. Grenzen zijn niet exact bekend.",
+      "explanation": "Regionale historische reconstructies zijn bij benadering op de nationale kaart gelegd. Buiten hun gebied wordt de landelijke kaart gebruikt. De hoogte is schematisch; de datum waarop Urk een eiland werd is niet precies bekend.",
+      "source": "Van Popta en RCE."
+    },
+    "regional_transition": {
+      "title": "Geschatte overgang",
+      "summary": "Urk verandert geleidelijk in deze voorstelling. Wanneer het precies een eiland werd, weten we niet.",
+      "explanation": "De tussenliggende kustlijn is berekend uit de aangrenzende reconstructies. Urk wordt rond 966–972 als eiland vermeld; dat geeft geen precieze afscheidingsdatum. Buiten het regionale brongebied wordt de nationale kaart gebruikt.",
+      "source": "RCE en Van Popta."
+    },
+    "coastal_map": {
+      "title": "Gereconstrueerde kustkaart",
+      "summary": "De vorm van land en water is bij benadering bekend. De kustlijn en hoogte zijn niet precies gemeten.",
+      "explanation": "De reconstructie toont de getijdenzone als water. Dit is een vereenvoudiging van een gebied dat afwisselend droog en nat kan zijn. Kleine eilanden of details kunnen ontbreken.",
+      "source": "RCE; bestaande historische kustreconstructies."
+    },
+    "map_1850": {
+      "title": "Gereconstrueerde kaart",
+      "summary": "De kaart laat de grote vorm van het eiland zien. Kleine kustdetails en hoogte zijn vereenvoudigd.",
+      "explanation": "De reconstructie rond 1850 is een landelijke bronkaart, geen lokale kadastrale kaart. Het 3D-model gebruikt een raster van 64 meter. Vergelijkingen met latere kaarten tonen ook verschillen in de bronnen.",
+      "source": "RCE 1850; bestaand lokaal model."
+    },
+    "dikes": {
+      "title": "Bekende gebeurtenis, geschatte kaart",
+      "summary": "We weten wanneer de dijken werden gesloten. Hun getekende vorm en het landschap zijn vereenvoudigd.",
+      "explanation": "De dijken verschijnen bij de onderzochte oplevermomenten. De app gebruikt de kustlijn van 1850 als basis; die is niet opnieuw opgemeten voor dit jaar. De dijken en hoogtes zijn schematisch.",
+      "source": "Bestaande mijlpalen uit historische bronnen; RCE 1850 als kaartbasis."
+    },
+    "drainage": {
+      "title": "Schematische drooglegging",
+      "summary": "De polder valt in dit voorbeeld geleidelijk droog. De precieze waterlijn per dag is onbekend.",
+      "explanation": "De app toont een mogelijke ontwikkeling van de drooglegging tussen de bekende begin- en eindmomenten. Bodemvorm en waterstand zijn modelmatig weergegeven, geen gemeten dagelijkse contouren.",
+      "source": "Bestaande historische droogleggingsmijlpalen; RCE 1850 als kaartbasis."
+    },
+    "relief_2000": {
+      "title": "Kaart op basis van metingen",
+      "summary": "De hoogte rond 2000 is grotendeels gebaseerd op metingen. Sommige plekken zijn geschat.",
+      "explanation": "De hoogte komt uit AHN1 rond 1997–1998 met selectieve latere referentie uit 2009. De kustlijn komt van RCE. De grondhoogte wordt vier keer uitvergroot en de waterstand is illustratief. De kaart is geen exacte momentopname van 2000.",
+      "source": "AHN1, selectieve referentie 2009 en RCE."
+    },
+    "modern": {
+      "title": "Recente kaart en metingen",
+      "summary": "De kaart van 2027 gebruikt gegevens uit eerdere jaren. Niet alle gebouwen en hoogtes zijn precies bekend.",
+      "explanation": "De kustlijn is gebaseerd op TOP10NL (november 2026). De hoogte is gebaseerd op AHN6 (2025–2026), rond Urk februari 2025; ontbrekende waarden en oevers zijn deels geschat. De grondhoogte wordt vier keer uitvergroot, gebouwen niet. Gebouwen gebruiken BAG en beschikbare oudere 3DBAG- of AHN6-hoogtes. De kaart is geen meting in 2027.",
+      "source": "TOP10NL, AHN6, BAG, 3DBAG; precieze bronjaren en aantallen hieronder."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "format": "flevo-lacus-urk-rce-1652-v1",
+  "nominal_year": 1652,
+  "principal_urk_source_year": 1668,
+  "source": "Rijksdienst voor het Cultureel Erfgoed, Het Nederland van Blaeu, nl_1650_landschap",
+  "catalogue": "https://data.europa.eu/data/datasets/d5ffa3b1-ec20-44a9-aa21-e7cea0252591?locale=nl",
+  "wfs": "https://services.rce.geovoorziening.nl/verstedelijking/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=verstedelijking%3Anl_1650_landschap&srsName=EPSG%3A28992&bbox=168300,518700,171300,521200,EPSG%3A28992&outputFormat=application%2Fjson",
+  "source_access": "2026-12-27",
+  "crs": "EPSG:28992",
+  "relative_origin_rd": [
+    168000,
+    518800
+  ],
+  "method": "RCE WFS polygons, Douglas-Peucker 6 m and nearest whole metre, raster cell centre 10 m. Outer tidal-flat hole used to preserve connected marsh-land boundary. Inland water separately classified. No survey accuracy implied.",
+  "source_features": {
+    "601": {
+      "class": "kwelders",
+      "area_ha": 11.126,
+      "bron_1": "Cornelis Koel (1668)"
+    },
+    "602": {
+      "class": "pleistoceen landbouwgebied",
+      "area_ha": 78.3727,
+      "bron_1": "Cornelis Koel (1668)",
+      "bron_2": "Peter Vos, Atlas van Nederland in het Holoceen GIS 2.1, 2019"
+    },
+    "603": {
+      "class": "wadden",
+      "area_ha": 358.1648,
+      "bron_1": "Cornelis Koel (1668)",
+      "bron_2": "Johannes Dou (1729)"
+    },
+    "6542": {
+      "class": "binnenwater",
+      "area_ha": 11.3449
+    },
+    "6551": {
+      "class": "binnenwater",
+      "area_ha": 7.6922
+    },
+    "6602": {
+      "class": "binnenwater",
+      "area_ha": 1.0175
+    }
+  },
+  "palette": [
+    "477e99",
+    "99b4ac",
+    "b9af7d",
+    "719561",
+    "477e99"
+  ],
+  "grid_m": 10,
+  "dimensions_px": [
+    330,
+    240
+  ],
+  "extent_rd": [
+    168000,
+    518800,
+    171300,
+    521200
+  ],
+  "display_areas_ha": {
+    "0": 322.62,
+    "1": 359.4,
+    "2": 11.5,
+    "3": 78.32,
+    "4": 20.16
+  },
+  "height_data": null,
+  "old_church_site": null,
+  "model_registration": null,
+  "rights_reference": "https://kennis.cultureelerfgoed.nl/index.php/Dataset/59",
+  "method_reference": "https://www.cultureelerfgoed.nl/documenten/2021/01/01/het-nederland-van-blaeu",
+  "attribution": "Rijksdienst voor het Cultureel Erfgoed, Het Nederland van Blaeu; adapted by Flevo Lacus. RCE explicitly lists no use restrictions; project owner confirmed CC BY 4.0 reuse; no additional specific licence inferred from WFS."
+}

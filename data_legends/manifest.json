@@ -1,0 +1,2337 @@
+{
+  "format": "flevo-lacus-legend-v1",
+  "sources": {
+    "data_layers/regional.json": "9f81d4f41a6e1c855e4880a9406efa685c0a5d8fe29691711b6174f6c507123e",
+    "data_earlier_ice_motion/manifest.json": "4c301bfd3b72906797b2f26652355a4ff8b5f8c1c2b25d279306de1e3f98eca5",
+    "data_ice_motion/manifest.json": "492e6f1763cac989d6b4ff76400088ff6b2c948260a566ed5e9f314b8648d7f0",
+    "data_saalien_relative_motion/manifest.json": "d784912741a16a9864d43e2a9095d9f1db967420a4a2e8b9238d7bc137c984ef",
+    "data_integrated/manifest.json": "bfa093accac90bd7fdec65399ccb55d9f0c508f0e589a9b153a9f1f27de824c6",
+    "data_holocene/manifest.json": "11def9fd3e0f3ae4bc84d663f83088134d05f92ed45fa4a75ed652466ad36960",
+    "scripts/landscape.gd": "06dfa44604394700a2e17fe22e237430f2e56f7140c0cf7f3d1cb8eafdc73881",
+    "scripts/engineering_stages.gd": "ce4d4a463384431e6e6920786c9abc7682812ce2dac6dc63db651bb9887965dd",
+    "scripts/relief_surface.gd": "295707c3056e4839684661c8c37a6e11a5ce727da070c30a19cea3e1e487a884",
+
+    "data_relief_modern_2026_vector/manifest.json": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52",
+    "data_relief_2000_corrected/manifest.json": "1ab7a366c38aa0ebca3a0490f71d5685c9bfc0e411f8aaa32abb99ac9f21d069"
+  },
+  "profiles": {
+    "climate:0": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:1": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:2": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:3": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:4": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:5": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:6": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:7": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:8": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Kaal / niet nader bepaald",
+          "rgb": [
+            211,
+            208,
+            196
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:9": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Kaal / niet nader bepaald",
+          "rgb": [
+            211,
+            208,
+            196
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:10": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Kaal / niet nader bepaald",
+          "rgb": [
+            211,
+            208,
+            196
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "climate:11": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Brede klimaatmodelzones."
+    },
+    "motion:0": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:1": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:3": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:4": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:5": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:6": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:7": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:8": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Kaal / niet nader bepaald",
+          "rgb": [
+            211,
+            208,
+            196
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:9": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Kaal / niet nader bepaald",
+          "rgb": [
+            211,
+            208,
+            196
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:10": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Kaal / niet nader bepaald",
+          "rgb": [
+            211,
+            208,
+            196
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "motion:11": {
+      "title": "IJs en vegetatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Bos",
+          "rgb": [
+            88,
+            132,
+            83
+          ]
+        },
+        {
+          "label": "Open bos / taiga",
+          "rgb": [
+            157,
+            179,
+            119
+          ]
+        },
+        {
+          "label": "Grasland / steppe",
+          "rgb": [
+            209,
+            186,
+            130
+          ]
+        },
+        {
+          "label": "Toendra",
+          "rgb": [
+            173,
+            163,
+            153
+          ]
+        },
+        {
+          "label": "Land, vegetatie onbekend",
+          "rgb": [
+            121,
+            151,
+            107
+          ]
+        }
+      ],
+      "note": "Vaste modelachtergrond; ijsrand schematisch."
+    },
+    "relative": {
+      "title": "Saalien: schematische animatie",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            117,
+            166,
+            190
+          ]
+        },
+        {
+          "label": "Land",
+          "rgb": [
+            184,
+            177,
+            152
+          ]
+        },
+        {
+          "label": "Ondergrond onbekend",
+          "rgb": [
+            153,
+            156,
+            150
+          ]
+        }
+      ],
+      "note": "Geen exacte tussendatering."
+    },
+    "rce:0": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        }
+      ],
+      "note": "RCE-bronkaart; geen vegetatiekaart."
+    },
+    "rce:1": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "RCE-bronkaart; geen vegetatiekaart."
+    },
+    "rce:2": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "RCE-bronkaart; geen vegetatiekaart."
+    },
+    "rce:3": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "RCE-bronkaart; geen vegetatiekaart."
+    },
+    "rce:4": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "RCE-bronkaart; geen vegetatiekaart."
+    },
+    "rce:5": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "RCE-bronkaart; geen vegetatiekaart."
+    },
+    "rce:6": {
+      "title": "Lokaal terrein",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemene terreinkleur)",
+          "rgb": [
+            112,
+            148,
+            96
+          ]
+        },
+        {
+          "label": "Oever / overgangskleur",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Algemene landkleuren, geen vegetatiekaart."
+    },
+    "rce:0-1": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "Bronkleuren mengen; kustlijn schematisch."
+    },
+    "rce:1-2": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "Bronkleuren mengen; kustlijn schematisch."
+    },
+    "rce:2-3": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "Bronkleuren mengen; kustlijn schematisch."
+    },
+    "rce:3-4": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "Bronkleuren mengen; kustlijn schematisch."
+    },
+    "rce:4-5": {
+      "title": "Landschapstypen",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        }
+      ],
+      "note": "Bronkleuren mengen; kustlijn schematisch."
+    },
+    "rce:5-6": {
+      "title": "Overgang naar lokaal terrein",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Veen",
+          "rgb": [
+            125,
+            108,
+            85
+          ]
+        },
+        {
+          "label": "Kwelder",
+          "rgb": [
+            143,
+            170,
+            116
+          ]
+        },
+        {
+          "label": "Rivierdal / riviervlakte",
+          "rgb": [
+            186,
+            176,
+            135
+          ]
+        },
+        {
+          "label": "Zand / donk",
+          "rgb": [
+            210,
+            196,
+            145
+          ]
+        },
+        {
+          "label": "IJstijdlandschap",
+          "rgb": [
+            176,
+            154,
+            109
+          ]
+        },
+        {
+          "label": "Duin / strandwal",
+          "rgb": [
+            225,
+            208,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemene terreinkleur)",
+          "rgb": [
+            112,
+            148,
+            96
+          ]
+        },
+        {
+          "label": "Oever / overgangskleur",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Bronkleuren mengen; kustlijn schematisch."
+    },
+    "local": {
+      "title": "Lokaal terrein",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Hoger terrein",
+          "rgb": [
+            76,
+            116,
+            81
+          ]
+        },
+        {
+          "label": "Oever",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Schematische hoogte; geen vegetatiekaart."
+    },
+    "engineering": {
+      "title": "Land en water",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Hoger terrein",
+          "rgb": [
+            76,
+            116,
+            81
+          ]
+        },
+        {
+          "label": "Oever",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        },
+        {
+          "label": "Dijk",
+          "rgb": [
+            199,
+            178,
+            141
+          ]
+        }
+      ],
+      "note": "Dijken en droogval schematisch."
+    },
+    "relief_2000": {
+      "title": "Terrein rond 2000",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land",
+          "rgb": [
+            112,
+            150,
+            91
+          ]
+        },
+        {
+          "label": "Oever",
+          "rgb": [
+            153,
+            164,
+            119
+          ]
+        },
+        {
+          "label": "Geschatte hoogte",
+          "rgb": [
+            180,
+            165,
+            122
+          ]
+        }
+      ],
+      "note": "Hoogte overdreven weergegeven."
+    },
+    "relief_modern": {
+      "title": "Modern terrein",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land",
+          "rgb": [
+            118,
+            150,
+            94
+          ]
+        },
+        {
+          "label": "Oever",
+          "rgb": [
+            154,
+            171,
+            122
+          ]
+        },
+        {
+          "label": "Geschatte hoogte",
+          "rgb": [
+            174,
+            161,
+            118
+          ]
+        }
+      ],
+      "note": "Hoogte overdreven; gebouwkleuren illustratief."
+    }
+  }
+}

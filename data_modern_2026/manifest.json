@@ -1,0 +1,188 @@
+{
+  "derived_sha256": {
+    "coarse_ahn5_raw_m.f32": "14227fe844d7677914880b2a18b5d8e5e8fbbd064042fd3952d738daa93a7939",
+    "coarse_ahn5_valid.u8": "e84f837c425ad5f938c4029e416887860de3f04bbcb5c414c5126b68addce977",
+    "coarse_ahn6_raw_m.f32": "1efd6fc5d152a6e0e2becc63796684446bb760c714580dbbcf080525de8c0421",
+    "coarse_ahn6_swath_covered.u8": "6b055a5ded19a40c668842741e72d521e93c27e33478e208440a1c7ced6c56df",
+    "coarse_ahn6_valid.u8": "90bae1ef12ed4b8bbc559cc2a4fc012d0625a4f4693093ba28d6a4baa5b626ff",
+    "coarse_water.u8": "e2fa1ee23cc99efeaa049336eeb0f61df444babfa56d47e22ccc56d45c3e31ee",
+    "detail_ahn5_raw_m.f32": "259ed407692ce420a3c27c9ed3515f5ba1e756c9ac279133e8a53cf21a4d3fd0",
+    "detail_ahn5_valid.u8": "3434048d64829572c06c997e40a20a8494f453e1c84888269a8fb86581f434e6",
+    "detail_ahn6_raw_m.f32": "1a225feb1fc603c7d628949e16f1eef9aaf79ffc64b131286fe39d08d9a53c00",
+    "detail_ahn6_swath_covered.u8": "23265ff283206fa6dc20a28ac5d12586fad76fde7586180960f424b93db91d43",
+    "detail_ahn6_valid.u8": "f24b63c73e163251abbfff795dbbe0c004eaeb364e7f0873910d67a721187ea8",
+    "detail_water.u8": "fca3afdfafe54274faa1fa07a9295bbd8733a5d217d7bef201483fd2a8283a1e"
+  },
+  "format": "flevo-lacus-modern-source-qualification-v1",
+  "grid": {
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "pitch_m": {
+      "coarse": 64,
+      "detail": 16
+    },
+    "projection": "EPSG:3035",
+    "row_order": "north to south",
+    "size": 257
+  },
+  "grids": {
+    "coarse": {
+      "ahn5_additional_dry_support": 3,
+      "ahn5_valid_dry": 2344,
+      "ahn6_dry_max_m": 8.952923774719238,
+      "ahn6_dry_min_m": -5.373218059539795,
+      "ahn6_dry_negative": 26009,
+      "ahn6_max_missing_distance_m": 271.5290039756342,
+      "ahn6_missing_dry": 12,
+      "ahn6_origin_m": 8.952923774719238,
+      "ahn6_valid_all": 27281,
+      "ahn6_valid_dry": 26530,
+      "ahn6_valid_water": 751,
+      "dated_swath_overlap_nodes_by_day": {
+        "2025-02-17": 0,
+        "2025-02-18": 7253,
+        "2025-02-21": 10792,
+        "2025-03-04": 2374,
+        "2025-03-09": 6104,
+        "2025-12-27": 2341,
+        "2026-02-25": 367
+      },
+      "dry_nodes": 26542,
+      "intersecting_area_polygons": {
+        "AHN5": [
+          {
+            "attributes": {
+              "OBJECTID": 1,
+              "Sq_km": 8192.06294222,
+              "id": 5,
+              "naam": "Regio West 2023"
+            },
+            "contains_origin": false,
+            "intersection_percent": 7.793173599596384
+          }
+        ],
+        "AHN6": [
+          {
+            "attributes": {
+              "perceel": 1
+            },
+            "contains_origin": false,
+            "intersection_percent": 8.75016926479818
+          },
+          {
+            "attributes": {
+              "perceel": 4
+            },
+            "contains_origin": true,
+            "intersection_percent": 46.07710679911333
+          }
+        ]
+      },
+      "pitch_m": 64,
+      "total_nodes": 66049,
+      "valid_dry_in_dated_swaths": 26530,
+      "water_nodes": 39507
+    },
+    "detail": {
+      "ahn5_additional_dry_support": 0,
+      "ahn5_valid_dry": 0,
+      "ahn6_dry_max_m": 9.39726448059082,
+      "ahn6_dry_min_m": -5.284475326538086,
+      "ahn6_dry_negative": 19679,
+      "ahn6_max_missing_distance_m": 48.0,
+      "ahn6_missing_dry": 436,
+      "ahn6_origin_m": 9.39726448059082,
+      "ahn6_valid_all": 24432,
+      "ahn6_valid_dry": 23486,
+      "ahn6_valid_water": 946,
+      "dated_swath_overlap_nodes_by_day": {
+        "2025-02-18": 1026,
+        "2025-02-21": 22723
+      },
+      "dry_nodes": 23922,
+      "intersecting_area_polygons": {
+        "AHN5": [],
+        "AHN6": [
+          {
+            "attributes": {
+              "perceel": 4
+            },
+            "contains_origin": true,
+            "intersection_percent": 72.46243030434572
+          }
+        ]
+      },
+      "pitch_m": 16,
+      "total_nodes": 66049,
+      "valid_dry_in_dated_swaths": 23486,
+      "water_nodes": 42127
+    }
+  },
+  "height": {
+    "catalogue": "https://www.ahn.nl/dataroom",
+    "product": "DTM (ground), not DSM",
+    "source_choice": "AHN6, no mixing or filling in this step",
+    "units": "m relative to NAP per AHN product documentation; WCS GeoTIFF does not declare vertical CRS",
+    "wcs_requests": {
+      "ahn5_coarse.tif": "https://api.ellipsis-drive.com/v3/ogc/wcs/51e11c02-1065-463d-a0b0-263d80293b16?SERVICE=WCS&VERSION=1.1.1&REQUEST=GetCoverage&IDENTIFIER=41eaf86f-fa84-48f7-a949-355044ed0e4e&BOUNDINGBOX=608300,6906400,637000,6935200,urn:ogc:def:crs:EPSG::3857&FORMAT=GeoTIFF&GRIDBASECRS=urn:ogc:def:crs:EPSG::3857&GRIDCS=urn:ogc:def:cs:OGC:0.0:Grid2dSquareCS&GRIDTYPE=urn:ogc:def:method:WCS:1.1:2dSimpleGrid&GRIDORIGIN=608300,6935200&GRIDOFFSETS=48,-48",
+      "ahn5_detail.tif": "https://api.ellipsis-drive.com/v3/ogc/wcs/51e11c02-1065-463d-a0b0-263d80293b16?SERVICE=WCS&VERSION=1.1.1&REQUEST=GetCoverage&IDENTIFIER=41eaf86f-fa84-48f7-a949-355044ed0e4e&BOUNDINGBOX=618800,6916900,626500,6924700,urn:ogc:def:crs:EPSG::3857&FORMAT=GeoTIFF&GRIDBASECRS=urn:ogc:def:crs:EPSG::3857&GRIDCS=urn:ogc:def:cs:OGC:0.0:Grid2dSquareCS&GRIDTYPE=urn:ogc:def:method:WCS:1.1:2dSimpleGrid&GRIDORIGIN=618800,6924700&GRIDOFFSETS=8,-8",
+      "ahn6_coarse.tif": "https://api.ellipsis-drive.com/v3/ogc/wcs/231a4c66-9de9-4f41-91af-e4e991df9160?SERVICE=WCS&VERSION=1.1.1&REQUEST=GetCoverage&IDENTIFIER=05df775a-ae39-4bb0-a52e-d3044c993d1e&BOUNDINGBOX=608300,6906400,637000,6935200,urn:ogc:def:crs:EPSG::3857&FORMAT=GeoTIFF&GRIDBASECRS=urn:ogc:def:crs:EPSG::3857&GRIDCS=urn:ogc:def:cs:OGC:0.0:Grid2dSquareCS&GRIDTYPE=urn:ogc:def:method:WCS:1.1:2dSimpleGrid&GRIDORIGIN=608300,6935200&GRIDOFFSETS=48,-48",
+      "ahn6_detail.tif": "https://api.ellipsis-drive.com/v3/ogc/wcs/231a4c66-9de9-4f41-91af-e4e991df9160?SERVICE=WCS&VERSION=1.1.1&REQUEST=GetCoverage&IDENTIFIER=05df775a-ae39-4bb0-a52e-d3044c993d1e&BOUNDINGBOX=618800,6916900,626500,6924700,urn:ogc:def:crs:EPSG::3857&FORMAT=GeoTIFF&GRIDBASECRS=urn:ogc:def:crs:EPSG::3857&GRIDCS=urn:ogc:def:cs:OGC:0.0:Grid2dSquareCS&GRIDTYPE=urn:ogc:def:method:WCS:1.1:2dSimpleGrid&GRIDORIGIN=618800,6924700&GRIDOFFSETS=8,-8"
+    }
+  },
+  "retrieved": "2026-12-22",
+  "source_sha256": {
+    "AHN5.zip": "a456189c5d6b4567a96b0b47d0c1039785c0999bd8580e0c59fe97517504d992",
+    "AHN6_percelen.gpkg": "69c4054542ad5bcf8b70cbb1be7fc6d33fb499bfb10cf7f0602a2fd5672ce3a9",
+    "ahn5_coarse.tif": "9bdc6ac0684253f3beeef4dc6eb86bedd3a8bfec65774316d30cc01a148930da",
+    "ahn5_detail.tif": "42d7719158497cfb0bf06c59600facb1a8798be0acca31339cb61bda56c1f0a7",
+    "ahn6_coarse.tif": "1f5daf72e79751b38c8b9d5261f0dc491ef4ef72a52af2ec0b11ff512edf023d",
+    "ahn6_detail.tif": "a52c98da58240c53a54ec2ff3ffb55332b80188c6a5a33331ae3ef6ffed4b689",
+    "ahn6_swaths_local.gpkg": "bd2c652d380e0623079947e48e5a638986eb3178dfaee82e5eaa34b79ea1b501",
+    "top10nl_water.geojson": "cbe489ca628558b4ffe810002b1dd0717a5a66e9cd79e6f4b5cc94c33c8d6ee5"
+  },
+  "status": "offline candidate; no runtime milestone or modeled elevations",
+  "survey": {
+    "AHN5_areas_url": "https://basisdata.nl/hwh-ahn/AUX/percelen/AHN5.zip",
+    "AHN6_areas_url": "https://basisdata.nl/hwh-ahn/AUX/percelen/AHN6_percelen.gpkg",
+    "centre_intersecting_swath_days": [
+      "2025-02-21"
+    ],
+    "limitation": "Dated swath geometries are coverage evidence, not proof of per-pixel observation date; overlapping passes and mosaicking possible.",
+    "swaths_full_source_sha256": "d0c0009566daf36061fe630db4041e27184cdd67ce342ff48a3c4c131304444d",
+    "swaths_selection": "ogr2ogr -spat 160100 510600 177800 528300 data_modern_2026/source/ahn6_swaths_local.gpkg AHN6_omhullen_clip.gpkg (EPSG:28992; original intersecting geometries retained)",
+    "swaths_url": "https://basisdata.nl/hwh-ahn/AUX/omhullen/AHN6_omhullen_clip.gpkg"
+  },
+  "water": {
+    "collection": "BRT TOP10NL waterdeel_vlak",
+    "collection_last_updated": "2026-11-04",
+    "excluded": {
+      "covered_water": 3,
+      "non_surface_level": 55
+    },
+    "included_at_surface": 299,
+    "included_feature_source_dates": {
+      "2005/01/01": 20,
+      "2007/01/01": 1,
+      "2009/01/01": 3,
+      "2011/01/01": 17,
+      "2014/01/01": 4,
+      "2015/01/01": 82,
+      "2016/01/01": 21,
+      "2017/01/01": 8,
+      "2018/01/01": 6,
+      "2019/01/01": 24,
+      "2020/01/01": 4,
+      "2021/01/01": 6,
+      "2022/01/01": 12,
+      "2023/01/01": 21,
+      "2024/01/01": 14,
+      "2025/01/01": 56
+    },
+    "next_link": false,
+    "qualification": "Map inventory dates vary by feature. Not an exact snapshot or actual water levels.",
+    "query": "https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1/collections/waterdeel_vlak/items?bbox=5.464%2C52.584%2C5.722%2C52.741&f=json&limit=1000",
+    "response_timestamp": "2026-12-22T02:07:46Z",
+    "returned": 357
+  }
+}

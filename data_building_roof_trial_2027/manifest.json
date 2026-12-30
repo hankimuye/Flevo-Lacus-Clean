@@ -1,0 +1,96 @@
+{
+  "format": "flevo-lacus-2027-building-massing-v1",
+  "presentation_year": 2027,
+  "source": {
+    "qualified_manifest_sha256": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "qualified_buildings_sha256": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "modern_relief_manifest_sha256": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52",
+    "attribution": "© 3DBAG by tudelft3d and 3DGI; BAG Kadaster/PDOK",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_url": "https://docs.3dbag.nl/en/copyright/",
+    "prior_massing_manifest_sha256": "812c50410bfd58973ba363d62aee6811c0fcd809a5ede864916964f998f66503",
+    "recovery_manifest_sha256": "34e3dd8f4bf30ca8a2a9750d0f1b82971f93714c36b24947975f61b4b3133ff0",
+    "recovered_height_candidates_sha256": "8ea560a571d4d49b0643757a43fbe4fd38e09c7f9758f6b044ed932ffb0eefb8",
+    "previous_height_holds_sha256": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "remaining_height_holds_sha256": "7d70c1539144be04180461a1eb03ed99883bca883fe9bde6ea5ad8391f3c546f",
+    "additional_height_attribution": "AHN6 Dataroom, February 2025, DSM and DTM 0.5 m; derived provisional height proxies",
+    "additional_height_source_url": "https://www.ahn.nl/dataroom",
+    "prior_extended_manifest_sha256": "906145e8c35e78a60a47493f95f4b91f581491c73acba93c3bea0532eb2cbb51",
+    "roof_qualification_manifest_sha256": "42c068e4369e862b8ec708172c77f0034c9545fd3a99373ca13b8df837f80bb0"
+  },
+  "display": {
+    "terrain_scale": 4.0,
+    "building_height_scales": [
+      1
+    ],
+    "provisional_trial_scale": 1,
+    "base_clearance_m": 0.1,
+    "support_area_tolerance_m2": 0.01,
+    "foundation_policy": "Native source roof/walls 1x common vertical translation; ground face cap lowered and exterior/courtyard land-contact skirts added; prior masses unchanged.",
+    "max_neighbour_overlap_m2": 0.01
+  },
+  "selection_rule": {
+    "central_nearest": 120,
+    "additional_nearest_flat": 8,
+    "additional_nearest_complex": 8,
+    "additional_nearest_holes": 4,
+    "additional_steepest": 8
+  },
+  "counts": {
+    "placed": 7434,
+    "detailed_placed": 78,
+    "flat_retained": 7356,
+    "selected": 148,
+    "trial_holds": 70,
+    "held_contact": 7,
+    "height_unresolved": 391,
+    "geometry_batches": 1,
+    "vertices": 351048,
+    "triangles": 198416
+  },
+  "trial_hold_reasons": {
+    "neighbour_footprint_conflict": 70
+  },
+  "files": {
+    "vertices_base.f32": {
+      "name": "vertices_base.f32",
+      "sha256": "8d220ec6a1b0f68defb78969c99de29782f103a8ccaf7a9b9f8fd5446804c496",
+      "bytes": 4212576
+    },
+    "roof_offsets.f32": {
+      "name": "roof_offsets.f32",
+      "sha256": "804db3e62d8338c08f569a4724523e307c8d544ee86e0f61f74d43b8320deacc",
+      "bytes": 1404192
+    },
+    "normals.f32": {
+      "name": "normals.f32",
+      "sha256": "ae853e94e05d8cf5ace38d2ece9c5211e7b815f3f404be30221cc04a8c7b45b2",
+      "bytes": 4212576
+    },
+    "colors.f32": {
+      "name": "colors.f32",
+      "sha256": "fe28f8fec3b3b5e13e5984d20670111a45b834b8654583a92c81980629205547",
+      "bytes": 5616768
+    },
+    "indices.i32": {
+      "name": "indices.i32",
+      "sha256": "ff1509d62241c80cb510d5100729392c80dfd59dfc905e8445a195f7da2877c6",
+      "bytes": 2380992
+    },
+    "selection.json": {
+      "name": "selection.json",
+      "sha256": "98203bb8abbc0c7b65a88c95e3250c5d0776fd0a9dc2ca36aafd428da49dda88",
+      "bytes": 8806
+    },
+    "placement_audit.json": {
+      "name": "placement_audit.json",
+      "sha256": "165206791792dd933ad1c2bed56ee876bd06320f71555c7a450feda0b5afedc3",
+      "bytes": 773292
+    },
+    "building_ranges.json": {
+      "name": "building_ranges.json",
+      "sha256": "955452e39bf677dd74bcbd5e188ff135cfd3322c567d39a4a33446becaeb434c",
+      "bytes": 1016531
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "format": "flevo-lacus-growth-05K-v1",
+  "attribution": "Kadaster via Esri Nederland, historical topography. BAG Kadaster/PDOK, Dec 2026. RCE/TNO/Deltares GIS 2021 for comparison.",
+  "usage": "Dry-land presentation only. Survivor-based area signal, no dated building outlines or historical area estimates.",
+  "grid": {
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "axes": [
+      0.9981424878642082,
+      0.060922688058304024
+    ],
+    "top_left_xz_m": [
+      -1344,
+      -2304
+    ],
+    "side": 513,
+    "pitch_m": 8,
+    "row_increases": "south",
+    "column_increases": "east"
+  },
+  "texture": {
+    "filename": "growth.rgba",
+    "width": 513,
+    "height": 1026,
+    "format": "RGBA8 linear",
+    "rgba_years_top": [
+      1850,
+      1924,
+      1942,
+      1950
+    ],
+    "rgba_years_bottom": [
+      1960,
+      1975,
+      1990,
+      2000
+    ],
+    "bytes": 2105352,
+    "sha256": "d93d4516aa0257987fd03b2c00f347771dfcc0775ef6124e999423c74b308fcd"
+  },
+  "core_px_NW": {
+    "1850": [
+      [
+        215,
+        345
+      ],
+      [
+        230,
+        320
+      ],
+      [
+        245,
+        330
+      ],
+      [
+        260,
+        350
+      ],
+      [
+        280,
+        365
+      ],
+      [
+        250,
+        375
+      ],
+      [
+        225,
+        365
+      ]
+    ],
+    "1924": [
+      [
+        195,
+        385
+      ],
+      [
+        200,
+        355
+      ],
+      [
+        220,
+        320
+      ],
+      [
+        235,
+        325
+      ],
+      [
+        260,
+        350
+      ],
+      [
+        280,
+        365
+      ],
+      [
+        250,
+        385
+      ],
+      [
+        215,
+        385
+      ]
+    ],
+    "1933": [
+      [
+        175,
+        380
+      ],
+      [
+        180,
+        370
+      ],
+      [
+        190,
+        370
+      ],
+      [
+        200,
+        360
+      ],
+      [
+        190,
+        340
+      ],
+      [
+        210,
+        325
+      ],
+      [
+        230,
+        330
+      ],
+      [
+        250,
+        340
+      ],
+      [
+        280,
+        360
+      ],
+      [
+        290,
+        380
+      ],
+      [
+        270,
+        375
+      ],
+      [
+        245,
+        385
+      ],
+      [
+        210,
+        385
+      ]
+    ]
+  },
+  "core_sigma_m": 32,
+  "bag": {
+    "bin_m": 64,
+    "sigma_m": 56,
+    "zero_through": 4,
+    "full_from": 32,
+    "edge_fade_m": 128
+  },
+  "counts": {
+    "1850": {
+      "bag_records_through_year": 16,
+      "bag_records_used": 0,
+      "nodes_ge_128": 644,
+      "nodes_ge_128_outside_1924_outline": 0,
+      "nodes_ge_128_east_of_X600": 0,
+      "nodes_ge_128_north_of_Z_minus300": 0
+    },
+    "1924": {
+      "bag_records_through_year": 309,
+      "bag_records_used": 0,
+      "nodes_ge_128": 1311,
+      "nodes_ge_128_outside_1924_outline": 0,
+      "nodes_ge_128_east_of_X600": 0,
+      "nodes_ge_128_north_of_Z_minus300": 0
+    },
+    "1942": {
+      "bag_records_through_year": 545,
+      "bag_records_used": 532,
+      "nodes_ge_128": 2924,
+      "nodes_ge_128_outside_1924_outline": 0,
+      "nodes_ge_128_east_of_X600": 0,
+      "nodes_ge_128_north_of_Z_minus300": 0
+    },
+    "1950": {
+      "bag_records_through_year": 643,
+      "bag_records_used": 643,
+      "nodes_ge_128": 3239,
+      "nodes_ge_128_outside_1924_outline": 0,
+      "nodes_ge_128_east_of_X600": 0,
+      "nodes_ge_128_north_of_Z_minus300": 0
+    },
+    "1960": {
+      "bag_records_through_year": 1340,
+      "bag_records_used": 1340,
+      "nodes_ge_128": 6737,
+      "nodes_ge_128_outside_1924_outline": 2055,
+      "nodes_ge_128_east_of_X600": 871,
+      "nodes_ge_128_north_of_Z_minus300": 1636
+    },
+    "1975": {
+      "bag_records_through_year": 2891,
+      "bag_records_used": 2891,
+      "nodes_ge_128": 15738,
+      "nodes_ge_128_outside_1924_outline": 6100,
+      "nodes_ge_128_east_of_X600": 8772,
+      "nodes_ge_128_north_of_Z_minus300": 6437
+    },
+    "1990": {
+      "bag_records_through_year": 5095,
+      "bag_records_used": 5095,
+      "nodes_ge_128": 25966,
+      "nodes_ge_128_outside_1924_outline": 13738,
+      "nodes_ge_128_east_of_X600": 18737,
+      "nodes_ge_128_north_of_Z_minus300": 11793
+    },
+    "2000": {
+      "bag_records_through_year": 5897,
+      "bag_records_used": 5897,
+      "nodes_ge_128": 28649,
+      "nodes_ge_128_outside_1924_outline": 16210,
+      "nodes_ge_128_east_of_X600": 21281,
+      "nodes_ge_128_north_of_Z_minus300": 13198
+    }
+  },
+  "comparisons": {
+    "1933_core_nodes": 1601,
+    "1924_strong_inside_1933_core": 1221,
+    "1942_strong_inside_1933_core": 1598,
+    "RCE2000_nodes_no_edge_fade": 3026,
+    "RCE2000_urban": 583,
+    "2000_strong": 433,
+    "2000_strong_and_RCE2000_urban": 417
+  },
+  "source_sha256": {
+    "data_regional_base/manifest.json": "b63239c3f8af937d61b36b96b9976fafc9b52b11ba2e53fcbc4c1949dcfff6e8",
+    "data_buildings_2027/manifest.json": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "data_kadaster_04Z/bronregister.json": "f00861af261f63a2288d71003aad4de090b696922d491e39e271dfb163280ad7",
+    "data_kadaster_04Z/Urk_Kadaster_1850.tif": "4aa4cbbe1c11192d0ff6909e18e801265fb3e42798e4ce8df2a87da202acca6e",
+    "data_kadaster_04Z/Urk_Kadaster_1924.tif": "c38642a4aceb43c99bac39c521bf84d957876bfae1a8666e34df1decdc1bfc30",
+    "data_kadaster_04Z/Urk_Kadaster_1933.tif": "d2907034815187411294ecbaf9ea73d75e3aac3f6162a73a44dc6ec5363790b7",
+    "data_kadaster_04Z/kust_1850_RD.csv": "486bfad9964c7f1a243077977a84910f8784f77864f710e99872358605ca61f6",
+    "data_kadaster_04Z/kust_1924_RD.csv": "61387feadf38b30e3312314ec5cb6cb230f1b52c8bb3725928a529e7dc37c1f3",
+    "data_buildings_2027/qualified_buildings.json": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "data_buildings_2027/held_buildings.json": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "data_regional_base/rce2000.u8": "ef000fe06e2eb8dc3410b3412f545c11a09982390f90fe6fabd892695380450d"
+  }
+}

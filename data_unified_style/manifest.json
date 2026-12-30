@@ -1,0 +1,1396 @@
+{
+  "format": "flevo-lacus-unified-style-v1",
+  "sources": {
+    "data_layers/regional.json": "9f81d4f41a6e1c855e4880a9406efa685c0a5d8fe29691711b6174f6c507123e",
+    "data_earlier_ice_motion/manifest.json": "4c301bfd3b72906797b2f26652355a4ff8b5f8c1c2b25d279306de1e3f98eca5",
+    "data_ice_motion/manifest.json": "492e6f1763cac989d6b4ff76400088ff6b2c948260a566ed5e9f314b8648d7f0",
+    "data_saalien_relative_motion/manifest.json": "d784912741a16a9864d43e2a9095d9f1db967420a4a2e8b9238d7bc137c984ef",
+    "data_integrated/manifest.json": "bfa093accac90bd7fdec65399ccb55d9f0c508f0e589a9b153a9f1f27de824c6",
+    "scripts/landscape.gd": "06dfa44604394700a2e17fe22e237430f2e56f7140c0cf7f3d1cb8eafdc73881",
+    "data_legends/manifest.json": "be0ccafb98831732d217e5c2bc35dc94bcd13022ce3a19f02faebc5434d0e78e"
+  },
+  "maps": {
+    "climate:0": {
+      "name": "climate_0.rgb",
+      "bytes": 480000,
+      "sha256": "b715aed46e2ccc884f9664deb1622dca5b8bab65497193ae17286ab7ae539c92",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:1": {
+      "name": "climate_1.rgb",
+      "bytes": 480000,
+      "sha256": "3e45961c53d5ee551ac20063ce1e4d64c3eedd74d976ea8d49b04b9de655296b",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:2": {
+      "name": "climate_2.rgb",
+      "bytes": 480000,
+      "sha256": "dea0f2079ddb1b3fe58a432cf3d7ecf37d584f30c402628267df69d3f3239394",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:3": {
+      "name": "climate_3.rgb",
+      "bytes": 480000,
+      "sha256": "a32c51d5f5a94c691800698944c8f6eb1ff99ab8a788d906add6819cd188abe8",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:4": {
+      "name": "climate_4.rgb",
+      "bytes": 480000,
+      "sha256": "e183429f213dea58590ff40d7bfcf07006ce9708b5c5a33c9bc42e0e4eff2b03",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:5": {
+      "name": "climate_5.rgb",
+      "bytes": 480000,
+      "sha256": "62da8f664c620795b8c38fa75ef203b01da34b968abe354bf79a54b512df3f20",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:6": {
+      "name": "climate_6.rgb",
+      "bytes": 480000,
+      "sha256": "c99d94665fbf11deb237d08eaa2e48b22428b85fc65921b83cc0ec82e98c8ded",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:7": {
+      "name": "climate_7.rgb",
+      "bytes": 480000,
+      "sha256": "a30f7495648b71a35c8ff85c4b7b670fbad252d7e8c0bb6556c9c8cfb2617fae",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:8": {
+      "name": "climate_8.rgb",
+      "bytes": 480000,
+      "sha256": "d09aafa1a0bd9a50093aa523e2186aa00c75c993f5f1c74fc5a072dbcf1e06b2",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:9": {
+      "name": "climate_9.rgb",
+      "bytes": 480000,
+      "sha256": "f961c859be9f40e606f4bba448bfe29bdc2ceb6122fda3eb35c055ea6c6ee62d",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:10": {
+      "name": "climate_10.rgb",
+      "bytes": 480000,
+      "sha256": "0c2a6883fbf8476523dec1e729318594ef2996cacd8d8d67ab934b268e652ee4",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "climate:11": {
+      "name": "climate_11.rgb",
+      "bytes": 480000,
+      "sha256": "2a8916294e66bb1570da5221881d0dd66161eb171c442e8bc0733e7a94c3575d",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:0": {
+      "name": "motion_0.rgb",
+      "bytes": 480000,
+      "sha256": "0ac2a7fff08244f9f551d1aad78782906e6970191576c5eacf953e1633b9767a",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:1": {
+      "name": "motion_1.rgb",
+      "bytes": 480000,
+      "sha256": "3692faef298a63124b5309083e4a6874784bd2075870ac2f9842e51c40431972",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:3": {
+      "name": "motion_3.rgb",
+      "bytes": 480000,
+      "sha256": "ae3e23c0b1482dfbe22558e4ca0ca9a47a84a4e7e54eca6b88080db6eb607e43",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:4": {
+      "name": "motion_4.rgb",
+      "bytes": 480000,
+      "sha256": "e183429f213dea58590ff40d7bfcf07006ce9708b5c5a33c9bc42e0e4eff2b03",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:5": {
+      "name": "motion_5.rgb",
+      "bytes": 480000,
+      "sha256": "643074de11dcee99d48c1ebd2e57060abc16b33110d93c51b5759f5a5c757bbc",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:6": {
+      "name": "motion_6.rgb",
+      "bytes": 480000,
+      "sha256": "630c989fad9ef8a15804cc7c70627e38e96a4e7c8af24ee0cd46cc479f872cbc",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:7": {
+      "name": "motion_7.rgb",
+      "bytes": 480000,
+      "sha256": "fa8d423032525413de93d99a510046fc4584cf51d7e795c65dbe3d68641fb955",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:8": {
+      "name": "motion_8.rgb",
+      "bytes": 480000,
+      "sha256": "91423e493d6e3345e8533e76e36d28cf58b66f8fe9f6335dcec6ada1bb89c204",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:9": {
+      "name": "motion_9.rgb",
+      "bytes": 480000,
+      "sha256": "4521fc519db005201cbe0f22db2928bcef448c9472a68365b4bfe0ee6fe2286a",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:10": {
+      "name": "motion_10.rgb",
+      "bytes": 480000,
+      "sha256": "bfce116feff0271d1215ec0503c935969678ba464c7f2ebfb39c706a3f922183",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "motion:11": {
+      "name": "motion_11.rgb",
+      "bytes": 480000,
+      "sha256": "db71e906c1f524f5d1bc4df89d58f678250e09ae4f8c49bf7e88e3fab0d9fbfe",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "relative": {
+      "name": "relative.rgb",
+      "bytes": 480000,
+      "sha256": "1fc6145187f31636b6933c5a70298f4043353f06e72866a7c950a39f4dcf6120",
+      "width": 400,
+      "height": 400,
+      "channels": 3
+    },
+    "rce:0": {
+      "name": "rce_0.rgba",
+      "bytes": 823296,
+      "sha256": "8dcf2d7796a092ee655791189b9d4b03a41508f3c24d692db2a63b8ed67066a6",
+      "width": 1024,
+      "height": 201,
+      "channels": 4
+    },
+    "rce:1": {
+      "name": "rce_1.rgba",
+      "bytes": 823296,
+      "sha256": "0866afdf764330c6830f0e5f654e7433f9533f3a0d6659080075ee71f0f43b73",
+      "width": 1024,
+      "height": 201,
+      "channels": 4
+    },
+    "rce:2": {
+      "name": "rce_2.rgba",
+      "bytes": 823296,
+      "sha256": "9a0d7795b4ee7c7ed4adb677b5c448e8da9b6f442ff763853c39774ef3d12e7d",
+      "width": 1024,
+      "height": 201,
+      "channels": 4
+    },
+    "rce:3": {
+      "name": "rce_3.rgba",
+      "bytes": 823296,
+      "sha256": "3768d147af43b578775be723714f2310a6c23515c66e72e494033633d87fa224",
+      "width": 1024,
+      "height": 201,
+      "channels": 4
+    },
+    "rce:4": {
+      "name": "rce_4.rgba",
+      "bytes": 823296,
+      "sha256": "f0c638c9148f78c68c0a83f489bd33bb167733ccf26be568dd490b57d63e7883",
+      "width": 1024,
+      "height": 201,
+      "channels": 4
+    },
+    "rce:5": {
+      "name": "rce_5.rgba",
+      "bytes": 823296,
+      "sha256": "1412c06946dfd5ca2305a2e3f4f64a61a1780f9a04313edd5416e072c036035d",
+      "width": 1024,
+      "height": 201,
+      "channels": 4
+    },
+    "rce:6": {
+      "name": "rce_6.rgba",
+      "bytes": 823296,
+      "sha256": "73abfa9479df8e8a69e3ac056dc90b4824acc32574babea1d1c984e05e29e231",
+      "width": 1024,
+      "height": 201,
+      "channels": 4
+    }
+  },
+  "profiles": {
+    "base:climate:0": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:1": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:2": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:3": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:4": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:5": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:6": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:7": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:8": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:9": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:10": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:climate:11": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:0": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:1": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:3": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:4": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:5": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:6": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:7": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:8": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:9": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:10": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:motion:11": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:relative": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Landijs",
+          "rgb": [
+            233,
+            246,
+            251
+          ]
+        },
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Ondergrond onbekend",
+          "rgb": [
+            153,
+            156,
+            150
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatiekaart."
+    },
+    "base:rce:0": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatie of landschapstype."
+    },
+    "base:rce:1": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatie of landschapstype."
+    },
+    "base:rce:2": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatie of landschapstype."
+    },
+    "base:rce:3": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatie of landschapstype."
+    },
+    "base:rce:4": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatie of landschapstype."
+    },
+    "base:rce:5": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatie of landschapstype."
+    },
+    "base:rce:6": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Algemene kaartkleuren; geen vegetatie of landschapstype."
+    },
+    "base:rce:0-1": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Kustlijn schematisch; algemene kaartkleuren."
+    },
+    "base:rce:1-2": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Kustlijn schematisch; algemene kaartkleuren."
+    },
+    "base:rce:2-3": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Kustlijn schematisch; algemene kaartkleuren."
+    },
+    "base:rce:3-4": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Kustlijn schematisch; algemene kaartkleuren."
+    },
+    "base:rce:4-5": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Kustlijn schematisch; algemene kaartkleuren."
+    },
+    "base:rce:5-6": {
+      "title": "Basiskaart",
+      "entries": [
+        {
+          "label": "Water",
+          "rgb": [
+            71,
+            126,
+            153
+          ]
+        },
+        {
+          "label": "Land (algemeen)",
+          "rgb": [
+            113,
+            149,
+            97
+          ]
+        },
+        {
+          "label": "Oever / overgang",
+          "rgb": [
+            185,
+            175,
+            125
+          ]
+        }
+      ],
+      "note": "Kustlijn schematisch; algemene kaartkleuren."
+    }
+  },
+  "palette": {
+    "land": [
+      113,
+      149,
+      97
+    ],
+    "water": [
+      71,
+      126,
+      153
+    ],
+    "ice": [
+      233,
+      246,
+      251
+    ],
+    "unknown": [
+      153,
+      156,
+      150
+    ],
+    "coast": [
+      185,
+      175,
+      125
+    ],
+    "upland": [
+      76,
+      116,
+      81
+    ]
+  },
+  "handoff": {
+    "checked_vertices": 204985,
+    "mean_rgb_delta_before": 144.96115948490325,
+    "mean_rgb_delta_after": 1.7320508075688776
+  },
+  "notice": "Albedo only. Source classes, dates, motion fields, geometry, camera and lighting retained; vegetation/landforms selectable in original source colours."
+}

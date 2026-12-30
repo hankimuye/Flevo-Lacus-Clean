@@ -1,0 +1,152 @@
+{
+  "format": "flevo-saalien-v1",
+  "archive": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "following": "63fdf500b09f2a9f268ea16bcfd9c26ac1b60ba5e914859c4c7c9ed4a4b5d769",
+  "grid": {
+    "projection": "EPSG:3035",
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "cells": 400,
+    "spacing_m": 4000,
+    "extent_m": 1600000
+  },
+  "motion_hash": "d784912741a16a9864d43e2a9095d9f1db967420a4a2e8b9238d7bc137c984ef",
+  "source_credits": "Krapp et al. 2021, Batchelor et al. 2019 MIS 6 best estimate, Vos et al. RCE GIS 2021. See design/Bronnen_05G.md and design/Landschap_05G.md.",
+  "clock": "202 to 190 ka BP. Relative illustration without calendar dates. Resume at 132 ka BP.",
+  "frames": [
+    {
+      "tile": 0,
+      "source": "data_saalien/source/i202.npy",
+      "sha256": "1a04ff4b6c1ee16d672b8be438cd0ccb7354712e0353936edc80754426fe9c98",
+      "ice_samples": 4936,
+      "ka_bp": 202
+    },
+    {
+      "tile": 1,
+      "source": "data_saalien_05G/source/i201.npy",
+      "sha256": "d50e5c9a384983da04d0b833d1dc8cbb65e11c74c4faf5db18dde6ee46c12046",
+      "ice_samples": 1443,
+      "ka_bp": 201
+    },
+    {
+      "tile": 2,
+      "source": "data_saalien_05G/source/i200.npy",
+      "sha256": "c5fdfd053f9d7a4349571c3f6f4fc83e0ca7cbfc7c3937de542d3b665d4907e6",
+      "ice_samples": 892,
+      "ka_bp": 200
+    },
+    {
+      "tile": 3,
+      "source": "data_saalien_05G/source/i199.npy",
+      "sha256": "d79ff6a28b9d66b6c24f025bbe6b4091464d58bb5df26b0256ab435ed7b67b10",
+      "ice_samples": 321,
+      "ka_bp": 199
+    },
+    {
+      "tile": 4,
+      "source": "data_saalien_05G/source/i198.npy",
+      "sha256": "4a6644bea8292dc31864701ad42112deef3771e0b6b53c4736ae1a94ad53b344",
+      "ice_samples": 321,
+      "ka_bp": 198
+    },
+    {
+      "tile": 5,
+      "source": "data_saalien_05G/source/i197.npy",
+      "sha256": "f59d318e3ad19e08b316dbd2a7c8436f22f51c7035d0a980005ba6991786b31d",
+      "ice_samples": 161,
+      "ka_bp": 197
+    },
+    {
+      "tile": 6,
+      "source": "data_saalien_05G/source/i196.npy",
+      "sha256": "dce8386f231a2d9980f942dcd0f295c327f41eaebfed90829de864374e35b1e7",
+      "ice_samples": 161,
+      "ka_bp": 196
+    },
+    {
+      "tile": 7,
+      "source": "data_saalien_05G/source/i195.npy",
+      "sha256": "99c5c39bb116b855c47e415cbecda9ff1eb4d9e6c01b597a7c34cde689566540",
+      "ice_samples": 161,
+      "ka_bp": 195
+    },
+    {
+      "tile": 8,
+      "source": "data_saalien_05G/source/i194.npy",
+      "sha256": "1489bbb287eadf4d425f41e916927cab17f3fb29268b5b78035543d444ef73b4",
+      "ice_samples": 0,
+      "ka_bp": 194
+    },
+    {
+      "tile": 9,
+      "source": "data_saalien_05G/source/i193.npy",
+      "sha256": "a9889c5f5331068e661ab92c01aee8194c632a0733628397af1e61587671c91c",
+      "ice_samples": 0,
+      "ka_bp": 193
+    },
+    {
+      "tile": 10,
+      "source": "data_saalien_05G/source/i192.npy",
+      "sha256": "bacdde6f3ad9a2f4bfa4943777d3b1d5361aa794983396b92007328e2cc01235",
+      "ice_samples": 321,
+      "ka_bp": 192
+    },
+    {
+      "tile": 11,
+      "source": "data_saalien_05G/source/i191.npy",
+      "sha256": "f9788b3695450ff22d8654479d7d69f9d07c80a8b439aab4c861cefd861f3397",
+      "ice_samples": 2191,
+      "ka_bp": 191
+    },
+    {
+      "tile": 12,
+      "source": "data_saalien/source/i190.npy",
+      "sha256": "5fff71cfc5d1fe3a9b21fd4afd12b84faf23963186c01cc2177c67876df509ad",
+      "ice_samples": 11080,
+      "ka_bp": 190
+    },
+    {
+      "tile": 13,
+      "source": "data_saalien/source/i132.npy",
+      "sha256": "8314b69d8b3d986236991c129426d5225838ecc883297f06ec947bc91a7d73ce",
+      "ice_samples": 5994,
+      "ka_bp": 132
+    }
+  ],
+  "envelope": {
+    "tile": 14,
+    "source": "data_saalien/source/i150.npy",
+    "sha256": "ec2893db814b06ffd0f17638323457fda0bacfecbc5cca400e964f097dcbd1ea",
+    "ice_samples": 87116,
+    "source_type": "Batchelor MIS 6 best estimate. No date. Krapp dry mask for context."
+  },
+  "ridge": {
+    "source": "data_urk_holocene/-9000_classes.u8",
+    "sha256": "e9fb0d7f5e53dbd6fb491131216201a1de2ebab5c4e13765035e2a23af4365f8",
+    "source_epoch_bce": 9000,
+    "landform_class": 8,
+    "selected_cells": 275,
+    "source_pitch_m": 160,
+    "grid_pitch_m": 64,
+    "smoothing_m": 480,
+    "note": "Later glacial terrain near Urk. Schematic broad location only. No Saalian outline or palaeoelevation."
+  },
+  "phase": {
+    "early_tile": 12,
+    "late_tile": 13,
+    "envelope_tile": 14,
+    "auxiliary_tile": 15,
+    "clock_units": "relative only",
+    "range": [
+      -1200,
+      340
+    ],
+    "pause": -2.7,
+    "meaning": "Red = inherited north-fed ordering relative to Urk. Green = broad local relief cue in a separate, finer coordinate system."
+  },
+  "atlas": {
+    "file": "saalien.rgh",
+    "bytes": 10240000,
+    "sha256": "d1f8fdf2028ae88f166541923ba98565ffc012068f67ce8de61d3624689f039f"
+  }
+}

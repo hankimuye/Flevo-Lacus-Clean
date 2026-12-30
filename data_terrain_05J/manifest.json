@@ -1,0 +1,70 @@
+{
+  "format": "flevo-lacus-terrain-05J-v1",
+  "grid": {
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "axes": [
+      0.9981424878642082,
+      0.060922688058304024
+    ],
+    "pitch_m": 8,
+    "nodes": 1025,
+    "half_extent_m": 4096,
+    "centre": [
+      512,
+      512
+    ],
+    "order": "row 512+Z/8, column 512+X/8"
+  },
+  "source": {
+    "manifest": "data_modern_2026/manifest.json",
+    "manifest_sha256": "8e9320caca0186222d6d0b177edaab45ba9a5e40aaaf1661f73009aec495f63b",
+    "topography": "AHN6 DTM 2025–2026, February 2025 around Urk",
+    "water": "TOP10NL 2026-11-04 inventory",
+    "prior_relief_manifest": "data_relief_modern_2026/manifest.json",
+    "prior_relief_sha256": "52ee7d6f5082c4d59388dd59be839894d9f9a2cb489d83350284529deff6f914",
+    "water_geojson_sha256": "cbe489ca628558b4ffe810002b1dd0717a5a66e9cd79e6f4b5cc94c33c8d6ee5"
+  },
+  "file": {
+    "name": "modern.rgf",
+    "bytes": 8405000,
+    "sha256": "570151f877af5336388e0c1576ec05b7b76b4fe55d2f321a5c557b8236f5fb68",
+    "storage": "little-endian float32 pairs, RG, row-major",
+    "R": "metres to TOP10NL vector shoreline, dry positive",
+    "G": "dry AHN6 ground metres NAP; wet values for interpolation only"
+  },
+  "samples": {
+    "shared_shore_edges": 18719,
+    "land": 395584,
+    "water": 655041,
+    "land_below_nap": 377347,
+    "detail_contributes": 95006,
+    "detail_and_coarse": 5738,
+    "coarse_only": 300578,
+    "nearest_dry_detail": 43,
+    "nearest_dry_coarse": 0,
+    "water_extension": 11749,
+    "land_min_m": -5.351080894470215,
+    "land_max_m": 9.39726448059082,
+    "centre_m": 9.39726448059082
+  },
+  "dependencies": {
+    "data_relief_modern_2026_vector/manifest.json": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52",
+    "data_relief_modern_2026/manifest.json": "52ee7d6f5082c4d59388dd59be839894d9f9a2cb489d83350284529deff6f914",
+    "data_regional_base/manifest.json": "b63239c3f8af937d61b36b96b9976fafc9b52b11ba2e53fcbc4c1949dcfff6e8",
+    "data_modern_2026/manifest.json": "8e9320caca0186222d6d0b177edaab45ba9a5e40aaaf1661f73009aec495f63b",
+    "data_modern_2026/source/top10nl_water.geojson": "cbe489ca628558b4ffe810002b1dd0717a5a66e9cd79e6f4b5cc94c33c8d6ee5",
+    "data_relief_modern_2026_vector/water_vertices.f32": "eb058153db687330872653c94eaeafcbfc47980329e710600ec9962daf153776",
+    "data_relief_modern_2026_vector/water_indices.i32": "01b83bba9f5c507f7ee4b303ffb1b0a3e8d9bc955a0225f58cbbcd5a5484627e",
+    "data_relief_modern_2026_vector/land_vertices.f32": "61c3cec03abf2104430452df7fe086664b1789e852b274177146ddc1e3cd99e7",
+    "data_relief_modern_2026_vector/land_indices.i32": "4ebf6db05f08b8713533d7f89b04772f03898b4ae410c8c4fb26c134c4990867",
+    "data_relief_modern_2026/coarse_ground_m.f32": "71deeeee87a537f8b0123add4b3f5a3903ca7e1f7d7889430741250bcf990c08",
+    "data_relief_modern_2026/coarse_provenance.u8": "b5da3c329dacb227d200becb4e8cd58b80c05a7389e91856ebea25a1fcf820df",
+    "data_relief_modern_2026/detail_ground_m.f32": "b6533e1097c5ddf71e0327de66c729404ae83e58608abec7cef725c8ed8af1a3",
+    "data_relief_modern_2026/detail_provenance.u8": "bccf03dbebf9b178814f4c47adb9667ba0e519a587b627c531601ca0a244db86"
+  }
+}

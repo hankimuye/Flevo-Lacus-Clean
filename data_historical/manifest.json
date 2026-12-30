@@ -1,0 +1,590 @@
+{
+  "format": "flevo-lacus-poc-tiles-v2",
+  "mode": "historical_snapshots",
+  "notice": "RCE 250 BCE,100 CE,800,1250,1500,1850,2000; registered regional/national composite 900 and 1100; illustrative pre-1850 shoreline interpolation; schematic relief and water elevation.",
+  "projection": "EPSG:3035 nominal local axes; source EPSG:28992",
+  "origin": {
+    "lat": 52.6623,
+    "lon": 5.5934,
+    "easting": 4023052.38099789,
+    "northing": 3292726.19320179
+  },
+  "grid": {
+    "tile_samples": 129,
+    "spacing_m": 64,
+    "min_tile_x": -1,
+    "min_tile_z": -1,
+    "tiles_x": 2,
+    "tiles_z": 2
+  },
+  "calendar": "Astronomical year numbering (250 BCE=-249, 1 BCE=0, 1 CE=1); displayed BCE/CE uses no year zero",
+  "vertical_reference": "arbitrary schematic Y=0; not NAP; not historical elevations or levels",
+  "sources": [
+    {
+      "id": "RCE-GIS-2021",
+      "description": "Vos et al. (2018), Atlas van Nederland in het Holoceen, RCE GIS 2021 release. Earlier animation-derived categorical rasters.",
+      "source_url": "https://www.cultureelerfgoed.nl/onderwerpen/b/bronnen-en-kaarten/overzicht/paleogeografische-kaarten",
+      "package": "Urk_door_de_tijd_bronpakket.zip",
+      "package_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+      "raster_grids": [
+        {
+          "date_scope": "250 BCE\u2013100 CE",
+          "resolution_m": 160,
+          "bounds_rd": [
+            -54874.20999999999,
+            317924.326,
+            393125.79000000004,
+            721124.326
+          ],
+          "shape": [
+            2520,
+            2800
+          ]
+        },
+        {
+          "date_scope": "800\u20132000 CE",
+          "resolution_m": 70,
+          "bounds_rd": [
+            43125.79000000001,
+            406124.326,
+            295125.79000000004,
+            632924.326
+          ],
+          "shape": [
+            3240,
+            3600
+          ]
+        }
+      ],
+      "rights": "Private research derivative; retain attribution; public redistribution rights not assessed in this bite."
+    },
+    {
+      "id": "RCE-POP-2020-MIX",
+      "description": "Van Popta 2020 regional map masks (MED-02/MED-03) plus RCE national temporal fallback; approximate registration from prior animation",
+      "package_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+      "evidence_file": "popta_blend_evidence.json",
+      "rights": "Private research derivative, retain source attribution; no publication clearance claimed."
+    }
+  ],
+  "class_keys": {
+    "1": "outer water",
+    "2": "inland water",
+    "3": "tidal zone (illustratively water)",
+    "4": "peat",
+    "5": "salt marsh",
+    "6": "river valley/plain",
+    "7": "sand/low Holocene/donk",
+    "8": "glacial",
+    "9": "dune/beach ridge",
+    "10": "loess/older",
+    "11": "embanked/reclaimed",
+    "12": "urban",
+    "13": "watercourse",
+    "14": "derived composite land (not an original source category)",
+    "15": "derived composite water (not an original source category)"
+  },
+  "shoreline_intervals": [
+    {
+      "from": -249,
+      "to": 100,
+      "method": "linear signed-distance interpolation at common local nodes; astronomical year numbering; illustrative only"
+    },
+    {
+      "from": 100,
+      "to": 800,
+      "method": "linear signed-distance interpolation at common local nodes; mixed native source resolutions; illustrative only"
+    },
+    {
+      "from": 800,
+      "to": 900,
+      "method": "linear blended signed-distance interpolation; height from clamped distance; illustrative only",
+      "evidence_file": "popta_blend_evidence.json"
+    },
+    {
+      "from": 900,
+      "to": 1100,
+      "method": "linear blended signed-distance interpolation; height from clamped distance; illustrative only",
+      "evidence_file": "popta_blend_evidence.json"
+    },
+    {
+      "from": 1100,
+      "to": 1250,
+      "method": "linear blended signed-distance interpolation; height from clamped distance; illustrative only",
+      "evidence_file": "popta_blend_evidence.json"
+    },
+    {
+      "from": 1250,
+      "to": 1500,
+      "method": "linear signed-distance interpolation; height from clamped distance; illustrative only",
+      "display_corrections": "medieval_corrections.json"
+    },
+    {
+      "from": 1500,
+      "to": 1850,
+      "method": "linear signed-distance interpolation; height from clamped distance; illustrative only"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "RCE--250",
+      "year": -249.0,
+      "source_epoch": -250,
+      "source_epoch_label": "250 BCE",
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "rce-250_x-1_z-1_height.f32",
+          "land_distance_file": "rce-250_x-1_z-1_land_distance.f32",
+          "validity_file": "rce-250_x-1_z-1_valid.u8",
+          "class_file": "rce-250_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "rce-250_x0_z-1_height.f32",
+          "land_distance_file": "rce-250_x0_z-1_land_distance.f32",
+          "validity_file": "rce-250_x0_z-1_valid.u8",
+          "class_file": "rce-250_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "rce-250_x-1_z0_height.f32",
+          "land_distance_file": "rce-250_x-1_z0_land_distance.f32",
+          "validity_file": "rce-250_x-1_z0_valid.u8",
+          "class_file": "rce-250_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "rce-250_x0_z0_height.f32",
+          "land_distance_file": "rce-250_x0_z0_land_distance.f32",
+          "validity_file": "rce-250_x0_z0_valid.u8",
+          "class_file": "rce-250_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-GIS-2021",
+      "evidence": "regional model-derived land/water; schematic height",
+      "source_member": "gis/-250.npy",
+      "source_sha256": "e0cf22c545160d56fc43d70e707fa5e1517953e8779e9d0e68636335b99f714c",
+      "source_resolution_m": 160.0,
+      "source_raster_bounds_rd": [
+        -54874.20999999999,
+        317924.326,
+        393125.79000000004,
+        721124.326
+      ]
+    },
+    {
+      "id": "RCE-100",
+      "year": 100.0,
+      "source_epoch": 100,
+      "source_epoch_label": "100 CE",
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "rce100_x-1_z-1_height.f32",
+          "land_distance_file": "rce100_x-1_z-1_land_distance.f32",
+          "validity_file": "rce100_x-1_z-1_valid.u8",
+          "class_file": "rce100_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "rce100_x0_z-1_height.f32",
+          "land_distance_file": "rce100_x0_z-1_land_distance.f32",
+          "validity_file": "rce100_x0_z-1_valid.u8",
+          "class_file": "rce100_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "rce100_x-1_z0_height.f32",
+          "land_distance_file": "rce100_x-1_z0_land_distance.f32",
+          "validity_file": "rce100_x-1_z0_valid.u8",
+          "class_file": "rce100_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "rce100_x0_z0_height.f32",
+          "land_distance_file": "rce100_x0_z0_land_distance.f32",
+          "validity_file": "rce100_x0_z0_valid.u8",
+          "class_file": "rce100_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-GIS-2021",
+      "evidence": "regional model-derived land/water; schematic height",
+      "source_member": "gis/100.npy",
+      "source_sha256": "08faf69ac380a714fddd08add2e7e6788d067010d91399a42049004bea190fa1",
+      "source_resolution_m": 160.0,
+      "source_raster_bounds_rd": [
+        -54874.20999999999,
+        317924.326,
+        393125.79000000004,
+        721124.326
+      ]
+    },
+    {
+      "id": "RCE-800",
+      "year": 800.0,
+      "source_epoch": 800,
+      "source_epoch_label": "800 CE",
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "rce800_x-1_z-1_height.f32",
+          "land_distance_file": "rce800_x-1_z-1_land_distance.f32",
+          "validity_file": "rce800_x-1_z-1_valid.u8",
+          "class_file": "rce800_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "rce800_x0_z-1_height.f32",
+          "land_distance_file": "rce800_x0_z-1_land_distance.f32",
+          "validity_file": "rce800_x0_z-1_valid.u8",
+          "class_file": "rce800_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "rce800_x-1_z0_height.f32",
+          "land_distance_file": "rce800_x-1_z0_land_distance.f32",
+          "validity_file": "rce800_x-1_z0_valid.u8",
+          "class_file": "rce800_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "rce800_x0_z0_height.f32",
+          "land_distance_file": "rce800_x0_z0_land_distance.f32",
+          "validity_file": "rce800_x0_z0_valid.u8",
+          "class_file": "rce800_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-GIS-2021",
+      "evidence": "regional model-derived land/water; schematic height",
+      "source_member": "gis/800.npy",
+      "source_sha256": "6b1fbec1d61419ff10df2eb199697be792271e3b24fc45aeb374c1e56603252f",
+      "source_resolution_m": 70.0,
+      "source_raster_bounds_rd": [
+        43125.79000000001,
+        406124.326,
+        295125.79000000004,
+        632924.326
+      ]
+    },
+    {
+      "id": "RCE-POP-900",
+      "year": 900.0,
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "blend900_x-1_z-1_height.f32",
+          "land_distance_file": "blend900_x-1_z-1_land_distance.f32",
+          "validity_file": "blend900_x-1_z-1_valid.u8",
+          "class_file": "blend900_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "blend900_x0_z-1_height.f32",
+          "land_distance_file": "blend900_x0_z-1_land_distance.f32",
+          "validity_file": "blend900_x0_z-1_valid.u8",
+          "class_file": "blend900_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "blend900_x-1_z0_height.f32",
+          "land_distance_file": "blend900_x-1_z0_land_distance.f32",
+          "validity_file": "blend900_x-1_z0_valid.u8",
+          "class_file": "blend900_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "blend900_x0_z0_height.f32",
+          "land_distance_file": "blend900_x0_z0_land_distance.f32",
+          "validity_file": "blend900_x0_z0_valid.u8",
+          "class_file": "blend900_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-POP-2020-MIX",
+      "evidence": "regional reconstruction blended into temporal national fallback; not a survey",
+      "regional_class_file": "popta900_classes.u8",
+      "regional_validity_file": "popta_valid.u8",
+      "regional_weight_file": "popta_weight.f32"
+    },
+    {
+      "id": "RCE-POP-1100",
+      "year": 1100.0,
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "blend1100_x-1_z-1_height.f32",
+          "land_distance_file": "blend1100_x-1_z-1_land_distance.f32",
+          "validity_file": "blend1100_x-1_z-1_valid.u8",
+          "class_file": "blend1100_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "blend1100_x0_z-1_height.f32",
+          "land_distance_file": "blend1100_x0_z-1_land_distance.f32",
+          "validity_file": "blend1100_x0_z-1_valid.u8",
+          "class_file": "blend1100_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "blend1100_x-1_z0_height.f32",
+          "land_distance_file": "blend1100_x-1_z0_land_distance.f32",
+          "validity_file": "blend1100_x-1_z0_valid.u8",
+          "class_file": "blend1100_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "blend1100_x0_z0_height.f32",
+          "land_distance_file": "blend1100_x0_z0_land_distance.f32",
+          "validity_file": "blend1100_x0_z0_valid.u8",
+          "class_file": "blend1100_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-POP-2020-MIX",
+      "evidence": "regional reconstruction blended into temporal national fallback; not a survey",
+      "regional_class_file": "popta1100_classes.u8",
+      "regional_validity_file": "popta_valid.u8",
+      "regional_weight_file": "popta_weight.f32"
+    },
+    {
+      "id": "RCE-1250",
+      "year": 1250.0,
+      "source_epoch": 1250,
+      "source_epoch_label": "1250 CE",
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "rce1250_x-1_z-1_height.f32",
+          "land_distance_file": "rce1250_x-1_z-1_land_distance.f32",
+          "validity_file": "rce1250_x-1_z-1_valid.u8",
+          "class_file": "rce1250_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "rce1250_x0_z-1_height.f32",
+          "land_distance_file": "rce1250_x0_z-1_land_distance.f32",
+          "validity_file": "rce1250_x0_z-1_valid.u8",
+          "class_file": "rce1250_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "rce1250_x-1_z0_height.f32",
+          "land_distance_file": "rce1250_x-1_z0_land_distance.f32",
+          "validity_file": "rce1250_x-1_z0_valid.u8",
+          "class_file": "rce1250_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "rce1250_x0_z0_height.f32",
+          "land_distance_file": "rce1250_x0_z0_land_distance.f32",
+          "validity_file": "rce1250_x0_z0_valid.u8",
+          "class_file": "rce1250_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-GIS-2021",
+      "evidence": "regional model-derived land/water; schematic height",
+      "source_member": "gis/1250.npy",
+      "source_sha256": "fe0cac71c40e9f8a38c2cdf2b7324b3f3ccbd518789d68813bfb08deaf69ecd2",
+      "source_resolution_m": 70.0,
+      "source_raster_bounds_rd": [
+        43125.79000000001,
+        406124.326,
+        295125.79000000004,
+        632924.326
+      ]
+    },
+    {
+      "id": "RCE-1500",
+      "year": 1500.0,
+      "source_epoch": 1500,
+      "source_epoch_label": "1500 CE",
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "rce1500_x-1_z-1_height.f32",
+          "land_distance_file": "rce1500_x-1_z-1_land_distance.f32",
+          "validity_file": "rce1500_x-1_z-1_valid.u8",
+          "class_file": "rce1500_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "rce1500_x0_z-1_height.f32",
+          "land_distance_file": "rce1500_x0_z-1_land_distance.f32",
+          "validity_file": "rce1500_x0_z-1_valid.u8",
+          "class_file": "rce1500_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "rce1500_x-1_z0_height.f32",
+          "land_distance_file": "rce1500_x-1_z0_land_distance.f32",
+          "validity_file": "rce1500_x-1_z0_valid.u8",
+          "class_file": "rce1500_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "rce1500_x0_z0_height.f32",
+          "land_distance_file": "rce1500_x0_z0_land_distance.f32",
+          "validity_file": "rce1500_x0_z0_valid.u8",
+          "class_file": "rce1500_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-GIS-2021",
+      "evidence": "regional model-derived land/water; schematic height",
+      "source_member": "gis/1500.npy",
+      "source_sha256": "53306a37278ff313715d3714024d3b1b68c7f3ecd1c0f427a2dfaa7ad440aa72",
+      "source_resolution_m": 70.0,
+      "source_raster_bounds_rd": [
+        43125.79000000001,
+        406124.326,
+        295125.79000000004,
+        632924.326
+      ]
+    },
+    {
+      "id": "RCE-1850",
+      "year": 1850.0,
+      "source_epoch": 1850,
+      "source_epoch_label": "1850 CE",
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "rce1850_x-1_z-1_height.f32",
+          "land_distance_file": "rce1850_x-1_z-1_land_distance.f32",
+          "validity_file": "rce1850_x-1_z-1_valid.u8",
+          "class_file": "rce1850_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "rce1850_x0_z-1_height.f32",
+          "land_distance_file": "rce1850_x0_z-1_land_distance.f32",
+          "validity_file": "rce1850_x0_z-1_valid.u8",
+          "class_file": "rce1850_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "rce1850_x-1_z0_height.f32",
+          "land_distance_file": "rce1850_x-1_z0_land_distance.f32",
+          "validity_file": "rce1850_x-1_z0_valid.u8",
+          "class_file": "rce1850_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "rce1850_x0_z0_height.f32",
+          "land_distance_file": "rce1850_x0_z0_land_distance.f32",
+          "validity_file": "rce1850_x0_z0_valid.u8",
+          "class_file": "rce1850_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-GIS-2021",
+      "evidence": "regional model-derived land/water; schematic height",
+      "source_member": "gis/1850.npy",
+      "source_sha256": "4e4df98be8f7aa44b39930dac389a0d2b60583f4ecef1d743b878242b9a706f1",
+      "source_resolution_m": 70.0,
+      "source_raster_bounds_rd": [
+        43125.79000000001,
+        406124.326,
+        295125.79000000004,
+        632924.326
+      ]
+    },
+    {
+      "id": "RCE-2000",
+      "year": 2000.0,
+      "source_epoch": 2000,
+      "source_epoch_label": "2000 CE",
+      "coverage_radius_m": 5000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "rce2000_x-1_z-1_height.f32",
+          "land_distance_file": "rce2000_x-1_z-1_land_distance.f32",
+          "validity_file": "rce2000_x-1_z-1_valid.u8",
+          "class_file": "rce2000_x-1_z-1_class.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "rce2000_x0_z-1_height.f32",
+          "land_distance_file": "rce2000_x0_z-1_land_distance.f32",
+          "validity_file": "rce2000_x0_z-1_valid.u8",
+          "class_file": "rce2000_x0_z-1_class.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "rce2000_x-1_z0_height.f32",
+          "land_distance_file": "rce2000_x-1_z0_land_distance.f32",
+          "validity_file": "rce2000_x-1_z0_valid.u8",
+          "class_file": "rce2000_x-1_z0_class.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "rce2000_x0_z0_height.f32",
+          "land_distance_file": "rce2000_x0_z0_land_distance.f32",
+          "validity_file": "rce2000_x0_z0_valid.u8",
+          "class_file": "rce2000_x0_z0_class.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "RCE-GIS-2021",
+      "evidence": "regional model-derived land/water; schematic height",
+      "source_member": "gis/2000.npy",
+      "source_sha256": "6ddc0b41862920488e3f828c13b5d2067e46e9f06be8ab6603664174ce1bc26a",
+      "source_resolution_m": 70.0,
+      "source_raster_bounds_rd": [
+        43125.79000000001,
+        406124.326,
+        295125.79000000004,
+        632924.326
+      ]
+    }
+  ]
+}

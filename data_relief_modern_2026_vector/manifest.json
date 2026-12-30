@@ -1,0 +1,3537 @@
+{
+  "format": "flevo-lacus-2026-vector-relief-v1",
+  "source": {
+    "manifest": "data_modern_2026/manifest.json",
+    "manifest_sha256": "8e9320caca0186222d6d0b177edaab45ba9a5e40aaaf1661f73009aec495f63b",
+    "topography": "AHN6 DTM 2025\u20132026, February 2025 around Urk",
+    "water": "TOP10NL 2026-11-04 inventory",
+    "prior_relief_manifest": "data_relief_modern_2026/manifest.json",
+    "prior_relief_sha256": "52ee7d6f5082c4d59388dd59be839894d9f9a2cb489d83350284529deff6f914",
+    "water_geojson_sha256": "cbe489ca628558b4ffe810002b1dd0717a5a66e9cd79e6f4b5cc94c33c8d6ee5"
+  },
+  "grid": {
+    "extent_m": 16384,
+    "fine_extent_m": 4096,
+    "fine_spacing_m": 16,
+    "coarse_spacing_m": 64,
+    "fine_samples": 257,
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "projection": "EPSG:3035"
+  },
+  "display": {
+    "vertical_exaggeration": 4,
+    "coverage_radius_m": 1800
+  },
+  "samples": {
+    "coarse_source_dry": 26542,
+    "coarse_missing_filled": 12,
+    "coarse_max_fill_distance_m": 271.5290039756342,
+    "detail_source_dry": 23922,
+    "detail_missing_candidates": 436,
+    "detail_max_fill_distance_m": 48.0,
+    "detail_unblended_observed": 18026,
+    "detail_unblended_nearest_estimates": 351,
+    "detail_modeled_transition_dry": 5646,
+    "detail_class_changes_in_transition": 127,
+    "centre_height_m": 9.39726448059082,
+    "dry_negative_detail": 20170,
+    "retained_original_ground_nodes": 48934,
+    "shared_prior_dry_ground_nodes_unchanged": 48921,
+    "land_vertex_provenance_counts": {
+      "1": 43030,
+      "2": 359,
+      "3": 5545,
+      "4": 0,
+      "5": 18732
+    }
+  },
+  "method": {
+    "shoreline": "Global noding of original terrain triangle edges and clipped vector polygon boundaries; GEOS precision union, polygonization, constrained Delaunay. No raster mask used for geography.",
+    "planar_snap_m": 0.00390625,
+    "ground": "Original POC-01S ground samples/nearest-dry extension and 256m elevation seam; insert elevations from containing original triangle. Model bank heights meet component water.",
+    "water_level": "Lake-connected west-edge group 0m NAP; others median modeled bank ground minus 0.5m; not surveyed water levels."
+  },
+  "water": {
+    "included_source_features": 299,
+    "clipped_union_components": 212,
+    "level_groups": 212,
+    "vector_area_m2": 160685017.6825714,
+    "mesh_area_m2": 160685018.0065689,
+    "area_delta_m2": 0.32399749755859375,
+    "water_level_groups": [
+      {
+        "group": 0,
+        "source_polygon_components": 1,
+        "triangles": 152013,
+        "area_m2": 148233807.060524,
+        "level_m": 0.0,
+        "kind": "lake_connected",
+        "bank_vertices": 2449
+      },
+      {
+        "group": 1,
+        "source_polygon_components": 1,
+        "triangles": 364,
+        "area_m2": 39881.17654418945,
+        "level_m": -4.836790048721014,
+        "kind": "schematic_inland",
+        "bank_vertices": 344
+      },
+      {
+        "group": 2,
+        "source_polygon_components": 1,
+        "triangles": 12,
+        "area_m2": 139.0558624267578,
+        "level_m": -4.650394627227797,
+        "kind": "schematic_inland",
+        "bank_vertices": 14
+      },
+      {
+        "group": 3,
+        "source_polygon_components": 1,
+        "triangles": 9,
+        "area_m2": 481.5241012573242,
+        "level_m": -3.9364348889212124,
+        "kind": "schematic_inland",
+        "bank_vertices": 11
+      },
+      {
+        "group": 4,
+        "source_polygon_components": 1,
+        "triangles": 10,
+        "area_m2": 421.8143539428711,
+        "level_m": -3.7728884573516552,
+        "kind": "schematic_inland",
+        "bank_vertices": 12
+      },
+      {
+        "group": 5,
+        "source_polygon_components": 1,
+        "triangles": 13,
+        "area_m2": 363.39464569091797,
+        "level_m": -3.97265890451672,
+        "kind": "schematic_inland",
+        "bank_vertices": 15
+      },
+      {
+        "group": 6,
+        "source_polygon_components": 1,
+        "triangles": 341,
+        "area_m2": 34748.43272399902,
+        "level_m": -4.747299036156619,
+        "kind": "schematic_inland",
+        "bank_vertices": 327
+      },
+      {
+        "group": 7,
+        "source_polygon_components": 1,
+        "triangles": 81,
+        "area_m2": 2257.4484939575195,
+        "level_m": -3.885962130210828,
+        "kind": "schematic_inland",
+        "bank_vertices": 63
+      },
+      {
+        "group": 8,
+        "source_polygon_components": 1,
+        "triangles": 164,
+        "area_m2": 5933.260704040527,
+        "level_m": -3.8684956544323796,
+        "kind": "schematic_inland",
+        "bank_vertices": 116
+      },
+      {
+        "group": 9,
+        "source_polygon_components": 1,
+        "triangles": 76,
+        "area_m2": 1761.8020629882812,
+        "level_m": -3.7960058692822756,
+        "kind": "schematic_inland",
+        "bank_vertices": 68
+      },
+      {
+        "group": 10,
+        "source_polygon_components": 1,
+        "triangles": 142,
+        "area_m2": 6670.350074768066,
+        "level_m": -3.587899923324585,
+        "kind": "schematic_inland",
+        "bank_vertices": 92
+      },
+      {
+        "group": 11,
+        "source_polygon_components": 1,
+        "triangles": 27,
+        "area_m2": 183.19780731201172,
+        "level_m": -2.5405461598420516,
+        "kind": "schematic_inland",
+        "bank_vertices": 27
+      },
+      {
+        "group": 12,
+        "source_polygon_components": 1,
+        "triangles": 45,
+        "area_m2": 856.7821426391602,
+        "level_m": -2.7481317865895107,
+        "kind": "schematic_inland",
+        "bank_vertices": 39
+      },
+      {
+        "group": 13,
+        "source_polygon_components": 1,
+        "triangles": 16,
+        "area_m2": 129.25686645507812,
+        "level_m": -1.783486495478428,
+        "kind": "schematic_inland",
+        "bank_vertices": 16
+      },
+      {
+        "group": 14,
+        "source_polygon_components": 1,
+        "triangles": 56,
+        "area_m2": 1224.570068359375,
+        "level_m": -2.14132517787948,
+        "kind": "schematic_inland",
+        "bank_vertices": 50
+      },
+      {
+        "group": 15,
+        "source_polygon_components": 1,
+        "triangles": 79,
+        "area_m2": 1338.5830535888672,
+        "level_m": -2.0374060430331156,
+        "kind": "schematic_inland",
+        "bank_vertices": 73
+      },
+      {
+        "group": 16,
+        "source_polygon_components": 1,
+        "triangles": 25,
+        "area_m2": 506.75140380859375,
+        "level_m": -1.643555206930614,
+        "kind": "schematic_inland",
+        "bank_vertices": 23
+      },
+      {
+        "group": 17,
+        "source_polygon_components": 1,
+        "triangles": 25,
+        "area_m2": 616.7145004272461,
+        "level_m": -1.1907061902165879,
+        "kind": "schematic_inland",
+        "bank_vertices": 25
+      },
+      {
+        "group": 18,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 270.7709426879883,
+        "level_m": -1.3086776454001665,
+        "kind": "schematic_inland",
+        "bank_vertices": 15
+      },
+      {
+        "group": 19,
+        "source_polygon_components": 1,
+        "triangles": 262,
+        "area_m2": 14031.910285949707,
+        "level_m": -1.5889190649613738,
+        "kind": "schematic_inland",
+        "bank_vertices": 152
+      },
+      {
+        "group": 20,
+        "source_polygon_components": 1,
+        "triangles": 39,
+        "area_m2": 977.2185287475586,
+        "level_m": -1.1159665931772906,
+        "kind": "schematic_inland",
+        "bank_vertices": 35
+      },
+      {
+        "group": 21,
+        "source_polygon_components": 1,
+        "triangles": 69,
+        "area_m2": 2625.200843811035,
+        "level_m": -1.4947477864916436,
+        "kind": "schematic_inland",
+        "bank_vertices": 53
+      },
+      {
+        "group": 22,
+        "source_polygon_components": 1,
+        "triangles": 70,
+        "area_m2": 1534.9529647827148,
+        "level_m": -0.8966330719413236,
+        "kind": "schematic_inland",
+        "bank_vertices": 56
+      },
+      {
+        "group": 23,
+        "source_polygon_components": 1,
+        "triangles": 37,
+        "area_m2": 575.9460906982422,
+        "level_m": 0.06427828660525847,
+        "kind": "schematic_inland",
+        "bank_vertices": 33
+      },
+      {
+        "group": 24,
+        "source_polygon_components": 1,
+        "triangles": 72,
+        "area_m2": 1897.016342163086,
+        "level_m": -0.23968196090390848,
+        "kind": "schematic_inland",
+        "bank_vertices": 62
+      },
+      {
+        "group": 25,
+        "source_polygon_components": 1,
+        "triangles": 58,
+        "area_m2": 697.9825210571289,
+        "level_m": -0.10338154705914349,
+        "kind": "schematic_inland",
+        "bank_vertices": 52
+      },
+      {
+        "group": 26,
+        "source_polygon_components": 1,
+        "triangles": 77,
+        "area_m2": 1328.2309036254883,
+        "level_m": 0.3473051681066863,
+        "kind": "schematic_inland",
+        "bank_vertices": 69
+      },
+      {
+        "group": 27,
+        "source_polygon_components": 1,
+        "triangles": 66,
+        "area_m2": 1188.3892288208008,
+        "level_m": -1.115789885432605,
+        "kind": "schematic_inland",
+        "bank_vertices": 56
+      },
+      {
+        "group": 28,
+        "source_polygon_components": 1,
+        "triangles": 126,
+        "area_m2": 2138.5443420410156,
+        "level_m": -1.5076382939378163,
+        "kind": "schematic_inland",
+        "bank_vertices": 108
+      },
+      {
+        "group": 29,
+        "source_polygon_components": 1,
+        "triangles": 80,
+        "area_m2": 1459.81591796875,
+        "level_m": -0.04558234768228431,
+        "kind": "schematic_inland",
+        "bank_vertices": 70
+      },
+      {
+        "group": 30,
+        "source_polygon_components": 1,
+        "triangles": 83,
+        "area_m2": 1580.1170349121094,
+        "level_m": -1.0874495307798497,
+        "kind": "schematic_inland",
+        "bank_vertices": 75
+      },
+      {
+        "group": 31,
+        "source_polygon_components": 1,
+        "triangles": 138,
+        "area_m2": 3575.6794815063477,
+        "level_m": -1.983271373232128,
+        "kind": "schematic_inland",
+        "bank_vertices": 106
+      },
+      {
+        "group": 32,
+        "source_polygon_components": 1,
+        "triangles": 79,
+        "area_m2": 647.2251586914062,
+        "level_m": -0.7096689268419141,
+        "kind": "schematic_inland",
+        "bank_vertices": 75
+      },
+      {
+        "group": 33,
+        "source_polygon_components": 1,
+        "triangles": 49,
+        "area_m2": 825.4143981933594,
+        "level_m": 0.5391896177025046,
+        "kind": "schematic_inland",
+        "bank_vertices": 41
+      },
+      {
+        "group": 34,
+        "source_polygon_components": 1,
+        "triangles": 21,
+        "area_m2": 337.7940444946289,
+        "level_m": -0.21674474808969535,
+        "kind": "schematic_inland",
+        "bank_vertices": 19
+      },
+      {
+        "group": 35,
+        "source_polygon_components": 1,
+        "triangles": 18,
+        "area_m2": 202.43333435058594,
+        "level_m": -1.7928713613655418,
+        "kind": "schematic_inland",
+        "bank_vertices": 18
+      },
+      {
+        "group": 36,
+        "source_polygon_components": 1,
+        "triangles": 513,
+        "area_m2": 35462.73280334473,
+        "level_m": -4.073849439620972,
+        "kind": "schematic_inland",
+        "bank_vertices": 241
+      },
+      {
+        "group": 37,
+        "source_polygon_components": 1,
+        "triangles": 443,
+        "area_m2": 62124.98433685303,
+        "level_m": -4.681448313931469,
+        "kind": "schematic_inland",
+        "bank_vertices": 417
+      },
+      {
+        "group": 38,
+        "source_polygon_components": 1,
+        "triangles": 26,
+        "area_m2": 2683.9663619995117,
+        "level_m": -4.866720513324253,
+        "kind": "schematic_inland",
+        "bank_vertices": 26
+      },
+      {
+        "group": 39,
+        "source_polygon_components": 1,
+        "triangles": 327,
+        "area_m2": 34270.22441864014,
+        "level_m": -4.879100945894606,
+        "kind": "schematic_inland",
+        "bank_vertices": 313
+      },
+      {
+        "group": 40,
+        "source_polygon_components": 1,
+        "triangles": 12,
+        "area_m2": 2555.067596435547,
+        "level_m": -4.829403031690163,
+        "kind": "schematic_inland",
+        "bank_vertices": 12
+      },
+      {
+        "group": 41,
+        "source_polygon_components": 1,
+        "triangles": 9,
+        "area_m2": 56.13922882080078,
+        "level_m": -4.738338380673667,
+        "kind": "schematic_inland",
+        "bank_vertices": 11
+      },
+      {
+        "group": 42,
+        "source_polygon_components": 1,
+        "triangles": 149,
+        "area_m2": 14734.64232635498,
+        "level_m": -4.833261719963048,
+        "kind": "schematic_inland",
+        "bank_vertices": 145
+      },
+      {
+        "group": 43,
+        "source_polygon_components": 1,
+        "triangles": 10,
+        "area_m2": 790.6227035522461,
+        "level_m": -4.614177136390936,
+        "kind": "schematic_inland",
+        "bank_vertices": 10
+      },
+      {
+        "group": 44,
+        "source_polygon_components": 1,
+        "triangles": 18,
+        "area_m2": 1408.4408493041992,
+        "level_m": -4.238976944194292,
+        "kind": "schematic_inland",
+        "bank_vertices": 18
+      },
+      {
+        "group": 45,
+        "source_polygon_components": 1,
+        "triangles": 15,
+        "area_m2": 914.9048385620117,
+        "level_m": -4.339895168508519,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 46,
+        "source_polygon_components": 1,
+        "triangles": 23,
+        "area_m2": 172.83380889892578,
+        "level_m": -4.416420655354159,
+        "kind": "schematic_inland",
+        "bank_vertices": 25
+      },
+      {
+        "group": 47,
+        "source_polygon_components": 1,
+        "triangles": 88,
+        "area_m2": 174.4940414428711,
+        "level_m": -4.734513649949804,
+        "kind": "schematic_inland",
+        "bank_vertices": 90
+      },
+      {
+        "group": 48,
+        "source_polygon_components": 1,
+        "triangles": 6,
+        "area_m2": 141.7083969116211,
+        "level_m": -4.455935349687934,
+        "kind": "schematic_inland",
+        "bank_vertices": 8
+      },
+      {
+        "group": 49,
+        "source_polygon_components": 1,
+        "triangles": 50,
+        "area_m2": 1280.3782196044922,
+        "level_m": -2.9891699404397514,
+        "kind": "schematic_inland",
+        "bank_vertices": 40
+      },
+      {
+        "group": 50,
+        "source_polygon_components": 1,
+        "triangles": 75,
+        "area_m2": 974.5199584960938,
+        "level_m": -2.9856413292582147,
+        "kind": "schematic_inland",
+        "bank_vertices": 69
+      },
+      {
+        "group": 51,
+        "source_polygon_components": 1,
+        "triangles": 16,
+        "area_m2": 107.57936096191406,
+        "level_m": -2.4481712211709237,
+        "kind": "schematic_inland",
+        "bank_vertices": 16
+      },
+      {
+        "group": 52,
+        "source_polygon_components": 1,
+        "triangles": 14,
+        "area_m2": 88.29000091552734,
+        "level_m": -2.7846863028373114,
+        "kind": "schematic_inland",
+        "bank_vertices": 16
+      },
+      {
+        "group": 53,
+        "source_polygon_components": 1,
+        "triangles": 305,
+        "area_m2": 8859.729942321777,
+        "level_m": -2.2022605297970586,
+        "kind": "schematic_inland",
+        "bank_vertices": 233
+      },
+      {
+        "group": 54,
+        "source_polygon_components": 1,
+        "triangles": 128,
+        "area_m2": 4156.212188720703,
+        "level_m": -3.5811296682586544,
+        "kind": "schematic_inland",
+        "bank_vertices": 108
+      },
+      {
+        "group": 55,
+        "source_polygon_components": 1,
+        "triangles": 48,
+        "area_m2": 926.1117858886719,
+        "level_m": -3.1163352063740604,
+        "kind": "schematic_inland",
+        "bank_vertices": 46
+      },
+      {
+        "group": 56,
+        "source_polygon_components": 1,
+        "triangles": 105,
+        "area_m2": 2124.465530395508,
+        "level_m": -2.765152697742451,
+        "kind": "schematic_inland",
+        "bank_vertices": 87
+      },
+      {
+        "group": 57,
+        "source_polygon_components": 1,
+        "triangles": 75,
+        "area_m2": 868.4278182983398,
+        "level_m": -2.64226486851112,
+        "kind": "schematic_inland",
+        "bank_vertices": 71
+      },
+      {
+        "group": 58,
+        "source_polygon_components": 1,
+        "triangles": 16,
+        "area_m2": 815.6861114501953,
+        "level_m": -3.8997845279372996,
+        "kind": "schematic_inland",
+        "bank_vertices": 18
+      },
+      {
+        "group": 59,
+        "source_polygon_components": 1,
+        "triangles": 149,
+        "area_m2": 4037.466239929199,
+        "level_m": -2.827697824453935,
+        "kind": "schematic_inland",
+        "bank_vertices": 121
+      },
+      {
+        "group": 60,
+        "source_polygon_components": 1,
+        "triangles": 91,
+        "area_m2": 2595.283317565918,
+        "level_m": -2.8574444187106565,
+        "kind": "schematic_inland",
+        "bank_vertices": 71
+      },
+      {
+        "group": 61,
+        "source_polygon_components": 1,
+        "triangles": 100,
+        "area_m2": 2607.365867614746,
+        "level_m": -3.064040780067444,
+        "kind": "schematic_inland",
+        "bank_vertices": 80
+      },
+      {
+        "group": 62,
+        "source_polygon_components": 1,
+        "triangles": 55,
+        "area_m2": 1183.7149047851562,
+        "level_m": -2.721331001725048,
+        "kind": "schematic_inland",
+        "bank_vertices": 47
+      },
+      {
+        "group": 63,
+        "source_polygon_components": 1,
+        "triangles": 82,
+        "area_m2": 1530.9351348876953,
+        "level_m": -2.83590195022407,
+        "kind": "schematic_inland",
+        "bank_vertices": 72
+      },
+      {
+        "group": 64,
+        "source_polygon_components": 1,
+        "triangles": 138,
+        "area_m2": 2244.448616027832,
+        "level_m": -2.5800927314558066,
+        "kind": "schematic_inland",
+        "bank_vertices": 120
+      },
+      {
+        "group": 65,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 215.49520874023438,
+        "level_m": -2.524143505230313,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 66,
+        "source_polygon_components": 1,
+        "triangles": 73,
+        "area_m2": 1121.491096496582,
+        "level_m": -3.008915458340198,
+        "kind": "schematic_inland",
+        "bank_vertices": 67
+      },
+      {
+        "group": 67,
+        "source_polygon_components": 1,
+        "triangles": 78,
+        "area_m2": 2972.2714233398438,
+        "level_m": -2.8217381624272093,
+        "kind": "schematic_inland",
+        "bank_vertices": 60
+      },
+      {
+        "group": 68,
+        "source_polygon_components": 1,
+        "triangles": 279,
+        "area_m2": 12354.021347045898,
+        "level_m": -2.733177173262895,
+        "kind": "schematic_inland",
+        "bank_vertices": 181
+      },
+      {
+        "group": 69,
+        "source_polygon_components": 1,
+        "triangles": 364,
+        "area_m2": 10675.676895141602,
+        "level_m": -4.134027173965215,
+        "kind": "schematic_inland",
+        "bank_vertices": 294
+      },
+      {
+        "group": 70,
+        "source_polygon_components": 1,
+        "triangles": 51,
+        "area_m2": 823.2174911499023,
+        "level_m": -3.21059777244227,
+        "kind": "schematic_inland",
+        "bank_vertices": 53
+      },
+      {
+        "group": 71,
+        "source_polygon_components": 1,
+        "triangles": 96,
+        "area_m2": 3406.988945007324,
+        "level_m": -4.464202876952186,
+        "kind": "schematic_inland",
+        "bank_vertices": 92
+      },
+      {
+        "group": 72,
+        "source_polygon_components": 1,
+        "triangles": 136,
+        "area_m2": 3835.241310119629,
+        "level_m": -4.144516432279488,
+        "kind": "schematic_inland",
+        "bank_vertices": 106
+      },
+      {
+        "group": 73,
+        "source_polygon_components": 1,
+        "triangles": 38,
+        "area_m2": 609.4969329833984,
+        "level_m": -4.292598572326824,
+        "kind": "schematic_inland",
+        "bank_vertices": 38
+      },
+      {
+        "group": 74,
+        "source_polygon_components": 1,
+        "triangles": 489,
+        "area_m2": 24523.30339050293,
+        "level_m": -4.294433719776109,
+        "kind": "schematic_inland",
+        "bank_vertices": 297
+      },
+      {
+        "group": 75,
+        "source_polygon_components": 1,
+        "triangles": 39,
+        "area_m2": 606.06201171875,
+        "level_m": -4.120997318124864,
+        "kind": "schematic_inland",
+        "bank_vertices": 35
+      },
+      {
+        "group": 76,
+        "source_polygon_components": 1,
+        "triangles": 20,
+        "area_m2": 184.81224060058594,
+        "level_m": -4.128322449279949,
+        "kind": "schematic_inland",
+        "bank_vertices": 20
+      },
+      {
+        "group": 77,
+        "source_polygon_components": 1,
+        "triangles": 75,
+        "area_m2": 2397.8606872558594,
+        "level_m": -4.090369462966919,
+        "kind": "schematic_inland",
+        "bank_vertices": 59
+      },
+      {
+        "group": 78,
+        "source_polygon_components": 1,
+        "triangles": 26,
+        "area_m2": 361.19518280029297,
+        "level_m": -4.156673638499342,
+        "kind": "schematic_inland",
+        "bank_vertices": 26
+      },
+      {
+        "group": 79,
+        "source_polygon_components": 1,
+        "triangles": 629,
+        "area_m2": 70201.57079315186,
+        "level_m": -4.521743535995483,
+        "kind": "schematic_inland",
+        "bank_vertices": 319
+      },
+      {
+        "group": 80,
+        "source_polygon_components": 1,
+        "triangles": 50,
+        "area_m2": 599.6422882080078,
+        "level_m": -4.984095591346687,
+        "kind": "schematic_inland",
+        "bank_vertices": 42
+      },
+      {
+        "group": 81,
+        "source_polygon_components": 1,
+        "triangles": 196,
+        "area_m2": 3311.1037826538086,
+        "level_m": -4.8119972933761375,
+        "kind": "schematic_inland",
+        "bank_vertices": 162
+      },
+      {
+        "group": 82,
+        "source_polygon_components": 1,
+        "triangles": 15,
+        "area_m2": 1460.016860961914,
+        "level_m": -3.7525631427415647,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 83,
+        "source_polygon_components": 1,
+        "triangles": 21,
+        "area_m2": 1326.2081756591797,
+        "level_m": -3.9096584465005435,
+        "kind": "schematic_inland",
+        "bank_vertices": 23
+      },
+      {
+        "group": 84,
+        "source_polygon_components": 1,
+        "triangles": 29,
+        "area_m2": 137.1471939086914,
+        "level_m": -2.676845611189492,
+        "kind": "schematic_inland",
+        "bank_vertices": 31
+      },
+      {
+        "group": 85,
+        "source_polygon_components": 1,
+        "triangles": 32,
+        "area_m2": 859.2536544799805,
+        "level_m": -3.299558203194465,
+        "kind": "schematic_inland",
+        "bank_vertices": 34
+      },
+      {
+        "group": 86,
+        "source_polygon_components": 1,
+        "triangles": 30,
+        "area_m2": 1328.8263854980469,
+        "level_m": -2.774011946399696,
+        "kind": "schematic_inland",
+        "bank_vertices": 30
+      },
+      {
+        "group": 87,
+        "source_polygon_components": 1,
+        "triangles": 78,
+        "area_m2": 2819.751152038574,
+        "level_m": -2.854593744064914,
+        "kind": "schematic_inland",
+        "bank_vertices": 78
+      },
+      {
+        "group": 88,
+        "source_polygon_components": 1,
+        "triangles": 120,
+        "area_m2": 3759.024803161621,
+        "level_m": -3.5859133796184324,
+        "kind": "schematic_inland",
+        "bank_vertices": 118
+      },
+      {
+        "group": 89,
+        "source_polygon_components": 1,
+        "triangles": 50,
+        "area_m2": 2903.408889770508,
+        "level_m": -3.772583115816815,
+        "kind": "schematic_inland",
+        "bank_vertices": 52
+      },
+      {
+        "group": 90,
+        "source_polygon_components": 1,
+        "triangles": 63,
+        "area_m2": 1808.3628540039062,
+        "level_m": -4.069643093840568,
+        "kind": "schematic_inland",
+        "bank_vertices": 65
+      },
+      {
+        "group": 91,
+        "source_polygon_components": 1,
+        "triangles": 37,
+        "area_m2": 6203.189567565918,
+        "level_m": -3.8324918638245435,
+        "kind": "schematic_inland",
+        "bank_vertices": 35
+      },
+      {
+        "group": 92,
+        "source_polygon_components": 1,
+        "triangles": 163,
+        "area_m2": 13424.406951904297,
+        "level_m": -4.624043433053885,
+        "kind": "schematic_inland",
+        "bank_vertices": 157
+      },
+      {
+        "group": 93,
+        "source_polygon_components": 1,
+        "triangles": 55,
+        "area_m2": 3667.5284576416016,
+        "level_m": -4.184736689378042,
+        "kind": "schematic_inland",
+        "bank_vertices": 55
+      },
+      {
+        "group": 94,
+        "source_polygon_components": 1,
+        "triangles": 29,
+        "area_m2": 1532.6184463500977,
+        "level_m": -4.1470138195873005,
+        "kind": "schematic_inland",
+        "bank_vertices": 29
+      },
+      {
+        "group": 95,
+        "source_polygon_components": 1,
+        "triangles": 15,
+        "area_m2": 510.39923095703125,
+        "level_m": -4.113189113981207,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 96,
+        "source_polygon_components": 1,
+        "triangles": 69,
+        "area_m2": 2876.9519958496094,
+        "level_m": -4.2782193042949075,
+        "kind": "schematic_inland",
+        "bank_vertices": 71
+      },
+      {
+        "group": 97,
+        "source_polygon_components": 1,
+        "triangles": 78,
+        "area_m2": 1623.0903778076172,
+        "level_m": -4.234035656059859,
+        "kind": "schematic_inland",
+        "bank_vertices": 78
+      },
+      {
+        "group": 98,
+        "source_polygon_components": 1,
+        "triangles": 38,
+        "area_m2": 1303.5969009399414,
+        "level_m": -3.9627434032736346,
+        "kind": "schematic_inland",
+        "bank_vertices": 38
+      },
+      {
+        "group": 99,
+        "source_polygon_components": 1,
+        "triangles": 18,
+        "area_m2": 794.3079986572266,
+        "level_m": -4.220290012650366,
+        "kind": "schematic_inland",
+        "bank_vertices": 20
+      },
+      {
+        "group": 100,
+        "source_polygon_components": 1,
+        "triangles": 70,
+        "area_m2": 2582.8841400146484,
+        "level_m": -4.594132326594263,
+        "kind": "schematic_inland",
+        "bank_vertices": 68
+      },
+      {
+        "group": 101,
+        "source_polygon_components": 1,
+        "triangles": 39,
+        "area_m2": 2122.070297241211,
+        "level_m": -4.08641951601021,
+        "kind": "schematic_inland",
+        "bank_vertices": 41
+      },
+      {
+        "group": 102,
+        "source_polygon_components": 1,
+        "triangles": 42,
+        "area_m2": 2154.0987091064453,
+        "level_m": -4.459469741355861,
+        "kind": "schematic_inland",
+        "bank_vertices": 40
+      },
+      {
+        "group": 103,
+        "source_polygon_components": 1,
+        "triangles": 122,
+        "area_m2": 5689.21369934082,
+        "level_m": -4.530238297513279,
+        "kind": "schematic_inland",
+        "bank_vertices": 124
+      },
+      {
+        "group": 104,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 874.2907791137695,
+        "level_m": -4.769725565711269,
+        "kind": "schematic_inland",
+        "bank_vertices": 19
+      },
+      {
+        "group": 105,
+        "source_polygon_components": 1,
+        "triangles": 59,
+        "area_m2": 4304.34538269043,
+        "level_m": -5.042635558580514,
+        "kind": "schematic_inland",
+        "bank_vertices": 57
+      },
+      {
+        "group": 106,
+        "source_polygon_components": 1,
+        "triangles": 80,
+        "area_m2": 5798.067794799805,
+        "level_m": -5.052617034045397,
+        "kind": "schematic_inland",
+        "bank_vertices": 82
+      },
+      {
+        "group": 107,
+        "source_polygon_components": 1,
+        "triangles": 63,
+        "area_m2": 2041.0990295410156,
+        "level_m": -4.529175404226407,
+        "kind": "schematic_inland",
+        "bank_vertices": 65
+      },
+      {
+        "group": 108,
+        "source_polygon_components": 1,
+        "triangles": 50,
+        "area_m2": 2084.338180541992,
+        "level_m": -4.595251940438175,
+        "kind": "schematic_inland",
+        "bank_vertices": 52
+      },
+      {
+        "group": 109,
+        "source_polygon_components": 1,
+        "triangles": 51,
+        "area_m2": 15135.758277893066,
+        "level_m": -4.5236645421537105,
+        "kind": "schematic_inland",
+        "bank_vertices": 45
+      },
+      {
+        "group": 110,
+        "source_polygon_components": 1,
+        "triangles": 70,
+        "area_m2": 2697.4032669067383,
+        "level_m": -3.981627956723969,
+        "kind": "schematic_inland",
+        "bank_vertices": 72
+      },
+      {
+        "group": 111,
+        "source_polygon_components": 1,
+        "triangles": 494,
+        "area_m2": 46762.86325073242,
+        "level_m": -4.007939447488752,
+        "kind": "schematic_inland",
+        "bank_vertices": 468
+      },
+      {
+        "group": 112,
+        "source_polygon_components": 1,
+        "triangles": 58,
+        "area_m2": 6787.797187805176,
+        "level_m": -4.030634807109891,
+        "kind": "schematic_inland",
+        "bank_vertices": 58
+      },
+      {
+        "group": 113,
+        "source_polygon_components": 1,
+        "triangles": 114,
+        "area_m2": 42186.01523590088,
+        "level_m": -4.566479873115895,
+        "kind": "schematic_inland",
+        "bank_vertices": 94
+      },
+      {
+        "group": 114,
+        "source_polygon_components": 1,
+        "triangles": 32,
+        "area_m2": 2482.679946899414,
+        "level_m": -4.397952073988563,
+        "kind": "schematic_inland",
+        "bank_vertices": 34
+      },
+      {
+        "group": 115,
+        "source_polygon_components": 1,
+        "triangles": 34,
+        "area_m2": 10640.956321716309,
+        "level_m": -4.741453991693561,
+        "kind": "schematic_inland",
+        "bank_vertices": 30
+      },
+      {
+        "group": 116,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 1936.021369934082,
+        "level_m": -4.567641682631802,
+        "kind": "schematic_inland",
+        "bank_vertices": 19
+      },
+      {
+        "group": 117,
+        "source_polygon_components": 1,
+        "triangles": 233,
+        "area_m2": 17926.952445983887,
+        "level_m": -4.754392525588628,
+        "kind": "schematic_inland",
+        "bank_vertices": 221
+      },
+      {
+        "group": 118,
+        "source_polygon_components": 1,
+        "triangles": 48,
+        "area_m2": 60.93012237548828,
+        "level_m": -4.646265533752739,
+        "kind": "schematic_inland",
+        "bank_vertices": 50
+      },
+      {
+        "group": 119,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 427.7248306274414,
+        "level_m": -4.741619883599924,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 120,
+        "source_polygon_components": 1,
+        "triangles": 12,
+        "area_m2": 375.6670150756836,
+        "level_m": -4.470892750250641,
+        "kind": "schematic_inland",
+        "bank_vertices": 14
+      },
+      {
+        "group": 121,
+        "source_polygon_components": 1,
+        "triangles": 5,
+        "area_m2": 91.72753143310547,
+        "level_m": -4.440343866022886,
+        "kind": "schematic_inland",
+        "bank_vertices": 7
+      },
+      {
+        "group": 122,
+        "source_polygon_components": 1,
+        "triangles": 418,
+        "area_m2": 88515.29386138916,
+        "level_m": -4.847968230533297,
+        "kind": "schematic_inland",
+        "bank_vertices": 376
+      },
+      {
+        "group": 123,
+        "source_polygon_components": 1,
+        "triangles": 101,
+        "area_m2": 12425.419960021973,
+        "level_m": -5.090764744149055,
+        "kind": "schematic_inland",
+        "bank_vertices": 97
+      },
+      {
+        "group": 124,
+        "source_polygon_components": 1,
+        "triangles": 165,
+        "area_m2": 18207.22843170166,
+        "level_m": -4.971043469617143,
+        "kind": "schematic_inland",
+        "bank_vertices": 161
+      },
+      {
+        "group": 125,
+        "source_polygon_components": 1,
+        "triangles": 80,
+        "area_m2": 9144.337852478027,
+        "level_m": -5.283015372915543,
+        "kind": "schematic_inland",
+        "bank_vertices": 78
+      },
+      {
+        "group": 126,
+        "source_polygon_components": 1,
+        "triangles": 324,
+        "area_m2": 33820.83418273926,
+        "level_m": -5.328811121245963,
+        "kind": "schematic_inland",
+        "bank_vertices": 312
+      },
+      {
+        "group": 127,
+        "source_polygon_components": 1,
+        "triangles": 19,
+        "area_m2": 1728.0898208618164,
+        "level_m": -5.301495098712621,
+        "kind": "schematic_inland",
+        "bank_vertices": 21
+      },
+      {
+        "group": 128,
+        "source_polygon_components": 1,
+        "triangles": 80,
+        "area_m2": 1755.2213592529297,
+        "level_m": -4.6537645926873665,
+        "kind": "schematic_inland",
+        "bank_vertices": 80
+      },
+      {
+        "group": 129,
+        "source_polygon_components": 1,
+        "triangles": 524,
+        "area_m2": 192117.92643737793,
+        "level_m": -4.975929344233009,
+        "kind": "schematic_inland",
+        "bank_vertices": 436
+      },
+      {
+        "group": 130,
+        "source_polygon_components": 1,
+        "triangles": 3,
+        "area_m2": 5.267608642578125,
+        "level_m": -4.532114916131832,
+        "kind": "schematic_inland",
+        "bank_vertices": 5
+      },
+      {
+        "group": 131,
+        "source_polygon_components": 1,
+        "triangles": 135,
+        "area_m2": 24131.359329223633,
+        "level_m": -4.644047645866522,
+        "kind": "schematic_inland",
+        "bank_vertices": 129
+      },
+      {
+        "group": 132,
+        "source_polygon_components": 1,
+        "triangles": 16,
+        "area_m2": 299.360107421875,
+        "level_m": -4.728821026466903,
+        "kind": "schematic_inland",
+        "bank_vertices": 18
+      },
+      {
+        "group": 133,
+        "source_polygon_components": 1,
+        "triangles": 24,
+        "area_m2": 2037.7090301513672,
+        "level_m": -4.653525958085083,
+        "kind": "schematic_inland",
+        "bank_vertices": 24
+      },
+      {
+        "group": 134,
+        "source_polygon_components": 1,
+        "triangles": 62,
+        "area_m2": 5466.839553833008,
+        "level_m": -4.54892865466536,
+        "kind": "schematic_inland",
+        "bank_vertices": 58
+      },
+      {
+        "group": 135,
+        "source_polygon_components": 1,
+        "triangles": 11,
+        "area_m2": 513.083854675293,
+        "level_m": -4.51856773509644,
+        "kind": "schematic_inland",
+        "bank_vertices": 13
+      },
+      {
+        "group": 136,
+        "source_polygon_components": 1,
+        "triangles": 24,
+        "area_m2": 2527.1870498657227,
+        "level_m": -4.675261405529454,
+        "kind": "schematic_inland",
+        "bank_vertices": 24
+      },
+      {
+        "group": 137,
+        "source_polygon_components": 1,
+        "triangles": 18,
+        "area_m2": 1144.0674591064453,
+        "level_m": -4.602791556615557,
+        "kind": "schematic_inland",
+        "bank_vertices": 18
+      },
+      {
+        "group": 138,
+        "source_polygon_components": 1,
+        "triangles": 29,
+        "area_m2": 3357.9404296875,
+        "level_m": -4.446800506761065,
+        "kind": "schematic_inland",
+        "bank_vertices": 29
+      },
+      {
+        "group": 139,
+        "source_polygon_components": 1,
+        "triangles": 59,
+        "area_m2": 1287.8324279785156,
+        "level_m": -4.388612243856187,
+        "kind": "schematic_inland",
+        "bank_vertices": 57
+      },
+      {
+        "group": 140,
+        "source_polygon_components": 1,
+        "triangles": 10,
+        "area_m2": 952.4156494140625,
+        "level_m": -4.985008742005448,
+        "kind": "schematic_inland",
+        "bank_vertices": 12
+      },
+      {
+        "group": 141,
+        "source_polygon_components": 1,
+        "triangles": 113,
+        "area_m2": 22827.080139160156,
+        "level_m": -4.638931818830315,
+        "kind": "schematic_inland",
+        "bank_vertices": 103
+      },
+      {
+        "group": 142,
+        "source_polygon_components": 1,
+        "triangles": 93,
+        "area_m2": 7778.014610290527,
+        "level_m": -4.75043589634879,
+        "kind": "schematic_inland",
+        "bank_vertices": 93
+      },
+      {
+        "group": 143,
+        "source_polygon_components": 1,
+        "triangles": 269,
+        "area_m2": 17546.85703277588,
+        "level_m": -4.636156126303831,
+        "kind": "schematic_inland",
+        "bank_vertices": 263
+      },
+      {
+        "group": 144,
+        "source_polygon_components": 1,
+        "triangles": 13,
+        "area_m2": 69.96537780761719,
+        "level_m": -4.532841319451109,
+        "kind": "schematic_inland",
+        "bank_vertices": 15
+      },
+      {
+        "group": 145,
+        "source_polygon_components": 1,
+        "triangles": 11,
+        "area_m2": 63.84886169433594,
+        "level_m": -4.44912354007829,
+        "kind": "schematic_inland",
+        "bank_vertices": 13
+      },
+      {
+        "group": 146,
+        "source_polygon_components": 1,
+        "triangles": 22,
+        "area_m2": 154.06690979003906,
+        "level_m": -4.314494181700866,
+        "kind": "schematic_inland",
+        "bank_vertices": 24
+      },
+      {
+        "group": 147,
+        "source_polygon_components": 1,
+        "triangles": 122,
+        "area_m2": 8308.316734313965,
+        "level_m": -4.663384292012779,
+        "kind": "schematic_inland",
+        "bank_vertices": 118
+      },
+      {
+        "group": 148,
+        "source_polygon_components": 1,
+        "triangles": 4,
+        "area_m2": 276.2930145263672,
+        "level_m": -4.615804884873796,
+        "kind": "schematic_inland",
+        "bank_vertices": 6
+      },
+      {
+        "group": 149,
+        "source_polygon_components": 1,
+        "triangles": 38,
+        "area_m2": 2632.358726501465,
+        "level_m": -4.638704410506762,
+        "kind": "schematic_inland",
+        "bank_vertices": 40
+      },
+      {
+        "group": 150,
+        "source_polygon_components": 1,
+        "triangles": 52,
+        "area_m2": 12793.053550720215,
+        "level_m": -4.595547685836209,
+        "kind": "schematic_inland",
+        "bank_vertices": 46
+      },
+      {
+        "group": 151,
+        "source_polygon_components": 1,
+        "triangles": 25,
+        "area_m2": 4064.0619354248047,
+        "level_m": -5.187992736813612,
+        "kind": "schematic_inland",
+        "bank_vertices": 25
+      },
+      {
+        "group": 152,
+        "source_polygon_components": 1,
+        "triangles": 12,
+        "area_m2": 837.1636810302734,
+        "level_m": -3.174076907976996,
+        "kind": "schematic_inland",
+        "bank_vertices": 14
+      },
+      {
+        "group": 153,
+        "source_polygon_components": 1,
+        "triangles": 8,
+        "area_m2": 878.0207061767578,
+        "level_m": -3.468186330719618,
+        "kind": "schematic_inland",
+        "bank_vertices": 10
+      },
+      {
+        "group": 154,
+        "source_polygon_components": 1,
+        "triangles": 7,
+        "area_m2": 437.4269485473633,
+        "level_m": -3.5467346608638763,
+        "kind": "schematic_inland",
+        "bank_vertices": 9
+      },
+      {
+        "group": 155,
+        "source_polygon_components": 1,
+        "triangles": 11,
+        "area_m2": 471.94861602783203,
+        "level_m": -4.301105397986248,
+        "kind": "schematic_inland",
+        "bank_vertices": 11
+      },
+      {
+        "group": 156,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 77.19369506835938,
+        "level_m": -4.666561921680113,
+        "kind": "schematic_inland",
+        "bank_vertices": 19
+      },
+      {
+        "group": 157,
+        "source_polygon_components": 1,
+        "triangles": 12,
+        "area_m2": 103.84678649902344,
+        "level_m": -4.643205872125691,
+        "kind": "schematic_inland",
+        "bank_vertices": 14
+      },
+      {
+        "group": 158,
+        "source_polygon_components": 1,
+        "triangles": 8,
+        "area_m2": 125.88445281982422,
+        "level_m": -4.565568745776545,
+        "kind": "schematic_inland",
+        "bank_vertices": 10
+      },
+      {
+        "group": 159,
+        "source_polygon_components": 1,
+        "triangles": 2,
+        "area_m2": 53.238128662109375,
+        "level_m": -4.94088339949667,
+        "kind": "schematic_inland",
+        "bank_vertices": 4
+      },
+      {
+        "group": 160,
+        "source_polygon_components": 1,
+        "triangles": 50,
+        "area_m2": 1628.322395324707,
+        "level_m": -5.385940026681055,
+        "kind": "schematic_inland",
+        "bank_vertices": 50
+      },
+      {
+        "group": 161,
+        "source_polygon_components": 1,
+        "triangles": 10,
+        "area_m2": 1430.0213470458984,
+        "level_m": -4.765577711150399,
+        "kind": "schematic_inland",
+        "bank_vertices": 12
+      },
+      {
+        "group": 162,
+        "source_polygon_components": 1,
+        "triangles": 52,
+        "area_m2": 1766.1826934814453,
+        "level_m": -4.762057479296345,
+        "kind": "schematic_inland",
+        "bank_vertices": 52
+      },
+      {
+        "group": 163,
+        "source_polygon_components": 1,
+        "triangles": 93,
+        "area_m2": 1563.6987075805664,
+        "level_m": -4.632289472909179,
+        "kind": "schematic_inland",
+        "bank_vertices": 95
+      },
+      {
+        "group": 164,
+        "source_polygon_components": 1,
+        "triangles": 130,
+        "area_m2": 17021.421600341797,
+        "level_m": -5.49270021126722,
+        "kind": "schematic_inland",
+        "bank_vertices": 124
+      },
+      {
+        "group": 165,
+        "source_polygon_components": 1,
+        "triangles": 79,
+        "area_m2": 9717.23129272461,
+        "level_m": -5.343408304033801,
+        "kind": "schematic_inland",
+        "bank_vertices": 77
+      },
+      {
+        "group": 166,
+        "source_polygon_components": 1,
+        "triangles": 23,
+        "area_m2": 222.0900421142578,
+        "level_m": -5.613973807339789,
+        "kind": "schematic_inland",
+        "bank_vertices": 25
+      },
+      {
+        "group": 167,
+        "source_polygon_components": 1,
+        "triangles": 24,
+        "area_m2": 729.058952331543,
+        "level_m": -5.45264874320128,
+        "kind": "schematic_inland",
+        "bank_vertices": 26
+      },
+      {
+        "group": 168,
+        "source_polygon_components": 1,
+        "triangles": 220,
+        "area_m2": 20383.29467010498,
+        "level_m": -5.492260624640039,
+        "kind": "schematic_inland",
+        "bank_vertices": 212
+      },
+      {
+        "group": 169,
+        "source_polygon_components": 1,
+        "triangles": 19,
+        "area_m2": 60.51866912841797,
+        "level_m": -5.21367355104303,
+        "kind": "schematic_inland",
+        "bank_vertices": 21
+      },
+      {
+        "group": 170,
+        "source_polygon_components": 1,
+        "triangles": 8,
+        "area_m2": 181.27974700927734,
+        "level_m": -4.820993371045915,
+        "kind": "schematic_inland",
+        "bank_vertices": 10
+      },
+      {
+        "group": 171,
+        "source_polygon_components": 1,
+        "triangles": 21,
+        "area_m2": 609.3839263916016,
+        "level_m": -5.228286640223814,
+        "kind": "schematic_inland",
+        "bank_vertices": 23
+      },
+      {
+        "group": 172,
+        "source_polygon_components": 1,
+        "triangles": 14,
+        "area_m2": 426.72735595703125,
+        "level_m": -5.318751847342355,
+        "kind": "schematic_inland",
+        "bank_vertices": 14
+      },
+      {
+        "group": 173,
+        "source_polygon_components": 1,
+        "triangles": 83,
+        "area_m2": 6938.954414367676,
+        "level_m": -5.290785528370179,
+        "kind": "schematic_inland",
+        "bank_vertices": 81
+      },
+      {
+        "group": 174,
+        "source_polygon_components": 1,
+        "triangles": 16,
+        "area_m2": 484.6634750366211,
+        "level_m": -5.099451847709133,
+        "kind": "schematic_inland",
+        "bank_vertices": 18
+      },
+      {
+        "group": 175,
+        "source_polygon_components": 1,
+        "triangles": 40,
+        "area_m2": 2214.867561340332,
+        "level_m": -5.230060353234876,
+        "kind": "schematic_inland",
+        "bank_vertices": 40
+      },
+      {
+        "group": 176,
+        "source_polygon_components": 1,
+        "triangles": 38,
+        "area_m2": 5749.48006439209,
+        "level_m": -5.054034473563661,
+        "kind": "schematic_inland",
+        "bank_vertices": 40
+      },
+      {
+        "group": 177,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 938.272575378418,
+        "level_m": -4.933504705113592,
+        "kind": "schematic_inland",
+        "bank_vertices": 19
+      },
+      {
+        "group": 178,
+        "source_polygon_components": 1,
+        "triangles": 236,
+        "area_m2": 41181.27346801758,
+        "level_m": -5.129130229965085,
+        "kind": "schematic_inland",
+        "bank_vertices": 220
+      },
+      {
+        "group": 179,
+        "source_polygon_components": 1,
+        "triangles": 2,
+        "area_m2": 237.3433609008789,
+        "level_m": -2.9300877979494544,
+        "kind": "schematic_inland",
+        "bank_vertices": 4
+      },
+      {
+        "group": 180,
+        "source_polygon_components": 1,
+        "triangles": 141,
+        "area_m2": 25754.705863952637,
+        "level_m": -4.631323023553705,
+        "kind": "schematic_inland",
+        "bank_vertices": 131
+      },
+      {
+        "group": 181,
+        "source_polygon_components": 1,
+        "triangles": 13,
+        "area_m2": 254.512939453125,
+        "level_m": -3.9459384404763114,
+        "kind": "schematic_inland",
+        "bank_vertices": 15
+      },
+      {
+        "group": 182,
+        "source_polygon_components": 1,
+        "triangles": 101,
+        "area_m2": 9983.526824951172,
+        "level_m": -4.837595693010371,
+        "kind": "schematic_inland",
+        "bank_vertices": 97
+      },
+      {
+        "group": 183,
+        "source_polygon_components": 1,
+        "triangles": 10,
+        "area_m2": 58.54901123046875,
+        "level_m": -4.191609609952138,
+        "kind": "schematic_inland",
+        "bank_vertices": 12
+      },
+      {
+        "group": 184,
+        "source_polygon_components": 1,
+        "triangles": 16,
+        "area_m2": 377.2427673339844,
+        "level_m": -4.261595078576647,
+        "kind": "schematic_inland",
+        "bank_vertices": 18
+      },
+      {
+        "group": 185,
+        "source_polygon_components": 1,
+        "triangles": 11,
+        "area_m2": 1649.551513671875,
+        "level_m": -4.440166496875463,
+        "kind": "schematic_inland",
+        "bank_vertices": 13
+      },
+      {
+        "group": 186,
+        "source_polygon_components": 1,
+        "triangles": 15,
+        "area_m2": 1014.8544845581055,
+        "level_m": -4.455503534496529,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 187,
+        "source_polygon_components": 1,
+        "triangles": 9,
+        "area_m2": 351.27842712402344,
+        "level_m": -4.401124447991606,
+        "kind": "schematic_inland",
+        "bank_vertices": 11
+      },
+      {
+        "group": 188,
+        "source_polygon_components": 1,
+        "triangles": 11,
+        "area_m2": 213.2998046875,
+        "level_m": -4.646347861387767,
+        "kind": "schematic_inland",
+        "bank_vertices": 13
+      },
+      {
+        "group": 189,
+        "source_polygon_components": 1,
+        "triangles": 106,
+        "area_m2": 7708.342155456543,
+        "level_m": -4.6606795630650595,
+        "kind": "schematic_inland",
+        "bank_vertices": 104
+      },
+      {
+        "group": 190,
+        "source_polygon_components": 1,
+        "triangles": 39,
+        "area_m2": 422.8145446777344,
+        "level_m": -4.648091645285604,
+        "kind": "schematic_inland",
+        "bank_vertices": 37
+      },
+      {
+        "group": 191,
+        "source_polygon_components": 1,
+        "triangles": 135,
+        "area_m2": 12865.275535583496,
+        "level_m": -4.766702931141481,
+        "kind": "schematic_inland",
+        "bank_vertices": 133
+      },
+      {
+        "group": 192,
+        "source_polygon_components": 1,
+        "triangles": 5,
+        "area_m2": 279.4201202392578,
+        "level_m": -4.768706418399233,
+        "kind": "schematic_inland",
+        "bank_vertices": 7
+      },
+      {
+        "group": 193,
+        "source_polygon_components": 1,
+        "triangles": 75,
+        "area_m2": 4776.850662231445,
+        "level_m": -5.108258866297547,
+        "kind": "schematic_inland",
+        "bank_vertices": 75
+      },
+      {
+        "group": 194,
+        "source_polygon_components": 1,
+        "triangles": 35,
+        "area_m2": 134.98470306396484,
+        "level_m": -4.534699374402408,
+        "kind": "schematic_inland",
+        "bank_vertices": 37
+      },
+      {
+        "group": 195,
+        "source_polygon_components": 1,
+        "triangles": 15,
+        "area_m2": 64.53626251220703,
+        "level_m": -4.451756361348089,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 196,
+        "source_polygon_components": 1,
+        "triangles": 209,
+        "area_m2": 50615.1795501709,
+        "level_m": -4.671333785081515,
+        "kind": "schematic_inland",
+        "bank_vertices": 183
+      },
+      {
+        "group": 197,
+        "source_polygon_components": 1,
+        "triangles": 311,
+        "area_m2": 29614.993362426758,
+        "level_m": -5.2240042790799635,
+        "kind": "schematic_inland",
+        "bank_vertices": 298
+      },
+      {
+        "group": 198,
+        "source_polygon_components": 1,
+        "triangles": 297,
+        "area_m2": 94113.50115966797,
+        "level_m": -5.054720504791476,
+        "kind": "schematic_inland",
+        "bank_vertices": 255
+      },
+      {
+        "group": 199,
+        "source_polygon_components": 1,
+        "triangles": 48,
+        "area_m2": 1755.8294525146484,
+        "level_m": -4.899118150351569,
+        "kind": "schematic_inland",
+        "bank_vertices": 50
+      },
+      {
+        "group": 200,
+        "source_polygon_components": 1,
+        "triangles": 97,
+        "area_m2": 8622.443389892578,
+        "level_m": -5.138391572283581,
+        "kind": "schematic_inland",
+        "bank_vertices": 95
+      },
+      {
+        "group": 201,
+        "source_polygon_components": 1,
+        "triangles": 79,
+        "area_m2": 6292.483581542969,
+        "level_m": -5.191756221000105,
+        "kind": "schematic_inland",
+        "bank_vertices": 79
+      },
+      {
+        "group": 202,
+        "source_polygon_components": 1,
+        "triangles": 17,
+        "area_m2": 193.53128814697266,
+        "level_m": -4.618064040929312,
+        "kind": "schematic_inland",
+        "bank_vertices": 19
+      },
+      {
+        "group": 203,
+        "source_polygon_components": 1,
+        "triangles": 14,
+        "area_m2": 1183.557273864746,
+        "level_m": -4.739205119243707,
+        "kind": "schematic_inland",
+        "bank_vertices": 16
+      },
+      {
+        "group": 204,
+        "source_polygon_components": 1,
+        "triangles": 27,
+        "area_m2": 197.29730987548828,
+        "level_m": -4.863222072017379,
+        "kind": "schematic_inland",
+        "bank_vertices": 27
+      },
+      {
+        "group": 205,
+        "source_polygon_components": 1,
+        "triangles": 170,
+        "area_m2": 40577.22747039795,
+        "level_m": -4.565247058868408,
+        "kind": "schematic_inland",
+        "bank_vertices": 155
+      },
+      {
+        "group": 206,
+        "source_polygon_components": 1,
+        "triangles": 41,
+        "area_m2": 1548.8857116699219,
+        "level_m": -4.912302295706468,
+        "kind": "schematic_inland",
+        "bank_vertices": 41
+      },
+      {
+        "group": 207,
+        "source_polygon_components": 1,
+        "triangles": 15,
+        "area_m2": 135.24835205078125,
+        "level_m": -4.8631394706026185,
+        "kind": "schematic_inland",
+        "bank_vertices": 17
+      },
+      {
+        "group": 208,
+        "source_polygon_components": 1,
+        "triangles": 14,
+        "area_m2": 71.99942016601562,
+        "level_m": -4.375108460721094,
+        "kind": "schematic_inland",
+        "bank_vertices": 16
+      },
+      {
+        "group": 209,
+        "source_polygon_components": 1,
+        "triangles": 317,
+        "area_m2": 23952.540634155273,
+        "level_m": -4.693808582116617,
+        "kind": "schematic_inland",
+        "bank_vertices": 309
+      },
+      {
+        "group": 210,
+        "source_polygon_components": 1,
+        "triangles": 38,
+        "area_m2": 224.4914321899414,
+        "level_m": -4.368319764158514,
+        "kind": "schematic_inland",
+        "bank_vertices": 40
+      },
+      {
+        "group": 211,
+        "source_polygon_components": 1,
+        "triangles": 5845,
+        "area_m2": 10848781.270179749,
+        "level_m": 0.42441028356552124,
+        "kind": "schematic_inland",
+        "bank_vertices": 547
+      }
+    ],
+    "component_areas": [
+      {
+        "component": 0,
+        "source_area_m2": 148233807.46842194,
+        "mesh_area_m2": 148233807.060524,
+        "delta_m2": -0.40789794921875,
+        "snap_strip_tolerance_m2": 446.60814526489065
+      },
+      {
+        "component": 1,
+        "source_area_m2": 39881.38528442383,
+        "mesh_area_m2": 39881.17654418945,
+        "delta_m2": -0.208740234375,
+        "snap_strip_tolerance_m2": 64.61644932420401
+      },
+      {
+        "component": 2,
+        "source_area_m2": 139.04653930664062,
+        "mesh_area_m2": 139.0558624267578,
+        "delta_m2": 0.0093231201171875,
+        "snap_strip_tolerance_m2": 0.36653538945455033
+      },
+      {
+        "component": 3,
+        "source_area_m2": 481.5108871459961,
+        "mesh_area_m2": 481.5241012573242,
+        "delta_m2": 0.013214111328125,
+        "snap_strip_tolerance_m2": 0.6844230327625646
+      },
+      {
+        "component": 4,
+        "source_area_m2": 421.8140411376953,
+        "mesh_area_m2": 421.8143539428711,
+        "delta_m2": 0.00031280517578125,
+        "snap_strip_tolerance_m2": 0.6882552718662197
+      },
+      {
+        "component": 5,
+        "source_area_m2": 363.367431640625,
+        "mesh_area_m2": 363.39464569091797,
+        "delta_m2": 0.02721405029296875,
+        "snap_strip_tolerance_m2": 0.7139139126193356
+      },
+      {
+        "component": 6,
+        "source_area_m2": 34748.853576660156,
+        "mesh_area_m2": 34748.43272399902,
+        "delta_m2": -0.4208526611328125,
+        "snap_strip_tolerance_m2": 60.541615202680376
+      },
+      {
+        "component": 7,
+        "source_area_m2": 2257.424644470215,
+        "mesh_area_m2": 2257.4484939575195,
+        "delta_m2": 0.0238494873046875,
+        "snap_strip_tolerance_m2": 2.4871931508147047
+      },
+      {
+        "component": 8,
+        "source_area_m2": 5933.267219543457,
+        "mesh_area_m2": 5933.260704040527,
+        "delta_m2": -0.0065155029296875,
+        "snap_strip_tolerance_m2": 3.149081083028576
+      },
+      {
+        "component": 9,
+        "source_area_m2": 1761.7880096435547,
+        "mesh_area_m2": 1761.8020629882812,
+        "delta_m2": 0.0140533447265625,
+        "snap_strip_tolerance_m2": 2.4225954867443336
+      },
+      {
+        "component": 10,
+        "source_area_m2": 6670.357849121094,
+        "mesh_area_m2": 6670.350074768066,
+        "delta_m2": -0.00777435302734375,
+        "snap_strip_tolerance_m2": 2.645780395659117
+      },
+      {
+        "component": 11,
+        "source_area_m2": 183.19600677490234,
+        "mesh_area_m2": 183.19780731201172,
+        "delta_m2": 0.001800537109375,
+        "snap_strip_tolerance_m2": 0.4021989226586962
+      },
+      {
+        "component": 12,
+        "source_area_m2": 856.7649688720703,
+        "mesh_area_m2": 856.7821426391602,
+        "delta_m2": 0.01717376708984375,
+        "snap_strip_tolerance_m2": 0.9576104962239999
+      },
+      {
+        "component": 13,
+        "source_area_m2": 129.26737213134766,
+        "mesh_area_m2": 129.25686645507812,
+        "delta_m2": -0.01050567626953125,
+        "snap_strip_tolerance_m2": 0.40047794096825007
+      },
+      {
+        "component": 14,
+        "source_area_m2": 1224.5914611816406,
+        "mesh_area_m2": 1224.570068359375,
+        "delta_m2": -0.021392822265625,
+        "snap_strip_tolerance_m2": 2.2512720416757763
+      },
+      {
+        "component": 15,
+        "source_area_m2": 1338.5805587768555,
+        "mesh_area_m2": 1338.5830535888672,
+        "delta_m2": 0.00249481201171875,
+        "snap_strip_tolerance_m2": 2.9426937813153327
+      },
+      {
+        "component": 16,
+        "source_area_m2": 506.7762680053711,
+        "mesh_area_m2": 506.75140380859375,
+        "delta_m2": -0.02486419677734375,
+        "snap_strip_tolerance_m2": 0.6879764626887982
+      },
+      {
+        "component": 17,
+        "source_area_m2": 616.7133483886719,
+        "mesh_area_m2": 616.7145004272461,
+        "delta_m2": 0.00115203857421875,
+        "snap_strip_tolerance_m2": 1.2511616990182137
+      },
+      {
+        "component": 18,
+        "source_area_m2": 270.7653579711914,
+        "mesh_area_m2": 270.7709426879883,
+        "delta_m2": 0.005584716796875,
+        "snap_strip_tolerance_m2": 0.6447202715681197
+      },
+      {
+        "component": 19,
+        "source_area_m2": 14031.878761291504,
+        "mesh_area_m2": 14031.910285949707,
+        "delta_m2": 0.031524658203125,
+        "snap_strip_tolerance_m2": 4.884506966737543
+      },
+      {
+        "component": 20,
+        "source_area_m2": 977.1853713989258,
+        "mesh_area_m2": 977.2185287475586,
+        "delta_m2": 0.0331573486328125,
+        "snap_strip_tolerance_m2": 0.9365287316111042
+      },
+      {
+        "component": 21,
+        "source_area_m2": 2625.2205657958984,
+        "mesh_area_m2": 2625.200843811035,
+        "delta_m2": -0.01972198486328125,
+        "snap_strip_tolerance_m2": 1.5879011775881136
+      },
+      {
+        "component": 22,
+        "source_area_m2": 1534.9612731933594,
+        "mesh_area_m2": 1534.9529647827148,
+        "delta_m2": -0.00830841064453125,
+        "snap_strip_tolerance_m2": 2.139162879167537
+      },
+      {
+        "component": 23,
+        "source_area_m2": 575.9453582763672,
+        "mesh_area_m2": 575.9460906982422,
+        "delta_m2": 0.000732421875,
+        "snap_strip_tolerance_m2": 1.164426532818472
+      },
+      {
+        "component": 24,
+        "source_area_m2": 1897.080467224121,
+        "mesh_area_m2": 1897.016342163086,
+        "delta_m2": -0.06412506103515625,
+        "snap_strip_tolerance_m2": 1.7486990977288461
+      },
+      {
+        "component": 25,
+        "source_area_m2": 697.9573287963867,
+        "mesh_area_m2": 697.9825210571289,
+        "delta_m2": 0.0251922607421875,
+        "snap_strip_tolerance_m2": 1.5224330075559511
+      },
+      {
+        "component": 26,
+        "source_area_m2": 1328.21630859375,
+        "mesh_area_m2": 1328.2309036254883,
+        "delta_m2": 0.01459503173828125,
+        "snap_strip_tolerance_m2": 1.901750633689999
+      },
+      {
+        "component": 27,
+        "source_area_m2": 1188.3139724731445,
+        "mesh_area_m2": 1188.3892288208008,
+        "delta_m2": 0.07525634765625,
+        "snap_strip_tolerance_m2": 1.9718335474686
+      },
+      {
+        "component": 28,
+        "source_area_m2": 2138.6299438476562,
+        "mesh_area_m2": 2138.5443420410156,
+        "delta_m2": -0.085601806640625,
+        "snap_strip_tolerance_m2": 4.395693832306037
+      },
+      {
+        "component": 29,
+        "source_area_m2": 1459.841682434082,
+        "mesh_area_m2": 1459.81591796875,
+        "delta_m2": -0.02576446533203125,
+        "snap_strip_tolerance_m2": 2.4861225155041398
+      },
+      {
+        "component": 30,
+        "source_area_m2": 1580.1113815307617,
+        "mesh_area_m2": 1580.1170349121094,
+        "delta_m2": 0.00565338134765625,
+        "snap_strip_tolerance_m2": 2.680298978570051
+      },
+      {
+        "component": 31,
+        "source_area_m2": 3575.714828491211,
+        "mesh_area_m2": 3575.6794815063477,
+        "delta_m2": -0.03534698486328125,
+        "snap_strip_tolerance_m2": 4.568338247414623
+      },
+      {
+        "component": 32,
+        "source_area_m2": 647.2076797485352,
+        "mesh_area_m2": 647.2251586914062,
+        "delta_m2": 0.01747894287109375,
+        "snap_strip_tolerance_m2": 0.7928675187678266
+      },
+      {
+        "component": 33,
+        "source_area_m2": 825.4500503540039,
+        "mesh_area_m2": 825.4143981933594,
+        "delta_m2": -0.03565216064453125,
+        "snap_strip_tolerance_m2": 1.713265991971478
+      },
+      {
+        "component": 34,
+        "source_area_m2": 337.79708099365234,
+        "mesh_area_m2": 337.7940444946289,
+        "delta_m2": -0.0030364990234375,
+        "snap_strip_tolerance_m2": 0.8020976459603004
+      },
+      {
+        "component": 35,
+        "source_area_m2": 202.47151947021484,
+        "mesh_area_m2": 202.43333435058594,
+        "delta_m2": -0.03818511962890625,
+        "snap_strip_tolerance_m2": 0.6521879426391518
+      },
+      {
+        "component": 36,
+        "source_area_m2": 35462.817459106445,
+        "mesh_area_m2": 35462.73280334473,
+        "delta_m2": -0.08465576171875,
+        "snap_strip_tolerance_m2": 11.763600207528778
+      },
+      {
+        "component": 37,
+        "source_area_m2": 62124.97770690918,
+        "mesh_area_m2": 62124.98433685303,
+        "delta_m2": 0.00662994384765625,
+        "snap_strip_tolerance_m2": 81.45614029568983
+      },
+      {
+        "component": 38,
+        "source_area_m2": 2683.964698791504,
+        "mesh_area_m2": 2683.9663619995117,
+        "delta_m2": 0.0016632080078125,
+        "snap_strip_tolerance_m2": 3.6893504851678993
+      },
+      {
+        "component": 39,
+        "source_area_m2": 34269.78708648682,
+        "mesh_area_m2": 34270.22441864014,
+        "delta_m2": 0.4373321533203125,
+        "snap_strip_tolerance_m2": 58.12990762675504
+      },
+      {
+        "component": 40,
+        "source_area_m2": 2555.1529388427734,
+        "mesh_area_m2": 2555.067596435547,
+        "delta_m2": -0.0853424072265625,
+        "snap_strip_tolerance_m2": 1.7615008855045104
+      },
+      {
+        "component": 41,
+        "source_area_m2": 56.13922882080078,
+        "mesh_area_m2": 56.13922882080078,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.2383043206986402
+      },
+      {
+        "component": 42,
+        "source_area_m2": 14734.628372192383,
+        "mesh_area_m2": 14734.64232635498,
+        "delta_m2": 0.01395416259765625,
+        "snap_strip_tolerance_m2": 27.305572663334562
+      },
+      {
+        "component": 43,
+        "source_area_m2": 790.6046905517578,
+        "mesh_area_m2": 790.6227035522461,
+        "delta_m2": 0.01801300048828125,
+        "snap_strip_tolerance_m2": 0.8841867712855869
+      },
+      {
+        "component": 44,
+        "source_area_m2": 1408.496467590332,
+        "mesh_area_m2": 1408.4408493041992,
+        "delta_m2": -0.0556182861328125,
+        "snap_strip_tolerance_m2": 1.2758598068325546
+      },
+      {
+        "component": 45,
+        "source_area_m2": 914.9116973876953,
+        "mesh_area_m2": 914.9048385620117,
+        "delta_m2": -0.00685882568359375,
+        "snap_strip_tolerance_m2": 1.69591543534937
+      },
+      {
+        "component": 46,
+        "source_area_m2": 172.83404541015625,
+        "mesh_area_m2": 172.83380889892578,
+        "delta_m2": -0.00023651123046875,
+        "snap_strip_tolerance_m2": 0.36650292078005897
+      },
+      {
+        "component": 47,
+        "source_area_m2": 174.4940414428711,
+        "mesh_area_m2": 174.4940414428711,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.3659114045754801
+      },
+      {
+        "component": 48,
+        "source_area_m2": 141.68448638916016,
+        "mesh_area_m2": 141.7083969116211,
+        "delta_m2": 0.0239105224609375,
+        "snap_strip_tolerance_m2": 0.414713485692753
+      },
+      {
+        "component": 49,
+        "source_area_m2": 1280.3842468261719,
+        "mesh_area_m2": 1280.3782196044922,
+        "delta_m2": -0.0060272216796875,
+        "snap_strip_tolerance_m2": 1.5917308491105522
+      },
+      {
+        "component": 50,
+        "source_area_m2": 974.510383605957,
+        "mesh_area_m2": 974.5199584960938,
+        "delta_m2": 0.00957489013671875,
+        "snap_strip_tolerance_m2": 1.681859850190871
+      },
+      {
+        "component": 51,
+        "source_area_m2": 107.57869720458984,
+        "mesh_area_m2": 107.57936096191406,
+        "delta_m2": 0.00066375732421875,
+        "snap_strip_tolerance_m2": 0.31095319247631786
+      },
+      {
+        "component": 52,
+        "source_area_m2": 88.29254150390625,
+        "mesh_area_m2": 88.29000091552734,
+        "delta_m2": -0.00254058837890625,
+        "snap_strip_tolerance_m2": 0.2790531056006251
+      },
+      {
+        "component": 53,
+        "source_area_m2": 8859.765335083008,
+        "mesh_area_m2": 8859.729942321777,
+        "delta_m2": -0.03539276123046875,
+        "snap_strip_tolerance_m2": 9.628277915895113
+      },
+      {
+        "component": 54,
+        "source_area_m2": 4156.160186767578,
+        "mesh_area_m2": 4156.212188720703,
+        "delta_m2": 0.052001953125,
+        "snap_strip_tolerance_m2": 4.266795950684552
+      },
+      {
+        "component": 55,
+        "source_area_m2": 926.0990142822266,
+        "mesh_area_m2": 926.1117858886719,
+        "delta_m2": 0.0127716064453125,
+        "snap_strip_tolerance_m2": 1.7488321507571813
+      },
+      {
+        "component": 56,
+        "source_area_m2": 2124.443359375,
+        "mesh_area_m2": 2124.465530395508,
+        "delta_m2": 0.0221710205078125,
+        "snap_strip_tolerance_m2": 2.487272731797324
+      },
+      {
+        "component": 57,
+        "source_area_m2": 868.4335479736328,
+        "mesh_area_m2": 868.4278182983398,
+        "delta_m2": -0.00572967529296875,
+        "snap_strip_tolerance_m2": 1.2804256759913295
+      },
+      {
+        "component": 58,
+        "source_area_m2": 815.6681594848633,
+        "mesh_area_m2": 815.6861114501953,
+        "delta_m2": 0.01795196533203125,
+        "snap_strip_tolerance_m2": 1.402182007760359
+      },
+      {
+        "component": 59,
+        "source_area_m2": 4037.5281524658203,
+        "mesh_area_m2": 4037.466239929199,
+        "delta_m2": -0.06191253662109375,
+        "snap_strip_tolerance_m2": 3.6546530347172577
+      },
+      {
+        "component": 60,
+        "source_area_m2": 2595.292266845703,
+        "mesh_area_m2": 2595.283317565918,
+        "delta_m2": -0.00894927978515625,
+        "snap_strip_tolerance_m2": 3.3587009944129136
+      },
+      {
+        "component": 61,
+        "source_area_m2": 2607.43221282959,
+        "mesh_area_m2": 2607.365867614746,
+        "delta_m2": -0.06634521484375,
+        "snap_strip_tolerance_m2": 3.766456696882087
+      },
+      {
+        "component": 62,
+        "source_area_m2": 1183.7427673339844,
+        "mesh_area_m2": 1183.7149047851562,
+        "delta_m2": -0.027862548828125,
+        "snap_strip_tolerance_m2": 1.5099875920522767
+      },
+      {
+        "component": 63,
+        "source_area_m2": 1530.937110900879,
+        "mesh_area_m2": 1530.9351348876953,
+        "delta_m2": -0.00197601318359375,
+        "snap_strip_tolerance_m2": 2.0942952031327646
+      },
+      {
+        "component": 64,
+        "source_area_m2": 2244.497215270996,
+        "mesh_area_m2": 2244.448616027832,
+        "delta_m2": -0.0485992431640625,
+        "snap_strip_tolerance_m2": 4.742252510115712
+      },
+      {
+        "component": 65,
+        "source_area_m2": 215.50324249267578,
+        "mesh_area_m2": 215.49520874023438,
+        "delta_m2": -0.00803375244140625,
+        "snap_strip_tolerance_m2": 0.5278345915311613
+      },
+      {
+        "component": 66,
+        "source_area_m2": 1121.5088806152344,
+        "mesh_area_m2": 1121.491096496582,
+        "delta_m2": -0.01778411865234375,
+        "snap_strip_tolerance_m2": 1.4205748542120766
+      },
+      {
+        "component": 67,
+        "source_area_m2": 2972.311004638672,
+        "mesh_area_m2": 2972.2714233398438,
+        "delta_m2": -0.039581298828125,
+        "snap_strip_tolerance_m2": 1.77855738851461
+      },
+      {
+        "component": 68,
+        "source_area_m2": 12353.931076049805,
+        "mesh_area_m2": 12354.021347045898,
+        "delta_m2": 0.09027099609375,
+        "snap_strip_tolerance_m2": 5.676329821668448
+      },
+      {
+        "component": 69,
+        "source_area_m2": 10675.606925964355,
+        "mesh_area_m2": 10675.676895141602,
+        "delta_m2": 0.06996917724609375,
+        "snap_strip_tolerance_m2": 9.408552092082106
+      },
+      {
+        "component": 70,
+        "source_area_m2": 823.2773666381836,
+        "mesh_area_m2": 823.2174911499023,
+        "delta_m2": -0.05987548828125,
+        "snap_strip_tolerance_m2": 2.3154783719871617
+      },
+      {
+        "component": 71,
+        "source_area_m2": 3406.94734954834,
+        "mesh_area_m2": 3406.988945007324,
+        "delta_m2": 0.041595458984375,
+        "snap_strip_tolerance_m2": 7.407557521095435
+      },
+      {
+        "component": 72,
+        "source_area_m2": 3835.2431411743164,
+        "mesh_area_m2": 3835.241310119629,
+        "delta_m2": -0.0018310546875,
+        "snap_strip_tolerance_m2": 2.666755254167797
+      },
+      {
+        "component": 73,
+        "source_area_m2": 609.4879379272461,
+        "mesh_area_m2": 609.4969329833984,
+        "delta_m2": 0.00899505615234375,
+        "snap_strip_tolerance_m2": 0.9824367283742409
+      },
+      {
+        "component": 74,
+        "source_area_m2": 24523.271308898926,
+        "mesh_area_m2": 24523.30339050293,
+        "delta_m2": 0.03208160400390625,
+        "snap_strip_tolerance_m2": 7.6971211648449165
+      },
+      {
+        "component": 75,
+        "source_area_m2": 606.0628662109375,
+        "mesh_area_m2": 606.06201171875,
+        "delta_m2": -0.0008544921875,
+        "snap_strip_tolerance_m2": 0.9996340863616767
+      },
+      {
+        "component": 76,
+        "source_area_m2": 184.8167266845703,
+        "mesh_area_m2": 184.81224060058594,
+        "delta_m2": -0.004486083984375,
+        "snap_strip_tolerance_m2": 0.48660187475537586
+      },
+      {
+        "component": 77,
+        "source_area_m2": 2397.867950439453,
+        "mesh_area_m2": 2397.8606872558594,
+        "delta_m2": -0.00726318359375,
+        "snap_strip_tolerance_m2": 1.8772766124088571
+      },
+      {
+        "component": 78,
+        "source_area_m2": 361.2030029296875,
+        "mesh_area_m2": 361.19518280029297,
+        "delta_m2": -0.00782012939453125,
+        "snap_strip_tolerance_m2": 0.582661274359828
+      },
+      {
+        "component": 79,
+        "source_area_m2": 70201.4370880127,
+        "mesh_area_m2": 70201.57079315186,
+        "delta_m2": 0.13370513916015625,
+        "snap_strip_tolerance_m2": 22.12560287069344
+      },
+      {
+        "component": 80,
+        "source_area_m2": 599.6147842407227,
+        "mesh_area_m2": 599.6422882080078,
+        "delta_m2": 0.02750396728515625,
+        "snap_strip_tolerance_m2": 1.4139501084186286
+      },
+      {
+        "component": 81,
+        "source_area_m2": 3311.0770416259766,
+        "mesh_area_m2": 3311.1037826538086,
+        "delta_m2": 0.02674102783203125,
+        "snap_strip_tolerance_m2": 6.491419509136224
+      },
+      {
+        "component": 82,
+        "source_area_m2": 1459.8126220703125,
+        "mesh_area_m2": 1460.016860961914,
+        "delta_m2": 0.2042388916015625,
+        "snap_strip_tolerance_m2": 2.7519458748262693
+      },
+      {
+        "component": 83,
+        "source_area_m2": 1326.1960754394531,
+        "mesh_area_m2": 1326.2081756591797,
+        "delta_m2": 0.0121002197265625,
+        "snap_strip_tolerance_m2": 1.3990973983359218
+      },
+      {
+        "component": 84,
+        "source_area_m2": 137.1443099975586,
+        "mesh_area_m2": 137.1471939086914,
+        "delta_m2": 0.0028839111328125,
+        "snap_strip_tolerance_m2": 0.36433313162632386
+      },
+      {
+        "component": 85,
+        "source_area_m2": 859.2509765625,
+        "mesh_area_m2": 859.2536544799805,
+        "delta_m2": 0.00267791748046875,
+        "snap_strip_tolerance_m2": 1.242613350570303
+      },
+      {
+        "component": 86,
+        "source_area_m2": 1328.8282775878906,
+        "mesh_area_m2": 1328.8263854980469,
+        "delta_m2": -0.00189208984375,
+        "snap_strip_tolerance_m2": 2.2568868718651256
+      },
+      {
+        "component": 87,
+        "source_area_m2": 2819.748634338379,
+        "mesh_area_m2": 2819.751152038574,
+        "delta_m2": 0.0025177001953125,
+        "snap_strip_tolerance_m2": 4.461549241879757
+      },
+      {
+        "component": 88,
+        "source_area_m2": 3759.058074951172,
+        "mesh_area_m2": 3759.024803161621,
+        "delta_m2": -0.03327178955078125,
+        "snap_strip_tolerance_m2": 5.3356504890733065
+      },
+      {
+        "component": 89,
+        "source_area_m2": 2903.3630599975586,
+        "mesh_area_m2": 2903.408889770508,
+        "delta_m2": 0.04582977294921875,
+        "snap_strip_tolerance_m2": 3.9737729553853116
+      },
+      {
+        "component": 90,
+        "source_area_m2": 1808.3366775512695,
+        "mesh_area_m2": 1808.3628540039062,
+        "delta_m2": 0.02617645263671875,
+        "snap_strip_tolerance_m2": 4.159107462764235
+      },
+      {
+        "component": 91,
+        "source_area_m2": 6203.1550369262695,
+        "mesh_area_m2": 6203.189567565918,
+        "delta_m2": 0.0345306396484375,
+        "snap_strip_tolerance_m2": 2.513084654013027
+      },
+      {
+        "component": 92,
+        "source_area_m2": 13423.89070892334,
+        "mesh_area_m2": 13424.406951904297,
+        "delta_m2": 0.5162429809570312,
+        "snap_strip_tolerance_m2": 16.818227029944328
+      },
+      {
+        "component": 93,
+        "source_area_m2": 3667.557662963867,
+        "mesh_area_m2": 3667.5284576416016,
+        "delta_m2": -0.029205322265625,
+        "snap_strip_tolerance_m2": 3.2164958912828086
+      },
+      {
+        "component": 94,
+        "source_area_m2": 1532.6067199707031,
+        "mesh_area_m2": 1532.6184463500977,
+        "delta_m2": 0.01172637939453125,
+        "snap_strip_tolerance_m2": 2.6311270278845833
+      },
+      {
+        "component": 95,
+        "source_area_m2": 510.4087371826172,
+        "mesh_area_m2": 510.39923095703125,
+        "delta_m2": -0.0095062255859375,
+        "snap_strip_tolerance_m2": 1.0034902659592528
+      },
+      {
+        "component": 96,
+        "source_area_m2": 2876.778594970703,
+        "mesh_area_m2": 2876.9519958496094,
+        "delta_m2": 0.17340087890625,
+        "snap_strip_tolerance_m2": 4.918668149870086
+      },
+      {
+        "component": 97,
+        "source_area_m2": 1623.0997772216797,
+        "mesh_area_m2": 1623.0903778076172,
+        "delta_m2": -0.0093994140625,
+        "snap_strip_tolerance_m2": 3.800134484646285
+      },
+      {
+        "component": 98,
+        "source_area_m2": 1303.5976333618164,
+        "mesh_area_m2": 1303.5969009399414,
+        "delta_m2": -0.000732421875,
+        "snap_strip_tolerance_m2": 1.936302533466383
+      },
+      {
+        "component": 99,
+        "source_area_m2": 794.3305053710938,
+        "mesh_area_m2": 794.3079986572266,
+        "delta_m2": -0.0225067138671875,
+        "snap_strip_tolerance_m2": 2.184740420406174
+      },
+      {
+        "component": 100,
+        "source_area_m2": 2582.867416381836,
+        "mesh_area_m2": 2582.8841400146484,
+        "delta_m2": 0.0167236328125,
+        "snap_strip_tolerance_m2": 4.605175826084599
+      },
+      {
+        "component": 101,
+        "source_area_m2": 2122.0282669067383,
+        "mesh_area_m2": 2122.070297241211,
+        "delta_m2": 0.04203033447265625,
+        "snap_strip_tolerance_m2": 2.841760984571398
+      },
+      {
+        "component": 102,
+        "source_area_m2": 2154.0559005737305,
+        "mesh_area_m2": 2154.0987091064453,
+        "delta_m2": 0.04280853271484375,
+        "snap_strip_tolerance_m2": 3.7808720590094773
+      },
+      {
+        "component": 103,
+        "source_area_m2": 5689.135871887207,
+        "mesh_area_m2": 5689.21369934082,
+        "delta_m2": 0.07782745361328125,
+        "snap_strip_tolerance_m2": 9.958290748726185
+      },
+      {
+        "component": 104,
+        "source_area_m2": 874.2885513305664,
+        "mesh_area_m2": 874.2907791137695,
+        "delta_m2": 0.002227783203125,
+        "snap_strip_tolerance_m2": 1.134938429041498
+      },
+      {
+        "component": 105,
+        "source_area_m2": 4304.265762329102,
+        "mesh_area_m2": 4304.34538269043,
+        "delta_m2": 0.079620361328125,
+        "snap_strip_tolerance_m2": 8.83175576728161
+      },
+      {
+        "component": 106,
+        "source_area_m2": 5798.295516967773,
+        "mesh_area_m2": 5798.067794799805,
+        "delta_m2": -0.22772216796875,
+        "snap_strip_tolerance_m2": 7.295395013466125
+      },
+      {
+        "component": 107,
+        "source_area_m2": 2041.1647262573242,
+        "mesh_area_m2": 2041.0990295410156,
+        "delta_m2": -0.06569671630859375,
+        "snap_strip_tolerance_m2": 4.678799734592036
+      },
+      {
+        "component": 108,
+        "source_area_m2": 2084.2814712524414,
+        "mesh_area_m2": 2084.338180541992,
+        "delta_m2": 0.05670928955078125,
+        "snap_strip_tolerance_m2": 5.248320586856442
+      },
+      {
+        "component": 109,
+        "source_area_m2": 15135.681022644043,
+        "mesh_area_m2": 15135.758277893066,
+        "delta_m2": 0.0772552490234375,
+        "snap_strip_tolerance_m2": 6.880206316627522
+      },
+      {
+        "component": 110,
+        "source_area_m2": 2697.4094009399414,
+        "mesh_area_m2": 2697.4032669067383,
+        "delta_m2": -0.006134033203125,
+        "snap_strip_tolerance_m2": 6.003315666161978
+      },
+      {
+        "component": 111,
+        "source_area_m2": 46762.85460662842,
+        "mesh_area_m2": 46762.86325073242,
+        "delta_m2": 0.00864410400390625,
+        "snap_strip_tolerance_m2": 19.54140156501079
+      },
+      {
+        "component": 112,
+        "source_area_m2": 6787.814674377441,
+        "mesh_area_m2": 6787.797187805176,
+        "delta_m2": -0.017486572265625,
+        "snap_strip_tolerance_m2": 5.309096266611414
+      },
+      {
+        "component": 113,
+        "source_area_m2": 42186.07451629639,
+        "mesh_area_m2": 42186.01523590088,
+        "delta_m2": -0.0592803955078125,
+        "snap_strip_tolerance_m2": 9.966134482390126
+      },
+      {
+        "component": 114,
+        "source_area_m2": 2482.677444458008,
+        "mesh_area_m2": 2482.679946899414,
+        "delta_m2": 0.00250244140625,
+        "snap_strip_tolerance_m2": 1.3911345726846722
+      },
+      {
+        "component": 115,
+        "source_area_m2": 10640.969398498535,
+        "mesh_area_m2": 10640.956321716309,
+        "delta_m2": -0.0130767822265625,
+        "snap_strip_tolerance_m2": 3.2238057655007477
+      },
+      {
+        "component": 116,
+        "source_area_m2": 1936.0612564086914,
+        "mesh_area_m2": 1936.021369934082,
+        "delta_m2": -0.039886474609375,
+        "snap_strip_tolerance_m2": 1.5488340487458419
+      },
+      {
+        "component": 117,
+        "source_area_m2": 17927.131477355957,
+        "mesh_area_m2": 17926.952445983887,
+        "delta_m2": -0.1790313720703125,
+        "snap_strip_tolerance_m2": 33.954235181060064
+      },
+      {
+        "component": 118,
+        "source_area_m2": 60.93012237548828,
+        "mesh_area_m2": 60.93012237548828,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.21632987708994955
+      },
+      {
+        "component": 119,
+        "source_area_m2": 427.72540283203125,
+        "mesh_area_m2": 427.7248306274414,
+        "delta_m2": -0.00057220458984375,
+        "snap_strip_tolerance_m2": 0.9635808451123089
+      },
+      {
+        "component": 120,
+        "source_area_m2": 375.63687896728516,
+        "mesh_area_m2": 375.6670150756836,
+        "delta_m2": 0.0301361083984375,
+        "snap_strip_tolerance_m2": 0.8328273990344466
+      },
+      {
+        "component": 121,
+        "source_area_m2": 91.72753143310547,
+        "mesh_area_m2": 91.72753143310547,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.31150000912364445
+      },
+      {
+        "component": 122,
+        "source_area_m2": 88515.668800354,
+        "mesh_area_m2": 88515.29386138916,
+        "delta_m2": -0.37493896484375,
+        "snap_strip_tolerance_m2": 63.98646777197329
+      },
+      {
+        "component": 123,
+        "source_area_m2": 12425.338386535645,
+        "mesh_area_m2": 12425.419960021973,
+        "delta_m2": 0.081573486328125,
+        "snap_strip_tolerance_m2": 17.6344851640562
+      },
+      {
+        "component": 124,
+        "source_area_m2": 18207.531852722168,
+        "mesh_area_m2": 18207.22843170166,
+        "delta_m2": -0.3034210205078125,
+        "snap_strip_tolerance_m2": 26.174166133569305
+      },
+      {
+        "component": 125,
+        "source_area_m2": 9144.25154876709,
+        "mesh_area_m2": 9144.337852478027,
+        "delta_m2": 0.0863037109375,
+        "snap_strip_tolerance_m2": 13.213848215553227
+      },
+      {
+        "component": 126,
+        "source_area_m2": 33821.08878326416,
+        "mesh_area_m2": 33820.83418273926,
+        "delta_m2": -0.25460052490234375,
+        "snap_strip_tolerance_m2": 49.63586372547781
+      },
+      {
+        "component": 127,
+        "source_area_m2": 1728.0053253173828,
+        "mesh_area_m2": 1728.0898208618164,
+        "delta_m2": 0.08449554443359375,
+        "snap_strip_tolerance_m2": 2.9577061663600004
+      },
+      {
+        "component": 128,
+        "source_area_m2": 1755.2165985107422,
+        "mesh_area_m2": 1755.2213592529297,
+        "delta_m2": 0.0047607421875,
+        "snap_strip_tolerance_m2": 1.9036533397954853
+      },
+      {
+        "component": 129,
+        "source_area_m2": 192118.79163360596,
+        "mesh_area_m2": 192117.92643737793,
+        "delta_m2": -0.8651962280273438,
+        "snap_strip_tolerance_m2": 74.48988562871826
+      },
+      {
+        "component": 130,
+        "source_area_m2": 5.267608642578125,
+        "mesh_area_m2": 5.267608642578125,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.1227425418098009
+      },
+      {
+        "component": 131,
+        "source_area_m2": 24131.636863708496,
+        "mesh_area_m2": 24131.359329223633,
+        "delta_m2": -0.27753448486328125,
+        "snap_strip_tolerance_m2": 12.86728792160584
+      },
+      {
+        "component": 132,
+        "source_area_m2": 299.3464050292969,
+        "mesh_area_m2": 299.360107421875,
+        "delta_m2": 0.013702392578125,
+        "snap_strip_tolerance_m2": 0.4986373405207967
+      },
+      {
+        "component": 133,
+        "source_area_m2": 2037.7512817382812,
+        "mesh_area_m2": 2037.7090301513672,
+        "delta_m2": -0.0422515869140625,
+        "snap_strip_tolerance_m2": 2.562007637936326
+      },
+      {
+        "component": 134,
+        "source_area_m2": 5466.802276611328,
+        "mesh_area_m2": 5466.839553833008,
+        "delta_m2": 0.0372772216796875,
+        "snap_strip_tolerance_m2": 6.14523906267259
+      },
+      {
+        "component": 135,
+        "source_area_m2": 513.0433807373047,
+        "mesh_area_m2": 513.083854675293,
+        "delta_m2": 0.04047393798828125,
+        "snap_strip_tolerance_m2": 0.7635815854622061
+      },
+      {
+        "component": 136,
+        "source_area_m2": 2527.1163635253906,
+        "mesh_area_m2": 2527.1870498657227,
+        "delta_m2": 0.07068634033203125,
+        "snap_strip_tolerance_m2": 2.909180405663185
+      },
+      {
+        "component": 137,
+        "source_area_m2": 1144.1134872436523,
+        "mesh_area_m2": 1144.0674591064453,
+        "delta_m2": -0.04602813720703125,
+        "snap_strip_tolerance_m2": 1.620078244946623
+      },
+      {
+        "component": 138,
+        "source_area_m2": 3357.886520385742,
+        "mesh_area_m2": 3357.9404296875,
+        "delta_m2": 0.0539093017578125,
+        "snap_strip_tolerance_m2": 4.388212777581856
+      },
+      {
+        "component": 139,
+        "source_area_m2": 1287.8527755737305,
+        "mesh_area_m2": 1287.8324279785156,
+        "delta_m2": -0.02034759521484375,
+        "snap_strip_tolerance_m2": 2.757047889827393
+      },
+      {
+        "component": 140,
+        "source_area_m2": 952.3941650390625,
+        "mesh_area_m2": 952.4156494140625,
+        "delta_m2": 0.021484375,
+        "snap_strip_tolerance_m2": 1.2264043120188577
+      },
+      {
+        "component": 141,
+        "source_area_m2": 22826.90988922119,
+        "mesh_area_m2": 22827.080139160156,
+        "delta_m2": 0.17024993896484375,
+        "snap_strip_tolerance_m2": 11.818004020582555
+      },
+      {
+        "component": 142,
+        "source_area_m2": 7777.958137512207,
+        "mesh_area_m2": 7778.014610290527,
+        "delta_m2": 0.0564727783203125,
+        "snap_strip_tolerance_m2": 13.440912623211466
+      },
+      {
+        "component": 143,
+        "source_area_m2": 17547.539863586426,
+        "mesh_area_m2": 17546.85703277588,
+        "delta_m2": -0.682830810546875,
+        "snap_strip_tolerance_m2": 44.742930185717675
+      },
+      {
+        "component": 144,
+        "source_area_m2": 69.972900390625,
+        "mesh_area_m2": 69.96537780761719,
+        "delta_m2": -0.0075225830078125,
+        "snap_strip_tolerance_m2": 0.28275611065890854
+      },
+      {
+        "component": 145,
+        "source_area_m2": 63.84651184082031,
+        "mesh_area_m2": 63.84886169433594,
+        "delta_m2": 0.002349853515625,
+        "snap_strip_tolerance_m2": 0.23024612822391033
+      },
+      {
+        "component": 146,
+        "source_area_m2": 154.06690979003906,
+        "mesh_area_m2": 154.06690979003906,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.3961610759032432
+      },
+      {
+        "component": 147,
+        "source_area_m2": 8307.31999206543,
+        "mesh_area_m2": 8308.316734313965,
+        "delta_m2": 0.9967422485351562,
+        "snap_strip_tolerance_m2": 18.580006344605245
+      },
+      {
+        "component": 148,
+        "source_area_m2": 276.3330993652344,
+        "mesh_area_m2": 276.2930145263672,
+        "delta_m2": -0.0400848388671875,
+        "snap_strip_tolerance_m2": 0.7396108475699059
+      },
+      {
+        "component": 149,
+        "source_area_m2": 2632.259475708008,
+        "mesh_area_m2": 2632.358726501465,
+        "delta_m2": 0.09925079345703125,
+        "snap_strip_tolerance_m2": 5.833201515809183
+      },
+      {
+        "component": 150,
+        "source_area_m2": 12793.027839660645,
+        "mesh_area_m2": 12793.053550720215,
+        "delta_m2": 0.0257110595703125,
+        "snap_strip_tolerance_m2": 3.759029307770677
+      },
+      {
+        "component": 151,
+        "source_area_m2": 4064.0522232055664,
+        "mesh_area_m2": 4064.0619354248047,
+        "delta_m2": 0.00971221923828125,
+        "snap_strip_tolerance_m2": 4.644586118487667
+      },
+      {
+        "component": 152,
+        "source_area_m2": 837.0610198974609,
+        "mesh_area_m2": 837.1636810302734,
+        "delta_m2": 0.1026611328125,
+        "snap_strip_tolerance_m2": 1.6739258634002756
+      },
+      {
+        "component": 153,
+        "source_area_m2": 878.0076599121094,
+        "mesh_area_m2": 878.0207061767578,
+        "delta_m2": 0.0130462646484375,
+        "snap_strip_tolerance_m2": 1.6949790620028298
+      },
+      {
+        "component": 154,
+        "source_area_m2": 437.3899841308594,
+        "mesh_area_m2": 437.4269485473633,
+        "delta_m2": 0.03696441650390625,
+        "snap_strip_tolerance_m2": 1.0615027562014827
+      },
+      {
+        "component": 155,
+        "source_area_m2": 471.9341812133789,
+        "mesh_area_m2": 471.94861602783203,
+        "delta_m2": 0.014434814453125,
+        "snap_strip_tolerance_m2": 1.074281479748017
+      },
+      {
+        "component": 156,
+        "source_area_m2": 77.19369506835938,
+        "mesh_area_m2": 77.19369506835938,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.2597154260435084
+      },
+      {
+        "component": 157,
+        "source_area_m2": 103.84678649902344,
+        "mesh_area_m2": 103.84678649902344,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.2931097001113738
+      },
+      {
+        "component": 158,
+        "source_area_m2": 125.88328552246094,
+        "mesh_area_m2": 125.88445281982422,
+        "delta_m2": 0.00116729736328125,
+        "snap_strip_tolerance_m2": 0.38946654374131007
+      },
+      {
+        "component": 159,
+        "source_area_m2": 53.238128662109375,
+        "mesh_area_m2": 53.238128662109375,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.23551176389450357
+      },
+      {
+        "component": 160,
+        "source_area_m2": 1628.3323440551758,
+        "mesh_area_m2": 1628.322395324707,
+        "delta_m2": -0.00994873046875,
+        "snap_strip_tolerance_m2": 1.1185114508783698
+      },
+      {
+        "component": 161,
+        "source_area_m2": 1430.0526733398438,
+        "mesh_area_m2": 1430.0213470458984,
+        "delta_m2": -0.0313262939453125,
+        "snap_strip_tolerance_m2": 1.2080917583355886
+      },
+      {
+        "component": 162,
+        "source_area_m2": 1766.18603515625,
+        "mesh_area_m2": 1766.1826934814453,
+        "delta_m2": -0.0033416748046875,
+        "snap_strip_tolerance_m2": 1.1649254940207612
+      },
+      {
+        "component": 163,
+        "source_area_m2": 1563.699333190918,
+        "mesh_area_m2": 1563.6987075805664,
+        "delta_m2": -0.0006256103515625,
+        "snap_strip_tolerance_m2": 1.0953680663890561
+      },
+      {
+        "component": 164,
+        "source_area_m2": 17021.357986450195,
+        "mesh_area_m2": 17021.421600341797,
+        "delta_m2": 0.0636138916015625,
+        "snap_strip_tolerance_m2": 23.871862795912737
+      },
+      {
+        "component": 165,
+        "source_area_m2": 9716.841255187988,
+        "mesh_area_m2": 9717.23129272461,
+        "delta_m2": 0.39003753662109375,
+        "snap_strip_tolerance_m2": 10.200794855932202
+      },
+      {
+        "component": 166,
+        "source_area_m2": 222.08721160888672,
+        "mesh_area_m2": 222.0900421142578,
+        "delta_m2": 0.00283050537109375,
+        "snap_strip_tolerance_m2": 0.5205509818567693
+      },
+      {
+        "component": 167,
+        "source_area_m2": 729.0482482910156,
+        "mesh_area_m2": 729.058952331543,
+        "delta_m2": 0.01070404052734375,
+        "snap_strip_tolerance_m2": 1.2655073915393595
+      },
+      {
+        "component": 168,
+        "source_area_m2": 20383.28586578369,
+        "mesh_area_m2": 20383.29467010498,
+        "delta_m2": 0.0088043212890625,
+        "snap_strip_tolerance_m2": 33.05049844220355
+      },
+      {
+        "component": 169,
+        "source_area_m2": 60.51866912841797,
+        "mesh_area_m2": 60.51866912841797,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.2524401408009629
+      },
+      {
+        "component": 170,
+        "source_area_m2": 181.27887725830078,
+        "mesh_area_m2": 181.27974700927734,
+        "delta_m2": 0.0008697509765625,
+        "snap_strip_tolerance_m2": 0.5129548624737978
+      },
+      {
+        "component": 171,
+        "source_area_m2": 609.3787384033203,
+        "mesh_area_m2": 609.3839263916016,
+        "delta_m2": 0.00518798828125,
+        "snap_strip_tolerance_m2": 1.0231600888013423
+      },
+      {
+        "component": 172,
+        "source_area_m2": 426.7270202636719,
+        "mesh_area_m2": 426.72735595703125,
+        "delta_m2": 0.000335693359375,
+        "snap_strip_tolerance_m2": 0.7290391098564077
+      },
+      {
+        "component": 173,
+        "source_area_m2": 6939.08625793457,
+        "mesh_area_m2": 6938.954414367676,
+        "delta_m2": -0.13184356689453125,
+        "snap_strip_tolerance_m2": 11.808842558658654
+      },
+      {
+        "component": 174,
+        "source_area_m2": 484.65613555908203,
+        "mesh_area_m2": 484.6634750366211,
+        "delta_m2": 0.0073394775390625,
+        "snap_strip_tolerance_m2": 0.7841239663193593
+      },
+      {
+        "component": 175,
+        "source_area_m2": 2214.8932189941406,
+        "mesh_area_m2": 2214.867561340332,
+        "delta_m2": -0.02565765380859375,
+        "snap_strip_tolerance_m2": 4.63460359170533
+      },
+      {
+        "component": 176,
+        "source_area_m2": 5749.492034912109,
+        "mesh_area_m2": 5749.48006439209,
+        "delta_m2": -0.01197052001953125,
+        "snap_strip_tolerance_m2": 3.455479826898269
+      },
+      {
+        "component": 177,
+        "source_area_m2": 938.2536697387695,
+        "mesh_area_m2": 938.272575378418,
+        "delta_m2": 0.0189056396484375,
+        "snap_strip_tolerance_m2": 1.5163378877153013
+      },
+      {
+        "component": 178,
+        "source_area_m2": 41180.91191864014,
+        "mesh_area_m2": 41181.27346801758,
+        "delta_m2": 0.36154937744140625,
+        "snap_strip_tolerance_m2": 27.633136648033
+      },
+      {
+        "component": 179,
+        "source_area_m2": 237.3433609008789,
+        "mesh_area_m2": 237.3433609008789,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.5476756246863927
+      },
+      {
+        "component": 180,
+        "source_area_m2": 25754.733337402344,
+        "mesh_area_m2": 25754.705863952637,
+        "delta_m2": -0.02747344970703125,
+        "snap_strip_tolerance_m2": 15.958228101720625
+      },
+      {
+        "component": 181,
+        "source_area_m2": 254.49346923828125,
+        "mesh_area_m2": 254.512939453125,
+        "delta_m2": 0.01947021484375,
+        "snap_strip_tolerance_m2": 0.6920991829028749
+      },
+      {
+        "component": 182,
+        "source_area_m2": 9983.171966552734,
+        "mesh_area_m2": 9983.526824951172,
+        "delta_m2": 0.3548583984375,
+        "snap_strip_tolerance_m2": 19.176941609847
+      },
+      {
+        "component": 183,
+        "source_area_m2": 58.54901123046875,
+        "mesh_area_m2": 58.54901123046875,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.2258399288458336
+      },
+      {
+        "component": 184,
+        "source_area_m2": 377.22386932373047,
+        "mesh_area_m2": 377.2427673339844,
+        "delta_m2": 0.01889801025390625,
+        "snap_strip_tolerance_m2": 0.9355338338194642
+      },
+      {
+        "component": 185,
+        "source_area_m2": 1649.5781326293945,
+        "mesh_area_m2": 1649.551513671875,
+        "delta_m2": -0.02661895751953125,
+        "snap_strip_tolerance_m2": 2.3872597000498574
+      },
+      {
+        "component": 186,
+        "source_area_m2": 1014.8591079711914,
+        "mesh_area_m2": 1014.8544845581055,
+        "delta_m2": -0.0046234130859375,
+        "snap_strip_tolerance_m2": 2.3921624752388673
+      },
+      {
+        "component": 187,
+        "source_area_m2": 351.23008728027344,
+        "mesh_area_m2": 351.27842712402344,
+        "delta_m2": 0.04833984375,
+        "snap_strip_tolerance_m2": 0.9349570976629284
+      },
+      {
+        "component": 188,
+        "source_area_m2": 213.29953002929688,
+        "mesh_area_m2": 213.2998046875,
+        "delta_m2": 0.000274658203125,
+        "snap_strip_tolerance_m2": 0.44260856586974634
+      },
+      {
+        "component": 189,
+        "source_area_m2": 7708.213165283203,
+        "mesh_area_m2": 7708.342155456543,
+        "delta_m2": 0.12899017333984375,
+        "snap_strip_tolerance_m2": 14.265517454309165
+      },
+      {
+        "component": 190,
+        "source_area_m2": 422.81600189208984,
+        "mesh_area_m2": 422.8145446777344,
+        "delta_m2": -0.00145721435546875,
+        "snap_strip_tolerance_m2": 0.891199171920367
+      },
+      {
+        "component": 191,
+        "source_area_m2": 12865.050682067871,
+        "mesh_area_m2": 12865.275535583496,
+        "delta_m2": 0.224853515625,
+        "snap_strip_tolerance_m2": 25.01266729277463
+      },
+      {
+        "component": 192,
+        "source_area_m2": 279.43104553222656,
+        "mesh_area_m2": 279.4201202392578,
+        "delta_m2": -0.01092529296875,
+        "snap_strip_tolerance_m2": 0.5276997093197937
+      },
+      {
+        "component": 193,
+        "source_area_m2": 4777.036361694336,
+        "mesh_area_m2": 4776.850662231445,
+        "delta_m2": -0.185699462890625,
+        "snap_strip_tolerance_m2": 14.66399043575119
+      },
+      {
+        "component": 194,
+        "source_area_m2": 134.9846649169922,
+        "mesh_area_m2": 134.98470306396484,
+        "delta_m2": 3.814697265625e-05,
+        "snap_strip_tolerance_m2": 0.40463124802260664
+      },
+      {
+        "component": 195,
+        "source_area_m2": 64.53626251220703,
+        "mesh_area_m2": 64.53626251220703,
+        "delta_m2": 0.0,
+        "snap_strip_tolerance_m2": 0.2453591721582033
+      },
+      {
+        "component": 196,
+        "source_area_m2": 50615.23205566406,
+        "mesh_area_m2": 50615.1795501709,
+        "delta_m2": -0.0525054931640625,
+        "snap_strip_tolerance_m2": 28.973396455281105
+      },
+      {
+        "component": 197,
+        "source_area_m2": 29614.920608520508,
+        "mesh_area_m2": 29614.993362426758,
+        "delta_m2": 0.07275390625,
+        "snap_strip_tolerance_m2": 50.16418778581435
+      },
+      {
+        "component": 198,
+        "source_area_m2": 94113.46138000488,
+        "mesh_area_m2": 94113.50115966797,
+        "delta_m2": 0.0397796630859375,
+        "snap_strip_tolerance_m2": 50.45764692390984
+      },
+      {
+        "component": 199,
+        "source_area_m2": 1755.8335800170898,
+        "mesh_area_m2": 1755.8294525146484,
+        "delta_m2": -0.00412750244140625,
+        "snap_strip_tolerance_m2": 1.1613858607022391
+      },
+      {
+        "component": 200,
+        "source_area_m2": 8622.345802307129,
+        "mesh_area_m2": 8622.443389892578,
+        "delta_m2": 0.09758758544921875,
+        "snap_strip_tolerance_m2": 13.769798027116424
+      },
+      {
+        "component": 201,
+        "source_area_m2": 6292.543518066406,
+        "mesh_area_m2": 6292.483581542969,
+        "delta_m2": -0.0599365234375,
+        "snap_strip_tolerance_m2": 11.821683490497113
+      },
+      {
+        "component": 202,
+        "source_area_m2": 193.5293426513672,
+        "mesh_area_m2": 193.53128814697266,
+        "delta_m2": 0.00194549560546875,
+        "snap_strip_tolerance_m2": 0.47285097582534463
+      },
+      {
+        "component": 203,
+        "source_area_m2": 1183.5007781982422,
+        "mesh_area_m2": 1183.557273864746,
+        "delta_m2": 0.05649566650390625,
+        "snap_strip_tolerance_m2": 2.5228352421800224
+      },
+      {
+        "component": 204,
+        "source_area_m2": 197.2977294921875,
+        "mesh_area_m2": 197.29730987548828,
+        "delta_m2": -0.00041961669921875,
+        "snap_strip_tolerance_m2": 0.39062427386633614
+      },
+      {
+        "component": 205,
+        "source_area_m2": 40577.673110961914,
+        "mesh_area_m2": 40577.22747039795,
+        "delta_m2": -0.44564056396484375,
+        "snap_strip_tolerance_m2": 27.999770255949073
+      },
+      {
+        "component": 206,
+        "source_area_m2": 1548.9070587158203,
+        "mesh_area_m2": 1548.8857116699219,
+        "delta_m2": -0.0213470458984375,
+        "snap_strip_tolerance_m2": 3.778449750256512
+      },
+      {
+        "component": 207,
+        "source_area_m2": 135.2458724975586,
+        "mesh_area_m2": 135.24835205078125,
+        "delta_m2": 0.00247955322265625,
+        "snap_strip_tolerance_m2": 0.3450829851051751
+      },
+      {
+        "component": 208,
+        "source_area_m2": 71.99850463867188,
+        "mesh_area_m2": 71.99942016601562,
+        "delta_m2": 0.00091552734375,
+        "snap_strip_tolerance_m2": 0.2751276891555991
+      },
+      {
+        "component": 209,
+        "source_area_m2": 23952.94457244873,
+        "mesh_area_m2": 23952.540634155273,
+        "delta_m2": -0.40393829345703125,
+        "snap_strip_tolerance_m2": 58.12919517602203
+      },
+      {
+        "component": 210,
+        "source_area_m2": 224.48574829101562,
+        "mesh_area_m2": 224.4914321899414,
+        "delta_m2": 0.00568389892578125,
+        "snap_strip_tolerance_m2": 0.6913951140092155
+      },
+      {
+        "component": 211,
+        "source_area_m2": 10848780.589782715,
+        "mesh_area_m2": 10848781.270179749,
+        "delta_m2": 0.6803970336914062,
+        "snap_strip_tolerance_m2": 112.08620606030594
+      }
+    ]
+  },
+  "stitch": {
+    "base_triangles": 254720,
+    "polygonized_faces": 265917,
+    "serialized_mesh_edges": 438759,
+    "serialized_all_internal_edges_paired": true,
+    "projected_area_m2": 268435456
+  },
+  "meshes": {
+    "land": {
+      "vertices": 67666,
+      "triangles": 116496,
+      "projected_area_m2": 107750437.99343109,
+      "min_y": -5.613973617553711,
+      "max_y": 9.39726448059082,
+      "files": {
+        "vertices": {
+          "name": "land_vertices.f32",
+          "sha256": "61c3cec03abf2104430452df7fe086664b1789e852b274177146ddc1e3cd99e7"
+        },
+        "normals": {
+          "name": "land_normals.f32",
+          "sha256": "49ec1fcfc71f34a0a3a7ab7aaf2e01f34f68e7867559a6a7ec21f94b32b92542"
+        },
+        "colors": {
+          "name": "land_colors.f32",
+          "sha256": "aa4aa4c42482a3969b2ea7710d4c22230ef90c541c3febf7375cc6646ff117a7"
+        },
+        "indices": {
+          "name": "land_indices.i32",
+          "sha256": "4ebf6db05f08b8713533d7f89b04772f03898b4ae410c8c4fb26c134c4990867"
+        }
+      }
+    },
+    "water": {
+      "vertices": 97670,
+      "triangles": 175660,
+      "projected_area_m2": 160685018.0065689,
+      "min_y": -5.613973617553711,
+      "max_y": 0.5391896367073059,
+      "files": {
+        "vertices": {
+          "name": "water_vertices.f32",
+          "sha256": "eb058153db687330872653c94eaeafcbfc47980329e710600ec9962daf153776"
+        },
+        "normals": {
+          "name": "water_normals.f32",
+          "sha256": "596039bde978e931b3d67ff07577ec90dc21c4c39876a13e584e94ae272a79a7"
+        },
+        "colors": {
+          "name": "water_colors.f32",
+          "sha256": "387766e5c8dabe45a953b41fbfabc48da3cbee80fd1b82149774a40191e2764e"
+        },
+        "indices": {
+          "name": "water_indices.i32",
+          "sha256": "01b83bba9f5c507f7ee4b303ffb1b0a3e8d9bc955a0225f58cbbcd5a5484627e"
+        }
+      }
+    }
+  },
+  "fields": {
+    "land_vertex_provenance.u8": "9a959a7440526a16d0a0e6e592fd62d057ec031c58c041dfe9847d3e2e469a5e"
+  },
+  "provenance_codes": {
+    "1": "AHN6 supported original dry node",
+    "2": "nearest dry ground estimate",
+    "3": "original seam blend",
+    "4": "inserted triangle-interpolated ground",
+    "5": "modeled bank meeting water"
+  },
+  "limitations": [
+    "TOP10NL vector outline within 1/256m computational precision, not actual survey accuracy; covered/non-surface water excluded as in POC-01R.",
+    "Elevation may be approximate at narrow banks, source gaps and interpolated new vertices. Ground source dates 2025\u20132026, current map inventory.",
+    "All water component levels schematic; no hydrology or bathymetry. No buildings or vegetation."
+  ]
+}

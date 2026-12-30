@@ -1,0 +1,172 @@
+{
+  "format": "flevo-lacus-integrated-v1",
+  "edge": 59904,
+  "vertices": 204985,
+  "triangles": 409032,
+  "width": 1024,
+  "height": 201,
+  "historical_manifest_sha256": "75378920ff17aa73342adec163196f0ee049ab9af99932256ef2f7f2ac049e4a",
+  "regional_manifest_sha256": "11def9fd3e0f3ae4bc84d663f83088134d05f92ed45fa4a75ed652466ad36960",
+  "topology": {
+    "position": {
+      "name": "position.f32",
+      "bytes": 2459820,
+      "sha256": "53661f184a41490c46aafc025fcb99c8228fbb7078fe7c896683a718b0b0c3da"
+    },
+    "index": {
+      "name": "index.i32",
+      "bytes": 4908384,
+      "sha256": "d9fc3023a7eda492f5bd1be320db598285930f445689d4f936eb366868fcbda0"
+    }
+  },
+  "anchors": [
+    {
+      "year": -8999,
+      "source_epoch": -9000,
+      "source_sha256": "2040f5d4d664451da48402755fc32c8440ffb0561346961bf23168a064e3b0a7",
+      "land": 204985,
+      "data": {
+        "name": "-8999_data.f32",
+        "bytes": 3293184,
+        "sha256": "0674fb3ef0ade434b3aa9a612386bdaf9545f92851bf86419a7b32a8e3c228ff"
+      },
+      "color": {
+        "name": "-8999_color.rgba",
+        "bytes": 823296,
+        "sha256": "dae5ce1e23e2d4c5f9082ff177aad99ba9f2607013f665e08775790f32b42426"
+      },
+      "classes": {
+        "name": "-8999_class.u8",
+        "bytes": 204985,
+        "sha256": "ba1e9ac3fd9eeefce77c3af2ed8eeb7c4cb4335c70f44fefae2e1cca039adbc9"
+      }
+    },
+    {
+      "year": -5499,
+      "source_epoch": -5500,
+      "source_sha256": "4ed79e8ff6f24e00fd743772a7d37d9559ea35035401aaa640f150595bd72a1f",
+      "land": 177837,
+      "data": {
+        "name": "-5499_data.f32",
+        "bytes": 3293184,
+        "sha256": "d7b221bea4f54bb6c22c75ba6e2c7b81f5c7d2505d3f55e1c3a03d8f9daf750b"
+      },
+      "color": {
+        "name": "-5499_color.rgba",
+        "bytes": 823296,
+        "sha256": "44b4ce20a6a0b258ff5c5fb64514b91ed632be9feba771787cb5ed20e236df45"
+      },
+      "classes": {
+        "name": "-5499_class.u8",
+        "bytes": 204985,
+        "sha256": "b1c12f48c18eef97abb3f461af5f6eb50562633540fb0d7a03ce0790b423ed06"
+      }
+    },
+    {
+      "year": -3849,
+      "source_epoch": -3850,
+      "source_sha256": "563e6b3312d47653697c70f710286f06e449b394858d1d1bbb51fd4a3a446367",
+      "land": 160683,
+      "data": {
+        "name": "-3849_data.f32",
+        "bytes": 3293184,
+        "sha256": "c10d6992240a52b4ad5463d0d7280c5fea86bbd876185579ba27c2ec1bdc65ba"
+      },
+      "color": {
+        "name": "-3849_color.rgba",
+        "bytes": 823296,
+        "sha256": "a866cdce5dd5c9614f087c24d1cf00cd357b66f3bea2abb277f62b81f0d5e419"
+      },
+      "classes": {
+        "name": "-3849_class.u8",
+        "bytes": 204985,
+        "sha256": "629414f51ae4601ea164e294853fbb81301f2dff1aa2343bedbc23be14be0f14"
+      }
+    },
+    {
+      "year": -2749,
+      "source_epoch": -2750,
+      "source_sha256": "ade115e22417bee17cb677947a59458bc5a21e1fa928d057a185c04b29426eca",
+      "land": 185500,
+      "data": {
+        "name": "-2749_data.f32",
+        "bytes": 3293184,
+        "sha256": "58fc9e63f01e35ad7dadce2024b927d45065d0c129ddcc30fe3156f046f10f21"
+      },
+      "color": {
+        "name": "-2749_color.rgba",
+        "bytes": 823296,
+        "sha256": "62e776f924c8cefa51b509006ef42e74ebd87018446176edd2604e5b4222bebe"
+      },
+      "classes": {
+        "name": "-2749_class.u8",
+        "bytes": 204985,
+        "sha256": "75a9ab28263608eb41ab46df4269e90624af591ccab475d182e6c9f3e896d074"
+      }
+    },
+    {
+      "year": -1499,
+      "source_epoch": -1500,
+      "source_sha256": "2ba89b60ca75556d8480035b45a96394e92a1cfed332bf5b2ac9946a44ba5bd7",
+      "land": 161430,
+      "data": {
+        "name": "-1499_data.f32",
+        "bytes": 3293184,
+        "sha256": "e908a3365e8ed444e0308beb24cfe697c320976beaa37e3badb7aa681f86067d"
+      },
+      "color": {
+        "name": "-1499_color.rgba",
+        "bytes": 823296,
+        "sha256": "059e4d512ed4443d90868849800951d57091eea2c995543f249c35209d5f9811"
+      },
+      "classes": {
+        "name": "-1499_class.u8",
+        "bytes": 204985,
+        "sha256": "d997eecf67ec80f893eb77f2f382c9ef1a5cbc034634e8537e66798310cb06a5"
+      }
+    },
+    {
+      "year": -499,
+      "source_epoch": -500,
+      "source_sha256": "2f7bdb842c39acafb654c245d71e2024c68aa20442f4f7fe29f28026ddb2163f",
+      "land": 154250,
+      "data": {
+        "name": "-499_data.f32",
+        "bytes": 3293184,
+        "sha256": "08c55201b9fd4aff007a2184ac7fa9dea4b4ffa0a3fa8ab7aa62405964d3c964"
+      },
+      "color": {
+        "name": "-499_color.rgba",
+        "bytes": 823296,
+        "sha256": "363858e6f51ea248ef026a0759220c1ad4326028fb4a22d18cad7b9721264fb5"
+      },
+      "classes": {
+        "name": "-499_class.u8",
+        "bytes": 204985,
+        "sha256": "388d99cdb88e0e7425f89cd54a1fadcef6112d344e922a76990383a369a6101d"
+      }
+    },
+    {
+      "year": -249,
+      "source_epoch": -250,
+      "source_sha256": "e0cf22c545160d56fc43d70e707fa5e1517953e8779e9d0e68636335b99f714c",
+      "land": 144175,
+      "data": {
+        "name": "-249_data.f32",
+        "bytes": 3293184,
+        "sha256": "408fc0ce2e544713e0784e39df73a1e6c68955a67754ed10515863644047ad74"
+      },
+      "color": {
+        "name": "-249_color.rgba",
+        "bytes": 823296,
+        "sha256": "73abfa9479df8e8a69e3ac056dc90b4824acc32574babea1d1c984e05e29e231"
+      },
+      "classes": {
+        "name": "-249_class.u8",
+        "bytes": 204985,
+        "sha256": "82902fe8b39acb4395098df7713c6a322d6046a1e3c641bcf2147f166c995629"
+      }
+    }
+  ],
+  "notice": "Schematic signed-distance geography. Landform colours blend between source anchors; final 250 BCE colour matches existing local display. No measured historic elevation."
+}

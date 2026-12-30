@@ -1,0 +1,47 @@
+{
+  "format": "flevo-lacus-late-camera-continuity-v1",
+  "requirement": "FL-VIS-01",
+  "baseline": {
+    "filename": "Flevo_Lacus_POC03V_v0.61.zip",
+    "sha256": "840071dac1a83394fe9aa30e0f835271a3a3b6edae2dd9123c9bb72e575eb58c",
+    "bytes": 130383935,
+
+    "source_hashes": {
+      "scripts/camera_orbit.gd": "327644dbac91ad8cfe08ee849e850c33948feaa6234e5b2fba7fdf9c44083531",
+      "scripts/espelo_learning_timeline.gd": "a83526e8691bc674c3689ced6d2abd87eede6757d2a16e19bd94ef321e134279",
+      "scripts/continuous_style_timeline.gd": "ef7251b2713be75eca582fbccb4958d0cfe9fcc4ba691ccb4e6802cd533afcfe",
+      "scripts/main.gd": "da6c43eb7eba7876a54d615bfc130041cb9a3fd430e67c85e0f073f54b2d4272",
+      "data_historical/manifest.json": "75378920ff17aa73342adec163196f0ee049ab9af99932256ef2f7f2ac049e4a",
+      "data_historical/engineering_stages.json": "6ae9dd1d6cf15f2e279c14e3f0bab99085e62c4789c9b91a60fa873fb5763302",
+      "data_relief_2000_corrected/manifest.json": "1ab7a366c38aa0ebca3a0490f71d5685c9bfc0e411f8aaa32abb99ac9f21d069",
+      "data_relief_modern_2026_vector/manifest.json": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52"
+    }
+  },
+  "scope": {
+    "first_year": 1850,
+    "last_year": 2027,
+    "entry_scene": "late_camera_timeline.tscn",
+    "navigation": "existing main timeline slider and key input only, when both selected source dates are in scope",
+    "direct_api": "instant exact inherited view; outside scope instant; no new year or source interpolation"
+  },
+  "motion": {
+    "overview_radius_m": 5000,
+    "detail_radius_m": 1800,
+    "full_duration_seconds": 0.75,
+    "minimum_retarget_duration_seconds": 0.15,
+    "method": "smoothstep in log radius; wall-clock presentation seconds, not historical time; retarget from currently displayed radius",
+    "focus": "target source authored centre elevation from the first frame; X/Z=0 always; no interpolation of vertical datum",
+    "source": "immediate exact selected inherited source; no geographic fade, blend or new reconstruction"
+  },
+  "geometry_changes": false,
+  "source_dates_changed": false,
+  "relief_height_scale_changed": false,
+  "building_data_changed": false,
+  "coverage": {
+    "registered_half_extent_m": 8192,
+    "test_record": "verification_samples.json",
+    "method": "camera corner projection against loaded source display-height envelope at both radius endpoints, all 360 integer bearings and four aspect ratios, target focus heights 0, corrected, modern; intersections affine in radius at fixed bearing and focus"
+  },
+  "preview": "Actual 2000 source land mesh projected top-down at 3 illustrative camera radii using the common palette. Not a native 3D screenshot nor evidence of a new historical map.",
+  "platform_limit": "Godot 4.8 headless checked; native Mac GPU rendering and interaction pending."
+}

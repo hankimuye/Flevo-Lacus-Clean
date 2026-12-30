@@ -1,0 +1,244 @@
+{
+  "format": "flevo-lacus-nop-stages-v8",
+  "notice": "Local completed-alignment previews only; no intermediate construction fronts. 1850 land/water reused as explicitly schematic proxy for engineering stages; drainage is a separate illustrative model. A missing line does not imply work was absent.",
+  "source_package_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "source_members": {
+    "engineering/dikes.geojson": "09fa83309398abbf9b95b6ad42abba0bbcc832082d1cfc7826f86bf973d86e57",
+    "research/animation_anchors_v1.0.csv": "c59ccfd850f07a0d45e00b625c0b1c1a20796ce96f3634768100b478aae1502e",
+    "engineering/README.md": "fcd6cb941edc39e92e7cfbe7269921545fc7df78462b76ca45cb4a30fb9c478a"
+  },
+  "date_evidence": [
+    {
+      "date_or_interval": "1939-10-03",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1\u20136",
+      "depiction": "Urk\u2013Lemmer connection",
+      "confidence_or_limit": "dike only; region still water"
+    },
+    {
+      "date_or_interval": "1940-12-13",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1\u20136",
+      "depiction": "NOP perimeter closed",
+      "confidence_or_limit": "not yet dry"
+    },
+    {
+      "date_or_interval": "1941-01-07",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1\u20136",
+      "depiction": "Buma pumping started",
+      "confidence_or_limit": "gradual water lowering"
+    },
+    {
+      "date_or_interval": "1942-09-09",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1\u20136",
+      "depiction": "NOP officially dry",
+      "confidence_or_limit": "official milestone, residual water remains"
+    }
+  ],
+  "geometry": {
+    "crs": "EPSG:3035 approved local axes; source EPSG:28992",
+    "clip_bounds_m": [
+      -8100,
+      -8100,
+      8100,
+      8100
+    ],
+    "display_base_width_m": 70,
+    "display_crest_width_m": 40,
+    "display_base_y_m": -1,
+    "display_crest_y_m": 14,
+    "status": "All displayed cross-section dimensions are schematic, not historical design or measured NAP."
+  },
+  "dikes": [
+    {
+      "id": "urk_lemmer",
+      "name": "Urk \u2013 Lemmer",
+      "completed": "1939-10-03",
+      "completed_year": 1939.7534246575342,
+      "paths": [
+        [
+          [
+            90.422,
+            -193.907
+          ],
+          [
+            -9.303,
+            -668.914
+          ],
+          [
+            87.979,
+            -8100.0
+          ]
+        ]
+      ],
+      "source_end_decimal": 1939.753425,
+      "provenance": "Animation-derived generalized alignment, extended to 1850 island outline; completion chronology, not surveyed construction-front positions."
+    },
+    {
+      "id": "nop_south",
+      "name": "Urk \u2013 Ramspol",
+      "completed": "1940-12-13",
+      "completed_year": 1940.948087431694,
+      "paths": [
+        [
+          [
+            599.867,
+            -32.574
+          ],
+          [
+            616.33,
+            470.034
+          ],
+          [
+            629.663,
+            562.999
+          ],
+          [
+            556.832,
+            578.621
+          ],
+          [
+            582.23,
+            612.796
+          ],
+          [
+            1602.056,
+            1344.898
+          ],
+          [
+            3899.213,
+            4987.161
+          ],
+          [
+            4234.735,
+            5312.309
+          ],
+          [
+            4466.915,
+            5410.823
+          ],
+          [
+            4656.342,
+            5460.214
+          ],
+          [
+            8100.0,
+            5480.301
+          ]
+        ]
+      ],
+      "source_end_decimal": 1940.948087,
+      "provenance": "Animation-derived generalized alignment, extended to 1850 island outline; completion chronology, not surveyed construction-front positions."
+    }
+  ],
+  "stages": [
+    {
+      "date": -249.0,
+      "base_year": -249.0,
+      "label": "250 BCE \u2014 reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 100.0,
+      "base_year": 100.0,
+      "label": "100 CE \u2014 reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 800.0,
+      "base_year": 800.0,
+      "label": "800 CE \u2014 reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 900.0,
+      "base_year": 900.0,
+      "label": "900 CE \u2014 regional reconstruction",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1100.0,
+      "base_year": 1100.0,
+      "label": "1100 CE \u2014 regional reconstruction",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1250.0,
+      "base_year": 1250.0,
+      "label": "1250 CE \u2014 reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1500.0,
+      "base_year": 1500.0,
+      "label": "1500 CE \u2014 reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1850.0,
+      "base_year": 1850.0,
+      "label": "1850 CE \u2014 reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1939.7534246575342,
+      "base_year": 1850.0,
+      "label": "3 Oct 1939 \u2014 Urk\u2013Lemmer connection",
+      "dikes": [
+        "urk_lemmer"
+      ],
+      "kind": "milestone"
+    },
+    {
+      "date": 1940.948087431694,
+      "base_year": 1850.0,
+      "label": "13 Dec 1940 \u2014 perimeter closed, still water",
+      "dikes": [
+        "urk_lemmer",
+        "nop_south"
+      ],
+      "kind": "milestone"
+    },
+    {
+      "date": 1941.0164383561644,
+      "base_year": 1850.0,
+      "label": "7 Jan 1941 \u2014 pumping starts",
+      "dikes": [
+        "urk_lemmer",
+        "nop_south"
+      ],
+      "kind": "drainage"
+    },
+    {
+      "date": 1942.6876712328767,
+      "base_year": 1850.0,
+      "label": "9 Sep 1942 \u2014 officially dry",
+      "dikes": [
+        "urk_lemmer",
+        "nop_south"
+      ],
+      "kind": "drainage"
+    },
+    {
+      "date": 2000.0,
+      "base_year": 2000.0,
+      "label": "2000 CE \u2014 reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    }
+  ]
+}

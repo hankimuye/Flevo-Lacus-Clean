@@ -1,0 +1,552 @@
+{
+  "format": "flevo-lacus-coverage-audit-v1",
+  "stage": "POC-04A",
+  "baseline": "POC-03Z v0.65",
+  "source_archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "member_sha256": {
+    "engineering/dikes.geojson": "09fa83309398abbf9b95b6ad42abba0bbcc832082d1cfc7826f86bf973d86e57",
+    "engineering/polders.geojson": "63f8b8e93daba9d1049185baa87b3f8cb2ff89a7f7661b30e4a90bd984111471",
+    "engineering/README.md": "fcd6cb941edc39e92e7cfbe7269921545fc7df78462b76ca45cb4a30fb9c478a",
+    "engineering/make_engineering.py": "85fc0a0e288cfbbaee3c61e431b2be50c1d95d83f2a1cbdcb027ee636b53d68d",
+    "research/animation_anchors_v1.0.csv": "c59ccfd850f07a0d45e00b625c0b1c1a20796ce96f3634768100b478aae1502e",
+    "research/Flevo_Lacus_Research_Register.md": "c071bab5fb75d1177b0c8e99dd1434c7b0486ffe68eef7ac02a609d0fb0a98be",
+    "gis/1850.npy": "4e4df98be8f7aa44b39930dac389a0d2b60583f4ecef1d743b878242b9a706f1",
+    "gis/2000.npy": "6ddc0b41862920488e3f828c13b5d2067e46e9f06be8ab6603664174ce1bc26a",
+    "prepare.py": "3bb9aaa2f5292f5afee723b85adc39c0977e539607a1f31ec82026a436f03ab8"
+  },
+  "local_terrain_width_m": 16384,
+  "local_engineering_clip_bounds_m": [
+    -8100,
+    -8100,
+    8100,
+    8100
+  ],
+  "proposed_regional_domain_width_m": 160000,
+  "domain_note": "Underlying source-domain coverage, not a perspective camera visibility or geographical accuracy claim.",
+  "runtime_engineering_stages": [
+    {
+      "date": -249.0,
+      "base_year": -249.0,
+      "label": "250 BCE — reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 100.0,
+      "base_year": 100.0,
+      "label": "100 CE — reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 800.0,
+      "base_year": 800.0,
+      "label": "800 CE — reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 900.0,
+      "base_year": 900.0,
+      "label": "900 CE — regional reconstruction",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1100.0,
+      "base_year": 1100.0,
+      "label": "1100 CE — regional reconstruction",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1250.0,
+      "base_year": 1250.0,
+      "label": "1250 CE — reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1500.0,
+      "base_year": 1500.0,
+      "label": "1500 CE — reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1850.0,
+      "base_year": 1850.0,
+      "label": "1850 CE — reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    },
+    {
+      "date": 1939.7534246575342,
+      "base_year": 1850.0,
+      "label": "3 Oct 1939 — Urk–Lemmer connection",
+      "dikes": [
+        "urk_lemmer"
+      ],
+      "kind": "milestone"
+    },
+    {
+      "date": 1940.948087431694,
+      "base_year": 1850.0,
+      "label": "13 Dec 1940 — perimeter closed, still water",
+      "dikes": [
+        "urk_lemmer",
+        "nop_south"
+      ],
+      "kind": "milestone"
+    },
+    {
+      "date": 1941.0164383561644,
+      "base_year": 1850.0,
+      "label": "7 Jan 1941 — pumping starts",
+      "dikes": [
+        "urk_lemmer",
+        "nop_south"
+      ],
+      "kind": "drainage"
+    },
+    {
+      "date": 1942.6876712328767,
+      "base_year": 1850.0,
+      "label": "9 Sep 1942 — officially dry",
+      "dikes": [
+        "urk_lemmer",
+        "nop_south"
+      ],
+      "kind": "drainage"
+    },
+    {
+      "date": 2000.0,
+      "base_year": 2000.0,
+      "label": "2000 CE — reconstructed map",
+      "dikes": [],
+      "kind": "map"
+    }
+  ],
+  "archive_features": [
+    {
+      "id": "wm_east",
+      "name": "Wieringermeerdijk",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "wm_east",
+        "name": "Wieringermeerdijk",
+        "start": 1927.4,
+        "end": 1929.572603,
+        "both": true
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 35.35,
+      "max_vertex_distance_from_urk_km_model": 46.88,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "afsluitdijk",
+      "name": "Afsluitdijk",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "afsluitdijk",
+        "name": "Afsluitdijk",
+        "start": 1927.1,
+        "end": 1932.404372,
+        "both": true
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 47.19,
+      "max_vertex_distance_from_urk_km_model": 49.94,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "urk_lemmer",
+      "name": "Urk – Lemmer",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "urk_lemmer",
+        "name": "Urk – Lemmer",
+        "start": 1936.75,
+        "end": 1939.753425,
+        "both": true
+      },
+      "local_geometry_status": "partial",
+      "local_overlap_percent_model": 33.3,
+      "min_distance_from_urk_km_model": 0.21,
+      "max_vertex_distance_from_urk_km_model": 21.59,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "nop_south",
+      "name": "Urk – Ramspol",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "nop_south",
+        "name": "Urk – Ramspol",
+        "start": 1937.6,
+        "end": 1940.948087,
+        "both": true
+      },
+      "local_geometry_status": "partial",
+      "local_overlap_percent_model": 57.26,
+      "min_distance_from_urk_km_model": 0.6,
+      "max_vertex_distance_from_urk_km_model": 17.09,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "knardijk",
+      "name": "Knardijk",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "knardijk",
+        "name": "Knardijk",
+        "start": 1950.5,
+        "end": 1956.35,
+        "both": true
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 22.5,
+      "max_vertex_distance_from_urk_km_model": 32.84,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "of_north",
+      "name": "IJsselmeerdijk",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "of_north",
+        "name": "IJsselmeerdijk",
+        "start": 1950.5,
+        "end": 1956.699454,
+        "both": true
+      },
+      "local_geometry_status": "partial",
+      "local_overlap_percent_model": 26.72,
+      "min_distance_from_urk_km_model": 6.64,
+      "max_vertex_distance_from_urk_km_model": 22.5,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "of_east",
+      "name": "Randmeerdijken",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "of_east",
+        "name": "Randmeerdijken",
+        "start": 1950.5,
+        "end": 1956.521858,
+        "both": true
+      },
+      "local_geometry_status": "partial",
+      "local_overlap_percent_model": 11.19,
+      "min_distance_from_urk_km_model": 6.64,
+      "max_vertex_distance_from_urk_km_model": 33.3,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "zf_north",
+      "name": "Oostvaardersdijk",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "zf_north",
+        "name": "Oostvaardersdijk",
+        "start": 1959.161644,
+        "end": 1966.70411,
+        "both": true
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 22.5,
+      "max_vertex_distance_from_urk_km_model": 44.5,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "zf_south",
+      "name": "Zuidelijke randmeerdijken",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "zf_south",
+        "name": "Zuidelijke randmeerdijken",
+        "start": 1960.0,
+        "end": 1967.813699,
+        "both": true
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 32.84,
+      "max_vertex_distance_from_urk_km_model": 47.67,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "houtribdijk",
+      "name": "Houtribdijk",
+      "type": "LineString",
+      "archive_properties": {
+        "id": "houtribdijk",
+        "name": "Houtribdijk",
+        "start": 1963,
+        "end": 1975.673973,
+        "both": true
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 11.93,
+      "max_vertex_distance_from_urk_km_model": 21.71,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "wm",
+      "name": "Wieringermeer",
+      "type": "Polygon",
+      "archive_properties": {
+        "id": "wm",
+        "name": "Wieringermeer",
+        "start": 1930.11,
+        "end": 1930.635616,
+        "flood": 1945.290411,
+        "redrain": 1945.60274,
+        "restored": 1945.942466
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 35.3,
+      "max_vertex_distance_from_urk_km_model": 51.57,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "nop",
+      "name": "Noordoostpolder",
+      "type": "Polygon",
+      "archive_properties": {
+        "id": "nop",
+        "name": "Noordoostpolder",
+        "start": 1941.016438,
+        "end": 1942.687671
+      },
+      "local_geometry_status": "partial",
+      "local_overlap_percent_model": 20.22,
+      "min_distance_from_urk_km_model": 0.0,
+      "max_vertex_distance_from_urk_km_model": 26.42,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "of",
+      "name": "Oostelijk Flevoland",
+      "type": "Polygon",
+      "archive_properties": {
+        "id": "of",
+        "name": "Oostelijk Flevoland",
+        "start": 1956.699454,
+        "end": 1957.487671
+      },
+      "local_geometry_status": "partial",
+      "local_overlap_percent_model": 1.95,
+      "min_distance_from_urk_km_model": 6.64,
+      "max_vertex_distance_from_urk_km_model": 33.3,
+      "regional_source_domain_contains": true
+    },
+    {
+      "id": "zf",
+      "name": "Zuidelijk Flevoland",
+      "type": "Polygon",
+      "archive_properties": {
+        "id": "zf",
+        "name": "Zuidelijk Flevoland",
+        "start": 1967.813699,
+        "end": 1968.407104
+      },
+      "local_geometry_status": "outside",
+      "local_overlap_percent_model": 0.0,
+      "min_distance_from_urk_km_model": 22.5,
+      "max_vertex_distance_from_urk_km_model": 47.67,
+      "regional_source_domain_contains": true
+    }
+  ],
+  "archive_anchor_evidence": [
+    {
+      "date_or_interval": "966–972",
+      "anchor_type": "document",
+      "scale": "Urk",
+      "source_ref": "MED-08",
+      "depiction": "Urch described as island in Almere",
+      "confidence_or_limit": "traditional year 966; not geometry or an exact breach date"
+    },
+    {
+      "date_or_interval": "1170",
+      "anchor_type": "storm marker",
+      "scale": "Zuiderzee basin",
+      "source_ref": "MED-02",
+      "depiction": "storm during gradual land loss",
+      "confidence_or_limit": "not an instant whole-basin coastline transformation"
+    },
+    {
+      "date_or_interval": "1930",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Wieringermeer dry",
+      "confidence_or_limit": "drying not identical to dike closure"
+    },
+    {
+      "date_or_interval": "1932-05-28",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Afsluitdijk closed",
+      "confidence_or_limit": "salinity changes gradually"
+    },
+    {
+      "date_or_interval": "1939-10-03",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Urk–Lemmer connection",
+      "confidence_or_limit": "dike only; region still water"
+    },
+    {
+      "date_or_interval": "1940-12-13",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "NOP perimeter closed",
+      "confidence_or_limit": "not yet dry"
+    },
+    {
+      "date_or_interval": "1941-01-07",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Buma pumping started",
+      "confidence_or_limit": "gradual water lowering"
+    },
+    {
+      "date_or_interval": "1942-09-09",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "NOP officially dry",
+      "confidence_or_limit": "official milestone, residual water remains"
+    },
+    {
+      "date_or_interval": "1945-04-17",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Wieringermeer inundated",
+      "confidence_or_limit": "separate event"
+    },
+    {
+      "date_or_interval": "1945-12-11",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Wieringermeer drainage restored",
+      "confidence_or_limit": "documentary milestone"
+    },
+    {
+      "date_or_interval": "1956-09-13",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Eastern Flevoland ring dike closed",
+      "confidence_or_limit": "water remains within perimeter"
+    },
+    {
+      "date_or_interval": "1957-06",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Eastern Flevoland dry",
+      "confidence_or_limit": "27 and 29 June disputed; use month"
+    },
+    {
+      "date_or_interval": "1967-10-25",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Southern Flevoland ring dike closed",
+      "confidence_or_limit": "not dry"
+    },
+    {
+      "date_or_interval": "1968-05-29",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Southern Flevoland target level",
+      "confidence_or_limit": "supported hydraulic milestone; alternative 23 May noted"
+    },
+    {
+      "date_or_interval": "1975-09-04",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1–6",
+      "depiction": "Houtribdijk closure",
+      "confidence_or_limit": "no Markerwaard reclamation"
+    }
+  ],
+  "source_coverage": [
+    {
+      "reference_year": 1850,
+      "source_member": "gis/1850.npy",
+      "native_grid_m": 70.0,
+      "audit_grid_pitch_m": 320,
+      "samples": 250000,
+      "within_raster_samples": 250000,
+      "classified_samples": 249036,
+      "unclassified_samples": 964,
+      "perimeter_samples": 2004,
+      "class_counts": {
+        "0": 964,
+        "1": 69998,
+        "2": 3130,
+        "3": 8921,
+        "4": 38201,
+        "5": 1960,
+        "6": 5885,
+        "7": 50985,
+        "8": 11431,
+        "9": 7280,
+        "10": 329,
+        "11": 48764,
+        "12": 291,
+        "13": 1861
+      },
+      "land_samples": 165126,
+      "water_or_tidal_samples": 83910
+    },
+    {
+      "reference_year": 2000,
+      "source_member": "gis/2000.npy",
+      "native_grid_m": 70.0,
+      "audit_grid_pitch_m": 320,
+      "samples": 250000,
+      "within_raster_samples": 250000,
+      "classified_samples": 249036,
+      "unclassified_samples": 964,
+      "perimeter_samples": 2004,
+      "class_counts": {
+        "0": 964,
+        "1": 34113,
+        "2": 22967,
+        "3": 6838,
+        "4": 24860,
+        "5": 1830,
+        "6": 7582,
+        "7": 57048,
+        "8": 11329,
+        "9": 3682,
+        "10": 326,
+        "11": 61252,
+        "12": 15276,
+        "13": 1933
+      },
+      "land_samples": 183185,
+      "water_or_tidal_samples": 65851
+    }
+  ],
+  "policy": "No new geography or runtime controller. Candidate shapes require source/provenance and seam qualification before rendering. All measured distances/overlap percentages describe the generalized model, not historical survey precision."
+}

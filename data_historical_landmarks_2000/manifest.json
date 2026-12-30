@@ -1,0 +1,40 @@
+{
+  "format": "flevo-lacus-2000-monument-evidence-v1",
+  "counts": {
+    "total": 11,
+    "linked": 10,
+    "inside_photo_pilot": 7,
+    "by_link_grade": {
+      "direct_current_bag_vbo_link": 2,
+      "unique_current_footprint_containment_and_matching_parcel_not_formal_vbo_link": 8,
+      "no_separate_address_match": 1
+    },
+    "by_period_evidence": {
+      "pre_2000_registration": 4,
+      "retrospective_continuity": 7
+    },
+    "by_proxy_disposition": {
+      "no_qualified_modern_mass": 1,
+      "water_conflict": 1,
+      "placed_proxy": 8,
+      "unlinked": 1
+    },
+    "geometry_changes": 0
+  },
+  "inputs": {
+    "data_historical_landmarks_2000/source_observations.json": "a9436859d4e98fee9dcb2ff8596c9bc7d79c56ca9443f986ac776b4e75040d9d",
+    "data_buildings_2027/manifest.json": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "data_buildings_2027/source/request_pages.json": "2e75a44788c5be7b16c9bcd18b0fc781898063ed4ee8afcaf3368c53b352ce0d",
+    "data_historical_pilot_2000/pilot_candidates.json": "a7b1cd94050de74b5146b0e436438071b85d3098d3a51b8aa0bb3ed81b6e196d",
+    "data_historical_pilot_2000/manifest.json": "3274fbff6b44216674a7f81d0c45991bfb76db65d232ac572b3b2debdcc57e30",
+    "data_building_survivor_proxy_2000/inventory_dispositions.json": "59db26cda5a499581c48dfb99811587735474cf81084dd2778b66ee78fcc7fb3",
+    "data_building_survivor_proxy_2000/manifest.json": "ace6254d9c4d7264f290e4485436078134cda80b321b5e51d344fe76e7bea0b4",
+    "data_building_height_recovery_2027/remaining_height_holds.json": "7d70c1539144be04180461a1eb03ed99883bca883fe9bde6ea5ad8391f3c546f",
+    "data_building_roof_coverage_2027/building_ranges.json": "7e915c586bb9151ade3d90119fb56b660f858fe0473bd24fb320b6dec2021b95"
+  },
+  "outputs": {
+    "landmark_evidence.json": "07441824f2aadda4c899b12e22f9e60bb0140a93f0b180da337984f7d6611dcd"
+  },
+  "policy": "Existence/continuity evidence only; all 2000 footprints and heights unverified, no runtime mesh changes. No photo registration control approved from an address point.",
+  "next": "Investigate lighthouse dry-land contradiction against dated coastline and local AHN; separate church roof/height qualification."
+}

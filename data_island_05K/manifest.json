@@ -1,0 +1,122 @@
+{
+  "format": "POC-05K",
+  "source": "Kadaster, historische topografie via Esri Nederland",
+  "source_register": "data_kadaster_04Z/bronregister.json",
+  "dependencies": {
+    "data_regional_base/manifest.json": "b63239c3f8af937d61b36b96b9976fafc9b52b11ba2e53fcbc4c1949dcfff6e8",
+    "data_kadaster_04Z/bronregister.json": "f00861af261f63a2288d71003aad4de090b696922d491e39e271dfb163280ad7",
+    "data_kadaster_04Z/kust_1850_RD.csv": "486bfad9964c7f1a243077977a84910f8784f77864f710e99872358605ca61f6",
+    "data_kadaster_04Z/Urk_Kadaster_1850.tif": "4aa4cbbe1c11192d0ff6909e18e801265fb3e42798e4ce8df2a87da202acca6e",
+    "data_kadaster_04Z/kust_1924_RD.csv": "61387feadf38b30e3312314ec5cb6cb230f1b52c8bb3725928a529e7dc37c1f3",
+    "data_kadaster_04Z/Urk_Kadaster_1924.tif": "c38642a4aceb43c99bac39c521bf84d957876bfae1a8666e34df1decdc1bfc30",
+    "data_kadaster_04Z/kust_1933_RD.csv": "ef4948052ff4c75adcec1be7032f1a63f461ca3de40b1b334687e0df91f5f44d",
+    "data_kadaster_04Z/Urk_Kadaster_1933.tif": "d2907034815187411294ecbaf9ea73d75e3aac3f6162a73a44dc6ec5363790b7"
+  },
+  "projection": "EPSG:28992 -> EPSG:3035 via Amersfoort to ETRS89 (8)",
+  "axes": [
+    0.9981424878642082,
+    0.060922688058304024
+  ],
+  "origin": {
+    "lat": 52.6623,
+    "lon": 5.5934,
+    "easting": 4023052.38099789,
+    "northing": 3292726.19320179
+  },
+  "nodes": 513,
+  "pitch_m": 8,
+  "centre_xz_m": [
+    704,
+    -256
+  ],
+  "first_xz_m": [
+    -1344,
+    -2304
+  ],
+  "last_xz_m": [
+    2752,
+    1792
+  ],
+  "source_corners_xz_m": [
+    [
+      -944.914,
+      -1757.027
+    ],
+    [
+      2354.447,
+      -1748.725
+    ],
+    [
+      2347.592,
+      652.042
+    ],
+    [
+      -951.77,
+      643.757
+    ]
+  ],
+  "encoding": "float32 little-endian, row-major +Z rows, +X columns, metres, positive on land",
+  "meaning": "Distance to a generalised outer ring. Outside the source image, values only provide padding.",
+  "files": {
+    "1850": {
+      "name": "kust_1850.f32",
+      "bytes": 1052676,
+      "sha256": "3abe97b9fbb6e57fd4162f3d623b9dafba844be326eaef22e91c208955b4e9e8",
+      "source": "data_kadaster_04Z/kust_1850_RD.csv",
+      "role": "anchor",
+      "bounds_xz_m": [
+        [
+          -125.577,
+          -750.858
+        ],
+        [
+          1576.663,
+          246.45
+        ]
+      ],
+      "land_nodes": 13748
+    },
+    "1924": {
+      "name": "kust_1924.f32",
+      "bytes": 1052676,
+      "sha256": "f6eb9db9e83d360f2b4719debafae09996477e846dc56072221bea1cf7f96a3c",
+      "source": "data_kadaster_04Z/kust_1924_RD.csv",
+      "role": "anchor",
+      "bounds_xz_m": [
+        [
+          -150.572,
+          -750.921
+        ],
+        [
+          1526.601,
+          271.458
+        ]
+      ],
+      "land_nodes": 13670
+    },
+    "1933": {
+      "name": "kust_1933.f32",
+      "bytes": 1052676,
+      "sha256": "f578150c68b7c61ac2176dc03b0e1822b940edfebb2c332376ab04a754fa927d",
+      "source": "data_kadaster_04Z/kust_1933_RD.csv",
+      "role": "comparison",
+      "bounds_xz_m": [
+        [
+          -125.506,
+          -801.188
+        ],
+        [
+          1451.759,
+          221.379
+        ]
+      ],
+      "land_nodes": 11725
+    }
+  },
+  "checks": {
+    "jaccard_8m": {
+      "1850_1924": 0.9092,
+      "1924_1933": 0.75951
+    }
+  }
+}

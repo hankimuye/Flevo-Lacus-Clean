@@ -1,0 +1,93 @@
+{
+  "format": "flevo-lacus-scale-handoff-v1",
+  "date_astronomical": -249,
+  "date_label": "250 BCE",
+  "source_sha256": "e0cf22c545160d56fc43d70e707fa5e1517953e8779e9d0e68636335b99f714c",
+  "historical_manifest_sha256": "75378920ff17aa73342adec163196f0ee049ab9af99932256ef2f7f2ac049e4a",
+  "edge_m": 59904,
+  "local_grid_rotation_deg": 3.4927757947335762,
+  "rings": [
+    {
+      "inner": 8192,
+      "outer": 16384,
+      "pitch": 128,
+      "vertices": 50944,
+      "triangles": 99840,
+      "position": {
+        "name": "ring_128_position.f32",
+        "bytes": 611328,
+        "sha256": "5ec289bcb6574b330cfbcf67680eef28ac6c0e4610fe29cae2bbcb4974eae9f2"
+      },
+      "normal": {
+        "name": "ring_128_normal.f32",
+        "bytes": 611328,
+        "sha256": "2d8a444ee928da1889a5088ed7896b9f49562235e82ccbd21ed885eadcd3cc2f"
+      },
+      "color": {
+        "name": "ring_128_color.f32",
+        "bytes": 815104,
+        "sha256": "43d401d83df5c86527bcefb4460faf6fb90ab1ad28d88f6c2d79b5b4f5c1601d"
+      },
+      "index": {
+        "name": "ring_128_index.i32",
+        "bytes": 1198080,
+        "sha256": "b256632eaa826ab5a19041b9bbed709fe6d596df5c858b6b87728e6661e2750a"
+      }
+    },
+    {
+      "inner": 16384,
+      "outer": 32768,
+      "pitch": 256,
+      "vertices": 50944,
+      "triangles": 99840,
+      "position": {
+        "name": "ring_256_position.f32",
+        "bytes": 611328,
+        "sha256": "ee00fc6b23cbd20680401bcfcb12544f52c6005ecf8c6bfa345e3fd78214fab5"
+      },
+      "normal": {
+        "name": "ring_256_normal.f32",
+        "bytes": 611328,
+        "sha256": "a9df5d751b32b4eff3623fb295e5b90e8b74fdbb450b2ed02e353a8aec3df54b"
+      },
+      "color": {
+        "name": "ring_256_color.f32",
+        "bytes": 815104,
+        "sha256": "c09cb3da1af2b1fce904503892c3e5aee52ac9aae36f90b7ce4a14385cf0c65b"
+      },
+      "index": {
+        "name": "ring_256_index.i32",
+        "bytes": 1198080,
+        "sha256": "b256632eaa826ab5a19041b9bbed709fe6d596df5c858b6b87728e6661e2750a"
+      }
+    },
+    {
+      "inner": 32768,
+      "outer": 59904,
+      "pitch": 512,
+      "vertices": 40120,
+      "triangles": 78280,
+      "position": {
+        "name": "ring_512_position.f32",
+        "bytes": 481440,
+        "sha256": "74f0d700c4df022ebdb443f28ac6dc85c08a2bbbeb4f5e5d3ce5170ffe7fc134"
+      },
+      "normal": {
+        "name": "ring_512_normal.f32",
+        "bytes": 481440,
+        "sha256": "2dc9ef3abb812eee8b814e95deb47692956b99e93ac3ba9d53950cdb376866a2"
+      },
+      "color": {
+        "name": "ring_512_color.f32",
+        "bytes": 641920,
+        "sha256": "cb4b6858ba83b65ef93ecc43c774234bcea555b4bfdc7793152c3ab4b35cbd8a"
+      },
+      "index": {
+        "name": "ring_512_index.i32",
+        "bytes": 939360,
+        "sha256": "f5752f9cf5905e24f2a9b4d21b7788d2a88b4db09afc56fb56d064f99b59ebe1"
+      }
+    }
+  ],
+  "note": "Same RCE geography at both scales. Schematic +/-8m, not measured historical elevation."
+}

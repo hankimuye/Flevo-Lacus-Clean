@@ -1,0 +1,122 @@
+{
+  "format": "flevo-lacus-ahn1-2000-detail-v1",
+  "source": {
+    "authority": "AHN Dataroom / Ellipsis Drive WCS",
+    "url": "https://api.ellipsis-drive.com/v3/ogc/wcs/552c92e8-8422-46eb-bb55-1eb39e18eee9?SERVICE=WCS&VERSION=1.1.1&REQUEST=GetCoverage&IDENTIFIER=a19ef596-c48b-479e-87f5-b808cf6fb4d3&BOUNDINGBOX=618800,6916900,626500,6924700,urn:ogc:def:crs:EPSG::3857&FORMAT=GeoTIFF&GRIDBASECRS=urn:ogc:def:crs:EPSG::3857&GRIDCS=urn:ogc:def:cs:OGC:0.0:Grid2dSquareCS&GRIDTYPE=urn:ogc:def:method:WCS:1.1:2dSimpleGrid&GRIDORIGIN=618800,6924700&GRIDOFFSETS=8,-8",
+    "sha256": "0ae24e17468fcb99d400d29369137ff8336c9f803e7b88aa50c063d3e3b66e53",
+    "asset": "source/ahn1_urk_detail_3857.tif",
+    "acquired": "2026-12-21",
+    "survey_epoch": "AHN1; exact local date and vertical unit still unverified",
+    "vertical_conversion": "provisional raw cm * 0.01",
+    "raster_size": [
+      963,
+      976
+    ],
+    "web_mercator_pixel_size": [
+      7.995846313603323,
+      -7.991803278688525
+    ]
+  },
+  "grid": {
+    "extent_m": 16384,
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "projection": "EPSG:3035",
+    "fine_extent_m": 4096,
+    "fine_spacing_m": 16,
+    "fine_samples": 257,
+    "coarse_spacing_m": 64,
+    "edge_blend_m": 256
+  },
+  "samples": {
+    "land": 24145,
+    "valid_source_land": 23618,
+    "near_fill": 527,
+    "coarse_fallback": 0,
+    "unblended_valid": 18097,
+    "zero_distance_fine_nodes": 445,
+    "centre_height_m": 15.27745246887207,
+    "min_fine_land_m": -5.87999963760376,
+    "max_fine_land_m": 15.27745246887207,
+    "source_resolution_note": "approximately 5 ground metres; 16m footprint average, not 16m point survey"
+  },
+  "stitch": {
+    "base_triangles": 254720,
+    "internal_edge_incidence_verified": true,
+    "paired_patch_segments": 1024,
+    "serialized_mesh_edges": 387125,
+    "serialized_all_internal_edges_paired": true,
+    "projected_area_m2": 268435456.0,
+    "shoreline_policy": "piecewise linear interpolation of original 64m RCE signed-distance triangles; no new shoreline evidence"
+  },
+  "fields": {
+    "raw_values.f32": "79c23dcdba5e86c5f18e134e036f37acf77305bf95b4399f3766eb3c1ab12412",
+    "raw_valid.u8": "834f263775e61b9eef18cc757a5fa7e00e7581d50bd2c8aa11aa8d7dc7729b1b",
+    "land_provenance.u8": "776eb1e00d5b9d6717b066de5358de7b17fa473841ed49b81c3b4c678d0d25e9",
+    "land_height_m.f32": "86aa6efd6eed80ce2d4b1c92f1e415c57e61a317b51cc18f8ce52cbb3258c5a8",
+    "shore_distance.f32": "56182e4763206ed22bdf8e316ad7b22c517bc25af9c4308c76f8b6a89e871626",
+    "blend_weight.f32": "dbeaa41982361b0e0c5e6412960d36f0faa0e755a2286a115af9e3dde79a29ea"
+  },
+  "meshes": {
+    "land": {
+      "vertices": 50873,
+      "triangles": 99280,
+      "projected_area_m2": 108520272.31120981,
+      "min_y": -6.0,
+      "max_y": 15.27745246887207,
+      "files": {
+        "vertices": {
+          "name": "land_vertices.f32",
+          "sha256": "78a59a42d0e17d3d4ebaa5dddfad222d17762e009fc288495c26bf12adf706eb"
+        },
+        "normals": {
+          "name": "land_normals.f32",
+          "sha256": "311e5a69c7c635e76949d1c8732d8f2677b1e3fc8df9683f217b3e72ebd52e10"
+        },
+        "colors": {
+          "name": "land_colors.f32",
+          "sha256": "119f3b910a4de52722432027e793e878143f01e338762f5968d2df71d0fb704d"
+        },
+        "indices": {
+          "name": "land_indices.i32",
+          "sha256": "d55abd7faa4cfd54e743100ee8fbee3df0a32f46497d63634a7024bcd35b97fa"
+        }
+      },
+      "removed_float_degenerate": 0
+    },
+    "water": {
+      "vertices": 80471,
+      "triangles": 158460,
+      "projected_area_m2": 159915183.6887902,
+      "min_y": 0.0,
+      "max_y": 0.0,
+      "files": {
+        "vertices": {
+          "name": "water_vertices.f32",
+          "sha256": "79c8a07566ad8d136d01f57fc78fe9f954717768b5f5760a3624ae6411df4856"
+        },
+        "normals": {
+          "name": "water_normals.f32",
+          "sha256": "ee2e4792cebdae38518653eb10ef46f8b7af4f845ae17eb002bfec764aedf88d"
+        },
+        "colors": {
+          "name": "water_colors.f32",
+          "sha256": "cc5c5732df07e3f3b8f6ed817a19a2519f6c70f72dd80469ab7d30f69bc28310"
+        },
+        "indices": {
+          "name": "water_indices.i32",
+          "sha256": "3d60d6096bee0f2bdd89c2f37f7bf8297b18d2cc5153ff233ff2f07204852c74"
+        }
+      },
+      "removed_float_degenerate": 0
+    }
+  },
+  "limitations": [
+    "16m target cells average valid DTM source samples; blend strip and missing nodes are modeled, not measurements.",
+    "No independent surveyed shoreline, lakebed, water level or historical terrain. No exaggeration."
+  ]
+}

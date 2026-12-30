@@ -1,0 +1,131 @@
+{
+  "format": "flevo-lacus-2000-lighthouse-shore-trial-v1",
+  "source": {
+    "data_relief_2000_corrected/manifest.json": "1ab7a366c38aa0ebca3a0490f71d5685c9bfc0e411f8aaa32abb99ac9f21d069",
+    "data_relief_2000_corrected/land_height_m.f32": "12f30fa55ee969767d414007014e80fe5a530cb745d5c30cf08197b84259f655",
+    "data_relief_2000_corrected/shore_distance.f32": "56182e4763206ed22bdf8e316ad7b22c517bc25af9c4308c76f8b6a89e871626",
+    "data_relief_2000_corrected/survey_area_evidence.json": "59ed2f33fb84bf803cd82715cf13f8527532550e969cae07b8e9d4cc3e4b5e04",
+    "data_relief_2000_corrected/source/ahn1_survey_areas.zip": "139ced0d9c65c733cfddee75307461f72ce7df44f27b2c3811510a05542bedb5",
+    "data_relief_2000_corrected/source/ahn2_survey_areas.zip": "dc85773065ad4b7da5f2a96c3da17786eee4769be8b79dc65f2a5e6dd998a09d",
+    "data_relief_detail/manifest.json": "36e2fd1e513da80830b23499e6ba1a7695447d704c2085e53858a440214f73bb",
+    "data_relief_conditioned/manifest.json": "e121db155ac0658981f15f83f9994fd9e4db7769ac0d34d9a88b553ba5cd9204",
+    "data_relief_detail/source/ahn1_urk_detail_3857.tif": "0ae24e17468fcb99d400d29369137ff8336c9f803e7b88aa50c063d3e3b66e53",
+    "data_relief_conditioned/source/ahn2_urk_reference_3857.tif": "314a4716733f5bc5b5dbc39b6a8d3b82e5837f899f676dfd61b5611a029c9d40",
+    "data_historical/rce2000_x-1_z-1_land_distance.f32": "35798962ac993ea3bed9e309fa1a7f5653a6e309113667e5999f8fe497f6afb6",
+    "data_historical/rce2000_x-1_z0_land_distance.f32": "c05d0afd5750aee298458e0e347034e5084cb5a6af67503645fadda2b2f0020f",
+    "data_historical/rce2000_x0_z-1_land_distance.f32": "f97f62acd3b13bacd0140f577f0d9d53b242e85a24dfe660e628416e6c887cee",
+    "data_historical/rce2000_x0_z0_land_distance.f32": "57ba89d2a3ab356ba88a6bcec8d2a14b01e025c15a75617fdb4102fa5ac73acd"
+  },
+  "grid": {
+    "extent_m": 16384,
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "projection": "EPSG:3035",
+    "fine_extent_m": 4096,
+    "fine_spacing_m": 16,
+    "fine_samples": 257,
+    "coarse_spacing_m": 64,
+    "edge_blend_m": 256
+  },
+  "patch": {
+    "bounds_xz_m": [
+      -128,
+      16,
+      -80,
+      160
+    ],
+    "size_m": [
+      48,
+      144
+    ],
+    "area_m2": 6912,
+    "land_gain_m2": 1518.8067630380392,
+    "promoted_nodes": 13,
+    "original_dry_nodes_modified": 0
+  },
+  "rule": {
+    "neighbour_radius_m": 12,
+    "min_height_nap_m": 1.5,
+    "max_pair_difference_m": 1.5,
+    "minimum_pairs": 4,
+    "min_fraction_of_neighbourhood": 0.25,
+    "min_agreement_among_finite_dated_pairs": 0.7,
+    "new_dry_distance_parameter_m": 4.0,
+    "height": "median corroborating 2009 DTM sample",
+    "limitations": "Dated area masks eroded by one served raster pixel; duplicate/resampled served centres not independent native laser returns. A provisional, conservative local interpolation, NOT a measured 2000 shoreline. Missing data does not establish water. 2009 terrain is a comparison, not exact 2000 ground. Schematic water level unchanged."
+  },
+  "display": {
+    "vertical_exaggeration": 4,
+    "coverage_radius_m": 5000
+  },
+  "centre_height_m": 9.327522277832031,
+  "meshes": {
+    "land": {
+      "vertices": 50896,
+      "triangles": 99316,
+      "projected_area_m2": 108521791.11797285,
+      "min_y": -6.0,
+      "max_y": 11.077932357788086,
+      "files": {
+        "vertices": {
+          "name": "land_vertices.f32",
+          "sha256": "ada148d75772afb0f30044708208c18c07ab7b3b65a6aa6e1c1b8798fb690ab6"
+        },
+        "colors": {
+          "name": "land_colors.f32",
+          "sha256": "03e6d06d296f2977ff7970df19abe8e7b82c0d7e2524d6b19edfee78577fa256"
+        },
+        "indices": {
+          "name": "land_indices.i32",
+          "sha256": "172905781b41e16a771116217fdadc60a44795857b861372548a770b39c480e1"
+        },
+        "normals": {
+          "name": "land_normals.f32",
+          "sha256": "1f814c7b9421de928b186f2c7274633f63bdfd55322955c4e6288b633c20d2b2"
+        }
+      },
+      "prior_patch_triangles": 18,
+      "unchanged_exterior_triangles": 99262,
+      "new_patch_triangles": 54
+    },
+    "water": {
+      "vertices": 80476,
+      "triangles": 158460,
+      "projected_area_m2": 159913664.88202715,
+      "min_y": 0.0,
+      "max_y": 0.0,
+      "files": {
+        "vertices": {
+          "name": "water_vertices.f32",
+          "sha256": "d71ee414a066b190f280eab1181c1096b3b52d4d81ea331ba900c245f1ecefa2"
+        },
+        "colors": {
+          "name": "water_colors.f32",
+          "sha256": "8f62c0ccc58a71a8698c153ba9d8c205f8bd1c623c657c1d1e81d824039d3cbb"
+        },
+        "indices": {
+          "name": "water_indices.i32",
+          "sha256": "bb61027838ec5780eb132b2a7446e3fcc5cf26b08fa5184d5503579d96b7c963"
+        },
+        "normals": {
+          "name": "water_normals.f32",
+          "sha256": "5a8e48370518c4e8aa7bb3854141c4ca8249742de6cdbbee0092d390deada0c5"
+        }
+      },
+      "prior_patch_triangles": 36,
+      "unchanged_exterior_triangles": 158424,
+      "new_patch_triangles": 36
+    }
+  },
+  "fields": {
+    "node_evidence.json": "c9a0f91ba0bf6edf2cc5b80336a7f34327ca090c5f5871c0e4d3aa531a9cb232",
+    "shore_distance_parameter.f32": "8062412f80a548cef644979a19b3d39a8cefd9ba7c64b4935bb63d46971c4fd3",
+    "land_height_m.f32": "4386dda1e1837275a1280bc7210447c4a579a4c91668a2de27f8317e99a52957",
+    "promoted_nodes.u8": "4ebd8c4f5ce032a00ec120fdb776083a5b75ad98417bb5b0f35f4fc41bb9131a"
+  },
+  "release": "Standalone terrain trial only; no revised proxy buildings and no change to F5 timeline. Exact year-2000 orthophoto/shoreline placement remains unqualified."
+}

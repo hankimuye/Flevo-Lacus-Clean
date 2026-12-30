@@ -1,0 +1,23 @@
+; Flevo Lacus · Urk door de tijd
+config_version=5
+
+[application]
+config/name="Flevo Lacus — Urk door de tijd"
+config/version="0.99.48"
+run/main_scene="res://landschap_05Z.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[autoload]
+
+MapPacks="*res://scripts/map_packs.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

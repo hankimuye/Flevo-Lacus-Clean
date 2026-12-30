@@ -1,0 +1,99 @@
+{
+  "format": "flevo-lacus-2027-lod22-qualification-v1",
+  "presentation_year": 2027,
+  "source": {
+    "release": "v2025.09.03",
+    "source_receipts_sha256": "085f98307a110a0bd7ea595447a79f42ba55df72e0a23dda4347ab019f458170",
+    "bag_manifest_sha256": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "placement_manifest_sha256": "906145e8c35e78a60a47493f95f4b91f581491c73acba93c3bea0532eb2cbb51",
+    "source_crs": "EPSG:7415 RD New + NAP",
+    "local_crs": "EPSG:3035 local offsets; +Z south",
+    "attribution": "© 3DBAG by tudelft3d and 3DGI",
+    "license": "CC BY 4.0",
+    "source_download_page": "https://3dbag.nl/en/download",
+    "source_model_docs": "https://docs.3dbag.nl/en/delivery/cityjson/"
+  },
+  "rules": {
+    "min_ground_footprint_iou": 0.95,
+    "min_roof_ground_iou": 0.95,
+    "max_source_lod22_rmse_m": 1.5,
+    "max_face_planarity_residual_m": 0.03,
+    "roof_relative_height_m": [
+      0.5,
+      100
+    ],
+    "max_ground_reference_delta_m": 0.05,
+    "max_plan_roof_overlap_m2_or_fraction": [
+      0.01,
+      0.01
+    ],
+    "requires_single_building_part_exterior_solid": true,
+    "requires_closed_oppositely_directed_edges": true
+  },
+  "counts": {
+    "placed_input": 7434,
+    "qualified": 6525,
+    "retained_flat": 909,
+    "qualified_prior_3dbag": 6524,
+    "qualified_prior_ahn6": 1,
+    "qualified_sloped_roof": 4839,
+    "qualified_only_flat_roof": 1686,
+    "source_tiles": 7
+  },
+  "held_reasons": {
+    "source_lod22_quality_flag": 131,
+    "current_footprint_mismatch": 149,
+    "source_chronology_or_construction_year_mismatch": 49,
+    "relative_height_or_ground_reference_review": 17,
+    "source_lod22_rmse": 23,
+    "multipart_or_missing_building_part": 3,
+    "no_cityjson_building": 537
+  },
+  "source_inventory": [
+    {
+      "tile_id": "7/608/848",
+      "city_object_count": 3890,
+      "matched_parent_records": 1907
+    },
+    {
+      "tile_id": "7/624/832",
+      "city_object_count": 1611,
+      "matched_parent_records": 289
+    },
+    {
+      "tile_id": "8/624/856",
+      "city_object_count": 207,
+      "matched_parent_records": 38
+    },
+    {
+      "tile_id": "9/624/848",
+      "city_object_count": 5421,
+      "matched_parent_records": 2630
+    },
+    {
+      "tile_id": "9/624/852",
+      "city_object_count": 2164,
+      "matched_parent_records": 1059
+    },
+    {
+      "tile_id": "9/628/848",
+      "city_object_count": 3636,
+      "matched_parent_records": 565
+    },
+    {
+      "tile_id": "9/628/852",
+      "city_object_count": 2802,
+      "matched_parent_records": 409
+    }
+  ],
+  "limitations": [
+    "Qualified models require independent actual 3D terrain-contact and geometry conversion before replacement.",
+    "Source LoD2.2 generalizes real roof form; no claim of architectural detail or 2027 measurement.",
+    "Current BAG footprint agreement cannot establish absence of same-footprint roof changes.",
+    "Not-qualified buildings retain their existing massing. No scene or mesh changed in POC-01Z."
+  ],
+  "derived_sha256": {
+    "qualified_roof_models.json": "9c14b0143e0a9c54cfd0dfdfa70fc8adbcef28fce2c5381febe2185e25887e77",
+    "roof_model_holds.json": "e631393ee25fe01832942995b1e4e7f3a2a12e77b72c8add9c909155eb19c56e"
+  }
+}

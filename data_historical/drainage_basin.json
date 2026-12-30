@@ -1,0 +1,65 @@
+{
+  "format": "flevo-lacus-nop-drainage-v1",
+  "notice": "Illustrative drainage, not observed historical bathymetry/water levels or dated dry-fall polygons.",
+  "archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "source_members": {
+    "engineering/polders.geojson": "63f8b8e93daba9d1049185baa87b3f8cb2ff89a7f7661b30e4a90bd984111471",
+    "research/animation_anchors_v1.0.csv": "c59ccfd850f07a0d45e00b625c0b1c1a20796ce96f3634768100b478aae1502e"
+  },
+  "date_evidence": [
+    {
+      "date_or_interval": "1941-01-07",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1\u20136",
+      "depiction": "Buma pumping started",
+      "confidence_or_limit": "gradual water lowering"
+    },
+    {
+      "date_or_interval": "1942-09-09",
+      "anchor_type": "engineering / modern",
+      "scale": "Urk context",
+      "source_ref": "RWS rounds 1\u20136",
+      "depiction": "NOP officially dry",
+      "confidence_or_limit": "official milestone, residual water remains"
+    }
+  ],
+  "footprint": "Generalized RCE 2000 Noordoostpolder polygon from previous animation; exclude old land from bed changes; eventual 2000 land defines eligible emergence only (residual water is a proxy, not a contemporaneous map).",
+  "timeline": {
+    "pump_start": 1941.0164383561644,
+    "official_dry": 1942.6876712328767,
+    "external_level": 0,
+    "start_level": 0,
+    "end_level": -7.5
+  },
+  "bed": "Arbitrary -7..-1 m depth-like levels for eligible area, local illustrative rank gradient; non-eligible former water in basin is -9 m. Not NAP. Bed held fixed throughout pumping.",
+  "files": {
+    "basin": "nop_basin.u8",
+    "eligible": "nop_eligible.u8",
+    "bed": "nop_schematic_bed.f32"
+  },
+  "water_meshes": {
+    "outside": {
+      "vertices": "nop_water_outside_xz.f32",
+      "indices": "nop_water_outside_indices.i32",
+      "vertex_count": 42523,
+      "index_count": 251013,
+      "area_m2": 169948160.0
+    },
+    "inside": {
+      "vertices": "nop_water_inside_xz.f32",
+      "indices": "nop_water_inside_indices.i32",
+      "vertex_count": 24904,
+      "index_count": 146331,
+      "area_m2": 98487296.0
+    }
+  },
+  "counts": {
+    "basin_samples": 24215,
+    "eligible_samples": 23870,
+    "residual_samples": 151,
+    "old_land": 194,
+    "old_land_in_basin": 194,
+    "illustrative_midpoint_emerged": 11554
+  }
+}

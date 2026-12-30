@@ -1,0 +1,438 @@
+{
+  "format": "flevo-lacus-urk-flevo-v1",
+  "source_manifest_sha256": "11def9fd3e0f3ae4bc84d663f83088134d05f92ed45fa4a75ed652466ad36960",
+  "source_crs": "EPSG:28992",
+  "pitch_m": 160,
+  "cells": 256,
+  "extent_m": 40960,
+  "crop_row": 1132,
+  "crop_column": 1270,
+  "marker_uv": [
+    0.5035235386509358,
+    0.5019139411401952
+  ],
+  "origin_rd": [
+    168950.11414314233,
+    519445.9309708976
+  ],
+  "groups": [
+    {
+      "label": "Water",
+      "classes": [
+        1,
+        2,
+        13
+      ],
+      "rgb": [
+        71,
+        126,
+        153
+      ]
+    },
+    {
+      "label": "Getijdengebied",
+      "classes": [
+        3
+      ],
+      "rgb": [
+        161,
+        182,
+        171
+      ]
+    },
+    {
+      "label": "Veen",
+      "classes": [
+        4
+      ],
+      "rgb": [
+        125,
+        108,
+        85
+      ]
+    },
+    {
+      "label": "Kwelder",
+      "classes": [
+        5
+      ],
+      "rgb": [
+        143,
+        170,
+        116
+      ]
+    },
+    {
+      "label": "Rivierdal / riviervlakte",
+      "classes": [
+        6
+      ],
+      "rgb": [
+        186,
+        176,
+        135
+      ]
+    },
+    {
+      "label": "Zand / donk",
+      "classes": [
+        7
+      ],
+      "rgb": [
+        210,
+        196,
+        145
+      ]
+    },
+    {
+      "label": "IJstijdlandschap",
+      "classes": [
+        8
+      ],
+      "rgb": [
+        176,
+        154,
+        109
+      ]
+    },
+    {
+      "label": "Duin / strandwal",
+      "classes": [
+        9
+      ],
+      "rgb": [
+        225,
+        208,
+        153
+      ]
+    },
+    {
+      "label": "Löss / oudere grond",
+      "classes": [
+        10
+      ],
+      "rgb": [
+        157,
+        147,
+        104
+      ]
+    },
+    {
+      "label": "Ingepolderd land",
+      "classes": [
+        11
+      ],
+      "rgb": [
+        151,
+        181,
+        120
+      ]
+    },
+    {
+      "label": "Bebouwd gebied",
+      "classes": [
+        12
+      ],
+      "rgb": [
+        165,
+        131,
+        115
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "year": -8999,
+      "bce": 9000,
+      "src": "data_holocene/source/-9000.npy",
+      "source_sha256": "2040f5d4d664451da48402755fc32c8440ffb0561346961bf23168a064e3b0a7",
+      "name": "-9000_classes.u8",
+      "sha256": "e9fb0d7f5e53dbd6fb491131216201a1de2ebab5c4e13765035e2a23af4365f8",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8622,
+        56472,
+        442,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "site_class": 8,
+      "site_label": "IJstijdlandschap",
+      "summary": "De kaart toont land met zand en rivierdalen rond de huidige locatie van Urk.",
+      "label": "9000 v.Chr.",
+      "source_epoch": -9000,
+      "source_pitch_m": 160,
+      "directory": "data_urk_holocene"
+    },
+    {
+      "year": -5499,
+      "bce": 5500,
+      "src": "data_holocene/source/-5500.npy",
+      "source_sha256": "4ed79e8ff6f24e00fd743772a7d37d9559ea35035401aaa640f150595bd72a1f",
+      "name": "-5500_classes.u8",
+      "sha256": "727b5ee6de0f7b3743413c75e9b6464d1160cc48f36b8dcc2bd75542c25bacc5",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        584,
+        0,
+        7749,
+        6254,
+        3011,
+        4249,
+        42077,
+        440,
+        0,
+        0,
+        0,
+        0,
+        1172
+      ],
+      "site_class": 8,
+      "site_label": "IJstijdlandschap",
+      "summary": "Water, getijdengebieden, kwelders en veen verschijnen in de omgeving.",
+      "label": "5500 v.Chr.",
+      "source_epoch": -5500,
+      "source_pitch_m": 160,
+      "directory": "data_urk_holocene"
+    },
+    {
+      "year": -3849,
+      "bce": 3850,
+      "src": "data_holocene/source/-3850.npy",
+      "source_sha256": "563e6b3312d47653697c70f710286f06e449b394858d1d1bbb51fd4a3a446367",
+      "name": "-3850_classes.u8",
+      "sha256": "6faa7d8e8e016649274a4910685f57071da9efaab5e5fb5c1a699f5933318978",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        1528,
+        0,
+        13953,
+        15313,
+        19474,
+        975,
+        12981,
+        283,
+        0,
+        0,
+        0,
+        0,
+        1029
+      ],
+      "site_class": 5,
+      "site_label": "Kwelder",
+      "summary": "Getijdengebied, kwelders en veen nemen veel ruimte in; de locatie van Urk valt in een kwelderzone.",
+      "label": "3850 v.Chr.",
+      "source_epoch": -3850,
+      "source_pitch_m": 160,
+      "directory": "data_urk_holocene"
+    },
+    {
+      "year": -2749,
+      "bce": 2750,
+      "src": "data_holocene/source/-2750.npy",
+      "source_sha256": "ade115e22417bee17cb677947a59458bc5a21e1fa928d057a185c04b29426eca",
+      "name": "-2750_classes.u8",
+      "sha256": "6cdf0e30dd279a3d1e0d711467e335821ab1798c6cf50684d1b461e0a6b19c57",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        0,
+        5747,
+        58,
+        56186,
+        1581,
+        6,
+        114,
+        148,
+        0,
+        0,
+        0,
+        0,
+        1696
+      ],
+      "site_class": 8,
+      "site_label": "IJstijdlandschap",
+      "summary": "Veen overheerst; rond Urk liggen ook binnenwater en resten van ijstijdlandschap.",
+      "label": "2750 v.Chr.",
+      "source_epoch": -2750,
+      "source_pitch_m": 160,
+      "directory": "data_urk_holocene"
+    },
+    {
+      "year": -1499,
+      "bce": 1500,
+      "src": "data_holocene/source/-1500.npy",
+      "source_sha256": "2ba89b60ca75556d8480035b45a96394e92a1cfed332bf5b2ac9946a44ba5bd7",
+      "name": "-1500_classes.u8",
+      "sha256": "d3d036160f181311b1d2abc61981fb2532508d144ec7ce20ac572d8ab83e7b4f",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        0,
+        21558,
+        0,
+        42765,
+        177,
+        0,
+        5,
+        133,
+        0,
+        0,
+        0,
+        0,
+        898
+      ],
+      "site_class": 8,
+      "site_label": "IJstijdlandschap",
+      "summary": "Veen blijft overheersen, naast uitgestrekter binnenwater.",
+      "label": "1500 v.Chr.",
+      "source_epoch": -1500,
+      "source_pitch_m": 160,
+      "directory": "data_urk_holocene"
+    },
+    {
+      "year": -499,
+      "bce": 500,
+      "src": "data_holocene/source/-500.npy",
+      "source_sha256": "2f7bdb842c39acafb654c245d71e2024c68aa20442f4f7fe29f28026ddb2163f",
+      "name": "-500_classes.u8",
+      "sha256": "c1648916a7a15a8aa7d05211ffa493c29f5899f2301b1610cc48c8beafac112a",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        0,
+        26377,
+        0,
+        38788,
+        0,
+        0,
+        2,
+        129,
+        0,
+        0,
+        0,
+        0,
+        240
+      ],
+      "site_class": 8,
+      "site_label": "IJstijdlandschap",
+      "summary": "Veen en binnenwater bepalen het grootste deel van deze kaartuitsnede.",
+      "label": "500 v.Chr.",
+      "source_epoch": -500,
+      "source_pitch_m": 160,
+      "directory": "data_urk_holocene"
+    },
+    {
+      "year": -249,
+      "bce": 250,
+      "src": "data_holocene/source/-250.npy",
+      "source_sha256": "e0cf22c545160d56fc43d70e707fa5e1517953e8779e9d0e68636335b99f714c",
+      "name": "-250_classes.u8",
+      "sha256": "ac64ed86fe70adaaf47728469879b315ab5f412707bb28690d5ad02f6ba2535c",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        14890,
+        15881,
+        0,
+        34448,
+        0,
+        0,
+        2,
+        89,
+        0,
+        0,
+        0,
+        0,
+        226
+      ],
+      "site_class": 4,
+      "site_label": "Veen",
+      "summary": "Veen en water bepalen de omgeving; de bronkaart deelt de locatie van Urk in als veen.",
+      "label": "250 v.Chr.",
+      "source_epoch": -250,
+      "source_pitch_m": 160,
+      "directory": "data_urk_holocene"
+    },
+    {
+      "year": 100,
+      "label": "100 n.Chr.",
+      "source_epoch": 100,
+      "src": "gis/100.npy",
+      "source_sha256": "08faf69ac380a714fddd08add2e7e6788d067010d91399a42049004bea190fa1",
+      "name": "100_classes.u8",
+      "sha256": "da4d42c1b8d8c6e6185a2c8c4791995be976a60c1f9d3d62874aea81b8d5fc8e",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        18279,
+        16954,
+        0,
+        29965,
+        0,
+        0,
+        2,
+        129,
+        0,
+        0,
+        0,
+        0,
+        207
+      ],
+      "site_class": 8,
+      "site_label": "IJstijdlandschap",
+      "source_pitch_m": 160.0,
+      "summary": "Rond Urk neemt het water op de kaart toe. De Flevomeren lagen in een groot veenlandschap.",
+      "directory": "data_urk_flevo"
+    },
+    {
+      "year": 800,
+      "label": "800 n.Chr.",
+      "source_epoch": 800,
+      "src": "gis/800.npy",
+      "source_sha256": "6b1fbec1d61419ff10df2eb199697be792271e3b24fc45aeb374c1e56603252f",
+      "name": "800_classes.u8",
+      "sha256": "54936cbaaa030287ed1d38a2735b278aa202c669ea4b09fc1f7fb2a0e65dc207",
+      "bytes": 65536,
+      "class_counts": [
+        0,
+        43094,
+        0,
+        670,
+        20925,
+        623,
+        0,
+        5,
+        132,
+        0,
+        0,
+        0,
+        0,
+        87
+      ],
+      "site_class": 8,
+      "site_label": "IJstijdlandschap",
+      "source_pitch_m": 70.0,
+      "summary": "De landmassa bij Urk is op deze kaart omgeven door water of getijdengebied. In de vroege middeleeuwen heet het merengebied Almere.",
+      "directory": "data_urk_flevo"
+    }
+  ],
+  "notice": "Exact classified source raster crop, not measured historical shoreline. RD grid north up. Modern Urk marker; class is not a surveyed historical location. Water includes watercourses; tidal areas retain their own class.",
+  "historical_manifest_sha256": "75378920ff17aa73342adec163196f0ee049ab9af99932256ef2f7f2ac049e4a",
+  "comparison_source_manifest_sha256": "ebb3ba40d1a70389184e22cafcc52749792b81fa09b020238790f038cbbe3fc2",
+  "archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "topology_sha256": "5084c6b3116f3524c7cad6d8dd33ae1276a46a4d00e12a04528193f0ddd61d06",
+  "title": "Van land naar Flevomeren en Almere",
+  "footer": "De kustlijn is gereconstrueerd. In 966 wordt Urk als eiland vermeld; dat is geen datum van eilandvorming."
+}

@@ -1,0 +1,197 @@
+{
+  "format": "flevo-lacus-valleys-v1",
+  "preceding_manifest": "b267d05ca826516e020b273b714ae36b41f9d1541fad9587a186d090205f68d1",
+  "source_manifest": "11def9fd3e0f3ae4bc84d663f83088134d05f92ed45fa4a75ed652466ad36960",
+  "source": "Vos e.a. 2018, RCE, TNO en Deltares. GIS 2021, CC BY 4.0. Reprojected project rasters.",
+  "grid": {
+    "nx": 1025,
+    "nz": 865,
+    "step": 128,
+    "x0": -73728,
+    "z0": -61824
+  },
+  "points": {
+    "Urk": [
+      0,
+      0
+    ],
+    "Schokland": [
+      12032,
+      2176
+    ],
+    "ring": [
+      -14592,
+      -2304
+    ],
+    "valley": [
+      0,
+      1280
+    ],
+    "southwest": [
+      -9344,
+      9728
+    ],
+    "west": [
+      -47488,
+      3456
+    ],
+    "peat": [
+      -15488,
+      -4992
+    ],
+    "upland": [
+      -1920,
+      -23680
+    ]
+  },
+  "calendar": "Astronomical year, epoch is the civil map date. No civil year zero.",
+  "surface_join": "373abdfe527351aa3ac694a05ff5be0db521c980b9d1be493d58d3e731e15d66",
+  "zones_join": "43d788c966d159f615f545e1a7eeb711d4bbc4e6d103e90f4fde85198c0ef358",
+  "landforms": "R valley vs other, G ice-age terrain vs remaining, B schematic relief and A source coverage. No georeferenced river line at 9000 BCE.",
+  "first_interval": "Inundation from the west in mapped 5500 BCE estuary. Wet costs 1 and 1.35, multiplied by 1 minus 0.54 times smoothed valley cover. Fractions .345 to .965, RG encodes 16-bit time. Inland channels independent. Not a measured advance or a sea level curve.",
+  "frames": [
+    {
+      "year": -8999,
+      "epoch": -9000,
+      "source_sha256": "2040f5d4d664451da48402755fc32c8440ffb0561346961bf23168a064e3b0a7",
+      "sites": {
+        "Urk": 8,
+        "Schokland": 7,
+        "ring": 7,
+        "valley": 6,
+        "southwest": 6,
+        "west": 6,
+        "peat": 7,
+        "upland": 8
+      },
+      "ring": {
+        "7": 113
+      },
+      "unknown_outside_view": 4973,
+      "counts_local": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12094,
+        65381,
+        462,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "forms": {
+        "file": "-9000.forms",
+        "sha256": "47ea25d4235169bc776b81b8e69bdbbf5f5c20214050a08bf3ac7ed5cd3dbe11"
+      },
+      "surface": {
+        "file": "-9000.rgbf",
+        "sha256": "201c397ca8629b7e3656c6056708c7ab9db5dc1d32bdd3109debb328ca4fa9d8"
+      },
+      "zones": {
+        "file": "-9000.rgb8",
+        "sha256": "3a70e051a8aa6d5dbb00284cff01d1585fb52fd330e63cee8a5ab5e7db3226b1"
+      },
+      "timing": {
+        "file": "-9000.rgba8",
+        "sha256": "53113cbc8261c3efc6f125ca9fbb8e6451398b43d1e34fdd728f6ff1c3033b26"
+      }
+    },
+    {
+      "year": -5499,
+      "epoch": -5500,
+      "source_sha256": "4ed79e8ff6f24e00fd743772a7d37d9559ea35035401aaa640f150595bd72a1f",
+      "sites": {
+        "Urk": 8,
+        "Schokland": 7,
+        "ring": 5,
+        "valley": 3,
+        "southwest": 3,
+        "west": 1,
+        "peat": 4,
+        "upland": 8
+      },
+      "ring": {
+        "4": 42,
+        "5": 65,
+        "13": 6
+      },
+      "unknown_outside_view": 0,
+      "counts_local": [
+        0,
+        819,
+        0,
+        11153,
+        7040,
+        4412,
+        6050,
+        46544,
+        460,
+        0,
+        0,
+        0,
+        0,
+        1459
+      ],
+      "forms": {
+        "file": "-5500.forms",
+        "sha256": "7adac9aa5d4ced3452427572235cdd5ff4e9a613e34aa4dfd159ba32e798dd92"
+      },
+      "surface": {
+        "file": "-5500.rgbf",
+        "sha256": "3ec744c43944f2d3943d309cf2859a7a5f47f54bcec17c30765ce8c89d60c5ec"
+      },
+      "zones": {
+        "file": "-5500.rgb8",
+        "sha256": "1737175a4ebd84fe8bac652067dde505f951d4403916d9fc1ebf1b160c36173a"
+      },
+      "timing": {
+        "file": "-5500.rgba8",
+        "sha256": "102b6064afeaf378a6eec42401027de8b2f1d4bf7b027c57782890511cedcb0f"
+      }
+    },
+    {
+      "year": -3849,
+      "epoch": -3850,
+      "source_sha256": "563e6b3312d47653697c70f710286f06e449b394858d1d1bbb51fd4a3a446367",
+      "sites": {
+        "Urk": 5,
+        "Schokland": 5,
+        "ring": 3,
+        "valley": 1,
+        "southwest": 3,
+        "west": 3,
+        "peat": 3,
+        "upland": 8
+      },
+      "ring": {
+        "3": 113
+      },
+      "unknown_outside_view": 0,
+      "counts_local": [
+        0,
+        2273,
+        0,
+        19224,
+        15698,
+        25426,
+        1018,
+        12676,
+        220,
+        0,
+        0,
+        0,
+        0,
+        1402
+      ],
+      "forms": {
+        "file": "-3850.forms",
+        "sha256": "6d842a6962b78ca8dcd863a5f2604bba9ac6e15e12c43c08299fa159d90f9857"
+      }
+    }
+  ]
+}

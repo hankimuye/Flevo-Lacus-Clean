@@ -1,0 +1,41 @@
+{
+  "format": "flevo-urban-05J-v1",
+  "presentation_year": 2027,
+  "source": "data_building_roof_coverage_2027",
+  "source_manifest_sha256": "11aa034fadc86ed21a57c55384d3c27c2a7e8c544f8549cad1662c227b3d697c",
+  "region_sha256": "b63239c3f8af937d61b36b96b9976fafc9b52b11ba2e53fcbc4c1949dcfff6e8",
+  "terrain_sha256": "570151f877af5336388e0c1576ec05b7b76b4fe55d2f321a5c557b8236f5fb68",
+  "attribution": "© 3DBAG by tudelft3d and 3DGI; BAG Kadaster/PDOK",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "terrain_display_scale": 6,
+  "building_display_scale": 2,
+  "plane_pitch_m": 16,
+  "placed": 7434,
+  "detailed": 5846,
+  "flat": 1588,
+  "vertices": 569712,
+  "triangles": 423170,
+  "vertex_columns": [
+    "X",
+    "Y_display",
+    "Z",
+    "palette",
+    "shade"
+  ],
+  "terrain_span_display_m": {
+    "median": 0.456,
+    "maximum": 18.593
+  },
+  "min_shore_sample_m": 0.2568,
+  "raster_contact_flags": {},
+  "files": {
+    "vertices.f32": {
+      "bytes": 11394240,
+      "sha256": "bf300febd2ae26c330c2ff076772b2c6f8d8f22e2215aab3b2668dc9049733a8"
+    },
+    "indices.i32": {
+      "bytes": 5078040,
+      "sha256": "94578452333e62f67673e23e0a659628682d3207247b05c744254c29eb443e2b"
+    }
+  }
+}

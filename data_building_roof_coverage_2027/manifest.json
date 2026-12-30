@@ -1,0 +1,127 @@
+{
+  "format": "flevo-lacus-2027-building-massing-v1",
+  "presentation_year": 2027,
+  "source": {
+    "qualified_manifest_sha256": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "qualified_buildings_sha256": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "modern_relief_manifest_sha256": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52",
+    "attribution": "© 3DBAG by tudelft3d and 3DGI; BAG Kadaster/PDOK",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_url": "https://docs.3dbag.nl/en/copyright/",
+    "prior_massing_manifest_sha256": "812c50410bfd58973ba363d62aee6811c0fcd809a5ede864916964f998f66503",
+    "recovery_manifest_sha256": "34e3dd8f4bf30ca8a2a9750d0f1b82971f93714c36b24947975f61b4b3133ff0",
+    "recovered_height_candidates_sha256": "8ea560a571d4d49b0643757a43fbe4fd38e09c7f9758f6b044ed932ffb0eefb8",
+    "previous_height_holds_sha256": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "remaining_height_holds_sha256": "7d70c1539144be04180461a1eb03ed99883bca883fe9bde6ea5ad8391f3c546f",
+    "additional_height_attribution": "AHN6 Dataroom, February 2025, DSM and DTM 0.5 m; derived provisional height proxies",
+    "additional_height_source_url": "https://www.ahn.nl/dataroom",
+    "prior_extended_manifest_sha256": "906145e8c35e78a60a47493f95f4b91f581491c73acba93c3bea0532eb2cbb51",
+    "roof_qualification_manifest_sha256": "42c068e4369e862b8ec708172c77f0034c9545fd3a99373ca13b8df837f80bb0",
+    "prior_roof_trial_manifest_sha256": "02ce3911c4c2b013fc5c24755391449d29bc60c46fee1aa1b1122bfdfc8ac519",
+    "prior_roof_group_manifest_sha256": "34499e072da84e5c1a3c619c6ef79bdee88e4159ee83434aead72f11a21e6661",
+    "prior_roof_expansion_manifest_sha256": "38404b306bdc9c030f2196c37fc656eefe1b79d81c1213750fe5ce68177ea503",
+    "prior_roof_district_manifest_sha256": "64169720c4f9a823cc99cccaabf253328f88fcd88f0c7d7c2dcafc5d8dd5d817",
+    "prior_roof_urban_manifest_sha256": "c9e8fe95ff787789d7812f5f09ec5231a1859ec66ea912a3db1ae230c5f49af6"
+  },
+  "display": {
+    "terrain_scale": 4.0,
+    "building_height_scales": [
+      1
+    ],
+    "provisional_trial_scale": 1,
+    "base_clearance_m": 0.1,
+    "support_area_tolerance_m2": 0.01,
+    "foundation_policy": "Native source roof/walls 1x common vertical translation; ground face cap lowered and exterior/courtyard land-contact skirts added; prior masses unchanged.",
+    "max_neighbour_overlap_m2": 0.01
+  },
+  "group_policy": {
+    "max_group_members": 24,
+    "max_unique_geometry_preparations": 5000,
+    "max_neighbour_overlap_m2": 0.01,
+    "seed_order": "nearest current BAG footprint centroid to Urk origin, then BAG ID; exclude prior details and prior prepared candidates",
+    "atomic_commit": true,
+    "preserve_prior_detailed": true,
+    "actual_serialized_plan": true
+  },
+  "counts": {
+    "placed": 7434,
+    "detailed_placed": 5846,
+    "flat_retained": 1588,
+    "prior_detailed": 3065,
+    "additional_detailed": 2781,
+    "seed_count": 3050,
+    "seeds_resolved": 2781,
+    "seeds_still_held": 269,
+    "prepared_candidates": 3050,
+    "committed_groups": 1967,
+    "held_group_attempts": 269,
+    "already_resolved_attempts": 814,
+    "held_contact": 7,
+    "height_unresolved": 391,
+    "geometry_batches": 1,
+    "vertices": 1217478,
+    "triangles": 423170
+  },
+  "held_group_reasons": {
+    "unqualified_flat_neighbour": 120,
+    "within_group_source_overlap": 124,
+    "existing_detailed_overlap": 25
+  },
+  "files": {
+    "vertices_base.f32": {
+      "name": "vertices_base.f32",
+      "sha256": "efaa65619d176cc88b028e878a2964fd56a5460e7520a60f6d74886042975f39",
+      "bytes": 14609736
+    },
+    "roof_offsets.f32": {
+      "name": "roof_offsets.f32",
+      "sha256": "8e91c937b4a67c203d37e9e8de43c529a5714f911e6d49c5c6cb3b74818eada5",
+      "bytes": 4869912
+    },
+    "normals.f32": {
+      "name": "normals.f32",
+      "sha256": "e0f86d4ac433cb27d8eddf563ec4f2f142ec14431db0008b00388b00650d272a",
+      "bytes": 14609736
+    },
+    "colors.f32": {
+      "name": "colors.f32",
+      "sha256": "23b3d1d12dbad316669323e1db0afeaf1be43f23e62da60fdd6829fd3a56a5a2",
+      "bytes": 19479648
+    },
+    "indices.i32": {
+      "name": "indices.i32",
+      "sha256": "c01ee0189eb5ea9dafa488e124fa87c81be81e7d50653d5f8a70c7ee02b9266a",
+      "bytes": 5078040
+    },
+    "building_ranges.json": {
+      "name": "building_ranges.json",
+      "sha256": "7e915c586bb9151ade3d90119fb56b660f858fe0473bd24fb320b6dec2021b95",
+      "bytes": 1000333
+    },
+    "group_attempts.json": {
+      "name": "group_attempts.json",
+      "sha256": "09f8a6ae831b5ea0e1d34233c467dd3d2a194403daadb7f8d261b2b759fc65db",
+      "bytes": 784017
+    },
+    "seed_dispositions.json": {
+      "name": "seed_dispositions.json",
+      "sha256": "4f456414785116ac85d236f1d7e9fbcf0ded47d72b86294d6134480c60e57cb9",
+      "bytes": 159409
+    },
+    "prepared_candidates.json": {
+      "name": "prepared_candidates.json",
+      "sha256": "ad1bded3125a16f41dc967be0187a1ca8dece913c6c3c527c728f20428edaf6a",
+      "bytes": 286971
+    },
+    "added_placement_audit.json": {
+      "name": "added_placement_audit.json",
+      "sha256": "0415c18bf31e041e06fbd99dc819becb889144025c2ed301c10b23030a8e22f6",
+      "bytes": 23234647
+    },
+    "selection.json": {
+      "name": "selection.json",
+      "sha256": "d58b503fc4df1fdcf4ac56ccc258c6620a095f89bc6cc9543c601a22fb9941e4",
+      "bytes": 188275
+    }
+  }
+}

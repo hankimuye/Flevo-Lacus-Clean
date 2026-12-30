@@ -1,0 +1,164 @@
+{
+  "format": "flevo-glacial-v1",
+  "archive": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "valleys": "45d6dddfa8df92d23ab12a2a7e9a017ee54deea3f9f313ffb9e8c832b4b8afd2",
+  "grid": {
+    "projection": "EPSG:3035",
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "cells": 400,
+    "spacing_m": 4000,
+    "extent_m": 1600000
+  },
+  "geography": "Krapp land/water. DATED-1 most credible margin. Positive ice, positive dry land. Signed distances in display metres.",
+  "source_credits": "Hughes et al., DATED-1, PANGAEA.848117 CC BY 3.0. Krapp et al. 2021, doi:10.1038/s41597-021-01009-3 CC BY 4.0. Natural Earth 1:50m modern coastline, public domain.",
+  "frames": [
+    {
+      "ka_bp": 25,
+      "year": -23050,
+      "source": "data_weichselien/source/i25.npy",
+      "sha256": "6a514c85ed188973cbfeac7f71bba2fa9b38026e08baa9634a673543d711a6fe",
+      "ice": 51420,
+      "generalized_water_changes": 91,
+      "water_without_ice": 1225
+    },
+    {
+      "ka_bp": 24,
+      "year": -22050,
+      "source": "data_glacial_05E/source/i24.npy",
+      "sha256": "df4b1a4ccf944a66451cac6612b0bccb0b3ea388b93bd8de391d6ff096567cd4",
+      "ice": 55037,
+      "generalized_water_changes": 250,
+      "water_without_ice": 2174
+    },
+    {
+      "ka_bp": 23,
+      "year": -21050,
+      "source": "data_glacial_05E/source/i23.npy",
+      "sha256": "2be2e36dea2b28450058192ca125170d4a62ef70be9ce06d6daf85d65bf1216c",
+      "ice": 63623,
+      "generalized_water_changes": 250,
+      "water_without_ice": 2177
+    },
+    {
+      "ka_bp": 22,
+      "year": -20050,
+      "source": "data_glacial_05E/source/i22.npy",
+      "sha256": "02865eb6bf092d5629b907c0b923f0e0b96d89aa60964a19deacebc02b012cdc",
+      "ice": 62019,
+      "generalized_water_changes": 281,
+      "water_without_ice": 1841
+    },
+    {
+      "ka_bp": 21,
+      "year": -19050,
+      "source": "data_glacial_05E/source/i21.npy",
+      "sha256": "dcf59bec878ef28d123ac10a01c7097395e10e973a53a0e47bc66dd4a69f8cc8",
+      "ice": 61320,
+      "generalized_water_changes": 430,
+      "water_without_ice": 1908
+    },
+    {
+      "ka_bp": 20,
+      "year": -18050,
+      "source": "data_weichselien/source/i20.npy",
+      "sha256": "96a6fc542900ff81040b2497ba7898b108b0da7f801affeddf0b850e6897464f",
+      "ice": 57227,
+      "generalized_water_changes": 469,
+      "water_without_ice": 2502
+    },
+    {
+      "ka_bp": 19,
+      "year": -17050,
+      "source": "data_glacial_05E/source/i19.npy",
+      "sha256": "f35e2ec1aa7806b24c85c130017adc61ac7f1ae5b95f5e19061e901bac772f96",
+      "ice": 56694,
+      "generalized_water_changes": 469,
+      "water_without_ice": 2458
+    },
+    {
+      "ka_bp": 18,
+      "year": -16050,
+      "source": "data_glacial_05E/source/i18.npy",
+      "sha256": "9ef72597f22b4f469eb8d0a3b1822efaebef6fbf3f07db1a5306089844eda999",
+      "ice": 40409,
+      "generalized_water_changes": 705,
+      "water_without_ice": 4352
+    },
+    {
+      "ka_bp": 17,
+      "year": -15050,
+      "source": "data_glacial_05E/source/i17.npy",
+      "sha256": "d9cb8b773984cf1a1dcda5f1f792b150058473b16e06ab57b3246bdeafb1de84",
+      "ice": 35497,
+      "generalized_water_changes": 745,
+      "water_without_ice": 4802
+    },
+    {
+      "ka_bp": 16,
+      "year": -14050,
+      "source": "data_glacial_05E/source/i16.npy",
+      "sha256": "464e18ef80b8724c6bb5f5c698c96a8e492062a97435f056f51c96e696ab637d",
+      "ice": 21040,
+      "generalized_water_changes": 910,
+      "water_without_ice": 8129
+    },
+    {
+      "ka_bp": 15,
+      "year": -13050,
+      "source": "data_weichselien/source/i15.npy",
+      "sha256": "0bffc54e0f92d5a78c7d8068e20585c43f40f48ab53868e07d812b70e648bbf4",
+      "ice": 15418,
+      "generalized_water_changes": 1187,
+      "water_without_ice": 11314
+    },
+    {
+      "ka_bp": 14,
+      "year": -12050,
+      "source": "data_glacial_05E/source/i14.npy",
+      "sha256": "84bf9923f6314e844dd7ced57c3e2e2bec7bf27bedc7f766ef420ce4943ec119",
+      "ice": 10480,
+      "generalized_water_changes": 1701,
+      "water_without_ice": 14519
+    },
+    {
+      "ka_bp": 13,
+      "year": -11050,
+      "source": "data_glacial_05E/source/i13.npy",
+      "sha256": "b3504bab63a3a54c76cd445e74453e14f866aa95814798fe7672c75ec0db6ddf",
+      "ice": 6874,
+      "generalized_water_changes": 1946,
+      "water_without_ice": 18709
+    },
+    {
+      "ka_bp": 12,
+      "year": -10050,
+      "source": "data_glacial_05E/source/i12.npy",
+      "sha256": "fe4135c38d93223c2a131272cc0cb42513946749b2b2291167b27a1b474f86f7",
+      "ice": 5953,
+      "generalized_water_changes": 2016,
+      "water_without_ice": 24605
+    },
+    {
+      "ka_bp": 11,
+      "year": -9050,
+      "source": "data_weichselien/source/i11.npy",
+      "sha256": "fd7a7c8a6b4acfe2736a7cf5c2df1df460004106797e1ca83f28226c0810b2c6",
+      "ice": 1527,
+      "generalized_water_changes": 2217,
+      "water_without_ice": 30272
+    }
+  ],
+  "overview": "Water only: Gaussian sigma 3.8 grid cells. Final tile: 1 km RCE class fractions (river valleys and glacial terrain) for the flight, tapered to the local source coverage.",
+  "atlas": {
+    "file": "ages.rgf",
+    "bytes": 20480000,
+    "sha256": "24943843b24af4f50096c7c945d73fe1ea250e615d11a300976e254b72d545ce"
+  },
+  "line_source": "a752c6b8de922f00f252b5bc2219d44aaeff0dc4d796d0d78e84f210e7d5b676",
+  "line": {
+    "file": "coast.r8",
+    "bytes": 4194304,
+    "sha256": "1ce0b18049b8762a9e45d2a34b62fe4c87d6f09a604c6b553e73823f034d80c1"
+  }
+}

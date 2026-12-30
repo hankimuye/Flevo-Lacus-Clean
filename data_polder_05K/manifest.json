@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "data_regional_engineering/manifest.json": "9b441e47d06b9c037b56267a3f392f01d0d15cdab7b8a84951e9795337a07368",
+    "data_regional_engineering/polder_owner.u8": "e477e261bfa1587c1c25a56901a22a7da70c0397d1ebac9622d13f3ca82be7c3",
+    "data_regional_engineering/emergence_carrier.f32": "85534cb67e4b5534fb8e03e513660b68918370f0ddf3d5aa541e8c5831074aaf",
+    "data_island_05K/kust_1850.f32": "3abe97b9fbb6e57fd4162f3d623b9dafba844be326eaef22e91c208955b4e9e8",
+    "data_island_05K/kust_1924.f32": "f6eb9db9e83d360f2b4719debafae09996477e846dc56072221bea1cf7f96a3c"
+  },
+  "shape": [
+    513,
+    513,
+    4
+  ],
+  "dtype": "<f4",
+  "xz": [
+    -1344,
+    -2304
+  ],
+  "pitch_m": 8,
+  "channels": [
+    "TMK 1850 shore +land m",
+    "TMK 1924 shore +land m",
+    "04C dikes +inside m except canal",
+    "04C exposure order, unitless"
+  ],
+  "range_within_ring": [
+    0.48424,
+    0.73592
+  ],
+  "sha256": "c8839b6c2cf126f17ab8d3c3ac35d60c04bfc5e9ef7381a2541c5ceaecabcef9"
+}

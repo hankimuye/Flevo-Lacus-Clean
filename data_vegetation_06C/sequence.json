@@ -1,0 +1,47 @@
+{
+  "format": "flevo-vegetation-06C-v1",
+  "calendar": "BCE dates are positive civil labels. The viewer uses 1 - BCE. ka BP uses the existing geological axis relative to 1950. The Saalian episode is undated.",
+  "sources": {
+    "K": "Krapp et al. (2021), modelled biomes, https://doi.org/10.1038/s41597-021-01009-3",
+    "R": "Kasse et al. (2022), Table 1, Rutten-Gemaalweg B15F1501, https://publications.tno.nl/publication/34639460/aj6p8Q/kasse-2022-eemian.pdf",
+    "G": "Van Geel et al. (2024), https://doi.org/10.1002/jqs.3582",
+    "F": "Kooistra & Peeters (2021), From land to water, pp. 156–204, https://pure.rug.nl/ws/portalfiles/portal/817023278/From_land_to_water_Geomorphological_hydrological.pdf",
+    "V": "Vos et al., physical landscape only. See data_valleys_05D, data_tides_05C and DATA.md",
+    "P": "Van Popta (2020), https://pure.rug.nl/ws/portalfiles/portal/135931315/Chapter_7.pdf",
+    "A": "Allan, Het eiland Urk (1857), pp. 15–16, https://irp.cdn-website.com/5f735d15/files/uploaded/HIS-1875-01%20F%20Allan%20-%20Het%20eiland%20Urk%20-%201857.pdf",
+    "U": "See DATA.md and the data_routes_05O timeline"
+  },
+  "regional": {
+    "sha256": "9f81d4f41a6e1c855e4880a9406efa685c0a5d8fe29691711b6174f6c507123e",
+    "ka_bp": [202,190,150,132,125,115,70,30,25,20,15,11],
+    "scope": "Northwest Europe. Only climate context at the listed epochs. Never use to infer a local forest or a number of animals.",
+    "source": "K"
+  },
+  "constraints": [
+    {"scope":"Rutten","source":"R","period":"Eemian","reading":"Birch and pine, then a richer mixed deciduous forest."},
+    {"scope":"Netherlands and Doggerland","source":"G","period":"28–15 ka cal BP","reading":"Gap in dated fossils. Avoid dense woodland and generic herds. Local refuges are possible."},
+    {"scope":"Flevoland","source":"F","period":"Late Glacial, fig. 6.9","reading":"Open birch and pine woodland during the Allerød, much more open vegetation in the Younger Dryas."},
+    {"scope":"Northeastern Zuiderzee","source":"P","period":"1100–1400 CE","reading":"Peat reclamation and drainage, subsidence, storm losses. No direct interpolation from the Bronze Age."},
+    {"scope":"Urk","source":"A","period":"1857 CE","reading":"Common pasture on higher ground and eastern hayfields. A few sheltered trees. No projection of individual plants into 1832."},
+    {"scope":"Urkerbos","source":"U","period":"After reclamation","reading":"Planted woodland has its own dated layer."}
+  ],
+  "sequence_scope": "Regional ecological interpretation, Flevoland. Use the dated physical fields V for water, peat, marsh and landform. No source polygons were traced.",
+  "sequence_source": "F",
+  "keys": ["dry_wood","wet_wood","reed_sedge","open_heath"],
+  "levels": ["omit","sparse","patches","prominent"],
+  "sequence": [
+    {"bce":9000,"locator":"6.11","dry":"open birch and pine","low":"willow and sedges","style":[1,1,1,3]},
+    {"bce":7000,"locator":"6.14, 6.17","dry":"pine, birch, hazel, increasing oak","low":"alder and willow","style":[2,1,1,3]},
+    {"bce":6000,"locator":"6.28b-c, p. 199, near Swifterbant","dry":"oak and birch with heath openings","low":"wet woodland and marsh","style":[2,2,2,2]},
+    {"bce":5500,"locator":"6.20a","dry":"varied deciduous woodland","low":"reed fen and wet birch or alder","style":[2,2,2,2]},
+    {"bce":5000,"locator":"6.20b","dry":"deciduous woodland on higher soils","low":"sedge peat and wet woodland","style":[3,2,2,1]},
+    {"bce":4500,"locator":"6.20c, p. 202","dry":"deciduous woodland including lime on till highs","low":"western reeds, eastern alder and sedge","style":[3,3,3,1]},
+    {"bce":4000,"locator":"6.20d","dry":"scattered dry ridges and levees","low":"reed marsh on clay and wet woodland","style":[2,2,3,1]},
+    {"bce":3500,"locator":"6.23a","dry":"locally wooded high ground","low":"reed marsh and sedge mire","style":[2,2,3,1]},
+    {"bce":2500,"locator":"6.23b","dry":"isolated sandy and till ridges","low":"open bog with fringes of wet woodland","style":[1,1,2,1]},
+    {"bce":1500,"locator":"6.23c","dry":"remaining dry outcrops","low":"bog, reed and riparian woodland near fresh water","style":[1,1,2,1]}
+  ],
+  "wildlife": [
+    {"name":"Cervus elaphus","source":"F","locator":"Schokland-P14, p. 202, phase 4900–3700 BCE","scope":"Schokland vicinity","illustration_bce":[4900,4500,4100,3700],"basis":"Bones indicate regional presence. The interval for showing the example, group size and placement are illustrative."}
+  ]
+}

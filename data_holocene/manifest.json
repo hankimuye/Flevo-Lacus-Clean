@@ -1,0 +1,459 @@
+{
+  "format": "flevo-lacus-holocene-trial-v1",
+  "source_archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "source_crs": "EPSG:28992",
+  "source_raster": {
+    "shape": [
+      2520,
+      2800
+    ],
+    "west_m": -54874.20999999999,
+    "top_m": 721124.326,
+    "spacing_m": 160,
+    "registration_source_sha256": "3bb9aaa2f5292f5afee723b85adc39c0977e539607a1f31ec82026a436f03ab8"
+  },
+  "grid": {
+    "projection": "EPSG:3035",
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "extent_m": 120000,
+    "cells": 400,
+    "spacing_m": 300.0,
+    "texture_cells": 750,
+    "texture_spacing_m": 160.0
+  },
+  "display": {
+    "camera_radius_m": 55500,
+    "max_height_m": 200.0,
+    "ramp_m": 2000.0,
+    "datum_m": 0,
+    "note": "Schematic shore relief only; tidal areas and watercourses treated as water. No historical ground levels, bathymetry or sea levels."
+  },
+  "class_keys": [
+    "outside/unclassified",
+    "outer water",
+    "inland water",
+    "tidal zone",
+    "peat",
+    "salt marsh",
+    "river valley/plain",
+    "sand/low Holocene/donk",
+    "glacial terrain",
+    "dune/beach ridge",
+    "loess/older",
+    "embanked/reclaimed",
+    "urban",
+    "watercourse"
+  ],
+  "palette_rgb": [
+    [
+      214,
+      211,
+      205
+    ],
+    [
+      117,
+      166,
+      190
+    ],
+    [
+      94,
+      151,
+      179
+    ],
+    [
+      161,
+      182,
+      171
+    ],
+    [
+      125,
+      108,
+      85
+    ],
+    [
+      143,
+      170,
+      116
+    ],
+    [
+      186,
+      176,
+      135
+    ],
+    [
+      210,
+      196,
+      145
+    ],
+    [
+      176,
+      154,
+      109
+    ],
+    [
+      225,
+      208,
+      153
+    ],
+    [
+      157,
+      147,
+      104
+    ],
+    [
+      151,
+      181,
+      120
+    ],
+    [
+      165,
+      131,
+      115
+    ],
+    [
+      75,
+      135,
+      165
+    ]
+  ],
+  "anchors": [
+    {
+      "source_epoch": -9000,
+      "year": -8999,
+      "source_member": "gis/-9000.npy",
+      "source_sha256": "2040f5d4d664451da48402755fc32c8440ffb0561346961bf23168a064e3b0a7",
+      "urk_class": 8,
+      "class_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        63397,
+        468175,
+        30928,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fields": {
+        "classes": {
+          "name": "-9000_classes.bin",
+          "sha256": "8ac42e72a6f369ee8e7cad7e49d246f9169b68aa2b4f16b70b5cd75345b0fdb0",
+          "bytes": 562500
+        },
+        "vertex_classes": {
+          "name": "-9000_vertex_classes.bin",
+          "sha256": "2f050b384e3c285a6d6d679ab27d4c0d382a3510c38ded3277b19269b907f31b",
+          "bytes": 160801
+        },
+        "rgb": {
+          "name": "-9000_rgb.bin",
+          "sha256": "fd1301cbd52c7aa2572cd2d0834b87aabfb5746b2b8e0e397b55e98bee02ae5b",
+          "bytes": 1687500
+        },
+        "display_height": {
+          "name": "-9000_display_height.bin",
+          "sha256": "312c1ac72cb994b802bfa7dd4fcdef4d492e069fcf525f3c0f30e9c752be6fa4",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "source_epoch": -5500,
+      "year": -5499,
+      "source_member": "gis/-5500.npy",
+      "source_sha256": "4ed79e8ff6f24e00fd743772a7d37d9559ea35035401aaa640f150595bd72a1f",
+      "urk_class": 8,
+      "class_counts": [
+        0,
+        23860,
+        0,
+        52619,
+        34835,
+        16478,
+        35139,
+        358822,
+        30940,
+        656,
+        0,
+        0,
+        0,
+        9151
+      ],
+      "fields": {
+        "classes": {
+          "name": "-5500_classes.bin",
+          "sha256": "ae75f8183f3d2807aa1280f175eb6a2a8412a7325ca11331987aa186cbfe2c05",
+          "bytes": 562500
+        },
+        "vertex_classes": {
+          "name": "-5500_vertex_classes.bin",
+          "sha256": "f108d64c10f731a610e253e934f862bb526ae3ce1baf95b39731788f8d9453ea",
+          "bytes": 160801
+        },
+        "rgb": {
+          "name": "-5500_rgb.bin",
+          "sha256": "3de3fefa05da162a3eced0952fdd752761378b1b761015f6e4f282a95197ba32",
+          "bytes": 1687500
+        },
+        "display_height": {
+          "name": "-5500_display_height.bin",
+          "sha256": "70ae9b9682e567565f2580064d861a97c6e7d3eae4d30e51474c0a870649ea2d",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "source_epoch": -3850,
+      "year": -3849,
+      "source_member": "gis/-3850.npy",
+      "source_sha256": "563e6b3312d47653697c70f710286f06e449b394858d1d1bbb51fd4a3a446367",
+      "urk_class": 5,
+      "class_counts": [
+        0,
+        30901,
+        270,
+        70975,
+        128383,
+        48811,
+        20581,
+        222741,
+        30671,
+        549,
+        0,
+        0,
+        0,
+        8618
+      ],
+      "fields": {
+        "classes": {
+          "name": "-3850_classes.bin",
+          "sha256": "a1ef96c278c7b1a2cb921f72ba7b4f63d4bbdcfa76b190406f2e386acb72af30",
+          "bytes": 562500
+        },
+        "vertex_classes": {
+          "name": "-3850_vertex_classes.bin",
+          "sha256": "36bd956a6af503b0e0955c805ddc8aa5860df702babcd2ad1d50932fefbd3b6d",
+          "bytes": 160801
+        },
+        "rgb": {
+          "name": "-3850_rgb.bin",
+          "sha256": "f28c7bd15dba684ab22f1a9b20fe548733d0297d1701b367bdd9d88ea2289997",
+          "bytes": 1687500
+        },
+        "display_height": {
+          "name": "-3850_display_height.bin",
+          "sha256": "07f6846544e10edba02f5734763b565b44ea5e8c80078fee3fccd5bfd935b5f9",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "source_epoch": -2750,
+      "year": -2749,
+      "source_member": "gis/-2750.npy",
+      "source_sha256": "ade115e22417bee17cb677947a59458bc5a21e1fa928d057a185c04b29426eca",
+      "urk_class": 8,
+      "class_counts": [
+        0,
+        8246,
+        9700,
+        39825,
+        291180,
+        37231,
+        11905,
+        122992,
+        30144,
+        979,
+        0,
+        0,
+        0,
+        10298
+      ],
+      "fields": {
+        "classes": {
+          "name": "-2750_classes.bin",
+          "sha256": "572caa197b8de7e7bcd91d85a7566b78433d1cb6354e709c2a7967d124c4f292",
+          "bytes": 562500
+        },
+        "vertex_classes": {
+          "name": "-2750_vertex_classes.bin",
+          "sha256": "7f6fa68ca7276424c8eda3c4b2b30760eb8766a221b684b3efeee8f514341f38",
+          "bytes": 160801
+        },
+        "rgb": {
+          "name": "-2750_rgb.bin",
+          "sha256": "8c0cd668719aa7b20c79ba0858ac7d0c6c438c4012fea747f515e33cc72a4c8f",
+          "bytes": 1687500
+        },
+        "display_height": {
+          "name": "-2750_display_height.bin",
+          "sha256": "1906a570fa8c10928258e003635447f9680113fe87d7617d2e65701fadc13262",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "source_epoch": -1500,
+      "year": -1499,
+      "source_member": "gis/-1500.npy",
+      "source_sha256": "2ba89b60ca75556d8480035b45a96394e92a1cfed332bf5b2ac9946a44ba5bd7",
+      "urk_class": 8,
+      "class_counts": [
+        0,
+        5693,
+        39903,
+        19793,
+        345150,
+        28336,
+        7198,
+        76421,
+        29024,
+        1289,
+        0,
+        0,
+        0,
+        9693
+      ],
+      "fields": {
+        "classes": {
+          "name": "-1500_classes.bin",
+          "sha256": "72355dea7b4c20ddf79cd331b8ef1168b37e010bec24192c3f4a13969497db9b",
+          "bytes": 562500
+        },
+        "vertex_classes": {
+          "name": "-1500_vertex_classes.bin",
+          "sha256": "c42a5f77da5f539ce1de83274f11a7d0198044b42fde941b7edba0008b60347d",
+          "bytes": 160801
+        },
+        "rgb": {
+          "name": "-1500_rgb.bin",
+          "sha256": "a80fcdd9f45e6eaa1b3af5d7b7775db200238f6488bbd9524cf0bb3c72d6cd73",
+          "bytes": 1687500
+        },
+        "display_height": {
+          "name": "-1500_display_height.bin",
+          "sha256": "549814088712691f0adf9ccc6821e62908d8305cdf0edbe6b4acf9ac72894c22",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "source_epoch": -500,
+      "year": -499,
+      "source_member": "gis/-500.npy",
+      "source_sha256": "2f7bdb842c39acafb654c245d71e2024c68aa20442f4f7fe29f28026ddb2163f",
+      "urk_class": 8,
+      "class_counts": [
+        0,
+        5886,
+        51289,
+        17321,
+        351672,
+        25910,
+        5437,
+        65840,
+        26763,
+        789,
+        0,
+        0,
+        0,
+        11593
+      ],
+      "fields": {
+        "classes": {
+          "name": "-500_classes.bin",
+          "sha256": "28e688c83c687359ac7ff0f6cc8cb2bf6b425e0987a31c671b96b33f5c5c70f7",
+          "bytes": 562500
+        },
+        "vertex_classes": {
+          "name": "-500_vertex_classes.bin",
+          "sha256": "63041e608f4f036a41a18dcbf1228fc9dff9ab074be9755edd8dbb164e59a116",
+          "bytes": 160801
+        },
+        "rgb": {
+          "name": "-500_rgb.bin",
+          "sha256": "11cf705e04df01f1b5e5baf630dfcb5d2329d8c78acec755b233bfa8ed97922d",
+          "bytes": 1687500
+        },
+        "display_height": {
+          "name": "-500_display_height.bin",
+          "sha256": "25a4292858ede451005591ee569b125e47faf1b4bde74faef946abe4d458829b",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "source_epoch": -250,
+      "year": -249,
+      "source_member": "gis/-250.npy",
+      "source_sha256": "e0cf22c545160d56fc43d70e707fa5e1517953e8779e9d0e68636335b99f714c",
+      "urk_class": 4,
+      "class_counts": [
+        0,
+        27055,
+        39497,
+        21701,
+        329240,
+        33844,
+        5658,
+        66423,
+        26750,
+        689,
+        0,
+        0,
+        0,
+        11643
+      ],
+      "fields": {
+        "classes": {
+          "name": "-250_classes.bin",
+          "sha256": "b241dc1eba64d753960e48a19b8da53e717ff1cf7e40e0146efd4c5498373cb5",
+          "bytes": 562500
+        },
+        "vertex_classes": {
+          "name": "-250_vertex_classes.bin",
+          "sha256": "40dd22afe8b1b0f78038d27e3a8efde89707fa7dfd9b8217e20ccd9d2f4ccd25",
+          "bytes": 160801
+        },
+        "rgb": {
+          "name": "-250_rgb.bin",
+          "sha256": "dda5ee69463f1b786d8ad0d7f57c592608d0a1bd35cccc9f7e6648a8fe8de0ba",
+          "bytes": 1687500
+        },
+        "display_height": {
+          "name": "-250_display_height.bin",
+          "sha256": "21b4d78715e6368dd2887f40a7d6cf3f2012a022ba15b5c09f5a265d24e4dd01",
+          "bytes": 643204
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "climate_age_ka_bp": 11,
+    "approximate_climate_bce": 9051,
+    "rce_bce": 9000,
+    "climate_source_sha256": "fd7a7c8a6b4acfe2736a7cf5c2df1df460004106797e1ca83f28226c0810b2c6",
+    "cells": 562500,
+    "climate_water_cells": 0,
+    "rce_water_cells": 0,
+    "water_class_disagreements": 0,
+    "climate_biome_counts": [
+      0,
+      562500,
+      0,
+      0,
+      0,
+      0
+    ],
+    "limitation": "Only comparison of broad water classification on a common crop; no equivalence of landscape and vegetation classes; no inferred shoreline outside crop."
+  },
+  "source": "RCE/Vos et al. palaeogeographic GIS 2021, archived animation derivatives; original source registration preserved.",
+  "source_url": "https://www.cultureelerfgoed.nl/documenten/2019/01/01/paleogeografische-kaarten-pdf",
+  "timeline": "Seven discrete source snapshots, no interpolation. -250 is overlap with main viewer."
+}

@@ -1,0 +1,103 @@
+{
+  "format": "flevo-lacus-2027-building-massing-v1",
+  "presentation_year": 2027,
+  "source": {
+    "qualified_manifest_sha256": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "qualified_buildings_sha256": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "modern_relief_manifest_sha256": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52",
+    "attribution": "© 3DBAG by tudelft3d and 3DGI; BAG Kadaster/PDOK",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_url": "https://docs.3dbag.nl/en/copyright/",
+    "prior_massing_manifest_sha256": "812c50410bfd58973ba363d62aee6811c0fcd809a5ede864916964f998f66503",
+    "recovery_manifest_sha256": "34e3dd8f4bf30ca8a2a9750d0f1b82971f93714c36b24947975f61b4b3133ff0",
+    "recovered_height_candidates_sha256": "8ea560a571d4d49b0643757a43fbe4fd38e09c7f9758f6b044ed932ffb0eefb8",
+    "previous_height_holds_sha256": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "remaining_height_holds_sha256": "7d70c1539144be04180461a1eb03ed99883bca883fe9bde6ea5ad8391f3c546f",
+    "additional_height_attribution": "AHN6 Dataroom, February 2025, DSM and DTM 0.5 m; derived provisional height proxies",
+    "additional_height_source_url": "https://www.ahn.nl/dataroom"
+  },
+  "display": {
+    "terrain_scale": 4.0,
+    "building_height_scales": [
+      1,
+      2,
+      4
+    ],
+    "provisional_trial_scale": 1,
+    "base_clearance_m": 0.1,
+    "support_area_tolerance_m2": 0.01,
+    "foundation_policy": "Entire footprints intersect actual relief triangles; roof reference at highest displayed land under footprint, base just below lowest displayed land; height above reference from 3DBAG or screened AHN6 relative height proxy. Low-side exposed walls may appear taller on exaggerated slopes.",
+    "style": "Closed flat roof masses, roof type metadata drives illustrative colour only; recovered unknown roof type neutral; no true roof shapes or materials."
+  },
+  "counts": {
+    "qualified_input": 7441,
+    "placed": 7434,
+    "held_contact": 7,
+    "prior_placed": 6590,
+    "prior_contact_held": 2,
+    "recovered_candidates": 849,
+    "recovered_placed": 844,
+    "recovered_contact_held": 5,
+    "height_unresolved": 391,
+    "standing_candidates_total": 7832,
+    "held_by_reason": {
+      "water_conflict": 7
+    },
+    "vertices": 336672,
+    "triangles": 194716,
+    "geometry_batches": 1
+  },
+  "contact_stats": {
+    "displayed_ground_range_m": {
+      "0": 0.0032317527532583767,
+      "5": 0.0640910997197048,
+      "50": 0.37674334311080093,
+      "95": 1.87479920686048,
+      "100": 12.827637311428859
+    },
+    "max_water_overlap_placed_m2": 0.0,
+    "max_partition_area_error_m2": 4.001776687800884e-11
+  },
+  "files": {
+    "vertices_base.f32": {
+      "name": "vertices_base.f32",
+      "sha256": "b5d898356e56acce021144cda1cdd37a82f23dad4aa4f1a629c719970df4eacf",
+      "bytes": 4040064
+    },
+    "roof_offsets.f32": {
+      "name": "roof_offsets.f32",
+      "sha256": "8788e349d31867c637c3014fac9f01820ad42bc10897fb3de31e933487aa1daf",
+      "bytes": 1346688
+    },
+    "normals.f32": {
+      "name": "normals.f32",
+      "sha256": "06c7b8bf3e0f2c58991fe5ba733d667e6b39bb42928712aec9867071392faf7e",
+      "bytes": 4040064
+    },
+    "colors.f32": {
+      "name": "colors.f32",
+      "sha256": "8ff7299d1c1845974cc9c2d4855ce2dd7aa2d9c0e8b15066bab2ef7802bfac9f",
+      "bytes": 5386752
+    },
+    "indices.i32": {
+      "name": "indices.i32",
+      "sha256": "d856c07a1d93c1798b8f3f8bc823350cd52147b92d38431c79e3934170b37d57",
+      "bytes": 2336592
+    },
+    "placed_buildings.json": {
+      "name": "placed_buildings.json",
+      "sha256": "49f979509bd02b410bd61f0f9cb276b4776e8c4c05b412515fc8989fdcacaf77",
+      "bytes": 3812651
+    },
+    "contact_held_buildings.json": {
+      "name": "contact_held_buildings.json",
+      "sha256": "eaa5b90ee6aa93f1d25ef509fc1fef0f82256db36872994520843380c0226712",
+      "bytes": 1735
+    },
+    "additional_placement_audit.json": {
+      "name": "additional_placement_audit.json",
+      "sha256": "efd40044f9cb02bbc61ac6ccef33074f75fdfd36d18eae40ab89e64834879d7b",
+      "bytes": 490166
+    }
+  }
+}

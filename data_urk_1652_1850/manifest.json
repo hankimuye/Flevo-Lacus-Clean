@@ -1,0 +1,119 @@
+{
+  "format": "flevo-lacus-urk-rce-1652-1850-v1",
+  "crs": "EPSG:28992",
+  "extent_rd": [
+    168000,
+    518800,
+    171300,
+    521200
+  ],
+  "dimensions_px": [
+    330,
+    240
+  ],
+  "display_grid_m": 10,
+  "source_1652": {
+    "manifest": "data_urk_1652/manifest.json",
+    "classes_sha256": "bbdae7ebf68d291ea7dd689b6fae40246dc7aaa38d5b2dd408218fb15908145c",
+    "nominal_year": 1652,
+    "principal_urk_source_year": 1668
+  },
+  "source_1850": {
+    "source": "Vos et al. (2018), Atlas van Nederland in het Holoceen, RCE GIS 2021 release",
+    "source_url": "https://www.cultureelerfgoed.nl/onderwerpen/b/bronnen-en-kaarten/overzicht/paleogeografische-kaarten",
+    "archive": "Urk_door_de_tijd_bronpakket.zip",
+    "archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+    "member": "gis/1850.npy",
+    "member_sha256": "4e4df98be8f7aa44b39930dac389a0d2b60583f4ecef1d743b878242b9a706f1",
+    "native_grid_m": 70.0,
+    "bounds_rd": [
+      43125.79000000001,
+      406124.326,
+      295125.79000000004,
+      632924.326
+    ],
+    "native_classes_local": {
+      "1": "outer water",
+      "8": "glacial landscape"
+    }
+  },
+  "native_crop": {
+    "file": "native_1850_crop.u8",
+    "row_col": [
+      1596,
+      1783
+    ],
+    "shape": [
+      35,
+      48
+    ],
+    "sha256": "c327dc100ed7d1b6e8873b2a599476e65b1ded1e87f6989b71b30033da30ce3d",
+    "crop_bounds_rd": [
+      167935.79,
+      518754.326,
+      171295.79,
+      521204.326
+    ]
+  },
+  "sampling": "Direct containing source cell from archived native 70 m RD raster; display grid 10 m is not source accuracy. No smoothing. 1652 classes reused exactly.",
+  "comparison": {
+    "grid_m": 100,
+    "shape": [
+      24,
+      33
+    ],
+    "land_like_1652": [
+      2,
+      3
+    ],
+    "land_like_1850": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "high_fraction": 0.8,
+    "low_fraction": 0.2,
+    "class_keys": {
+      "0": "neither predominantly land-like",
+      "1": "both mostly land-like",
+      "2": "mostly land-like only 1652 source",
+      "3": "mostly land-like only 1850 source",
+      "4": "mixed or indeterminate"
+    },
+    "palette": [
+      "477e99",
+      "719561",
+      "d6a86a",
+      "8fa9ce",
+      "89959a"
+    ],
+    "interpretation": "Map-class differences, not surveyed shoreline retreat, not land gain, not reliable dating."
+  },
+  "diagnostic_area_metrics": {
+    "1652_land_or_marsh_ha": 89.82,
+    "1850_land_ha": 81.83,
+    "overlap_land_or_marsh_ha": 63.57,
+    "1652_land_or_marsh_only_ha": 26.25,
+    "1850_land_only_ha": 18.26,
+    "1850_land_in_1652_inland_water_ha": 16.77,
+    "1850_land_in_1652_tidal_ha": 1.49,
+    "1850_land_in_1652_outside_water_ha": 0.0,
+    "comparison_cells_100m": {
+      "0": 669,
+      "1": 48,
+      "2": 16,
+      "3": 7,
+      "4": 52
+    }
+  },
+  "height_data": null,
+  "old_church_site": null,
+  "historical_model_registration": null,
+  "model_constraint_admission": "broad overlap and SW/NE landform orientation only; no model update in this step"
+}

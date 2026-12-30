@@ -1,0 +1,109 @@
+{
+  "format": "flevo-lacus-2000-elevation-evidence-v1",
+  "sources": {
+    "data_relief_detail/source/ahn1_urk_detail_3857.tif": "0ae24e17468fcb99d400d29369137ff8336c9f803e7b88aa50c063d3e3b66e53",
+    "data_relief_conditioned/source/ahn2_urk_reference_3857.tif": "314a4716733f5bc5b5dbc39b6a8d3b82e5837f899f676dfd61b5611a029c9d40",
+    "data_relief_2000_corrected/survey_area_evidence.json": "59ed2f33fb84bf803cd82715cf13f8527532550e969cae07b8e9d4cc3e4b5e04",
+    "data_relief_2000_corrected/source/ahn1_survey_areas.zip": "139ced0d9c65c733cfddee75307461f72ce7df44f27b2c3811510a05542bedb5",
+    "data_relief_2000_corrected/source/ahn2_survey_areas.zip": "dc85773065ad4b7da5f2a96c3da17786eee4769be8b79dc65f2a5e6dd998a09d",
+    "data_buildings_2027/manifest.json": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "data_buildings_2027/qualified_buildings.json": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "data_buildings_2027/held_buildings.json": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "data_building_survivor_proxy_2000/manifest.json": "ace6254d9c4d7264f290e4485436078134cda80b321b5e51d344fe76e7bea0b4",
+    "data_building_survivor_proxy_2000/inventory_dispositions.json": "59db26cda5a499581c48dfb99811587735474cf81084dd2778b66ee78fcc7fb3"
+  },
+  "grid": {
+    "crs": "EPSG:3857",
+    "transform": [
+      618800.0,
+      7.995846313603323,
+      0.0,
+      6924700.0,
+      0.0,
+      -7.991803278688525
+    ],
+    "shape": [
+      976,
+      963
+    ],
+    "masks": [
+      "matching_epoch_interior",
+      "paired_finite_matching_epoch"
+    ]
+  },
+  "policy": {
+    "periods": [
+      "1997–1998 AHN1",
+      "2009 AHN2 DTM"
+    ],
+    "footprints": "current BAG, complete pixel containment; no historic outline inference",
+    "height_comparison": "AHN1 raw cm × 0.01 minus 2009 DTM in metres; excludes missing and date-border cells",
+    "minimum_paired_cells": 2,
+    "threshold_m": 2,
+    "minimum_elevated_cells": 2,
+    "minimum_elevated_fraction": 0.5,
+    "limitation": "Elevated signal only: trees, terrain changes, raster resampling and predecessors can explain it. No signal is not absence. No geometry changes."
+  },
+  "counts": {
+    "inventory": 7832,
+    "paired_cells": 2233,
+    "all": {
+      "insufficient_paired_interior_cells": 7687,
+      "elevated_signal": 26,
+      "no_qualifying_elevated_signal": 119
+    },
+    "by_age": {
+      "before_survey": {
+        "insufficient_paired_interior_cells": 5600,
+        "elevated_signal": 21,
+        "no_qualifying_elevated_signal": 38
+      },
+      "after_2000_control": {
+        "insufficient_paired_interior_cells": 1868,
+        "no_qualifying_elevated_signal": 62,
+        "elevated_signal": 5
+      },
+      "after_survey_before_2000": {
+        "no_qualifying_elevated_signal": 9,
+        "insufficient_paired_interior_cells": 40
+      },
+      "same_year_2000": {
+        "insufficient_paired_interior_cells": 92,
+        "no_qualifying_elevated_signal": 2
+      },
+      "during_survey": {
+        "insufficient_paired_interior_cells": 87,
+        "no_qualifying_elevated_signal": 8
+      }
+    },
+    "by_proxy_disposition": {
+      "water_conflict": {
+        "insufficient_paired_interior_cells": 53,
+        "no_qualifying_elevated_signal": 3,
+        "elevated_signal": 3
+      },
+      "placed_proxy": {
+        "insufficient_paired_interior_cells": 5599,
+        "elevated_signal": 18,
+        "no_qualifying_elevated_signal": 48
+      },
+      "no_qualified_modern_mass": {
+        "insufficient_paired_interior_cells": 75,
+        "no_qualifying_elevated_signal": 4
+      },
+      "reported_after_2000": {
+        "insufficient_paired_interior_cells": 1868,
+        "no_qualifying_elevated_signal": 62,
+        "elevated_signal": 5
+      },
+      "same_year_ambiguous": {
+        "insufficient_paired_interior_cells": 92,
+        "no_qualifying_elevated_signal": 2
+      }
+    }
+  },
+  "files": {
+    "footprint_evidence.json": "9b10c7d75adfbac01066eefb8aae8c7c61c9283b5fa83bf411d10816aa65a4e9",
+    "survey_and_paired_masks.u8": "f79e30644b452ea0f1bbaf9a1b903a39dda35186a0e1d892120908a828ca3b64"
+  }
+}

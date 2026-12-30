@@ -1,0 +1,113 @@
+{
+  "format": "flevo-lacus-2027-ahn6-height-recovery-v1",
+  "presentation_year": 2027,
+  "building_display_scale": 1,
+  "terrain_display_scale": 4,
+  "source": {
+    "ahn": "https://www.ahn.nl/dataroom",
+    "index_url": "https://api.ellipsis-drive.com/v3/ogc/features/0820faae-5240-499b-8486-cf406433cf71/collections/ea8b0597-57fe-4978-8ad7-a53cddb3940a/items?bbox=5.55%2C52.63%2C5.65%2C52.69&limit=100",
+    "raster_crs": "EPSG:7415 RD New + NAP",
+    "native_pixel_m": 0.5,
+    "source_acquisition_year": 2025,
+    "source_nodata": -9999.0,
+    "retrieved_date": "2026-12-22",
+    "license": "AHN6 open data per official Dataroom (specific licence identifier not confirmed); BAG Kadaster/PDOK Public Domain Mark 1.0; previous 3DBAG © 3DBAG by tudelft3d and 3DGI CC BY 4.0",
+    "native_tile_count": 10,
+    "height_proxy": "DSM p70 of valid pixel centres at least 0.5m inside BAG footprint; DTM p5 from valid external ring (0.75–4m) excluding current footprint buffers and TOP10NL surface water",
+    "held_source_sha256": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "qualified_source_sha256": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "source_swath_sha256": "bd2c652d380e0623079947e48e5a638986eb3178dfaee82e5eaa34b79ea1b501",
+    "source_water_sha256": "cbe489ca628558b4ffe810002b1dd0717a5a66e9cd79e6f4b5cc94c33c8d6ee5"
+  },
+  "screening_rules": {
+    "roof_inner_buffer_m": 0.5,
+    "ground_inner_buffer_m": 0.75,
+    "ground_outer_buffer_m": 4.0,
+    "minimum_roof_centres": 8,
+    "minimum_ground_centres": 12,
+    "minimum_roof_valid_fraction": 0.8,
+    "minimum_ground_valid_fraction": 0.65,
+    "relative_height_range_m": [
+      1.5,
+      40.0
+    ],
+    "minimum_roof_p20_above_ground_median_m": 1.0,
+    "minimum_elevated_fraction": 0.8,
+    "max_ground_p95_minus_p5_m": 2.0,
+    "roof_spread_max_m_or_fraction": [
+      4.0,
+      0.7
+    ],
+    "max_neighbour_p90_abs_diff_m": 1.75,
+    "minimum_adjacent_roof_pairs": 6,
+    "min_dated_coverage_fraction": 0.99,
+    "control_min_passed": 100,
+    "control_max_median_abs_diff_m": 1.0,
+    "control_min_within_2m_fraction": 0.8
+  },
+  "counts": {
+    "held_input": 1240,
+    "screen_passed_recovery_candidates": 849,
+    "still_held": 391,
+    "previous_contact_held_not_changed": 2,
+    "previous_placed_unchanged": 6590
+  },
+  "pending_reason_counts_nonexclusive": {
+    "roof_samples_insufficient": 136,
+    "roof_neighbour_roughness_or_support": 133,
+    "roof_height_spread": 82,
+    "height_outside_plausibility_range": 50,
+    "weak_elevated_surface_signal": 79,
+    "ground_samples_insufficient": 71,
+    "ground_height_variable": 8,
+    "construction_year_same_as_or_after_survey_or_unknown": 108
+  },
+  "comparison": {
+    "selected": 247,
+    "screen_passed": 212,
+    "median_signed_difference_m": 0.27692231336832096,
+    "median_absolute_difference_m": 0.27692231336832096,
+    "within_2m_fraction": 0.9952830188679245,
+    "difference_percentiles_m": {
+      "5": -0.011550746071338658,
+      "50": 0.27692231336832096,
+      "95": 0.5898117579722404
+    },
+    "comparison_gate_passed": true
+  },
+  "recovered_height_percentiles_m": {
+    "0": 1.7924374908208847,
+    "5": 2.29901995241642,
+    "50": 2.9412499904632567,
+    "95": 8.412688794732093,
+    "100": 16.898916226625445
+  },
+  "evidence_windows": {
+    "offset_units": "number of cells, each array row-major north to south",
+    "mask_codes": {
+      "0": "unused",
+      "1": "eligible ground centre",
+      "2": "interior roof centre",
+      "3": "ground excluded by building or water"
+    },
+    "cells": 3136972,
+    "source_tile_receipts": "source/tile_receipts.json"
+  },
+  "limitations": [
+    "DSM records elevated surfaces, not classified roofs; trees or other objects can remain, even after screening.",
+    "Comparison against 2022 3DBAG cannot establish 2025/2027 roof truth; candidates must be contact-checked before 3D placement.",
+    "Construction during or after earliest survey year conservatively held; no proof a current BAG shape was present at survey.",
+    "Full native tiles omitted from package; source URLs/hash and native pixel windows retained; no resampling.",
+    "No additional geometry placed in this increment."
+  ],
+  "source_sha256": {
+    "tile_receipts.json": "80aac2862996a23c11054410cbe113d515a52790a8727886aaf1667762e4a1ce",
+    "ahn6_tile_index.geojson": "f8523b5d11a19750b4389ff6ad242bcd7f44682533b444073ff5e142d8f296a2"
+  },
+  "derived_sha256": {
+    "recovered_height_candidates.json": "8ea560a571d4d49b0643757a43fbe4fd38e09c7f9758f6b044ed932ffb0eefb8",
+    "remaining_height_holds.json": "7d70c1539144be04180461a1eb03ed99883bca883fe9bde6ea5ad8391f3c546f",
+    "control_comparison.json": "81338fb0a5d8619b28fab0bdb016e0b738c8b2434c2a4949b48564e4442cd03d",
+    "native_evidence_windows.npz": "e9aa19c9e582a7b45468fb66835e7775e8395f12d0a3849a03deb7c50402fb49"
+  }
+}

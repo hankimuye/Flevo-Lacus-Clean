@@ -1,0 +1,216 @@
+{
+  "format": "flevo-lacus-tides-v1",
+  "grid": {
+    "nx": 1025,
+    "nz": 865,
+    "step": 128,
+    "x0": -73728,
+    "z0": -61824
+  },
+  "preceding_manifest": "76ef84eb814c1881256dbad3ef112e5ee2e9e6fe1f1870b29064becc171c6f7f",
+  "join": "9c0060e3323ff34a547c3515af4a2815ffc165a439114cdbedb1c297eada3b12",
+  "source": "Vos e.a. 2018, RCE, TNO en Deltares. GIS 2021, CC BY 4.0. Reprojected project rasters.",
+  "project_points_xz": {
+    "Urk": [
+      0,
+      0
+    ],
+    "Schokland": [
+      12032,
+      2176
+    ],
+    "ring": [
+      -14592,
+      -2304
+    ],
+    "south": [
+      -12032,
+      12032
+    ],
+    "north": [
+      0,
+      -8192
+    ],
+    "marsh": [
+      640,
+      5504
+    ]
+  },
+  "calendar": "Astronomical year, epoch is the civil map date. No civil year zero.",
+  "classification": "R is tidal zone/channel/flat vs open water, G marsh/ridge vs remaining dry terrain, B peat vs other non-marsh dry ground. Signed, zero at 128, 64 m units capped at 127 steps. No water depths or tidal forecast.",
+  "frames": [
+    {
+      "epoch": -3850,
+      "year": -3849,
+      "source_sha256": "563e6b3312d47653697c70f710286f06e449b394858d1d1bbb51fd4a3a446367",
+      "pitch": 160,
+      "surface": {
+        "file": "-3850.rgbf",
+        "sha256": "373abdfe527351aa3ac694a05ff5be0db521c980b9d1be493d58d3e731e15d66"
+      },
+      "zones": {
+        "file": "-3850.rgb8",
+        "sha256": "43d788c966d159f615f545e1a7eeb711d4bbc4e6d103e90f4fde85198c0ef358"
+      },
+      "sites": {
+        "Urk": 5,
+        "Schokland": 5,
+        "ring": 3,
+        "south": 3,
+        "north": 4,
+        "marsh": 5
+      },
+      "window_counts_water_tide_marsh_peat": [
+        3675,
+        19224,
+        25426,
+        15698,
+        13914
+      ],
+      "timing": {
+        "file": "-3850.rgba8",
+        "sha256": "d5ed67fc4313ba5ba727580b80f0bfe03df8dc8b0dd9759a4a7ba50b65119c1c"
+      }
+    },
+    {
+      "epoch": -2750,
+      "year": -2749,
+      "source_sha256": "ade115e22417bee17cb677947a59458bc5a21e1fa928d057a185c04b29426eca",
+      "pitch": 160,
+      "surface": {
+        "file": "-2750.rgbf",
+        "sha256": "c9bd26f7f8497a514b80fe15f205826646954736e452e57a8ff2e0ce053dd70b"
+      },
+      "zones": {
+        "file": "-2750.rgb8",
+        "sha256": "95bf547b1e0267da9664a2e837347c9257928517680b567c82831363640111ed"
+      },
+      "sites": {
+        "Urk": 8,
+        "Schokland": 4,
+        "ring": 5,
+        "south": 4,
+        "north": 2,
+        "marsh": 4
+      },
+      "window_counts_water_tide_marsh_peat": [
+        8239,
+        80,
+        2116,
+        67406,
+        96
+      ],
+      "timing": {
+        "file": "-2750.rgba8",
+        "sha256": "621cda08881c1c6f90d6d875937a1e5468a53f5e078cc1b5c4e4fd01f1123aee"
+      }
+    },
+    {
+      "epoch": -1500,
+      "year": -1499,
+      "source_sha256": "2ba89b60ca75556d8480035b45a96394e92a1cfed332bf5b2ac9946a44ba5bd7",
+      "pitch": 160,
+      "zones": {
+        "file": "-1500.rgb8",
+        "sha256": "142b59b1355744e2e701677d696efbba490883c9ce718882e39c1e5a0296498f"
+      },
+      "sites": {
+        "Urk": 8,
+        "Schokland": 4,
+        "ring": 4,
+        "south": 2,
+        "north": 2,
+        "marsh": 4
+      },
+      "window_counts_water_tide_marsh_peat": [
+        27317,
+        0,
+        107,
+        50446,
+        67
+      ]
+    },
+    {
+      "epoch": -500,
+      "year": -499,
+      "source_sha256": "2f7bdb842c39acafb654c245d71e2024c68aa20442f4f7fe29f28026ddb2163f",
+      "pitch": 160,
+      "zones": {
+        "file": "-500.rgb8",
+        "sha256": "bbe55af3751108c9e2a272340cef8ab841d86230d7bf48104dbe019a2b37e269"
+      },
+      "sites": {
+        "Urk": 8,
+        "Schokland": 4,
+        "ring": 4,
+        "south": 2,
+        "north": 2,
+        "marsh": 4
+      }
+    },
+    {
+      "year": -399,
+      "epoch": null,
+      "zones": {
+        "file": "passage.rgb8",
+        "sha256": "a388dba09d5ebbf390ad67871edeb6c355d32f2da3c41e13766da160e58b51a9"
+      },
+      "status": "POC-05B timing scenario only"
+    },
+    {
+      "epoch": -250,
+      "year": -249,
+      "source_sha256": "e0cf22c545160d56fc43d70e707fa5e1517953e8779e9d0e68636335b99f714c",
+      "pitch": 160,
+      "zones": {
+        "file": "-250.rgb8",
+        "sha256": "ea334c3c63f91d45c49ca8ee58fb19c9d7bea21bef32df94ada3a9c57295a7eb"
+      },
+      "sites": {
+        "Urk": 4,
+        "Schokland": 4,
+        "ring": 4,
+        "south": 2,
+        "north": 1,
+        "marsh": 4
+      }
+    },
+    {
+      "epoch": 100,
+      "year": 100,
+      "source_sha256": "08faf69ac380a714fddd08add2e7e6788d067010d91399a42049004bea190fa1",
+      "pitch": 160.0,
+      "zones": {
+        "file": "100.rgb8",
+        "sha256": "773f3c995efb655caab01bb3075f57181b9a0f881a4dbf22bca8045a8219f18a"
+      },
+      "sites": {
+        "Urk": 8,
+        "Schokland": 4,
+        "ring": 4,
+        "south": 2,
+        "north": 1,
+        "marsh": 4
+      }
+    },
+    {
+      "epoch": 800,
+      "year": 800,
+      "source_sha256": "6b1fbec1d61419ff10df2eb199697be792271e3b24fc45aeb374c1e56603252f",
+      "pitch": 70.0,
+      "zones": {
+        "file": "800.rgb8",
+        "sha256": "534cd74229c994ff92baeafa201f0f8a4bc16652cf1024ad7422f4e26b5a0b35"
+      },
+      "sites": {
+        "Urk": 8,
+        "Schokland": 4,
+        "ring": 1,
+        "south": 1,
+        "north": 1,
+        "marsh": 4
+      }
+    }
+  ],
+  "timing": "First two intervals only. Zero keeps ordinary interpolation. Values 1..254 set the point of sign change on a scale of 255, for shoreline and the three conditional splits. Illustrative timing, not historical dates."
+}

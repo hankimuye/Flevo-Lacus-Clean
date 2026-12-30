@@ -1,0 +1,166 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "source": [
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.590,52.663,5.602,52.680",
+      "file": "dorp_noord.osm",
+      "http_date": "Wed, 30 Dec 2026 05:24:21 GMT",
+      "sha256": "6b7084aab01f45a26339a9321ba0e7f3949b56ff4568647e0b1e6ddf5341d360"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.590,52.646,5.602,52.663",
+      "file": "dorp_zuid.osm",
+      "http_date": "Wed, 30 Dec 2026 05:24:26 GMT",
+      "sha256": "767f8da086ca1b5f1e1a6d03983a8dcff1031e170bba6a56dd64e92d82229d8f"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.602,52.663,5.613,52.680",
+      "file": "kom_noord.osm",
+      "http_date": "Wed, 30 Dec 2026 05:24:33 GMT",
+      "sha256": "23fffd753f3b684bf2d507d4ea4bf8da8fc71eeabf3e8bc2afa451571d4bf750"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.602,52.646,5.613,52.663",
+      "file": "kom_zuid.osm",
+      "http_date": "Wed, 30 Dec 2026 05:24:39 GMT",
+      "sha256": "f44699f0dc1beb9980358362fef03e0afd4dfcc156d2cb9dcd089c9378413fb4"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.625,52.646,5.637,52.680",
+      "file": "midden.osm",
+      "http_date": "Wed, 30 Dec 2026 05:23:55 GMT",
+      "sha256": "0529cfe52d77cf9f90eb52f15dde7f4664e84fea277699d45b006a46ef359fc6"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.637,52.646,5.657,52.680",
+      "file": "oost.osm",
+      "http_date": "Wed, 30 Dec 2026 05:23:48 GMT",
+      "sha256": "1910e98d355cbe06a2328fee8efcc7f7389d16e18ebdbed6f1c426b5045cf7a1"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.619,52.641,5.639,52.646",
+      "file": "port.osm",
+      "http_date": "Wed, 30 Dec 2026 05:24:53 GMT",
+      "sha256": "6b888a1a701d09a7f552cf9ef8be6b5d7684161927c31694ba97207244499762"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.613,52.663,5.625,52.680",
+      "file": "west_noord.osm",
+      "http_date": "Wed, 30 Dec 2026 05:24:02 GMT",
+      "sha256": "be29b00a5a4b0d485bdc282717b15aadee712322e493750faec760c051f31642"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=5.613,52.646,5.625,52.663",
+      "file": "west_zuid.osm",
+      "http_date": "Wed, 30 Dec 2026 05:24:08 GMT",
+      "sha256": "b6091ff22f6cf34667ca65bf6173cc14cdcf95ab7c42cfad8b98b49c72bd48a2"
+    }
+  ],
+  "columns": "type, x, z, dx, dz, ... (0.1 m, east/south, terrain 05J)",
+  "stream": "base64 zlib JSON",
+  "files": {
+    "groen": {
+      "count": 876,
+      "length": 76380,
+      "sha256": "0192a1f33330febd8c738fac7115a43c2404a93ac6adf8de27addbeb898108b6"
+    },
+    "later": {
+      "count": 13,
+      "length": 464,
+      "sha256": "2834ef4ff436a3697f73aeaee9720f8d424907fad6b8c02b015f0438cc0597a7"
+    },
+    "panden": {
+      "length": 135532,
+      "count": 2497,
+      "sha256": "c4465a916ac0a9b7df61ad0f9a4825883e870375398a9c348552357a497d6d5e"
+    },
+    "wegen": {
+      "count": 2111,
+      "length": 77328,
+      "sha256": "3a7e553533b7c83ebd907a9e8bf1957ea0f6400134350a1fe8e0b6653b73bca0"
+    },
+    "kern": {
+      "length": 413063,
+      "count": 8766,
+      "sha256": "e7afd608e1ff091e1ebe36e222776f64e9654ce8bc78be665b57a010cefff5d9"
+    }
+  },
+  "bag": {
+    "source": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/pand/items",
+    "credit": "Kadaster / PDOK, BAG",
+    "license": "Public Domain Mark 1.0",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "east": false,
+    "bbox_rd": [
+      166613,
+      517111,
+      171287,
+      521781
+    ],
+    "pages": [
+      {
+        "page": "bag_000.geojson",
+        "sha256": "c10683f86c774f04af8eda2f3c58423dd67d4205dbd57ca8cae1c64b9e15d544",
+        "time": "2026-12-22T06:09:35Z"
+      },
+      {
+        "page": "bag_001.geojson",
+        "sha256": "70c32d09ef09481a56f5210d78a7964fb37068069a2cf40f1784d13b5b91cd43",
+        "time": "2026-12-22T06:09:37Z"
+      },
+      {
+        "page": "bag_002.geojson",
+        "sha256": "3482ebd4d1c88aa15a4ca17e5d8c5c0c1e2706ab301c499fc20c2e5db947e0a7",
+        "time": "2026-12-22T06:09:41Z"
+      },
+      {
+        "page": "bag_003.geojson",
+        "sha256": "4ca35740bd91a07108be50a89993eec09b54c680659da657c1b754eca780d848",
+        "time": "2026-12-22T06:09:44Z"
+      },
+      {
+        "page": "bag_004.geojson",
+        "sha256": "f4b9f263a3ce3bed5164cd24c23bbbf2b409cb30cf78f9ef67e3151244502074",
+        "time": "2026-12-22T06:09:47Z"
+      },
+      {
+        "page": "bag_005.geojson",
+        "sha256": "fea03437c1fcec969fe0120b33bdd5bb70387db2cbe4a4e3d84f0c265f3ddff1",
+        "time": "2026-12-22T06:09:51Z"
+      },
+      {
+        "page": "bag_006.geojson",
+        "sha256": "b7914d73c8a8717db3d012a72cb5ac814481f52e950183777fc4df04d216f92c",
+        "time": "2026-12-22T06:09:54Z"
+      },
+      {
+        "page": "bag_007.geojson",
+        "sha256": "0311273592539a2ce6077ebe8b6c20c91dda9967cab0be2f6d636695255bf833",
+        "time": "2026-12-22T06:09:57Z"
+      },
+      {
+        "page": "bag_008.geojson",
+        "sha256": "44614929bdec0eb916622dda6feb925c1f22e5a4e95c47e7bd6a33c0fd69314b",
+        "time": "2026-12-22T06:10:01Z"
+      },
+      {
+        "page": "bag_009.geojson",
+        "sha256": "3f0e3856fef7617c3009ebbbf3054646fa6151485f8b944ff0e2bc4b2e4d0262",
+        "time": "2026-12-22T06:10:06Z"
+      },
+      {
+        "page": "bag_010.geojson",
+        "sha256": "f190015eb7b1b7a81fc5edfcba6e7550b7968ba05e0548723e3976189b8f0c88",
+        "time": "2026-12-22T06:10:37Z"
+      },
+      {
+        "page": "bag_011.geojson",
+        "sha256": "e3df3f4675e5b7b37a9a58c855ff790108553968afe1a2cab6c72542a86bdb07",
+        "time": "2026-12-22T06:10:45Z"
+      }
+    ]
+  }
+}

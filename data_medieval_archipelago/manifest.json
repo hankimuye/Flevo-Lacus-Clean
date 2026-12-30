@@ -1,0 +1,324 @@
+{
+  "format": "flevo-lacus-archipelago-scenario-v1",
+  "grid": {
+    "samples": 129,
+    "step_m_display": 128,
+    "min_x": -8192,
+    "min_z": -8192
+  },
+  "model_years": [
+    800,
+    1500
+  ],
+  "source": {
+    "map_anchors": [
+      800,
+      900,
+      1100,
+      1250,
+      1500
+    ],
+    "registered_source": "data_historical manifest, 900/1100 Van Popta-derived regional blends, RCE 800/1250/1500",
+    "source_manifest_sha256": "75378920ff17aa73342adec163196f0ee049ab9af99932256ef2f7f2ac049e4a",
+    "reference": "Van Popta, Cohen, Vos & Spek (2020), Landscape History 41(2), 27–56, https://doi.org/10.1080/01433768.2020.1835180",
+    "rights": "CC BY 4.0 permission confirmed by project owner; original provider credits retained"
+  },
+  "method": "1100 map-derived northern/eastern connected components eroded independently. 1100–1500 core interpolated using source core shapes; eastern frame patch retreats from 1100 footprint (no inferred new land); the divergent 1250 national edge remains in the source comparison. 800–1100 and 1500 preserve source sign at sampled nodes. 10-year scenario keyframes are interpolated, not historical dates. Model does not assert that 1250 national map is wrong; compare original source path.",
+  "settlements": [
+    {
+      "name": "Espelo / Urk",
+      "x": -600,
+      "z": -180,
+      "from": 1050,
+      "until": 1500,
+      "note": "Representative western Urk hamlet; church detail remains separate."
+    },
+    {
+      "name": "Nagele",
+      "x": 4800,
+      "z": -2368,
+      "from": 1050,
+      "until": 1310,
+      "note": "Representative slot within 1100 source island, not measured settlement location."
+    },
+    {
+      "name": "Marcnesse",
+      "x": 5504,
+      "z": -4544,
+      "from": 1050,
+      "until": 1350,
+      "note": "Representative slot within 1100 source island, not measured settlement location."
+    }
+  ],
+  "river": {
+    "name": "Naeghel",
+    "note": "Named watercourse north of Urk; label placed over existing source-model water, not digitized route. Width and course unknown. No added channel."
+  },
+  "terrain": "Schematic low peat relief and a contrasting boulder-clay core west/southwest of present Urk. Hill relief and material boundary are illustrative, not NAP or soil survey. The western flank is steeper than the eastern flank; no reconstructed cliff edge or measured erosion rate.",
+  "files": [
+    {
+      "year": 800,
+      "file": "800.f32",
+      "sha256": "3aaf46c1c1d02c9963cbc7a7c81b7943149dc40e33beed0ad1177d6bf3c9d32e",
+      "dry_samples": 9527
+    },
+    {
+      "year": 900,
+      "file": "900.f32",
+      "sha256": "1c9754772b9a754f1f20118dcb76d6868c11f90bb239eae01ad06e75287b4ed4",
+      "dry_samples": 8551
+    },
+    {
+      "year": 1000,
+      "file": "1000.f32",
+      "sha256": "b42c2e53b90ae5a9b1f1bb7f6b1d1ea1ce56990cdd01318a8499a78d51efb083",
+      "dry_samples": 5383
+    },
+    {
+      "year": 1100,
+      "file": "1100.f32",
+      "sha256": "0f7559967c4e613a30f5de56e3f4f940226b83776e19f1f73f0c7e9474f2b900",
+      "dry_samples": 2021
+    },
+    {
+      "year": 1110,
+      "file": "1110.f32",
+      "sha256": "6129b86c620d6dd6ed1a190beefc1887fd407367a6eaf8886d921b8f5b26f3c3",
+      "dry_samples": 1958
+    },
+    {
+      "year": 1120,
+      "file": "1120.f32",
+      "sha256": "b39f4bab3a3b7b948784ee2f6331e78035f50c2a45d40cee102e8dfe47489728",
+      "dry_samples": 1900
+    },
+    {
+      "year": 1130,
+      "file": "1130.f32",
+      "sha256": "7d955214c7d91c34a2ae776edf4e3808e5c8288e1dcf21a7a8322c067fc96930",
+      "dry_samples": 1824
+    },
+    {
+      "year": 1140,
+      "file": "1140.f32",
+      "sha256": "2f57aba035d3befcfef2fa9889e5046a9a87d9cc06b3f0d7dbdeb6f2d6460853",
+      "dry_samples": 1737
+    },
+    {
+      "year": 1150,
+      "file": "1150.f32",
+      "sha256": "5311c99be45b329d1c4aa2ed68be032152fdec27516eea324df48ffa8dd6e80d",
+      "dry_samples": 1645
+    },
+    {
+      "year": 1160,
+      "file": "1160.f32",
+      "sha256": "125ccbcc1039de8644f62d57fb14f0b6bb2182e87561a3cecee99d2b6ce7813e",
+      "dry_samples": 1578
+    },
+    {
+      "year": 1170,
+      "file": "1170.f32",
+      "sha256": "57ffbaa60c48275c654acaab543ad523258baef534797a7e9cb62afab6eb8a9d",
+      "dry_samples": 1498
+    },
+    {
+      "year": 1180,
+      "file": "1180.f32",
+      "sha256": "f36fb57b7bcdca18f0ba528291cab8fed252ee99a132a81b8dc437343737e37c",
+      "dry_samples": 1415
+    },
+    {
+      "year": 1190,
+      "file": "1190.f32",
+      "sha256": "0a3fc3281d92575e3685b4b77e96f32e837cd9b734f0c03150595282711a1f9c",
+      "dry_samples": 1340
+    },
+    {
+      "year": 1200,
+      "file": "1200.f32",
+      "sha256": "dedfc1384e7399e86153e1c664577a6b181cd7c4e323042fdad9ae229e11e737",
+      "dry_samples": 1269
+    },
+    {
+      "year": 1210,
+      "file": "1210.f32",
+      "sha256": "2da94d869dff3747c5f562aa4b42089236b0226c2ea312f5e9cfacfd5020f1fa",
+      "dry_samples": 1179
+    },
+    {
+      "year": 1220,
+      "file": "1220.f32",
+      "sha256": "3f55e36c16f6896225bff1034bd7d9de38fc2608267b324103bb9a8ba9faf793",
+      "dry_samples": 1097
+    },
+    {
+      "year": 1230,
+      "file": "1230.f32",
+      "sha256": "32e6d60a2d1edd2cd5587bc45282572f6cfc88fdb210dfa7b08e75d42f0c9db2",
+      "dry_samples": 1028
+    },
+    {
+      "year": 1240,
+      "file": "1240.f32",
+      "sha256": "d966b5640c8f38624a5053209e828a2a16cf239f8a851c266406ed72e0403c17",
+      "dry_samples": 967
+    },
+    {
+      "year": 1250,
+      "file": "1250.f32",
+      "sha256": "2ba73d2552e42f2288c7148d6806b076492c8d95e0fda582449ebffd0c6b4346",
+      "dry_samples": 876
+    },
+    {
+      "year": 1260,
+      "file": "1260.f32",
+      "sha256": "f5ac641cbe733dde41d39e48a284d42dd3ce48b168dd9f9786899d096259b722",
+      "dry_samples": 834
+    },
+    {
+      "year": 1270,
+      "file": "1270.f32",
+      "sha256": "8d7e95eccfa6ed1e74718e4d26caf9edc190b8f65612b8cc0417e74f85c74000",
+      "dry_samples": 794
+    },
+    {
+      "year": 1280,
+      "file": "1280.f32",
+      "sha256": "333e277cb2fb5d008f61db8721888b1309c721bb89fb82d916095edbd80e16aa",
+      "dry_samples": 746
+    },
+    {
+      "year": 1290,
+      "file": "1290.f32",
+      "sha256": "719220af9854cb4686356743a715a33642781235a2e0e52ac6501a846594a1ef",
+      "dry_samples": 707
+    },
+    {
+      "year": 1300,
+      "file": "1300.f32",
+      "sha256": "54c02218dc7693c2939805f8585a3a1cf6549d03b9673977a31676e31932e095",
+      "dry_samples": 668
+    },
+    {
+      "year": 1310,
+      "file": "1310.f32",
+      "sha256": "35f5c31b1980800b201cd217fb0f0adc9ed615294ad83f6315c5211d34fbc831",
+      "dry_samples": 649
+    },
+    {
+      "year": 1320,
+      "file": "1320.f32",
+      "sha256": "46b873b5f9ac69ac96fdff84a01bc00f99c55af2d3025f283cc3e62311db8f29",
+      "dry_samples": 639
+    },
+    {
+      "year": 1330,
+      "file": "1330.f32",
+      "sha256": "8bad9aa479ba385261090fb5fcb471a9c7e10c65d666062e52dfb5318f91fa73",
+      "dry_samples": 630
+    },
+    {
+      "year": 1340,
+      "file": "1340.f32",
+      "sha256": "3b4fe6f5f04243c2c547f61890981e8a1a588e7a137b2caa4ae6e68da52f0ce1",
+      "dry_samples": 619
+    },
+    {
+      "year": 1350,
+      "file": "1350.f32",
+      "sha256": "b1a8627316b17dfddc39c2a542f910166692df0bb47b5ebb209283a43ee42fe6",
+      "dry_samples": 607
+    },
+    {
+      "year": 1360,
+      "file": "1360.f32",
+      "sha256": "706c5c5c200d4a4345764dac96771c800f8275c58ae9409b021b3f58c2db5b19",
+      "dry_samples": 598
+    },
+    {
+      "year": 1370,
+      "file": "1370.f32",
+      "sha256": "6594a3c4c97c264d470cc9effe813f943314b814f976851cce983a96e5d2b0a1",
+      "dry_samples": 595
+    },
+    {
+      "year": 1380,
+      "file": "1380.f32",
+      "sha256": "0b8d4a6f5052772f6ed5a53781a8de028acd445c68ed5d980e072e7ed97262fd",
+      "dry_samples": 597
+    },
+    {
+      "year": 1390,
+      "file": "1390.f32",
+      "sha256": "7795715eeb202a46f7cf4ab5bc871ad6218b9d6ed0e18e3355640710d1cb4f5c",
+      "dry_samples": 592
+    },
+    {
+      "year": 1400,
+      "file": "1400.f32",
+      "sha256": "81885d18d7b0fb0403ee4a48f5a2fd84323b602fd046e9c295782cfaf04b06d2",
+      "dry_samples": 589
+    },
+    {
+      "year": 1410,
+      "file": "1410.f32",
+      "sha256": "c159a38dd0fccd8846483c1944d4952c67b26cf1386da463d9a2b8b716fe1741",
+      "dry_samples": 585
+    },
+    {
+      "year": 1420,
+      "file": "1420.f32",
+      "sha256": "82121e421ec14ba6c24d0cb26b7e1b544b278ea5dcc24595d1c2c6a161c3fa69",
+      "dry_samples": 581
+    },
+    {
+      "year": 1430,
+      "file": "1430.f32",
+      "sha256": "c97e5e6b931a7226321afc73757394ac00af6a2f24df568128a2aedb9b2cf1c4",
+      "dry_samples": 576
+    },
+    {
+      "year": 1440,
+      "file": "1440.f32",
+      "sha256": "32c62cb15a85b42a7cbbcc2ea5ece66915279c7d098dc246f7b2b19602163ff3",
+      "dry_samples": 577
+    },
+    {
+      "year": 1450,
+      "file": "1450.f32",
+      "sha256": "d7a8696a63a4e00acee8f2de7c53552e30e44845781a1cb8fe19a9b440d010b1",
+      "dry_samples": 571
+    },
+    {
+      "year": 1460,
+      "file": "1460.f32",
+      "sha256": "0a5b9a5a6970d2d2152bc25bfc892f09018ca7e5cb05be2280412df999269b9a",
+      "dry_samples": 568
+    },
+    {
+      "year": 1470,
+      "file": "1470.f32",
+      "sha256": "83d837088a0557ac67b04e6e64fbddb54a30318bb272faf84d27bb8f79de4ea9",
+      "dry_samples": 574
+    },
+    {
+      "year": 1480,
+      "file": "1480.f32",
+      "sha256": "e852d50ccdf46637250c1aadf7874a755fa97d5820da63de12c3557647a45da1",
+      "dry_samples": 570
+    },
+    {
+      "year": 1490,
+      "file": "1490.f32",
+      "sha256": "1f52ded76330154d076304acc2967446b76755fddde550c85e3767803745fb97",
+      "dry_samples": 567
+    },
+    {
+      "year": 1500,
+      "file": "1500.f32",
+      "sha256": "4757aa5dcdaadb64bb0b7e3e95b0cf1a583212eea1b637f0747fc113c1487265",
+      "dry_samples": 564
+    }
+  ]
+}

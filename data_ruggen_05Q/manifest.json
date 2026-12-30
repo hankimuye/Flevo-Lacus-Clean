@@ -1,0 +1,114 @@
+{
+  "format": "flevo-ruggen-v1",
+  "file": "coast_relief.rg8",
+  "size": 2048,
+  "sha256": "416256a1df9d15c4040b16dcbeb1cfde560fed3edbcf6d3b2fad6e87a5b2de20",
+  "red": {
+    "source": "data_glacial_05E/coast.r8",
+    "sha256": "1ce0b18049b8762a9e45d2a34b62fe4c87d6f09a604c6b553e73823f034d80c1",
+    "projection": "EPSG:3035",
+    "extent_m": 1600000
+  },
+  "green": {
+    "source": "data_holocene/source/-9000.npy",
+    "sha256": "2040f5d4d664451da48402755fc32c8440ffb0561346961bf23168a064e3b0a7",
+    "source_class": 8,
+    "source_epoch_bce": 9000,
+    "projection": "EPSG:28992",
+    "origin_rd": [
+      168950.11414314233,
+      519445.9309708976
+    ],
+    "pitch_m": 128,
+    "extent_m": 262144,
+    "sample_cells": [
+      {
+        "name": "Texel",
+        "x": -53024,
+        "z": -42878,
+        "cells": 737,
+        "display_code": 149
+      },
+      {
+        "name": "Wieringen",
+        "x": -41504,
+        "z": -28318,
+        "cells": 777,
+        "display_code": 155
+      },
+      {
+        "name": "Gaasterland",
+        "x": -1984,
+        "z": -23838,
+        "cells": 1968,
+        "display_code": 202
+      },
+      {
+        "name": "Steenwijk",
+        "x": 33536,
+        "z": -18398,
+        "cells": 1718,
+        "display_code": 165
+      },
+      {
+        "name": "Havelte",
+        "x": 43936,
+        "z": -14078,
+        "cells": 1133,
+        "display_code": 158
+      },
+      {
+        "name": "Vollenhove",
+        "x": 26976,
+        "z": -1118,
+        "cells": 528,
+        "display_code": 158
+      },
+      {
+        "name": "Urk",
+        "x": 896,
+        "z": -798,
+        "cells": 275,
+        "display_code": 139
+      },
+      {
+        "name": "Tollebeek",
+        "x": 6816,
+        "z": -2398,
+        "cells": 9,
+        "display_code": 72
+      },
+      {
+        "name": "Schokland",
+        "x": 11936,
+        "z": 1602,
+        "cells": 16,
+        "display_code": 74
+      },
+      {
+        "name": "Veluwe",
+        "x": 28736,
+        "z": 26242,
+        "cells": 19408,
+        "display_code": 205
+      },
+      {
+        "name": "Het Gooi",
+        "x": -27264,
+        "z": 44962,
+        "cells": 1218,
+        "display_code": 169
+      },
+      {
+        "name": "Utrechtse Heuvelrug",
+        "x": -18144,
+        "z": 61922,
+        "cells": 2429,
+        "display_code": 195
+      }
+    ],
+    "source_pitch_m": 160,
+    "relief_units": "illustrative, no elevation datum",
+    "credit": "Vos et al. 2018, RCE / TNO / Deltares GIS 2021, CC BY 4.0, adapted for Flevo Lacus"
+  }
+}

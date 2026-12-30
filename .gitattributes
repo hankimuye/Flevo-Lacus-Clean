@@ -1,0 +1,13 @@
+# Keep source catalogue checksums identical on Windows, macOS and Linux.
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.b64 -text
+*.json -text
+*.gd text eol=lf
+*.godot text eol=lf
+*.tscn text eol=lf
+*.gdshader text eol=lf
+*.gdshaderinc text eol=lf
+*.uid text eol=lf
+*.py text eol=lf

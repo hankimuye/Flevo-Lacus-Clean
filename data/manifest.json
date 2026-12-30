@@ -1,0 +1,141 @@
+{
+  "format": "flevo-lacus-poc-tiles-v2",
+  "notice": "SYNTHETIC ONLY; not the historical geography of Urk.",
+  "projection": "EPSG:3035 nominal local axes; test geometry is purely synthetic",
+  "origin": {
+    "lat": 52.6623,
+    "lon": 5.5934,
+    "easting": 4023052.38099789,
+    "northing": 3292726.19320179
+  },
+  "grid": {
+    "tile_samples": 129,
+    "spacing_m": 64,
+    "min_tile_x": -1,
+    "min_tile_z": -1,
+    "tiles_x": 2,
+    "tiles_z": 2
+  },
+  "sources": [
+    {
+      "id": "SYN-01",
+      "description": "Original mathematical test islands; invented geometry."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "early",
+      "year": -199999.0,
+      "coverage_radius_m": 7500,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "early_x-1_z-1_height.f32",
+          "land_distance_file": "early_x-1_z-1_land_distance.f32",
+          "validity_file": "early_x-1_z-1_valid.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "early_x0_z-1_height.f32",
+          "land_distance_file": "early_x0_z-1_land_distance.f32",
+          "validity_file": "early_x0_z-1_valid.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "early_x-1_z0_height.f32",
+          "land_distance_file": "early_x-1_z0_land_distance.f32",
+          "validity_file": "early_x-1_z0_valid.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "early_x0_z0_height.f32",
+          "land_distance_file": "early_x0_z0_land_distance.f32",
+          "validity_file": "early_x0_z0_valid.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "SYN-01",
+      "evidence": "synthetic"
+    },
+    {
+      "id": "middle",
+      "year": 1850.0,
+      "coverage_radius_m": 4000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "middle_x-1_z-1_height.f32",
+          "land_distance_file": "middle_x-1_z-1_land_distance.f32",
+          "validity_file": "middle_x-1_z-1_valid.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "middle_x0_z-1_height.f32",
+          "land_distance_file": "middle_x0_z-1_land_distance.f32",
+          "validity_file": "middle_x0_z-1_valid.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "middle_x-1_z0_height.f32",
+          "land_distance_file": "middle_x-1_z0_land_distance.f32",
+          "validity_file": "middle_x-1_z0_valid.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "middle_x0_z0_height.f32",
+          "land_distance_file": "middle_x0_z0_land_distance.f32",
+          "validity_file": "middle_x0_z0_valid.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "SYN-01",
+      "evidence": "synthetic"
+    },
+    {
+      "id": "recent",
+      "year": 2026.9698630136986,
+      "coverage_radius_m": 2000,
+      "tiles": [
+        {
+          "x": -1,
+          "z": -1,
+          "height_file": "recent_x-1_z-1_height.f32",
+          "land_distance_file": "recent_x-1_z-1_land_distance.f32",
+          "validity_file": "recent_x-1_z-1_valid.u8"
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "height_file": "recent_x0_z-1_height.f32",
+          "land_distance_file": "recent_x0_z-1_land_distance.f32",
+          "validity_file": "recent_x0_z-1_valid.u8"
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "height_file": "recent_x-1_z0_height.f32",
+          "land_distance_file": "recent_x-1_z0_land_distance.f32",
+          "validity_file": "recent_x-1_z0_valid.u8"
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "height_file": "recent_x0_z0_height.f32",
+          "land_distance_file": "recent_x0_z0_land_distance.f32",
+          "validity_file": "recent_x0_z0_valid.u8"
+        }
+      ],
+      "water_level_m": 0.0,
+      "source_id": "SYN-01",
+      "evidence": "synthetic"
+    }
+  ]
+}

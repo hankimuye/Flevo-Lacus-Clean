@@ -1,0 +1,47 @@
+{
+  "format": "flevo-lacus-regional-extension-v2",
+  "years": [
+    1600,
+    1850
+  ],
+  "grid": {
+    "nx": 321,
+    "nz": 241,
+    "step": 128,
+    "x0": -12288,
+    "z0": -21120,
+    "frame": "Urk atlas, EPSG:3035 nominal local axes, +X east, +Z south. Display sampling, not historical precision."
+  },
+  "channels": [
+    "signed shoreline field in display metres, positive = land",
+    "peatland weight on dry surface",
+    "drowned peat weight on water"
+  ],
+  "frames": [
+    {
+      "year": 1850,
+      "file": "1850.rgbf",
+      "sha256": "c4afb50bf04733d52c60079d263165d9fef40362ed01d5a14c4c03d88dba9611",
+      "dry": 15936
+    }
+  ],
+  "previous": {
+    "year": 1600,
+    "file": "1600.rgbf",
+    "sha256": "0339ea52acadffff2e80b29858a21603093fb13cca2a612257ad941f1ddc5d17",
+    "dry": 17294
+  },
+  "base_manifest_sha256": "c6c78ffe1de51c8368098f3ad35e2f2818028418dcf59143433dcf9b59b32850",
+  "source_archive": "Urk_door_de_tijd_bronpakket.zip",
+  "sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "inputs": {
+    "gis/1850.npy": "4e4df98be8f7aa44b39930dac389a0d2b60583f4ecef1d743b878242b9a706f1",
+    "data_regional_base/rce1850.u8": "2fef4c1e3fd8ecab59582f33588057518f93409a8d7f55aabe401aee45645589"
+  },
+  "method": "RCE 1850 over the entire 04V/W grid. Sample every second node of the 04B 64 m derivative of the 70 m categorical grid. Recompute the signed coast field at 128 m spacing with 48 padding nodes. Classes 4–12 count as land, class 4 as peat. No drowned-peat classification is available. The third channel is disabled.",
+  "limits": "The 1600 starting frame combines a regional reconstruction and an RCE 1500 background. Changes toward 1850 include source and registration differences. The transition only illustrates possible changes. It cannot date individual shorelines, erosion or flooding. Display distances do not establish elevations, local building sites or the position of a historical church.",
+  "sources": [
+    "Vos et al., Atlas van Nederland in het Holoceen, RCE 2021 derivative grids."
+  ],
+  "rights": "Regional derivation used under CC BY 4.0 as confirmed by project owner. Retain all original attributions. Figures and publications not embedded."
+}

@@ -1,0 +1,56 @@
+{
+  "format": "flevo-lacus-late-scale-comparison-v1",
+  "requirement": "FL-VIS-01",
+  "baseline": {
+    "filename": "Flevo_Lacus_POC03W_v0.62.zip",
+    "sha256": "3b4ad9068e87709ec53d0835b6d6f2d06c4be88d637ff55f3e0b4e3bab96978a",
+    "bytes": 130452223,
+
+    "source_hashes": {
+      "scripts/late_camera_continuity.gd": "b6a1ecfc4ec11eba955544add70dd993847a5c2ebae6ef92888e94d76c904307",
+      "scripts/camera_orbit.gd": "327644dbac91ad8cfe08ee849e850c33948feaa6234e5b2fba7fdf9c44083531",
+      "scripts/espelo_learning_timeline.gd": "a83526e8691bc674c3689ced6d2abd87eede6757d2a16e19bd94ef321e134279",
+      "scripts/continuous_style_timeline.gd": "ef7251b2713be75eca582fbccb4958d0cfe9fcc4ba691ccb4e6802cd533afcfe",
+      "data_late_camera/manifest.json": "c6ba6ee19859439e1add3a021af5778a4cdc76a0db66e57a1124b70b20119903",
+      "data_historical/manifest.json": "75378920ff17aa73342adec163196f0ee049ab9af99932256ef2f7f2ac049e4a",
+      "data_relief_2000_corrected/manifest.json": "1ab7a366c38aa0ebca3a0490f71d5685c9bfc0e411f8aaa32abb99ac9f21d069",
+      "data_relief_modern_2026_vector/manifest.json": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52"
+    }
+  },
+  "entry_scene": "late_scale_timeline.tscn",
+  "scope_years_inclusive": [
+    1850,
+    2027
+  ],
+  "modes": [
+    {
+      "id": 0,
+      "label": "Automatisch",
+      "radius": "original authored source radius",
+      "default": true
+    },
+    {
+      "id": 1,
+      "label": "Vast overzicht (5 km)",
+      "radius_m": 5000
+    },
+    {
+      "id": 2,
+      "label": "Vast detail (1,8 km)",
+      "radius_m": 1800
+    }
+  ],
+  "comparison": "same camera coverage-radius parameter, depression, projection for same viewport, azimuth controlled by user, X/Z origin fixed; each source keeps exact authored target focus height. Equal focal-plane projection for same orbit heading and viewport; not an orthographic map or a common elevation datum.",
+  "transition": "existing smooth zoom on explicit view selection; fixed distance after settling. No date change on mode selection, no geographic interpolation. Interactive date changes preserve selected fixed radius; direct date API snaps to correct active mode.",
+  "scope_exit": "control hidden, no effect on earlier map, session preference retained and reactivated on returning to supported interval",
+  "provenance_notice": "Gelijke kijkafstand; bronprecisie en reliëf verschillen.",
+  "geometry_changed": false,
+  "source_dates_changed": false,
+  "data_resolution_changed": false,
+  "building_placement_changed": false,
+  "camera_source_focus_changed": false,
+  "verification_samples": "verification_samples.json",
+  "coverage_reference": "data_late_camera/verification_samples.json",
+  "preview": "Same centred top-down extent at each of two selected radii for real 1850 runtime 64m model land mask and exact 2000/2027 source land mesh triangles with common palette. No new geographic estimate or rendered GPU screenshot.",
+  "platform_limit": "Godot 4.8 headless checked, native Mac GPU/UX pending."
+}

@@ -1,0 +1,159 @@
+{
+  "format": "flevo-lacus-regional-base-v1",
+  "stage": "POC-04B",
+  "source_archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "source_id": "RCE-GIS-2021",
+  "origin": {
+    "lat": 52.6623,
+    "lon": 5.5934,
+    "easting": 4023052.38099789,
+    "northing": 3292726.19320179
+  },
+  "axes": [
+    0.9981424878642082,
+    0.060922688058304024
+  ],
+  "pitch_m": 64,
+  "nodes": 2501,
+  "extent_m": 160000,
+  "centre_node": [
+    1250,
+    1250
+  ],
+  "local_overlap_half_m": 8192,
+  "local_overlap_indices_inclusive": [
+    1122,
+    1378
+  ],
+  "class_keys": {
+    "0": "unknown",
+    "1": "outer water",
+    "2": "inland water",
+    "3": "tidal zone (illustratively water)",
+    "4": "peat",
+    "5": "salt marsh",
+    "6": "river valley/plain",
+    "7": "sand/low Holocene/donk",
+    "8": "glacial",
+    "9": "dune/beach ridge",
+    "10": "loess/older",
+    "11": "embanked/reclaimed",
+    "12": "urban",
+    "13": "watercourse"
+  },
+  "source_note": "Existing 70 m categorical RCE GIS derivative, resampled at the inherited 64 m nodes; no added geographic precision. Unknown remains unknown.",
+  "carrier_note": "Not elevation: signed illustrative height carrier clipped to +/-8; triangulation matches local landscape.gd. Unknown has zero carrier and is never drawn as land or water.",
+  "palette": {
+    "land": "#719561",
+    "coast": "#b9af7d",
+    "upland": "#4c7451",
+    "water": "#477e99",
+    "unknown": "#9b9b94",
+    "outside": "#263845"
+  },
+  "anchors": [
+    {
+      "year": 1850,
+      "source_member": "gis/1850.npy",
+      "source_sha256": "4e4df98be8f7aa44b39930dac389a0d2b60583f4ecef1d743b878242b9a706f1",
+      "source_native_pitch_m": 70.0,
+      "class_counts": {
+        "0": 24303,
+        "1": 1751849,
+        "2": 79275,
+        "3": 223871,
+        "4": 955644,
+        "5": 48269,
+        "6": 146003,
+        "7": 1275721,
+        "8": 285235,
+        "9": 182589,
+        "10": 8129,
+        "11": 1219175,
+        "12": 7224,
+        "13": 47714
+      },
+      "unknown_nodes": 24303,
+      "centre_class": 8,
+      "overlap_nodes": 66049,
+      "local_class_mismatches": 0,
+      "local_height_mismatches": 0,
+      "class_file": {
+        "name": "rce1850.u8",
+        "sha256": "2fef4c1e3fd8ecab59582f33588057518f93409a8d7f55aabe401aee45645589",
+        "bytes": 6255001
+      },
+      "height_file": {
+        "name": "rce1850_schematic.f32",
+        "sha256": "fa0d3acd91d2c8ba5734b2e0749eca2cce88c5ddee3738cd83c04e816adde618",
+        "bytes": 25020004
+      }
+    },
+    {
+      "year": 2000,
+      "source_member": "gis/2000.npy",
+      "source_sha256": "6ddc0b41862920488e3f828c13b5d2067e46e9f06be8ab6603664174ce1bc26a",
+      "source_native_pitch_m": 70.0,
+      "class_counts": {
+        "0": 24303,
+        "1": 854044,
+        "2": 574423,
+        "3": 171247,
+        "4": 622161,
+        "5": 45579,
+        "6": 188848,
+        "7": 1426899,
+        "8": 282815,
+        "9": 91850,
+        "10": 8064,
+        "11": 1532894,
+        "12": 382433,
+        "13": 49441
+      },
+      "unknown_nodes": 24303,
+      "centre_class": 12,
+      "overlap_nodes": 66049,
+      "local_class_mismatches": 0,
+      "local_height_mismatches": 0,
+      "class_file": {
+        "name": "rce2000.u8",
+        "sha256": "ef000fe06e2eb8dc3410b3412f545c11a09982390f90fe6fabd892695380450d",
+        "bytes": 6255001
+      },
+      "height_file": {
+        "name": "rce2000_schematic.f32",
+        "sha256": "e58102069db51843509917d71cfbd7f7324b9ecc43b768684b5e7b0aabff7c4f",
+        "bytes": 25020004
+      }
+    }
+  ],
+  "camera_fixture": {
+    "name": "camera_fixture.json",
+    "sha256": "cbb9b692d5abfd2297b524c2d8d1be69863d7b8a9fa9eb678873c1c01f6ad245",
+    "bytes": 18349
+  },
+  "dependencies": {
+    "data_historical/rce1850_x-1_z-1_class.u8": "c928122dd0104140f7cccec78026e6458251c0955fc6bc10d0505c1d68b95432",
+    "data_historical/rce1850_x0_z-1_class.u8": "3883d3c2416400f6a743cb309ae22f819032000742e6d53ecb1c764daf038ef4",
+    "data_historical/rce1850_x-1_z0_class.u8": "ea03a036e2f1fef00502dc5581bf7497cfff705929bfc4043d6f4e7bf2986956",
+    "data_historical/rce1850_x0_z0_class.u8": "5cee6e5ba0ef0813793aac722338d799c298c92f1d709ac17721f9e66e0c452d",
+    "data_historical/rce1850_x-1_z-1_height.f32": "f9a9b8b6daff933473d036604815592ab7e9c43e135780f7bbd1e06bd2a3494a",
+    "data_historical/rce1850_x0_z-1_height.f32": "19f50954e98194fdc6d0a8ebfe97ea78f021c50799b4af6ebc0f2f2f0a59c1b6",
+    "data_historical/rce1850_x-1_z0_height.f32": "1e7ce50325fdcb00aaeb0c16119b3ff685a1c40f1cc219a4a6ed843416a6c59c",
+    "data_historical/rce1850_x0_z0_height.f32": "56836d32a38e272e6661cc5322f37c4acd2ef8cb6524f37b870e9b1154329bdd",
+    "data_historical/rce2000_x-1_z-1_class.u8": "51f80612e962582c79b896fc5773f94778531d8726004b3a6887b6acb83355c5",
+    "data_historical/rce2000_x0_z-1_class.u8": "13243a2a9fb9367889faec58fc3ce91e437166f0a71574daed8dd269f3e426be",
+    "data_historical/rce2000_x-1_z0_class.u8": "32a7aa2dd711d69b275eba483aa454f857e8c14ba11cdb9bad82219b0e0ec0d6",
+    "data_historical/rce2000_x0_z0_class.u8": "1b10c99a5ce1d4c0580d30d3399c61e0f14b721ad2738d87bc582251cc397b92",
+    "data_historical/rce2000_x-1_z-1_height.f32": "db3f66293ce52bfd6c0e5ab2ce4d729405118407e2f5fc010772a1ec40fed234",
+    "data_historical/rce2000_x0_z-1_height.f32": "c45bf09b027a37cf9c31d781687b1039a8a3f914f3e273fbaeb89360c0fe0a57",
+    "data_historical/rce2000_x-1_z0_height.f32": "5d6227cf63847164dbc61257e21f6ae931e49ddc275d779880ee428d4afbd6dd",
+    "data_historical/rce2000_x0_z0_height.f32": "031a562d9e6e880083b904af511724bcf5736eadad082b68558c1edd35acdc68",
+    "data_historical/manifest.json": "75378920ff17aa73342adec163196f0ee049ab9af99932256ef2f7f2ac049e4a",
+    "data_coverage_review/spatial_audit.json": "58e3662bf5263706dc6a85f948e7070debbb6289776a06e57a5a9d5e012d168d",
+    "scripts/landscape.gd": "06dfa44604394700a2e17fe22e237430f2e56f7140c0cf7f3d1cb8eafdc73881",
+    "scripts/continuous_style_timeline.gd": "ef7251b2713be75eca582fbccb4958d0cfe9fcc4ba691ccb4e6802cd533afcfe",
+    "scripts/camera_orbit.gd": "327644dbac91ad8cfe08ee849e850c33948feaa6234e5b2fba7fdf9c44083531"
+  },
+  "rights": "Private research derivative; retain attribution; public redistribution rights not assessed in this bite."
+}

@@ -1,0 +1,16 @@
+{
+  "format": "flevo-routes-05O",
+  "files": {
+    "map.rgba32": "7a5b45f7cc7c421a658a04d35f4169ccf4af42f26fd09c929fadb472f47b6127",
+    "trees.f32": "9b6334caef94d6af32fb9a606e4a0cfc43164e2e23a690291c27a6c6cb9531cb",
+    "network.json": "69761e9032ac6938288df8f22115612a8750bcdc84bf522ae6c3f2470e86c50a"
+  },
+  "trees": 3302,
+  "inputs": {
+    "n351.geojson": "36eb0116719b0dec837a53bd53d0a38a6f76ee09eb59fad11e73d69ff179fe40",
+    "vaart.geojson": "135b43ec906f7d14d5f40e9a7652a857b84915bf32c92d3125e623c11a76affd",
+    "wegen.json": "262c0fbc23a23bfbbe06453047d8e4d75691dd76df1d270e503bdac0ca3241fd",
+    "a6.json": "940f2609fa3b7442d1246200656e58e0c228c1b6efb7e9a68731a62a695373ba",
+    "bos.json": "4d6945b7887cce510c78663f182618208b9bd8958cd8a5ff828268eaebf6b73a"
+  }
+}

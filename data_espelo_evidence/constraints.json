@@ -1,0 +1,103 @@
+{
+  "format": "flevo-lacus-espelo-evidence-v1",
+  "requirement": "FL-HIST-01",
+  "status": "evidence_audit_only",
+  "source_register": {
+    "municipal_archaeology": {
+      "title": "Gemeente Urk, Beleidsnota Archeologie Urk",
+      "url": "https://lokaleregelgeving.overheid.nl/CVDR413313/1",
+      "section": "Bewoningssporen en Scheepswrakken uit de Nieuwe Tijd",
+      "role": "Primary working secondary synthesis: 1570 separation, SW coast, use approximately 1600, shoal by 1663."
+    },
+    "urker_uitgaven": {
+      "title": "Stichting Urker Uitgaven, Keuls baggerwerk bij Urk",
+      "url": "https://www.urkeruitgaven.nl/kort-historisch/keuls-baggerwerk-bij-urk/",
+      "role": "Local archival synthesis: visit reported in 1559, separation in 1570, wading to worship, replacement around 1600."
+    },
+    "hervormde_gemeente": {
+      "title": "Hervormde Gemeente Urk, Geschiedenis",
+      "url": "https://www.hervormdegemeenteurk.nl/geschiedenis/",
+      "role": "Identifies the Vormt shoal and offshore island; conflicting 1572 collapse account, replacement about 1600; present building dates to 1786."
+    },
+    "flevolanderfgoed": {
+      "title": "Flevoland Erfgoed, Kerkje aan de Zee",
+      "url": "https://www.flevolanderfgoed.nl/home/erfgoed/noordoostpolder-2/urk-3/kerkje-aan-de-zee.html",
+      "role": "Local synthesis: 1570 detachment, NW rather than SW, priest of Espelo mentioned in 1599, new church on higher ground; priest reference does not prove a specific building survived."
+    },
+    "espelo_mystery": {
+      "title": "Lucia de Vries, Het mysterie Espelo (2022)",
+      "url": "https://luciadevries.nl/2022/09/16/het-mysterie-espelo/",
+      "role": "Discusses 1583–1590 Waghenaer chart, 1461 bell, competing locations, dredging and absent archaeological certainty."
+    },
+    "westwal_report": {
+      "title": "Bureauonderzoek en Inventariserend veldonderzoek – verkennende fase Westwal 2 te Urk, fig. 7 and 8, p. 24",
+      "url": "https://api1.ibabs.eu/publicdownload.aspx?id=7e0ab4b2-4ec7-44e8-8608-3b4740644dad&site=Urk",
+      "role": "Reproduces chart attributed to Waghenaer (1583) and 1585 map; indexed text/figure caption reviewed, not georeferenced; direct screenshot unavailable."
+    },
+    "waghenaer_context": {
+      "title": "Universiteitsbibliotheek Utrecht, Spieghel der Zeevaerdt van Waghenaer",
+      "url": "https://www.uu.nl/bijzondere-collecties/de-schatkamer/kaarten-en-atlassen/spieghel-der-zeevaerdt-van-waghenaer",
+      "role": "Navigation chart context; church towers and coastal profiles served as recognition marks, not local ground survey."
+    },
+    "de_vries_1932_34": {
+      "title": "C. de Vries, Urk in de eerste helft der zeventiende eeuw, chapter 1, p. 5, 1932–1934 series",
+      "url": "https://irp.cdn-website.com/5f735d15/files/uploaded/Urk%20in%20de%20eerste%20helft%20van%20de%20zeventiende%20eeuw.pdf",
+      "role": "Historical synthesis: village northwest, separated church, abandonment and bell moved to new church in early 17th century."
+    },
+    "de_vries_old_cemetery": {
+      "title": "Online excerpt from Het eiland Urk",
+      "url": "https://home.hccnet.nl/jacob.snoek/uit%20boek%20het%20eiland%20urk.html",
+      "role": "1540 sailing guide transcription describes old graveyard southwest of Urk; author distinguishes an earlier drowned settlement from Espelo to west. Do not equate these features."
+    },
+    "archis_urker_bult": {
+      "title": "Archeologisch bureauonderzoek & Inventariserend veldonderzoek, Wijk 1 nr 10, p. 7",
+      "url": "https://archisarchief.cultureelerfgoed.nl/Archis2/Archeorapporten/24/AR26464/Rapportage%20IVO%20Wijk%201%20nr10%20def.pdf",
+      "role": "Relocation from Espeloo on westward keileem rise to De Bult; coin hoards interpreted as a settlement established before 1576. No location of church footprint."
+    },
+    "vormt_context": {
+      "title": "Projectenplan Natuurontwikkeling IJsselmeergebied 2002–2010, De Vormt, printed p. 20",
+      "url": "https://edepot.wur.nl/346280#page=22",
+      "role": "Modern shoal extends up to about 700 m offshore near lighthouse; exposed glacial boulders after erosion. Context only, not a 16th-century distance or island size."
+    },
+    "koel_1668": {
+      "title": "Anne Post, Het territorium Urck, figs 13–14 (Urcker Kroniek 2020/1)",
+      "url": "https://www.dorpshistorie.nl/SUUmagazine20201.pdf#page=15",
+      "role": "Reports 1668 Cornelis Koel survey and projection onto 2015 cadastre; candidate late shoreline anchor. No original survey scan or independent registration qualified in POC-03T."
+    },
+    "local_survey_uncertainty": {
+      "title": "Stichting Urker Uitgaven, Biedt amateur-archeologen strippenkaart aan",
+      "url": "https://www.urkeruitgaven.nl/nieuws/biedt-amateur-archeologen-strippenkaart-aan/",
+      "role": "Shapes on shoal proposed as possible church traces, not confirmed archaeological identification."
+    }
+  },
+  "chronology": [
+    {"date": "1559 or earlier", "land_state": "connected_with_urk_working_interpretation", "building_state": "old_church_in_use", "confidence": "historical synthesis; exact shoreline unknown", "sources": ["urker_uitgaven", "municipal_archaeology"]},
+    {"date": "1570", "land_state": "separation_around_Allerheiligen_flood", "building_state": "old_church_on_residual_island", "confidence": "strong working event attribution; geometry and flood timing illustrative", "sources": ["municipal_archaeology", "urker_uitgaven", "de_vries_1932_34"]},
+    {"date": "late 16th century", "land_state": "small_detached_island", "building_state": "old_church_reported; exact intactness uncertain", "confidence": "written syntheses and reported chart symbol; no surveyed footprint", "sources": ["espelo_mystery", "westwal_report", "de_vries_1932_34", "hervormde_gemeente"]},
+    {"date": "around 1600", "land_state": "residual eroding island (intermediate shape and duration illustrative)", "building_state": "worship moves to replacement church on Urk, old church abandoned; collapse year uncertain", "confidence": "replacement date approximate; 1572 collapse account conflicts with use to ca. 1600", "sources": ["municipal_archaeology", "urker_uitgaven", "hervormde_gemeente", "flevolanderfgoed", "de_vries_1932_34"]},
+    {"date": "by 1663", "land_state": "submerged shoal; no emerged church island", "building_state": "church remains reported, no standing old church", "confidence": "municipal historical synthesis; primary 1663 passage not independently inspected", "sources": ["municipal_archaeology"]},
+    {"date": "1668", "land_state": "surviving Urk surveyed by Koel", "building_state": "replacement church, not the 1786 church", "confidence": "map reproduction and local interpretation reviewed by indexed description; full independent survey registration pending", "sources": ["koel_1668"]}
+  ],
+  "location": {
+    "supported_area": "Vormt, westward off historic Urk near the glacial hill (De Bult); municipal working interpretation southwest, other local accounts northwest or west.",
+    "precise_location": null,
+    "island_outline": null,
+    "island_area_m2": null,
+    "depth_or_elevation_m": null,
+    "modern_shoal_extent_context_m": 700,
+    "modern_extent_is_historical_constraint": false,
+    "separate_1540_old_cemetery": true,
+    "unconfirmed_archaeological_shapes_are_not_control_points": true
+  },
+  "reconstruction_rules": [
+    "Keep the exact historic church footprint and position unknown; use explicitly approximate local reconstruction, not archaeological claim.",
+    "Depict actual land connected then detached then eroding and submerged; use continuous movement of the water/land zero contour, not a fade-only symbol.",
+    "Use the existing project origin and material palette; geographic refinement restricted to a separately documented local west-coast patch with boundary matching.",
+    "Treat 1570 as event reference, not a surveyed annual interpolator; intermediate annual geometry remains illustrative.",
+    "Keep old church and replacement separate; use a simple church marker rather than invented architectural dimensions or dated collapse; after ca. 1600 annotate uncertainty, by 1663 remove standing marker.",
+    "Seek 1668 survey geometry as late shoreline constraint before converting schematic demonstration to a registered local patch. Never take modern Vormt extent as the historical island size.",
+    "Do not draw a new submerged bathymetry contour as measured medieval depth.",
+    "At HAVO-level show brief Dutch captions and a visible approximation notice; use focused local zoom or labelled detail inset if sub-grid size otherwise makes feature invisible.",
+    "Verify forward/reverse scrubbing, land topology, wet gap, zero emerged residual by 1663, distinct replacement marker, and no discontinuity or changes outside patch."
+  ]
+}

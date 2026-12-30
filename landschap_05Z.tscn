@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/landschap_05Z.gd" id="1"]
+
+[node name="FlevoLacusContinuousAtlas" type="Node3D"]
+script = ExtResource("1")
+historical_preview = true
+enable_dated_motion = true
+enable_earlier_motion = true
+extend_to_flevo = true

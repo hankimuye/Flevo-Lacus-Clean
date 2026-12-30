@@ -1,0 +1,187 @@
+{
+  "format": "flevo-lacus-holocene-motion-v1",
+  "source_layer_sha256": "5557afa2072fa0c8ea97fbfcaaa4399579d221a38cb23b8e774d5183aa730da9",
+  "source_holocene_sha256": "11def9fd3e0f3ae4bc84d663f83088134d05f92ed45fa4a75ed652466ad36960",
+  "grid": {
+    "cells": 400,
+    "texture_cells": 750,
+    "extent_m": 120000,
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "projection": "EPSG:3035"
+  },
+  "camera_radius_m": 55500,
+  "years": [
+    -9000,
+    -5500,
+    -3850,
+    -2750,
+    -1500,
+    -500,
+    -250
+  ],
+  "anchors": [
+    {
+      "year": -9000,
+      "distance": {
+        "name": "9000_vertex_distance.bin",
+        "sha256": "849a76aa9203bf5004347cc901017aa0704e1f129fe14b7df04ecbbec46d8207",
+        "bytes": 643204
+      },
+      "source_id": "rce9000",
+      "centre_distance": 8000.0
+    },
+    {
+      "year": -5500,
+      "distance": {
+        "name": "5500_vertex_distance.bin",
+        "sha256": "1f91a11f3c3d532b9d5e5dd68218723d860d86ce2c70178d4841db466d2ce1f5",
+        "bytes": 643204
+      },
+      "source_id": "rce5500",
+      "centre_distance": 1081.6654052734375
+    },
+    {
+      "year": -3850,
+      "distance": {
+        "name": "3850_vertex_distance.bin",
+        "sha256": "d429f98ddac00c08fda305dac46673f396e8b403e4cdc1b37bb44346030e9c89",
+        "bytes": 643204
+      },
+      "source_id": "rce3850",
+      "centre_distance": 900.0
+    },
+    {
+      "year": -2750,
+      "distance": {
+        "name": "2750_vertex_distance.bin",
+        "sha256": "a806ec521dbceaa62186417f570a0e51f94ff77b80999847388ae5958d3f3c9c",
+        "bytes": 643204
+      },
+      "source_id": "rce2750",
+      "centre_distance": 3300.0
+    },
+    {
+      "year": -1500,
+      "distance": {
+        "name": "1500_vertex_distance.bin",
+        "sha256": "3be34756eaf1ba4a08a637f6a9285b423a8080527086a94248242605662432ec",
+        "bytes": 643204
+      },
+      "source_id": "rce1500",
+      "centre_distance": 1341.6407470703125
+    },
+    {
+      "year": -500,
+      "distance": {
+        "name": "500_vertex_distance.bin",
+        "sha256": "da37e8fd84b634d368593094c55e628bee70ad015189805f1febac005e04318e",
+        "bytes": 643204
+      },
+      "source_id": "rce500",
+      "centre_distance": 4295.34619140625
+    },
+    {
+      "year": -250,
+      "distance": {
+        "name": "250_vertex_distance.bin",
+        "sha256": "73bbf7f9a6c742774c6143b3a4abb47e9fc891d3754d1560a40d6bc1799b9403",
+        "bytes": 643204
+      },
+      "source_id": "rce250",
+      "centre_distance": 3945.884033203125
+    }
+  ],
+  "intervals": [
+    {
+      "from": -9000,
+      "to": -5500,
+      "pair": {
+        "name": "9000_5500_classes.bin",
+        "sha256": "e9bc6c6ad2342b9d0ba2e49c2642f60a90216dea162d961e94a64a31b595e440",
+        "bytes": 2250000
+      },
+      "timing": {
+        "name": "9000_5500_timings.bin",
+        "sha256": "974353207ef4319a08ecde09f29233a4c9d65488bbc816abccf3e6e5d664ab6e",
+        "bytes": 2250000
+      }
+    },
+    {
+      "from": -5500,
+      "to": -3850,
+      "pair": {
+        "name": "5500_3850_classes.bin",
+        "sha256": "3bb3c59c753381944d73fb8bd5130e8f2875e6b049c23b0c1846cda1b95570fb",
+        "bytes": 2250000
+      },
+      "timing": {
+        "name": "5500_3850_timings.bin",
+        "sha256": "34707941f2fa193e41eb9f61f9512c8c49d21eb9a06900c8f2a2d700e4d66c4a",
+        "bytes": 2250000
+      }
+    },
+    {
+      "from": -3850,
+      "to": -2750,
+      "pair": {
+        "name": "3850_2750_classes.bin",
+        "sha256": "8ef670af816b808e316dfe81ee601ba7284338f861e4a2a061da6f954be62868",
+        "bytes": 2250000
+      },
+      "timing": {
+        "name": "3850_2750_timings.bin",
+        "sha256": "7be154d1352511d176ad67a9a5d6ae934b58c3a1b126572928762ae0581c91b6",
+        "bytes": 2250000
+      }
+    },
+    {
+      "from": -2750,
+      "to": -1500,
+      "pair": {
+        "name": "2750_1500_classes.bin",
+        "sha256": "a9a1fce67d5b6100f3030a6f16ee7b9ceba05c1158ab946913cf925974412ada",
+        "bytes": 2250000
+      },
+      "timing": {
+        "name": "2750_1500_timings.bin",
+        "sha256": "b03e27a87913f5f047f0f3d3a4c5a9674639bead54a39a5ff9d063d0da027dbc",
+        "bytes": 2250000
+      }
+    },
+    {
+      "from": -1500,
+      "to": -500,
+      "pair": {
+        "name": "1500_500_classes.bin",
+        "sha256": "15b1577b31c4a46d10ea126cb4841443748c4e5a5c7ef05fff26dbe7de59bebc",
+        "bytes": 2250000
+      },
+      "timing": {
+        "name": "1500_500_timings.bin",
+        "sha256": "02b4af69349dd001696e3948ff29aed7a38ca8637903a179f8782757ab155576",
+        "bytes": 2250000
+      }
+    },
+    {
+      "from": -500,
+      "to": -250,
+      "pair": {
+        "name": "500_250_classes.bin",
+        "sha256": "fb369465f42a5add0ba343550ad373c8da86e03542a632a4b96822443c90abdf",
+        "bytes": 2250000
+      },
+      "timing": {
+        "name": "500_250_timings.bin",
+        "sha256": "33ed4774a04368ea3388b90d7fd5cda2416ed68ba9e8e46e4c52807e6175add8",
+        "bytes": 2250000
+      }
+    }
+  ],
+  "palette": {
+    "name": "palette.bin",
+    "sha256": "252a5fb5dc3ab54cef28fc2ef3143fabea0205ee03bf770307d2a61323ab4eed",
+    "bytes": 192
+  },
+  "method": "Per-cell transition threshold: distance from old/new region boundaries; independent binary geography/subtype and landform. Exact endpoint classes, no intermediate observed dates. Absent opposite class uses authored 8 km reference. Vertex signed distance blended; schematic relief only."
+}

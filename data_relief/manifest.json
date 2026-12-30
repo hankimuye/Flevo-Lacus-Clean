@@ -1,0 +1,49 @@
+{
+  "format": "flevo-lacus-ahn1-2000-trial-v1",
+  "source": {
+    "authority": "AHN Dataroom / Ellipsis Drive WCS",
+    "dataset": "AHN1 DTM 5m",
+    "url": "https://api.ellipsis-drive.com/v3/ogc/wcs/552c92e8-8422-46eb-bb55-1eb39e18eee9?SERVICE=WCS&VERSION=1.1.1&REQUEST=GetCoverage&IDENTIFIER=a19ef596-c48b-479e-87f5-b808cf6fb4d3&BOUNDINGBOX=608300,6906400,637000,6935200,urn:ogc:def:crs:EPSG::3857&FORMAT=GeoTIFF&GRIDBASECRS=urn:ogc:def:crs:EPSG::3857&GRIDCS=urn:ogc:def:cs:OGC:0.0:Grid2dSquareCS&GRIDTYPE=urn:ogc:def:method:WCS:1.1:2dSimpleGrid&GRIDORIGIN=608300,6935200&GRIDOFFSETS=48,-48",
+    "coverage_id": "a19ef596-c48b-479e-87f5-b808cf6fb4d3",
+    "acquired": "2026-12-21",
+    "file": "source/ahn1_urk_3857.tif",
+    "sha256": "ae89fe0995c88f04f6f69b30e92f6f9358def2ddf31876be2f1aec2222f6b316",
+    "resolution_requested_web_mercator_m": 48,
+    "source_survey_epoch": "AHN1 cycle near 2000; exact local acquisition dates unverified",
+    "vertical_unit": "provisional centimetres relative to NAP; GeoTIFF lacks explicit vertical unit"
+  },
+  "grid": {
+    "samples": 257,
+    "pitch_m": 64,
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "projection": "EPSG:3035"
+  },
+  "counts": {
+    "total": 66049,
+    "source_valid": 27242,
+    "rce_land": 26746,
+    "measured_land": 25889,
+    "estimated_land": 857,
+    "negative_measured_land": 25405,
+    "source_valid_rce_water": 1353
+  },
+  "stats": {
+    "min_land_m": -6.0,
+    "max_land_m": 11.608001708984375,
+    "centre_m": 9.88865852355957,
+    "max_nearest_fill_m": 1728.0
+  },
+  "files": {
+    "raw_values.f32": "0b12c57f85c14888788ac5c2a990a45b8420ded34940c0e7a86d3a628abd2097",
+    "raw_valid.u8": "73d61758d407fe1a5955a6c455672e2580b45241931a6fa2c9508149df573b35",
+    "land_height_m.f32": "af23bf2459ef5974f69ccdbd6ccc64ff49862b942b82eab5f437089c566db2c9",
+    "land_provenance.u8": "f72a96deaedd20ffbe7511eac96f07c6ee9a3ffc32f04478b05e0cca1e4c0f82"
+  },
+  "limitations": [
+    "Nearest neighbour fill for missing RCE land nodes; no bathymetry.",
+    "RCE coastline controls classification independently of height.",
+    "Zero-metre shoreline intersection and water plane are schematic display geometry.",
+    "Source unit and exact local survey dates need final qualification. No vertical exaggeration."
+  ]
+}

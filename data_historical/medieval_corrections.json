@@ -1,0 +1,125 @@
+{
+  "format": "flevo-lacus-medieval-corrections-v1",
+  "interval": [
+    1250,
+    1500
+  ],
+  "grid_samples": 257,
+  "method": "Suppress detached components of <=3 mesh-connected positive nodes in the loss-only region when they first detach; retain suppression through original loss. Intermediate display only, not a historically dated event.",
+  "negative_display_distance_m": -8.0,
+  "nodes": [
+    {
+      "index": 226,
+      "from_year": 1266
+    },
+    {
+      "index": 482,
+      "from_year": 1266
+    },
+    {
+      "index": 1249,
+      "from_year": 1266
+    },
+    {
+      "index": 1505,
+      "from_year": 1266
+    },
+    {
+      "index": 1761,
+      "from_year": 1266
+    },
+    {
+      "index": 3036,
+      "from_year": 1268
+    },
+    {
+      "index": 3545,
+      "from_year": 1269
+    },
+    {
+      "index": 3799,
+      "from_year": 1270
+    },
+    {
+      "index": 4053,
+      "from_year": 1270
+    },
+    {
+      "index": 4054,
+      "from_year": 1270
+    },
+    {
+      "index": 4305,
+      "from_year": 1270
+    },
+    {
+      "index": 4306,
+      "from_year": 1270
+    },
+    {
+      "index": 21778,
+      "from_year": 1313
+    },
+    {
+      "index": 22036,
+      "from_year": 1313
+    },
+    {
+      "index": 22294,
+      "from_year": 1313
+    },
+    {
+      "index": 22552,
+      "from_year": 1313
+    },
+    {
+      "index": 22810,
+      "from_year": 1312
+    },
+    {
+      "index": 23325,
+      "from_year": 1311
+    },
+    {
+      "index": 23583,
+      "from_year": 1310
+    },
+    {
+      "index": 51913,
+      "from_year": 1332
+    },
+    {
+      "index": 52170,
+      "from_year": 1332
+    },
+    {
+      "index": 52427,
+      "from_year": 1332
+    }
+  ],
+  "counts": {
+    "persistent_land": 1685,
+    "loss_only": 3501,
+    "gain_only": 575,
+    "corrected_nodes": 22,
+    "raw_max_components": 6
+  },
+  "component_changes": [
+    {
+      "year": 1250,
+      "components": 4
+    },
+    {
+      "year": 1270,
+      "components": 3
+    },
+    {
+      "year": 1313,
+      "components": 2
+    },
+    {
+      "year": 1332,
+      "components": 1
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "format": "flevo-lacus-2000-corrected-relief-v1",
+  "source": {
+    "baseline": "data_relief_detail/manifest.json",
+    "baseline_manifest_sha256": "36e2fd1e513da80830b23499e6ba1a7695447d704c2085e53858a440214f73bb",
+    "reference": "data_relief_conditioned/manifest.json",
+    "reference_manifest_sha256": "e121db155ac0658981f15f83f9994fd9e4db7769ac0d34d9a88b553ba5cd9204",
+    "survey_area_evidence": "survey_area_evidence.json",
+    "survey_area_sha256": "59ed2f33fb84bf803cd82715cf13f8527532550e969cae07b8e9d4cc3e4b5e04",
+    "local_baseline_period": "1997-1998",
+    "local_reference_period": "2009",
+    "vertical_reference": "official AHN products relative to NAP; AHN1 cm\u2192m empirically supported; WCS transform metadata not explicit"
+  },
+  "grid": {
+    "extent_m": 16384,
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "projection": "EPSG:3035",
+    "fine_extent_m": 4096,
+    "fine_spacing_m": 16,
+    "fine_samples": 257,
+    "coarse_spacing_m": 64,
+    "edge_blend_m": 256
+  },
+  "samples": {
+    "strict_land": 23700,
+    "valid_ahn1_strict_land": 23299,
+    "unchanged_ahn1_supported": 18037,
+    "unchanged_ahn1_gap_estimates": 401,
+    "corrected_paired": 5079,
+    "corrected_nearest_reference": 183,
+    "changed_samples": 5262,
+    "unchanged_samples": 18438,
+    "high_differences_before": 2138,
+    "high_differences_remaining": 154,
+    "max_nearest_reference_distance_m": 32.0,
+    "centre_before_m": 15.27745246887207,
+    "centre_corrected_m": 9.327522277832031,
+    "centre_reference_m": 9.103681564331055,
+    "maximum_reduction_m": 14.756449699401855,
+    "mean_reduction_changed_m": 1.6814780235290527
+  },
+  "method": {
+    "cluster_threshold_m": 2,
+    "cluster_min_count": 5,
+    "cluster_window_nodes": 5,
+    "region_full_m": 16,
+    "region_zero_m": 48,
+    "coast_unchanged_m": 16,
+    "coast_full_m": 64,
+    "paired_taper_start_m": 0.5,
+    "paired_full_m": 2,
+    "gap_max_distance_m": 32,
+    "gap_min_support": 8,
+    "gap_max_local_range_m": 2,
+    "edge_blend_m": 256,
+    "provenance_codes": {
+      "0": "water or exact-zero shoreline",
+      "1": "AHN1-supported, unchanged from N",
+      "2": "AHN1 gap estimate, unchanged",
+      "3": "AHN2 paired correction",
+      "4": "nearby AHN2 estimate correction"
+    }
+  },
+  "fields": {
+    "land_height_m.f32": "12f30fa55ee969767d414007014e80fe5a530cb745d5c30cf08197b84259f655",
+    "correction_m.f32": "9d66d4f12f3a448cfc9f0023f1f1eb8c27d746a4617c2a57851970fd66b14b74",
+    "correction_provenance.u8": "000146685bfc55e9ebe962c18650cb4f73d9480c1e765bb0308fea84b110b831",
+    "cluster_seed.u8": "c06020d53a5bd5d808b4c84388753747e08b49a93cb83d4607369b7d501b690d",
+    "region_weight.f32": "110e69244bca087a546858c27c4bc48a9f0a9378fc3c6139da176b597dabf289",
+    "coastal_weight.f32": "01136fd44f387b7124712badb8371a3c93fc4f6efcbef226718cfc679a1c0ee4",
+    "reference_weight.f32": "41413809005e1c3b46d07eb57334f4c4543576c92c0491af1f5895431804caa4",
+    "shore_distance.f32": "56182e4763206ed22bdf8e316ad7b22c517bc25af9c4308c76f8b6a89e871626",
+    "blend_weight.f32": "dbeaa41982361b0e0c5e6412960d36f0faa0e755a2286a115af9e3dde79a29ea"
+  },
+  "meshes": {
+    "land": {
+      "vertices": 50873,
+      "triangles": 99280,
+      "projected_area_m2": 108520272.31120981,
+      "min_y": -6.0,
+      "max_y": 11.077932357788086,
+      "files": {
+        "vertices": {
+          "name": "land_vertices.f32",
+          "sha256": "a01e6e67dde519f5a2801f1756badba070a2a281c040f6fc4ebdfc9fb96643ad"
+        },
+        "normals": {
+          "name": "land_normals.f32",
+          "sha256": "7d71aeaaeb8ddebc36d722d79840c61ae1c2bad3062c71f7fd34301d5b1002aa"
+        },
+        "colors": {
+          "name": "land_colors.f32",
+          "sha256": "94f27e3f9a83b573b8ca7924999f9c5f7e4440f56e7cad9f8c8c652026ba950b"
+        },
+        "indices": {
+          "name": "land_indices.i32",
+          "sha256": "d55abd7faa4cfd54e743100ee8fbee3df0a32f46497d63634a7024bcd35b97fa"
+        }
+      },
+      "removed_float_degenerate": 0
+    },
+    "water": {
+      "vertices": 80471,
+      "triangles": 158460,
+      "projected_area_m2": 159915183.6887902,
+      "min_y": 0.0,
+      "max_y": 0.0,
+      "files": {
+        "vertices": {
+          "name": "water_vertices.f32",
+          "sha256": "79c8a07566ad8d136d01f57fc78fe9f954717768b5f5760a3624ae6411df4856"
+        },
+        "normals": {
+          "name": "water_normals.f32",
+          "sha256": "ee2e4792cebdae38518653eb10ef46f8b7af4f845ae17eb002bfec764aedf88d"
+        },
+        "colors": {
+          "name": "water_colors.f32",
+          "sha256": "cc5c5732df07e3f3b8f6ed817a19a2519f6c70f72dd80469ab7d30f69bc28310"
+        },
+        "indices": {
+          "name": "water_indices.i32",
+          "sha256": "3d60d6096bee0f2bdd89c2f37f7bf8297b18d2cc5153ff233ff2f07204852c74"
+        }
+      },
+      "removed_float_degenerate": 0
+    }
+  },
+  "stitch": {
+    "base_triangles": 254720,
+    "internal_edge_incidence_verified": true,
+    "paired_patch_segments": 1024,
+    "serialized_mesh_edges": 387125,
+    "serialized_all_internal_edges_paired": true,
+    "projected_area_m2": 268435456.0,
+    "shoreline_policy": "piecewise linear interpolation of original 64m RCE signed-distance triangles; no new shoreline evidence"
+  },
+  "display": {
+    "vertical_exaggeration": 4,
+    "coverage_radius_m": 5000
+  },
+  "limitations": [
+    "Approximately 2000 bare earth reconstruction, not a measured 2000 DTM or verified building footprints.",
+    "Only localized positive anomalies corrected; genuine terrain change between 1997\u201398 and 2009 may also be lowered.",
+    "Residual above-ground objects may remain, especially protected coast, isolated features and untouched 64m exterior.",
+    "RCE outline and schematic water unchanged; no measured water levels or seabed."
+  ]
+}

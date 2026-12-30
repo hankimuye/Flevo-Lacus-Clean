@@ -1,0 +1,84 @@
+{
+  "format": "flevo-lacus-2027-building-massing-v1",
+  "presentation_year": 2027,
+  "source": {
+    "qualified_manifest_sha256": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "qualified_buildings_sha256": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "modern_relief_manifest_sha256": "3d83e9baa2b4bf85b0997f62fcab3527ee54d8e1e59f79d20f75641aa0297c52",
+    "attribution": "© 3DBAG by tudelft3d and 3DGI; BAG Kadaster/PDOK",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_url": "https://docs.3dbag.nl/en/copyright/"
+  },
+  "display": {
+    "terrain_scale": 4.0,
+    "building_height_scales": [
+      1,
+      2,
+      4
+    ],
+    "provisional_trial_scale": 2,
+    "base_clearance_m": 0.1,
+    "support_area_tolerance_m2": 0.01,
+    "foundation_policy": "Entire footprints intersect actual relief triangles; roof reference at highest displayed land under footprint, base just below lowest displayed land; height above reference from 3DBAG. Low-side exposed walls may appear taller on exaggerated slopes.",
+    "style": "Closed flat roof masses, roof type metadata drives illustrative colour only, no true roof shapes or materials."
+  },
+  "counts": {
+    "qualified_input": 6592,
+    "placed": 6590,
+    "held_contact": 2,
+    "held_by_reason": {
+      "water_conflict": 2
+    },
+    "vertices": 302418,
+    "triangles": 175252,
+    "geometry_batches": 1
+  },
+  "contact_stats": {
+    "displayed_ground_range_m": {
+      "0": 0.0032317527532583767,
+      "5": 0.07033454850185716,
+      "50": 0.39776252003269486,
+      "95": 1.922410775962468,
+      "100": 12.827637311428859
+    },
+    "max_water_overlap_placed_m2": 0.0,
+    "max_partition_area_error_m2": 4.001776687800884e-11
+  },
+  "files": {
+    "vertices_base.f32": {
+      "name": "vertices_base.f32",
+      "sha256": "e3d7b124ecd1737b3cb9f726e0d84e5929fd4439659b5664eb7f6ba77e02fc25",
+      "bytes": 3629016
+    },
+    "roof_offsets.f32": {
+      "name": "roof_offsets.f32",
+      "sha256": "7850630b1c5b7d5b3c986448d54b8ed82ef629e7eed9465183d63f09f726e748",
+      "bytes": 1209672
+    },
+    "normals.f32": {
+      "name": "normals.f32",
+      "sha256": "0e042a8f0501cc212ac0b93569cbd0e03b7ef36a0c910507315c45dce6848d2d",
+      "bytes": 3629016
+    },
+    "colors.f32": {
+      "name": "colors.f32",
+      "sha256": "86bdca5705365bc68cd36894a7767df1d249ced975492bd0bc3025ff268fd95a",
+      "bytes": 4838688
+    },
+    "indices.i32": {
+      "name": "indices.i32",
+      "sha256": "5e88c123e3fd63dfee47cc9e12d7a02a584b3c2c0a22ade8079f0956edda5a77",
+      "bytes": 2103024
+    },
+    "placed_buildings.json": {
+      "name": "placed_buildings.json",
+      "sha256": "6343afa71d03896582b53d5322037e54d58f4f4d8f0e79c38d89b8a9b6e20e53",
+      "bytes": 3323895
+    },
+    "contact_held_buildings.json": {
+      "name": "contact_held_buildings.json",
+      "sha256": "82206a7f45ab65d03709eac816f2afaef4e3724ce538846d5787a0bffc5ea527",
+      "bytes": 327
+    }
+  }
+}

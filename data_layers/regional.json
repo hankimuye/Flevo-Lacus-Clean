@@ -1,0 +1,1322 @@
+{
+  "format": "flevo-lacus-reconciled-layers-v1",
+  "modes": [
+    "Landscape",
+    "Geography",
+    "Vegetation",
+    "Landforms"
+  ],
+  "geography_keys": [
+    "unknown",
+    "land",
+    "water (unspecified)",
+    "outer water",
+    "inland water",
+    "tidal zone",
+    "watercourse"
+  ],
+  "vegetation_keys": [
+    "unknown / not resolved",
+    "forest",
+    "open forest / taiga",
+    "grassland / steppe",
+    "tundra",
+    "bare or other (unresolved group)"
+  ],
+  "landform_keys": [
+    "outside/unclassified",
+    "outer water",
+    "inland water",
+    "tidal zone",
+    "peat",
+    "salt marsh",
+    "river valley/plain",
+    "sand/low Holocene/donk",
+    "glacial terrain",
+    "dune/beach ridge",
+    "loess/older",
+    "embanked/reclaimed",
+    "urban",
+    "watercourse"
+  ],
+  "geography_palette": [
+    [
+      190,
+      188,
+      179
+    ],
+    [
+      121,
+      151,
+      107
+    ],
+    [
+      117,
+      166,
+      190
+    ],
+    [
+      117,
+      166,
+      190
+    ],
+    [
+      94,
+      151,
+      179
+    ],
+    [
+      161,
+      182,
+      171
+    ],
+    [
+      75,
+      135,
+      165
+    ]
+  ],
+  "vegetation_palette": [
+    [
+      164,
+      166,
+      155
+    ],
+    [
+      88,
+      132,
+      83
+    ],
+    [
+      157,
+      179,
+      119
+    ],
+    [
+      209,
+      186,
+      130
+    ],
+    [
+      173,
+      163,
+      153
+    ],
+    [
+      211,
+      208,
+      196
+    ]
+  ],
+  "landform_palette": [
+    [
+      214,
+      211,
+      205
+    ],
+    [
+      117,
+      166,
+      190
+    ],
+    [
+      94,
+      151,
+      179
+    ],
+    [
+      161,
+      182,
+      171
+    ],
+    [
+      125,
+      108,
+      85
+    ],
+    [
+      143,
+      170,
+      116
+    ],
+    [
+      186,
+      176,
+      135
+    ],
+    [
+      210,
+      196,
+      145
+    ],
+    [
+      176,
+      154,
+      109
+    ],
+    [
+      225,
+      208,
+      153
+    ],
+    [
+      157,
+      147,
+      104
+    ],
+    [
+      151,
+      181,
+      120
+    ],
+    [
+      165,
+      131,
+      115
+    ],
+    [
+      75,
+      135,
+      165
+    ]
+  ],
+  "ice_overlay_rgb": [
+    233,
+    246,
+    251
+  ],
+  "source_manifests": {
+    "data_saalien": "1d2bf25f495d3731618b5b4957169976d80fa2bd6204a0e5da6948c6a11cb349",
+    "data_weichselien": "0aada20c6df6b82e6aae8f7ea0d0aa0057ecf42c4c830adf931042c876c06b0e",
+    "data_holocene": "11def9fd3e0f3ae4bc84d663f83088134d05f92ed45fa4a75ed652466ad36960"
+  },
+  "scope_note": "Landform classes are not vegetation. Unknown vegetation is not barren land. The bridge carries only broad model context; no added reconstruction of rivers or historical terrain.",
+  "scope": "regional",
+  "grid": {
+    "cells": 400,
+    "texture_cells": 400,
+    "extent_m": 1600000,
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "projection": "EPSG:3035"
+  },
+  "camera_radius_m": 740000,
+  "anchors": [
+    {
+      "id": "ice202",
+      "date": "202 ka BP",
+      "source": "Krapp et al. 2021 climate mask",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice202_geography.bin",
+          "bytes": 160000,
+          "sha256": "12f0e5a63f1813d670b6a1a6f67049f1d67449a82fd6c0c79f005f12ff430f1c"
+        },
+        "vegetation": {
+          "name": "ice202_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "55235111e1f73043fa9daab140a2fe5316eb2c9751818c173d7a8ed2e918722f"
+        },
+        "landform": {
+          "name": "ice202_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice202_ice.bin",
+          "bytes": 160000,
+          "sha256": "e5e0005638bfcce197552e5b0cbf27867bc5cac776602f10f678b1fdfa98874c"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice202_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "a5b65e338ad6d1835cbf762ed63d335d5dc96b24579fe6073bf784c276b75ff5"
+        },
+        "Geography": {
+          "name": "ice202_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "888a3426eefa588d40ba9ca02b5d51c931b3bca789d5b29368d60ca3c348b980"
+        },
+        "Vegetation": {
+          "name": "ice202_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "a5b65e338ad6d1835cbf762ed63d335d5dc96b24579fe6073bf784c276b75ff5"
+        },
+        "Landforms": {
+          "name": "ice202_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "2a238679a56cec5b5a7a1fdfd6a068a33e87d874b73e0efd1c4bc3c80fad1d1a"
+        }
+      },
+      "height": {
+        "root": "data_saalien",
+        "name": "202_display_height.bin",
+        "sha256": "a71450a14933e4df1f2d5cd61273f02425a782a855205f424496cec43feb58a3",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          116615,
+          43385,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          48321,
+          72071,
+          34041,
+          1815,
+          3752,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 4936
+      }
+    },
+    {
+      "id": "ice190",
+      "date": "190 ka BP",
+      "source": "Krapp et al. 2021 climate mask",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice190_geography.bin",
+          "bytes": 160000,
+          "sha256": "5d29e24dd8e67189091ca9585510cb4493f7b21d41ffade1d0120fb5ab018025"
+        },
+        "vegetation": {
+          "name": "ice190_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "f9bb6237f12720945756b7e398fd50b5f16b1d49448925130514519b24ba49a6"
+        },
+        "landform": {
+          "name": "ice190_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice190_ice.bin",
+          "bytes": 160000,
+          "sha256": "db7609b9a33c7407e5982c21f80f118acf5be1276e0b5602275d863a3b393e50"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice190_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "82e07703147585388b9a6ded087a3d1cc0359c9f9c27737220a72ec3ea0ced93"
+        },
+        "Geography": {
+          "name": "ice190_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "1b790a06f67bc7384ab992eef7f3b2a4839ae955262259a791dbcefb85cbc1e7"
+        },
+        "Vegetation": {
+          "name": "ice190_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "82e07703147585388b9a6ded087a3d1cc0359c9f9c27737220a72ec3ea0ced93"
+        },
+        "Landforms": {
+          "name": "ice190_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "e3245ef31795a30f78a0fbaf7f6a5ea8b512f20324caaef40651a065682ed34e"
+        }
+      },
+      "height": {
+        "root": "data_saalien",
+        "name": "190_display_height.bin",
+        "sha256": "f36b8a1a190ffb45cdb9ce9913b415582790fb1bcae0b9481132176987af0013",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          137580,
+          22420,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          33500,
+          63627,
+          42505,
+          8396,
+          11972,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 11080
+      }
+    },
+    {
+      "id": "ice150",
+      "date": "150 ka BP",
+      "source": "Batchelor et al. 2019 MIS 6 best-estimate extent placed at illustrative 150 ka BP",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice150_geography.bin",
+          "bytes": 160000,
+          "sha256": "d72d5dbcfb300e1b9f1ebd482710ed9e766743d52a10e5ffe4c415f2cb1e8191"
+        },
+        "vegetation": {
+          "name": "ice150_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "7a607b25b51add3902471b97b4d055b29b88842eb5cd68758539f2c63dad82c8"
+        },
+        "landform": {
+          "name": "ice150_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice150_ice.bin",
+          "bytes": 160000,
+          "sha256": "135736c42c3762b2c12ba906a4649af456a7c2dd9fc6e61f3f7fce523834a27b"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice150_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "af293a17e8d6fc3de416798ff995e8d484f66b19d2b242f30a48ac5cc284417d"
+        },
+        "Geography": {
+          "name": "ice150_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "fb041d1c39f08313df02055199f60015115d3692f5b72255dd3045636d5fc88d"
+        },
+        "Vegetation": {
+          "name": "ice150_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "af293a17e8d6fc3de416798ff995e8d484f66b19d2b242f30a48ac5cc284417d"
+        },
+        "Landforms": {
+          "name": "ice150_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "0ecf4de9d496eda13812aaa48aba45c534509e1c4985460f81538a3586eeb3f9"
+        }
+      },
+      "height": {
+        "root": "data_saalien",
+        "name": "150_display_height.bin",
+        "sha256": "154a8ca728c3afeafc7e8d04721f46fb29a733b93f415ea7af563f81f718714c",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          147670,
+          12330,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          89923,
+          3212,
+          57992,
+          3224,
+          5649,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 87116
+      }
+    },
+    {
+      "id": "ice132",
+      "date": "132 ka BP",
+      "source": "Krapp et al. 2021 climate mask",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice132_geography.bin",
+          "bytes": 160000,
+          "sha256": "d5fdec6835079e71a7b1bbf2e998b08af14a9bac0658d760fd0e9f3e956f08c1"
+        },
+        "vegetation": {
+          "name": "ice132_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "aaa4126cd624808fa00e919fc87d61ec665d87fb26443140bc8f8e479db75af7"
+        },
+        "landform": {
+          "name": "ice132_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice132_ice.bin",
+          "bytes": 160000,
+          "sha256": "fe5484f1c6bd772d0b77062b786e20f4a9bcd35beb834a7d3ef65f2acd649016"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice132_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "55d7f6a3f0749d6cb7d6089d8687fb685115789eea8be1341125d7e8ba1d3827"
+        },
+        "Geography": {
+          "name": "ice132_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "0edbab77df3ed8fe88ac8ce48ae5321379be433a3fa37230c2706bee3fc9f3be"
+        },
+        "Vegetation": {
+          "name": "ice132_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "55d7f6a3f0749d6cb7d6089d8687fb685115789eea8be1341125d7e8ba1d3827"
+        },
+        "Landforms": {
+          "name": "ice132_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "ad5f39dd0181d3dadbecbc1a246f9591c4fe1f67a261f6e9ebc8afee35765f92"
+        }
+      },
+      "height": {
+        "root": "data_saalien",
+        "name": "132_display_height.bin",
+        "sha256": "1a0cc7990cf0331d4efc31efb48bc3c5a4c419e2accb77d66afdcfca28783ac5",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          152723,
+          7277,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          13271,
+          100969,
+          39011,
+          2190,
+          4559,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 5994
+      }
+    },
+    {
+      "id": "ice125",
+      "date": "125 ka BP",
+      "source": "Krapp et al. 2021 climate mask",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice125_geography.bin",
+          "bytes": 160000,
+          "sha256": "cc8557192177ca7afa3d48d2a6b869b3df2887ce9c9d851101cbf84a1afed3ed"
+        },
+        "vegetation": {
+          "name": "ice125_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "b9ccbbbcf23dc8a13eb4133591b30957f22f859bd57bca43c19f3cd0724abd0e"
+        },
+        "landform": {
+          "name": "ice125_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice125_ice.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice125_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "20239f80ac5ccc21cc852a5224c78b102a78e3455c2363afef6e977834271a24"
+        },
+        "Geography": {
+          "name": "ice125_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "831813d38dd936bf61164c3936109fdc44261365586f0eefef314f4f959c5961"
+        },
+        "Vegetation": {
+          "name": "ice125_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "20239f80ac5ccc21cc852a5224c78b102a78e3455c2363afef6e977834271a24"
+        },
+        "Landforms": {
+          "name": "ice125_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "cec934aea70ca4d82c0af5282516aa1f18b2e1032e78bc4fdb2a0fe4343f217d"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "125_display_height.bin",
+        "sha256": "5340736973d29d62d7a90a622fef9dc4d85c3d9813b21659d0f5f0bd1531a1b3",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          109189,
+          50811,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          50811,
+          92108,
+          15999,
+          741,
+          341,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 0
+      }
+    },
+    {
+      "id": "ice115",
+      "date": "115 ka BP",
+      "source": "Krapp et al. 2021 climate mask",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice115_geography.bin",
+          "bytes": 160000,
+          "sha256": "258b2bce9540a1e62a42e02b17670639e9e4b8cf3af9158a3f19b8c4f0f13582"
+        },
+        "vegetation": {
+          "name": "ice115_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "39b9df223857bf6c6cd43a0742d6a6bcc59a75424dfadabedcb6466d29e50d16"
+        },
+        "landform": {
+          "name": "ice115_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice115_ice.bin",
+          "bytes": 160000,
+          "sha256": "c9445046a7fdbdb191f3eff5b73f65c3593c49136b32c0982652c294d9b881d5"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice115_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "e1ef83f686bec97e87d5e0bacb609def20cf9a5c2d2a186f48cd00a292992961"
+        },
+        "Geography": {
+          "name": "ice115_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "795aa1dee6e1afc9b9417c240028133e154c9e8d3faf5ac08832a6e99a8ef259"
+        },
+        "Vegetation": {
+          "name": "ice115_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "e1ef83f686bec97e87d5e0bacb609def20cf9a5c2d2a186f48cd00a292992961"
+        },
+        "Landforms": {
+          "name": "ice115_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "e965848e0b9fd1329c631cc6183e40a520f8e10ecb2506251ea9ebf9b7429e83"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "115_display_height.bin",
+        "sha256": "ac825e6afff00148f0e7bf908a35f685c0e3ff4c47426eff7467b123cfda43b3",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          125279,
+          34721,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          41087,
+          105874,
+          8063,
+          213,
+          4763,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 6366
+      }
+    },
+    {
+      "id": "ice70",
+      "date": "70 ka BP",
+      "source": "Krapp et al. 2021 climate mask",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice70_geography.bin",
+          "bytes": 160000,
+          "sha256": "3cf3010b4a54fc91e62f6d909681355f75470f6f450f171ce9ae96380af684c5"
+        },
+        "vegetation": {
+          "name": "ice70_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "f2d4020e672da2430424b91b5b8f3c00cc0cd21709d2948f093f44a35ce32a76"
+        },
+        "landform": {
+          "name": "ice70_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice70_ice.bin",
+          "bytes": 160000,
+          "sha256": "3a5f1851e6add0f94458d0e271b279fdce042eb3e63fcf0150c43523b499563e"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice70_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "ab76335fab37b0935cdfa1338f9349ce2f5fd6d0a6718a5a7ebd2c5049863c1e"
+        },
+        "Geography": {
+          "name": "ice70_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "14402ee04dcb5cc8f9f26f90ff8604580c60e48ca013e33336e178847a135983"
+        },
+        "Vegetation": {
+          "name": "ice70_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "ab76335fab37b0935cdfa1338f9349ce2f5fd6d0a6718a5a7ebd2c5049863c1e"
+        },
+        "Landforms": {
+          "name": "ice70_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "8b97f032c851f7e7d2b5e2da4eb511f1462290eb5166dbda8d7d404513e51448"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "70_display_height.bin",
+        "sha256": "638ab5bd4f64441cc073119801134ab9d4b9da43451ac09f20bfe3ab75e9e27a",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          143704,
+          16296,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          46223,
+          13446,
+          78453,
+          4887,
+          16991,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 29927
+      }
+    },
+    {
+      "id": "ice30",
+      "date": "30 ka BP",
+      "source": "Krapp et al. 2021 climate mask",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice30_geography.bin",
+          "bytes": 160000,
+          "sha256": "9c6c47bbed9cb6d8f7ba1252a33dc838a46f5354e7e3e6ea3fefc847586aac53"
+        },
+        "vegetation": {
+          "name": "ice30_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "a098c2139254f6615b80570f1f7fbc5ba7ab176740e337d7109449b8e30cbf6f"
+        },
+        "landform": {
+          "name": "ice30_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice30_ice.bin",
+          "bytes": 160000,
+          "sha256": "1de3b2e92a8ea357fbccd5b46262566740c7298933356086ddc0c19116ef22c8"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice30_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "431eb323903441262b4166617eb9add66e3e79d9e317b95bff9c261414833c4b"
+        },
+        "Geography": {
+          "name": "ice30_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "3f8df5feb73c6f286805b45a0851d6b9031a2a13ffb6d2c746a7162437171931"
+        },
+        "Vegetation": {
+          "name": "ice30_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "431eb323903441262b4166617eb9add66e3e79d9e317b95bff9c261414833c4b"
+        },
+        "Landforms": {
+          "name": "ice30_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "b6785d2cdb07e138119daa7d1eefd9505bd1019c98b835d634f2caa06536c1db"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "30_display_height.bin",
+        "sha256": "a5f77027caeb40592b072dfb833b5c365ac87eaf5fc5e5520cac8594415c9d81",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          157196,
+          2804,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          53205,
+          1109,
+          82342,
+          3566,
+          19778,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 50401
+      }
+    },
+    {
+      "id": "ice25",
+      "date": "25 ka BP",
+      "source": "DATED-1 most-credible ice margin",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice25_geography.bin",
+          "bytes": 160000,
+          "sha256": "e6237e94e02999a3961251a253e79fe8a6df1c57a9365916b4b8c2a301fe681e"
+        },
+        "vegetation": {
+          "name": "ice25_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "4843ea74be80a689839c010766b4631fad6c6c988d6f1b311dd49599b28e262b"
+        },
+        "landform": {
+          "name": "ice25_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice25_ice.bin",
+          "bytes": 160000,
+          "sha256": "fcf7bd33994e60389f2675e36cba5f7c9b30bb23d5ec688ceed22acf7a15f40e"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice25_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "4669bb7fc6eead3549e285eccd193fbe895f972ef99c0ee2d4fb814e274df599"
+        },
+        "Geography": {
+          "name": "ice25_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "4343c425ca45b64f0b1d6ec5cddf83045e3b9d718bc9f0427d852f62400797f0"
+        },
+        "Vegetation": {
+          "name": "ice25_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "4669bb7fc6eead3549e285eccd193fbe895f972ef99c0ee2d4fb814e274df599"
+        },
+        "Landforms": {
+          "name": "ice25_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "cbd8d27b4d3567f620f0aa5256b14106cdb6517f249732125a5e826d07c97cc4"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "25_display_height.bin",
+        "sha256": "5d7db0a5e36482a6a14cb301475854f796f866fd29b0e7cb4d32f0c8799300a2",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          158775,
+          1225,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          52645,
+          993,
+          63186,
+          2147,
+          32405,
+          8624
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 51420
+      }
+    },
+    {
+      "id": "ice20",
+      "date": "20 ka BP",
+      "source": "DATED-1 most-credible ice margin",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice20_geography.bin",
+          "bytes": 160000,
+          "sha256": "49ed9e15efe99b3c0196185c84aef4d73ead43487774fc68ccfcbf3efb4cbf2c"
+        },
+        "vegetation": {
+          "name": "ice20_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "47cf4e77f6dfae7a5be3adef5e5881b5a99825d2ffe851bfc8437c0ed8233c0f"
+        },
+        "landform": {
+          "name": "ice20_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice20_ice.bin",
+          "bytes": 160000,
+          "sha256": "8217b89a86e8f0ebdd0c17ec8e75464401884889ee4f9be615b82b81fda9efeb"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice20_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "ba726f2889da132145712a82e60b474a44698e22d56dc2807039bc56c78e8268"
+        },
+        "Geography": {
+          "name": "ice20_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "e91ccb8c39e9daece5735d80bfe859b48375bcfe6343b850b88e8fbbc427e176"
+        },
+        "Vegetation": {
+          "name": "ice20_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "ba726f2889da132145712a82e60b474a44698e22d56dc2807039bc56c78e8268"
+        },
+        "Landforms": {
+          "name": "ice20_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "7ce7a5d66ff57b98019b3696214c4c77981a1b3015eda4c3720b3686d595364e"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "20_display_height.bin",
+        "sha256": "df505e974b6cae884ff4f5f9aaf2109787227a846e11b69bd450e3817909733b",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          157052,
+          2948,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          59729,
+          6495,
+          78938,
+          2183,
+          10087,
+          2568
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 57227
+      }
+    },
+    {
+      "id": "ice15",
+      "date": "15 ka BP",
+      "source": "DATED-1 most-credible ice margin",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice15_geography.bin",
+          "bytes": 160000,
+          "sha256": "25bd9d3c4f13f626520b90583e2a2a7c9a35a11831e7eaac6ed62e08d37244fc"
+        },
+        "vegetation": {
+          "name": "ice15_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "4d1fd9c71355a2fa6caee53a56d4ca3979ea5588e1f697a4af70d48fb2ce8352"
+        },
+        "landform": {
+          "name": "ice15_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice15_ice.bin",
+          "bytes": 160000,
+          "sha256": "d4d3bc6174a67f224bd5add5e4a4ad51b06a38c743663754e0b4a6ed8f59c174"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice15_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "6dd5dc363e4d4253866015d99eb89bacd14ca0fca26fd03b3d675ca4394168da"
+        },
+        "Geography": {
+          "name": "ice15_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "b6005af3e226ac665e480caf7ac1610d4192ba5e90e0c534e29ba947d01f18f0"
+        },
+        "Vegetation": {
+          "name": "ice15_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "6dd5dc363e4d4253866015d99eb89bacd14ca0fca26fd03b3d675ca4394168da"
+        },
+        "Landforms": {
+          "name": "ice15_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "f0075a637474b8d4d35a50b8da7253c2631655571fa16201075049e8e53daced"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "15_display_height.bin",
+        "sha256": "d1b1f803cb8c5e395ed3ed240449c45a81ea878b9f8f0810cc1a5c5a1db8f9e5",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          148685,
+          11315,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          26732,
+          84644,
+          32255,
+          242,
+          8823,
+          7304
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 15418
+      }
+    },
+    {
+      "id": "ice11",
+      "date": "11 ka BP",
+      "source": "DATED-1 most-credible ice margin",
+      "vegetation_status": "Broad climate-model biome; not local tree cover",
+      "landform_status": "No landform evidence",
+      "fields": {
+        "geography": {
+          "name": "ice11_geography.bin",
+          "bytes": 160000,
+          "sha256": "b5ccf0dad72f53e32874aa07702765fcfd8d47750a23514c82b062ec0ce68dcc"
+        },
+        "vegetation": {
+          "name": "ice11_vegetation.bin",
+          "bytes": 160000,
+          "sha256": "9203b9fe3327744c1fa760ddea59ef2423c41ce12087b4a4349c8e0417ac5ff5"
+        },
+        "landform": {
+          "name": "ice11_landform.bin",
+          "bytes": 160000,
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        },
+        "ice": {
+          "name": "ice11_ice.bin",
+          "bytes": 160000,
+          "sha256": "7c4d6f9d305f3fa948dfb57f0fc8b9e20f759546c7ec60cf8fe5c6a08752b36d"
+        }
+      },
+      "views": {
+        "Landscape": {
+          "name": "ice11_view_landscape.bin",
+          "bytes": 480000,
+          "sha256": "dabbaa70273769ab316d545206f770f7c170dbb017c8d9fb1eed7fec87209eaa"
+        },
+        "Geography": {
+          "name": "ice11_view_geography.bin",
+          "bytes": 480000,
+          "sha256": "522e61bfc4f6dcdaa83627b1e10cfdf9ee3d765e8fcd63bffdc3a40fc6001afb"
+        },
+        "Vegetation": {
+          "name": "ice11_view_vegetation.bin",
+          "bytes": 480000,
+          "sha256": "dabbaa70273769ab316d545206f770f7c170dbb017c8d9fb1eed7fec87209eaa"
+        },
+        "Landforms": {
+          "name": "ice11_view_landforms.bin",
+          "bytes": 480000,
+          "sha256": "5c0fe52f185445aa88bf546c9de83497ef20f5b6fdfa949a2c392b3b839aef2d"
+        }
+      },
+      "height": {
+        "root": "data_weichselien",
+        "name": "11_display_height.bin",
+        "sha256": "ad7b470c3acfe61230af8891bcd2adbf5e316a16197319cd83fdda1163ab66c4",
+        "bytes": 643204
+      },
+      "counts": {
+        "geo": [
+          0,
+          129728,
+          30272,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vegetation": [
+          31799,
+          104043,
+          19451,
+          2394,
+          2313,
+          0
+        ],
+        "landform": [
+          160000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ice": 1527
+      }
+    }
+  ]
+}

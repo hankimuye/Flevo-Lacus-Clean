@@ -1,0 +1,20 @@
+{
+  "source": "Kadaster / PDOK BAG, December 2026, Public Domain Mark 1.0",
+  "origin": "data_regional_base/manifest.json",
+  "axes": [
+    0.9981424878642082,
+    0.060922688058304024
+  ],
+  "files_sha256": {
+    "qualified_buildings.json": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "held_buildings.json": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "../data_terrain_05J/detail.u8": "22f89549adf5abf342e88263b880c6ab9a72eb60a6bb87c20b5f3c7d2c11fba7"
+  },
+  "records": 7832,
+  "extent_m": 4096,
+  "pitch_m": 2.0,
+  "side": 2049,
+  "format": "RGBA8. Row 1024+z/2, column 1024+x/2. R 27m Gaussian coverage, G 2.5m offset contact shade, B occupied ground, A signed shoreline in 0.25 m units offset by 128.",
+  "scope": "Presentation tint only at modern Urk. Includes buildings lacking a qualified 3D roof. Not a dated reconstruction or an area statistic.",
+  "sha256": "c7026117f79610de5385a333bc9d2ee1c7275ea49c7ac04adbf24ed1f3af7939"
+}

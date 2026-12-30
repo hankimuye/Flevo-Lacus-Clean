@@ -1,0 +1,298 @@
+{
+  "format": "flevo-works-04Y-v2",
+  "source": "Flevo_Lacus_kaartfilm_v2_bronpakket.zip",
+  "member": "tools/film_v2_dikes.json",
+  "source_member_sha256": "84886d05bc430b940ffeb2ca32bc1b4021061617e668666d12ef65375efd9e87",
+  "geometry_sha256": "9b441e47d06b9c037b56267a3f392f01d0d15cdab7b8a84951e9795337a07368",
+  "limits": "Display fractions along simplified 04C polylines, with approximate start dates. The last Wieringermeer section ends at the existing July 1929 atlas marker. Local differences between the 1850 land grid and later dikes are retained. Elevation, dike width and construction speed are illustrative.",
+  "fronts": {
+    "wm_east": [
+      [
+        0,
+        0.22,
+        1927.4,
+        1929.572603
+      ],
+      [
+        1,
+        0.72,
+        1927.4,
+        1929.33
+      ],
+      [
+        0.45,
+        0.72,
+        1927.7,
+        1929.33
+      ],
+      [
+        0.45,
+        0.22,
+        1927.7,
+        1929.572603
+      ]
+    ],
+    "afsluitdijk": [
+      [
+        0,
+        0.21,
+        1927.1,
+        1932.4043715846994
+      ],
+      [
+        1,
+        0.93,
+        1927.1,
+        1929.75
+      ],
+      [
+        0.84,
+        0.93,
+        1927.7,
+        1929.75
+      ],
+      [
+        0.84,
+        0.68,
+        1928.25,
+        1931.890410958904
+      ],
+      [
+        0.45,
+        0.68,
+        1929.3,
+        1931.890410958904
+      ],
+      [
+        0.45,
+        0.21,
+        1929.3,
+        1932.4043715846994
+      ]
+    ],
+    "urk_lemmer": [
+      [
+        0,
+        0.387,
+        1938.17,
+        1939.7534246575342
+      ],
+      [
+        1,
+        0.387,
+        1937.25,
+        1939.7534246575342
+      ]
+    ],
+    "nop_south": [
+      [
+        0,
+        0.38,
+        1937.6,
+        1939.99
+      ],
+      [
+        0.9252624224946265,
+        0.6,
+        1937.7,
+        1939.2465753424658
+      ],
+      [
+        0.9252624224946265,
+        0.9599620120506928,
+        1939.1835616438357,
+        1939.4931506849316
+      ],
+      [
+        0.9599620120506928,
+        1.0,
+        1939.4931506849316,
+        1939.5863013698631
+      ],
+      [
+        0.38,
+        0.41,
+        1940.38,
+        1940.4945355191257
+      ],
+      [
+        0.41,
+        0.515,
+        1940.4945355191257,
+        1940.7486338797814
+      ],
+      [
+        0.515,
+        0.6,
+        1940.7486338797814,
+        1940.948087431694
+      ]
+    ],
+    "ramspol_kadoelen": [
+      [
+        0.0,
+        0.07190657101306397,
+        1939.5863013698631,
+        1939.7452054794521
+      ],
+      [
+        0.07190657101306397,
+        0.22111773322961317,
+        1939.7452054794521,
+        1939.9890410958903
+      ],
+      [
+        0.4769082970294118,
+        0.22111773322961317,
+        1940.2568306010928,
+        1940.7431693989072
+      ],
+      [
+        0.4769082970294118,
+        0.5621718182960114,
+        1939.3534246575343,
+        1939.7424657534248
+      ],
+      [
+        0.5621718182960114,
+        0.6048035789293111,
+        1939.6301369863013,
+        1939.9671232876713
+      ],
+      [
+        0.6048035789293111,
+        0.812846570819814,
+        1940.483606557377,
+        1940.7459016393443
+      ],
+      [
+        0.8981100920864136,
+        0.815404476457812,
+        1938.6356164383562,
+        1938.9972602739726
+      ],
+      [
+        0.815404476457812,
+        0.812846570819814,
+        1939.0,
+        1939.2410958904109
+      ],
+      [
+        0.8981100920864136,
+        0.9151627963397334,
+        1940.8142076502731,
+        1940.8688524590164
+      ],
+      [
+        1.0,
+        0.9151627963397334,
+        1938.4136986301369,
+        1938.9698630136986
+      ]
+    ],
+    "randkanaal": [
+      [
+        0.0,
+        0.35010091806575544,
+        1939.13698630137,
+        1939.7287671232878
+      ],
+      [
+        0.35010091806575544,
+        0.35890319732641685,
+        1940.8934426229507,
+        1940.9098360655737
+      ],
+      [
+        0.37944184893462674,
+        0.35890319732641685,
+        1939.3671232876711,
+        1939.7424657534248
+      ],
+      [
+        0.37944184893462674,
+        0.69261664734604,
+        1938.3287671232877,
+        1938.7452054794521
+      ],
+      [
+        0.69261664734604,
+        1.0,
+        1939.2849315068493,
+        1939.7424657534248
+      ]
+    ]
+  },
+  "revisions": "Compared to film v2, northern work from Urk begins in March 1938. The south shows parallel work followed by the last roughly four-kilometre reach XI, approximated between 38 and 60 percent of this simplified line. The final opening is a schematic drawing, not a measured location. 0.90.1 splits VIII across the original endpoint, adds the reaches to Kadoelen and the Randkanaal embankments. See east.",
+  "dry_targets": [
+    [
+      "1941-06-30",
+      10,
+      0.2956032435099284
+    ],
+    [
+      "1941-09-30",
+      31,
+      0.4036588509877523
+    ],
+    [
+      "1942-03-31",
+      70,
+      0.6499014218648275
+    ]
+  ],
+  "sources": [
+    "https://open.rijkswaterstaat.nl/publish/pages/172498/1938.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/172507/1939_2_.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/172514/1939_kaart_blad_ii_2_.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/172517/1940.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/68707/1941.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/68711/1942.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/68715/1943.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/172499/1938_2_.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/172506/1939.pdf",
+    "https://open.rijkswaterstaat.nl/publish/pages/172512/1939_kaart_blad_iv_2_.pdf"
+  ],
+  "east": {
+    "fixture_sha256": "cbb9b692d5abfd2297b524c2d8d1be69863d7b8a9fa9eb678873c1c01f6ad245",
+    "source_member_sha256": "63f8b8e93daba9d1049185baa87b3f8cb2ff89a7f7661b30e4a90bd984111471",
+    "routes": [
+      {
+        "id": "ramspol_kadoelen",
+        "indices": [
+          92,
+          87
+        ],
+        "closed": 1940.8688524590164,
+        "phases": [
+          "VIIIa",
+          "VIIIb",
+          "X",
+          "IX",
+          "IXa",
+          "XII",
+          "VIa",
+          "VIb",
+          "XIII",
+          "V"
+        ]
+      },
+      {
+        "id": "randkanaal",
+        "indices": [
+          87,
+          66
+        ],
+        "closed": 1940.9098360655737,
+        "phases": [
+          "II",
+          "Voorst",
+          "II-west",
+          "I",
+          "III"
+        ]
+      }
+    ],
+    "note": "Indices refer to the outside ring of nop in 04B, descending, both endpoints included. Positions follow the schematic polder edge. Schedule markers are display approximations within report intervals. Hard eastern closure days are 14 Nov 1940 for XIII and 29 Nov 1940 at De Voorst. See design notes for source pages."
+  }
+}

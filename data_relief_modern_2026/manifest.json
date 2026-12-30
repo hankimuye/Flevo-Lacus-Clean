@@ -1,0 +1,1973 @@
+{
+  "format": "flevo-lacus-2026-modern-relief-v1",
+  "source": {
+    "manifest": "data_modern_2026/manifest.json",
+    "manifest_sha256": "8e9320caca0186222d6d0b177edaab45ba9a5e40aaaf1661f73009aec495f63b",
+    "topography": "AHN6 DTM 2025\u20132026, February 2025 around Urk",
+    "water": "TOP10NL 2026-11-04 inventory"
+  },
+  "grid": {
+    "extent_m": 16384,
+    "fine_extent_m": 4096,
+    "fine_spacing_m": 16,
+    "coarse_spacing_m": 64,
+    "fine_samples": 257,
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "projection": "EPSG:3035"
+  },
+  "samples": {
+    "coarse_source_dry": 26542,
+    "coarse_missing_filled": 12,
+    "coarse_max_fill_distance_m": 271.5290039756342,
+    "detail_source_dry": 23922,
+    "detail_missing_candidates": 436,
+    "detail_max_fill_distance_m": 48.0,
+    "detail_unblended_observed": 18026,
+    "detail_unblended_nearest_estimates": 351,
+    "detail_modeled_transition_dry": 5646,
+    "detail_class_changes_in_transition": 127,
+    "centre_height_m": 9.39726448059082,
+    "dry_negative_detail": 20170
+  },
+  "method": {
+    "gap_fill": "nearest valid dry AHN6 node at native resolution; no AHN5/no water elevations used",
+    "edge_blend_m": 256,
+    "edge_blend": "smoothstep blend of coarse triangle interpolation to fine source, both signed-distance and height",
+    "provenance_codes": {
+      "0": "water",
+      "1": "AHN6 observed dry",
+      "2": "nearest observed dry estimate",
+      "3": "coarse/fine transition model"
+    },
+    "shoreline": "clipped linear distance contour matching across base triangles; sampled polygon boundary, narrow waterways may disappear",
+    "water_level": "illustrative lake-connected 0 m NAP; disconnected components median neighboring dry heights minus 0.5 m; entirely modeled, not hydrology"
+  },
+  "water_components": [
+    {
+      "id": 0,
+      "nodes": 77692,
+      "adjacent_dry_nodes": 994,
+      "water_level_m": 0.0,
+      "kind": "lake_connected"
+    },
+    {
+      "id": 1,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -4.877256155014038,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 2,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.919264793395996,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 3,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.867265701293945,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 4,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.8286213874816895,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 5,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.827172756195068,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 6,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.788692474365234,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 7,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.1543519496917725,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 8,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.796825885772705,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 9,
+      "nodes": 5,
+      "adjacent_dry_nodes": 14,
+      "water_level_m": -4.67721700668335,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 10,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -3.8392165899276733,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 11,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.866761922836304,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 12,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -4.792145252227783,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 13,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -5.005555152893066,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 14,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.9867844581604,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 15,
+      "nodes": 9,
+      "adjacent_dry_nodes": 22,
+      "water_level_m": -4.89891505241394,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 16,
+      "nodes": 5,
+      "adjacent_dry_nodes": 14,
+      "water_level_m": -4.870185613632202,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 17,
+      "nodes": 6,
+      "adjacent_dry_nodes": 16,
+      "water_level_m": -4.492340922355652,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 18,
+      "nodes": 6,
+      "adjacent_dry_nodes": 16,
+      "water_level_m": -4.640148162841797,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 19,
+      "nodes": 6,
+      "adjacent_dry_nodes": 16,
+      "water_level_m": -4.919744491577148,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 20,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.777089834213257,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 21,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.582115650177002,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 22,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.782140016555786,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 23,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -4.8973424434661865,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 24,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.797149658203125,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 25,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.977649450302124,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 26,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -5.113088607788086,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 27,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.963089227676392,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 28,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.168110132217407,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 29,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.0098443031311035,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 30,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.68866229057312,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 31,
+      "nodes": 1,
+      "adjacent_dry_nodes": 4,
+      "water_level_m": -5.064874887466431,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 32,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.16780686378479,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 33,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.192302942276001,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 34,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.206149339675903,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 35,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -4.510404586791992,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 36,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.400623559951782,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 37,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.917069673538208,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 38,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.1820409297943115,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 39,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.399243593215942,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 40,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.6075029373168945,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 41,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.3761632442474365,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 42,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.233037948608398,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 43,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.662437677383423,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 44,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.009059906005859,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 45,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -5.36371374130249,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 46,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.988100051879883,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 47,
+      "nodes": 3,
+      "adjacent_dry_nodes": 9,
+      "water_level_m": -5.243288993835449,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 48,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.992835283279419,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 49,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.540755271911621,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 50,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.036223411560059,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 51,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.502511024475098,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 52,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.454978108406067,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 53,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.486577272415161,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 54,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.460474252700806,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 55,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.464018225669861,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 56,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.248432636260986,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 57,
+      "nodes": 26,
+      "adjacent_dry_nodes": 24,
+      "water_level_m": -3.598575711250305,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 58,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.328628063201904,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 59,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.944956541061401,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 60,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.556838035583496,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 61,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.425094127655029,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 62,
+      "nodes": 4,
+      "adjacent_dry_nodes": 11,
+      "water_level_m": -2.7820234298706055,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 63,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.543038845062256,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 64,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.370351076126099,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 65,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.318269729614258,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 66,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.7402817010879517,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 67,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.4885382652282715,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 68,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.418891668319702,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 69,
+      "nodes": 4,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -3.012995719909668,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 70,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -2.9119462966918945,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 71,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.4932239055633545,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 72,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -5.137592792510986,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 73,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.187083721160889,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 74,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.668878555297852,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 75,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.314593553543091,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 76,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -5.002692699432373,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 77,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -1.9611619710922241,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 78,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.074426889419556,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 79,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -3.0662710666656494,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 80,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.426124572753906,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 81,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.975557327270508,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 82,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.5059853196144104,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 83,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.8713561970507726,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 84,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -1.4055449068546295,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 85,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -1.6394054889678955,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 86,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.589429020881653,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 87,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.28533935546875,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 88,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.331546068191528,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 89,
+      "nodes": 1,
+      "adjacent_dry_nodes": 9,
+      "water_level_m": -2.773928225040436,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 90,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.255143404006958,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 91,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.114156723022461,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 92,
+      "nodes": 25,
+      "adjacent_dry_nodes": 43,
+      "water_level_m": -2.1810466051101685,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 93,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.2383989989757538,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 94,
+      "nodes": 54,
+      "adjacent_dry_nodes": 43,
+      "water_level_m": -1.5872397422790527,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 95,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -1.3547341525554657,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 96,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -3.2181239128112793,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 97,
+      "nodes": 5,
+      "adjacent_dry_nodes": 14,
+      "water_level_m": -5.3141162395477295,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 98,
+      "nodes": 12,
+      "adjacent_dry_nodes": 24,
+      "water_level_m": -1.5673257112503052,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 99,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.08719801902771,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 100,
+      "nodes": 8,
+      "adjacent_dry_nodes": 14,
+      "water_level_m": -3.3883346166985575,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 101,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -1.6494287252426147,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 102,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.240857839584351,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 103,
+      "nodes": 9,
+      "adjacent_dry_nodes": 17,
+      "water_level_m": -1.4891520142555237,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 104,
+      "nodes": 10,
+      "adjacent_dry_nodes": 16,
+      "water_level_m": -2.8343966007232666,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 105,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -1.0495167821645737,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 106,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -2.989107370376587,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 107,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -2.7893835306167603,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 108,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -3.915553331375122,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 109,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -5.380976676940918,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 110,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -2.716822862625122,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 111,
+      "nodes": 12,
+      "adjacent_dry_nodes": 22,
+      "water_level_m": -2.6901564598083496,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 112,
+      "nodes": 8,
+      "adjacent_dry_nodes": 20,
+      "water_level_m": -0.8123214691877365,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 113,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -3.967334508895874,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 114,
+      "nodes": 8,
+      "adjacent_dry_nodes": 18,
+      "water_level_m": -2.880071520805359,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 115,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -5.041863203048706,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 116,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.6474186182022095,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 117,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.287535198032856,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 118,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": 0.2768874168395996,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 119,
+      "nodes": 5,
+      "adjacent_dry_nodes": 14,
+      "water_level_m": -0.14639779925346375,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 120,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": 0.25912460684776306,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 121,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.8242104649543762,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 122,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.411203742027283,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 123,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.235851526260376,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 124,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": 0.059505581855773926,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 125,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.9663126915693283,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 126,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -1.29704350233078,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 127,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": 0.33118757605552673,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 128,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.0844732522964478,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 129,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.355814814567566,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 130,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -2.7225643396377563,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 131,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -1.1606790721416473,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 132,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.3771334290504456,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 133,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": 0.3482472598552704,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 134,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.1984598636627197,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 135,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.3755600154399872,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 136,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.099598407745361,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 137,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -5.002987623214722,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 138,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.1242474615573883,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 139,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.3421116769313812,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 140,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.4049904346466064,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 141,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.3785509578883648,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 142,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.400614321231842,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 143,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.3139951825141907,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 144,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.2982727587223053,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 145,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.18276871740818024,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 146,
+      "nodes": 9,
+      "adjacent_dry_nodes": 18,
+      "water_level_m": -1.6280701756477356,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 147,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.22407490015029907,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 148,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.24514124542474747,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 149,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.8364464044570923,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 150,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -2.9302773475646973,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 151,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.05118300020694733,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 152,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -0.9508858025074005,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 153,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.166276752948761,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 154,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.9530199766159058,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 155,
+      "nodes": 8,
+      "adjacent_dry_nodes": 20,
+      "water_level_m": -2.8869680166244507,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 156,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": 0.4706222116947174,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 157,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": 0.6048678755760193,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 158,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -0.8441383689641953,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 159,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.67951512336731,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 160,
+      "nodes": 12,
+      "adjacent_dry_nodes": 28,
+      "water_level_m": -4.879004955291748,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 161,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -1.9468306303024292,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 162,
+      "nodes": 5,
+      "adjacent_dry_nodes": 13,
+      "water_level_m": -2.5867714881896973,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 163,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": 0.41736137866973877,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 164,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.6749805212020874,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 165,
+      "nodes": 10,
+      "adjacent_dry_nodes": 19,
+      "water_level_m": -2.66670823097229,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 166,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -0.18610554933547974,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 167,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -1.9640368223190308,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 168,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -2.4442081451416016,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 169,
+      "nodes": 3,
+      "adjacent_dry_nodes": 10,
+      "water_level_m": -4.151898264884949,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 170,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.1476510763168335,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 171,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.253765344619751,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 172,
+      "nodes": 5,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -2.202575385570526,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 173,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.502172589302063,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 174,
+      "nodes": 4,
+      "adjacent_dry_nodes": 11,
+      "water_level_m": -2.9399406909942627,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 175,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.7642123699188232,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 176,
+      "nodes": 7,
+      "adjacent_dry_nodes": 14,
+      "water_level_m": -3.8363040892290883,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 177,
+      "nodes": 48,
+      "adjacent_dry_nodes": 48,
+      "water_level_m": -2.680728334336891,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 178,
+      "nodes": 10,
+      "adjacent_dry_nodes": 17,
+      "water_level_m": -2.7995691299438477,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 179,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.280726194381714,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 180,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -4.213034506392432,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 181,
+      "nodes": 88,
+      "adjacent_dry_nodes": 41,
+      "water_level_m": -4.290795382577926,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 182,
+      "nodes": 10,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -4.224340469256276,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 183,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.263620495796204,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 184,
+      "nodes": 28,
+      "adjacent_dry_nodes": 32,
+      "water_level_m": -4.117269515991211,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 185,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.166167855262756,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 186,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.849648714065552,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 187,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.193836331367493,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 188,
+      "nodes": 2,
+      "adjacent_dry_nodes": 14,
+      "water_level_m": -4.53067809343338,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 189,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.167623043060303,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 190,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.317678213119507,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 191,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -2.198461949825287,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 192,
+      "nodes": 137,
+      "adjacent_dry_nodes": 99,
+      "water_level_m": -4.066849946975708,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 193,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.577110290527344,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 194,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.170122146606445,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 195,
+      "nodes": 149,
+      "adjacent_dry_nodes": 108,
+      "water_level_m": -4.363358166359831,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 196,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.418238043785095,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 197,
+      "nodes": 6,
+      "adjacent_dry_nodes": 16,
+      "water_level_m": -4.741650581359863,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 198,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.443012952804565,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 199,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.2057108879089355,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 200,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.653939962387085,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 201,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.3410210609436035,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 202,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.807554006576538,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 203,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -4.176479339599609,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 204,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.294767618179321,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 205,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.446079730987549,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 206,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.095560073852539,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 207,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.1405029296875,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 208,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.350539803504944,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 209,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.42314338684082,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 210,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.040330410003662,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 211,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.804906606674194,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 212,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.936495065689087,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 213,
+      "nodes": 6,
+      "adjacent_dry_nodes": 16,
+      "water_level_m": -4.633176565170288,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 214,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.901794910430908,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 215,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -3.8091503381729126,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 216,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.458186030387878,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 217,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -3.908263325691223,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 218,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.363583922386169,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 219,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.42253565788269,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 220,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.67630672454834,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 221,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.435186982154846,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 222,
+      "nodes": 8,
+      "adjacent_dry_nodes": 19,
+      "water_level_m": -4.630631923675537,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 223,
+      "nodes": 6,
+      "adjacent_dry_nodes": 16,
+      "water_level_m": -4.6337807178497314,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 224,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.559934854507446,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 225,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.4096839427948,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 226,
+      "nodes": 1,
+      "adjacent_dry_nodes": 4,
+      "water_level_m": -4.202290058135986,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 227,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.607205629348755,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 228,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.05335807800293,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 229,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.620362281799316,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 230,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.669445276260376,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 231,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.640854120254517,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 232,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.623413324356079,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 233,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.672232389450073,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 234,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.659581661224365,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 235,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.783509969711304,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 236,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.692335844039917,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 237,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.428447961807251,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 238,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.731913328170776,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 239,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.7301812171936035,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 240,
+      "nodes": 2,
+      "adjacent_dry_nodes": 8,
+      "water_level_m": -4.346333980560303,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 241,
+      "nodes": 12,
+      "adjacent_dry_nodes": 22,
+      "water_level_m": -4.012779951095581,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 242,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.058382868766785,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 243,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.818404912948608,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 244,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.624147891998291,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 245,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.582446813583374,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 246,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.096528053283691,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 247,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.684493064880371,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 248,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.471953272819519,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 249,
+      "nodes": 11,
+      "adjacent_dry_nodes": 22,
+      "water_level_m": -4.5160605907440186,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 250,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.554159641265869,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 251,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.662990689277649,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 252,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.770618915557861,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 253,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.8523266315460205,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 254,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.80199122428894,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 255,
+      "nodes": 4,
+      "adjacent_dry_nodes": 12,
+      "water_level_m": -4.628007650375366,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 256,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.855371713638306,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 257,
+      "nodes": 3,
+      "adjacent_dry_nodes": 9,
+      "water_level_m": -4.573817253112793,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 258,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.694105505943298,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 259,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.887594223022461,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 260,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.947288513183594,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 261,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -5.126604318618774,
+      "kind": "schematic_inland"
+    },
+    {
+      "id": 262,
+      "nodes": 1,
+      "adjacent_dry_nodes": 6,
+      "water_level_m": -4.815497875213623,
+      "kind": "schematic_inland"
+    }
+  ],
+  "stitch": {
+    "base_triangles": 254720,
+    "paired_patch_segments": 1024,
+    "serialized_all_internal_edges_paired": true,
+    "serialized_mesh_edges": 399633,
+    "projected_area_m2": 268435456.0
+  },
+  "fields": {
+    "coarse_ground_m.f32": "71deeeee87a537f8b0123add4b3f5a3903ca7e1f7d7889430741250bcf990c08",
+    "coarse_provenance.u8": "b5da3c329dacb227d200becb4e8cd58b80c05a7389e91856ebea25a1fcf820df",
+    "coarse_signed_distance.f32": "e90ffdc9e25d61168f30ea21a3119e7cc6eb18d920cc597c83ca714f520bc7a6",
+    "detail_ground_m.f32": "b6533e1097c5ddf71e0327de66c729404ae83e58608abec7cef725c8ed8af1a3",
+    "detail_provenance.u8": "bccf03dbebf9b178814f4c47adb9667ba0e519a587b627c531601ca0a244db86",
+    "detail_signed_distance.f32": "76825a498159c0577987018614aa3b11c681d95adbf43e26141ba4b75af5e197",
+    "detail_edge_blend.f32": "dbeaa41982361b0e0c5e6412960d36f0faa0e755a2286a115af9e3dde79a29ea",
+    "coarse_gap_distance_m.f32": "9c9f0ff9c96326dc53eab9991d88240dc5e60b474d6efcdcba6d3e438de7aea9",
+    "detail_gap_distance_m.f32": "64b7eaa4cf80c254ae29ed1d92bcbfd377619c953cd91c0793290b3b069b09af"
+  },
+  "meshes": {
+    "land": {
+      "vertices": 54718,
+      "triangles": 103771,
+      "projected_area_m2": 108023748.10772914,
+      "min_y": -5.662437438964844,
+      "max_y": 9.39726448059082,
+      "files": {
+        "vertices": {
+          "name": "land_vertices.f32",
+          "sha256": "aa9eb59e3fb39c109ea2dc61a754af153be776f0f963328239fa95032cda8ded"
+        },
+        "normals": {
+          "name": "land_normals.f32",
+          "sha256": "537c730b2caa802425d280752a369eab9274639f98328215bdda0209fff6310c"
+        },
+        "colors": {
+          "name": "land_colors.f32",
+          "sha256": "9413b9cba8f57faf5a337abafef34c72edd0ce025c7a25bf03e09bbdadc4824d"
+        },
+        "indices": {
+          "name": "land_indices.i32",
+          "sha256": "71599bad9bdfb3e7112e1bdcd2e0681fb0316f405b1b067b09312f6ae2214d7c"
+        }
+      }
+    },
+    "water": {
+      "vertices": 84521,
+      "triangles": 162307,
+      "projected_area_m2": 160411707.89227086,
+      "min_y": -5.662437438964844,
+      "max_y": 0.6048678755760193,
+      "files": {
+        "vertices": {
+          "name": "water_vertices.f32",
+          "sha256": "e1b57e33c429fb85cae1d35757736cff7992ddebf5c00bfb1322a113f91821e3"
+        },
+        "normals": {
+          "name": "water_normals.f32",
+          "sha256": "9a05b517fc94d4bee1142825128b7854b3c55c1dc338104aa6bb6123e23cb2c6"
+        },
+        "colors": {
+          "name": "water_colors.f32",
+          "sha256": "8ef0439d65f2821c59cbde86ddb318189f0547439cd93362baac61225e66f5dc"
+        },
+        "indices": {
+          "name": "water_indices.i32",
+          "sha256": "6311843f045a8e85d2efc564352ae63155f1aca4025736054c4a54fe7a50d854"
+        }
+      }
+    }
+  },
+  "display": {
+    "vertical_exaggeration": 4,
+    "coverage_radius_m": 1800
+  },
+  "limitations": [
+    "2026 map inventory with older ground measurements; not synchronized single-date survey.",
+    "Mesh shoreline and inland waterways are limited by sampled TOP10NL mask and transition.",
+    "Missing terrain estimated; seam blended; shoreline edge vertices modeled.",
+    "Lake and canal levels illustrative; no bathymetry, measured water levels, buildings or vegetation."
+  ]
+}

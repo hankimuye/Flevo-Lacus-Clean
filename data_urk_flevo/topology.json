@@ -1,0 +1,58 @@
+{
+  "format": "flevo-lacus-local-map-topology-v1",
+  "note": "Finite classified crop; not measured shorelines or proven separation dates; water and tidal excluded from dry-land component.",
+  "crop_extent_m": 40960,
+  "records": [
+    {
+      "year": -249,
+      "source_epoch": -250,
+      "native_pitch_m": 160.0,
+      "native_site_class": 4,
+      "display_site_class": 4,
+      "adjacency": {
+        "4": {
+          "touches_crop_edge": true,
+          "component_cells": 15888
+        },
+        "8": {
+          "touches_crop_edge": true,
+          "component_cells": 15888
+        }
+      }
+    },
+    {
+      "year": 100,
+      "source_epoch": 100,
+      "native_pitch_m": 160.0,
+      "native_site_class": 8,
+      "display_site_class": 8,
+      "adjacency": {
+        "4": {
+          "touches_crop_edge": true,
+          "component_cells": 14316
+        },
+        "8": {
+          "touches_crop_edge": true,
+          "component_cells": 14316
+        }
+      }
+    },
+    {
+      "year": 800,
+      "source_epoch": 800,
+      "native_pitch_m": 70.0,
+      "native_site_class": 8,
+      "display_site_class": 8,
+      "adjacency": {
+        "4": {
+          "touches_crop_edge": false,
+          "component_cells": 7539
+        },
+        "8": {
+          "touches_crop_edge": false,
+          "component_cells": 7539
+        }
+      }
+    }
+  ]
+}

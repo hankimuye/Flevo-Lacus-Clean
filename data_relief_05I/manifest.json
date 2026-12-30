@@ -1,0 +1,80 @@
+{
+  "format": "flevo-lacus-regional-relief-05I-v1",
+  "stage": "POC-05I",
+  "year": 2000,
+  "grid": {
+    "samples": 257,
+    "pitch_m": 16,
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "axes": [
+      0.9981424878642082,
+      0.060922688058304024
+    ],
+    "row": "128 + Z/16",
+    "column": "128 + X/16",
+    "source_offsets_3035_m": [
+      "c*X-s*Z",
+      "-s*X-c*Z"
+    ]
+  },
+  "height_file": {
+    "name": "height_m.f32",
+    "dtype": "<f4",
+    "order": "C",
+    "bytes": 264196,
+    "sha256": "ea8a7000846fc32a30d17b9302310a4ec0bfcfd10dc6e9d103e6687b9723f88e"
+  },
+  "source": {
+    "baseline": "data_relief_detail/manifest.json",
+    "baseline_manifest_sha256": "36e2fd1e513da80830b23499e6ba1a7695447d704c2085e53858a440214f73bb",
+    "reference": "data_relief_conditioned/manifest.json",
+    "reference_manifest_sha256": "e121db155ac0658981f15f83f9994fd9e4db7769ac0d34d9a88b553ba5cd9204",
+    "survey_area_evidence": "survey_area_evidence.json",
+    "survey_area_sha256": "59ed2f33fb84bf803cd82715cf13f8527532550e969cae07b8e9d4cc3e4b5e04",
+    "local_baseline_period": "1997-1998",
+    "local_reference_period": "2009",
+    "vertical_reference": "official AHN products relative to NAP; AHN1 cm\u2192m empirically supported; WCS transform metadata not explicit"
+  },
+  "method": {
+    "mask": "Regional RCE 2000 carrier > 0, NE-SW triangles. Independent of NAP.",
+    "height": "Masked bilinear, weights normalised. Restore valid AHN1 cm / 100 before rotation.",
+    "fallback": "64 m AHN1, valid raw samples only, same rotation and normalisation.",
+    "filter": "One nearest-land texel for bilinear filtering. No mipmaps. Never bathymetry."
+  },
+  "counts": {
+    "strict_land": 23700,
+    "land_below_nap": 19759,
+    "regional_land_sign_mismatches": 0,
+    "fine_land": 23151,
+    "fine_land_using_restored_neighbour": 1464,
+    "restored_source_nodes": 2262,
+    "coarse_outside_fine": 548,
+    "coarse_interior_gap": 1,
+    "filter_ring": 581,
+    "unused": 41768
+  },
+  "land_m": {
+    "minimum": -5.216667652130127,
+    "maximum": 10.321081161499023,
+    "centre": 9.327522277832031
+  },
+  "dependencies": {
+    "data_regional_base/manifest.json": "b63239c3f8af937d61b36b96b9976fafc9b52b11ba2e53fcbc4c1949dcfff6e8",
+    "data_relief_2000_corrected/manifest.json": "1ab7a366c38aa0ebca3a0490f71d5685c9bfc0e411f8aaa32abb99ac9f21d069",
+    "data_relief_detail/manifest.json": "36e2fd1e513da80830b23499e6ba1a7695447d704c2085e53858a440214f73bb",
+    "data_relief/manifest.json": "02ae7d0c3736bbc3842fd0805ee574b8c3a462aa11058244a175f1bab2fe7fd9",
+    "data_regional_base/rce2000_schematic.f32": "e58102069db51843509917d71cfbd7f7324b9ecc43b768684b5e7b0aabff7c4f",
+    "data_relief_2000_corrected/shore_distance.f32": "56182e4763206ed22bdf8e316ad7b22c517bc25af9c4308c76f8b6a89e871626",
+    "data_relief_2000_corrected/correction_provenance.u8": "000146685bfc55e9ebe962c18650cb4f73d9480c1e765bb0308fea84b110b831",
+    "data_relief_2000_corrected/land_height_m.f32": "12f30fa55ee969767d414007014e80fe5a530cb745d5c30cf08197b84259f655",
+    "data_relief_detail/raw_valid.u8": "834f263775e61b9eef18cc757a5fa7e00e7581d50bd2c8aa11aa8d7dc7729b1b",
+    "data_relief_detail/raw_values.f32": "79c23dcdba5e86c5f18e134e036f37acf77305bf95b4399f3766eb3c1ab12412",
+    "data_relief/raw_values.f32": "0b12c57f85c14888788ac5c2a990a45b8420ded34940c0e7a86d3a628abd2097",
+    "data_relief/raw_valid.u8": "73d61758d407fe1a5955a6c455672e2580b45241931a6fa2c9508149df573b35"
+  }
+}

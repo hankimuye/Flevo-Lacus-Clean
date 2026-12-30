@@ -1,0 +1,71 @@
+{
+  "format": "flevo-lacus-2000-survivor-proxy-v1",
+  "presentation_year": 2000,
+  "source": {
+    "qualified_manifest_sha256": "e9553448c19daeee2b0b934c4d625a7244e21f99247d094fb4cf9fca0e725477",
+    "prior_extended_manifest_sha256": "906145e8c35e78a60a47493f95f4b91f581491c73acba93c3bea0532eb2cbb51",
+    "corrected_relief_manifest_sha256": "1ab7a366c38aa0ebca3a0490f71d5685c9bfc0e411f8aaa32abb99ac9f21d069",
+    "attribution": "© 3DBAG by tudelft3d and 3DGI; BAG Kadaster/PDOK",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "copyright_url": "https://docs.3dbag.nl/en/copyright/"
+  },
+  "display": {
+    "terrain_scale": 4.0,
+    "building_height_scales": [
+      1
+    ],
+    "base_clearance_m": 0.1,
+    "support_area_tolerance_m2": 0.01,
+    "style": "Current BAG footprint and 2015–2022 / 2025 relative height proxy; no historical footprint/roof evidence. Flat mass, illustrative colors.",
+    "date_policy": "Current standing BAG record with reported construction year strictly before 2000; excludes same-year ambiguity. Demolished buildings absent. Not a complete or dated 2000 inventory."
+  },
+  "counts": {
+    "water_conflict": 59,
+    "placed_proxy": 5665,
+    "no_qualified_modern_mass": 79,
+    "reported_after_2000": 1935,
+    "same_year_ambiguous": 94,
+    "inventory": 7832,
+    "placed": 5665,
+    "geometry_batches": 1,
+    "vertices": 269634,
+    "triangles": 157096
+  },
+  "files": {
+    "vertices_base.f32": {
+      "name": "vertices_base.f32",
+      "sha256": "ed6912eeafcc8258579aeca7242aa5bb190fb6de42ea23ba1e74f0cc087e71bd",
+      "bytes": 3235608
+    },
+    "roof_offsets.f32": {
+      "name": "roof_offsets.f32",
+      "sha256": "5078414b210a90ee35c17d8dd477e53bc01a15685b409a8a24530649a80e974b",
+      "bytes": 1078536
+    },
+    "normals.f32": {
+      "name": "normals.f32",
+      "sha256": "24823daf6058db487d64fe7014675e81245af48577d0adae51c1217402b61233",
+      "bytes": 3235608
+    },
+    "colors.f32": {
+      "name": "colors.f32",
+      "sha256": "3fb6ff8a9b05813ecb41252b2500412041d1e226371e44d51bae6281c6bcd1ab",
+      "bytes": 4314144
+    },
+    "indices.i32": {
+      "name": "indices.i32",
+      "sha256": "3ae6fa2497bdeef90d11a10b72fe675f15ca0d60b52553c1e143450aeb46fd95",
+      "bytes": 1885152
+    },
+    "placed_buildings.json": {
+      "name": "placed_buildings.json",
+      "sha256": "d32204264f406f89b11b2e25981ee2b9953fb463c2f846c6e73e0d765ccadfbe",
+      "bytes": 2951680
+    },
+    "inventory_dispositions.json": {
+      "name": "inventory_dispositions.json",
+      "sha256": "59db26cda5a499581c48dfb99811587735474cf81084dd2778b66ee78fcc7fb3",
+      "bytes": 3167839
+    }
+  }
+}

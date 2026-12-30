@@ -1,0 +1,84 @@
+{
+  "format": "flevo-lacus-local-04X-v1",
+  "grid": {
+    "nx": 330,
+    "nz": 240,
+    "step": 10,
+    "x0": -1645,
+    "z0": -1195,
+    "crs": "EPSG:28992",
+    "extent_rd": [
+      168000,
+      518800,
+      171300,
+      521200
+    ],
+    "centre_rd": [
+      169650,
+      520000
+    ],
+    "registration": "Cell centres. X east, Z south. Column i and row j start at zero. RD east = 168005 + 10*i, RD north = 521195 - 10*j. The extent describes cell boundaries, not vertex coordinates."
+  },
+  "encoding": "Headerless RGBF. Three interleaved little-endian IEEE 754 float32 values per cell, row-major from north to south, west to east within a row.",
+  "channels": [
+    "R signed display distance in metres. Positive on land-like classes, negative on other classes. Euclidean distance to nearest opposite cell centre minus 5 m, then signed. Zero falls between adjoining opposite samples.",
+    "G salt marsh. 1 only for class 2 in 1652, else 0.",
+    "B tidal flat. 1 only for class 1 in 1652, else 0."
+  ],
+  "frames": [
+    {
+      "year": 1652,
+      "file": "1652.rgbf",
+      "sha256": "22b8ed0beab5994341e099b0c0dfd86748e359dace91d945bd9fecd82a1f48cc",
+      "dry": 8982,
+      "source_file": "data_urk_1652/classes.bin",
+      "source_sha256": "bbdae7ebf68d291ea7dd689b6fae40246dc7aaa38d5b2dd408218fb15908145c",
+      "source_manifest": "data_urk_1652/manifest.json",
+      "source_manifest_sha256": "7b50ecd54afb3c8c576b1704e1ef1c9ebf60eb48c6bf161175237701fa7d2880",
+      "source": "Rijksdienst voor het Cultureel Erfgoed, Het Nederland van Blaeu, nl_1650_landschap",
+      "nominal_map_year": 1652,
+      "principal_urk_source_year": 1668,
+      "native_grid_m": null,
+      "source_method": "RCE WFS polygons, Douglas-Peucker 6 m and nearest whole metre, raster cell centre 10 m. Outer tidal-flat hole used to preserve connected marsh-land boundary. Inland water separately classified. No survey accuracy implied.",
+      "positive_classes": [
+        2,
+        3
+      ],
+      "negative_classes": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "year": 1850,
+      "file": "1850.rgbf",
+      "sha256": "fa538050c983bd56efb2b09c2ade40dba38b3c123b37e2b169e9139940bf0df5",
+      "dry": 8183,
+      "source_file": "data_urk_1652_1850/1850_classes.bin",
+      "source_sha256": "76aa3c6dea000b4e637a047e6b740ce0f606325930558a8d77d0f3d10e00860d",
+      "source_manifest": "data_urk_1652_1850/manifest.json",
+      "source_manifest_sha256": "70c65e369fd17bb28a0746fbe1ad80344c703495a62cbd058812c8e19f671a48",
+      "source": "Vos et al. (2018), Atlas van Nederland in het Holoceen, RCE GIS 2021 release",
+      "nominal_map_year": 1850,
+      "principal_urk_source_year": null,
+      "native_grid_m": 70.0,
+      "source_method": "Direct containing source cell from archived native 70 m RD raster; display grid 10 m is not source accuracy. No smoothing. 1652 classes reused exactly.",
+      "positive_classes": [
+        8
+      ],
+      "negative_classes": [
+        1
+      ]
+    }
+  ],
+  "interpretation": [
+    "1652 is a nominal map epoch. The principal Urk source is Koel (1668). Land-like includes agriculture and salt marsh. Tidal flats, inland water and outside water stay negative. This is not a measured high-water line.",
+    "1850 uses native 70 m RCE cells displayed on the same 10 m grid. Class 8 is general glacial land, not a local soil survey. Zeroes in G and B indicate no comparable detail in this crop, not measured absence.",
+    "The 10 m display grid is not historical precision. The maps use different classifications and source resolutions. Interpolated coastlines, including temporary disconnected patches and changes in inland water, are graphical comparisons. They do not measure dated land gain, erosion, or drainage."
+  ],
+  "height_data": null,
+  "historical_model_registration": null,
+  "old_church_site": null,
+  "attribution": "RCE, Het Nederland van Blaeu (nl_1650_landschap), and Vos et al., Atlas van Nederland in het Holoceen (RCE GIS 2021). Derived from the bundled Flevo Lacus 04Q/04R class arrays. CC BY 4.0 as confirmed by the project owner. Retain the accompanying source manifests and credits."
+}

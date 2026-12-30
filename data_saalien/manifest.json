@@ -1,0 +1,260 @@
+{
+  "format": "flevo-lacus-saalien-trial-v1",
+  "source_archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "source_crs": "EPSG:28992",
+  "source_raster": {
+    "shape": [
+      684,
+      760
+    ],
+    "west_m": -1030874.21,
+    "top_m": 1599524.326,
+    "spacing_m": 3157.8947368421054,
+    "registration_source_sha256": "3bb9aaa2f5292f5afee723b85adc39c0977e539607a1f31ec82026a436f03ab8"
+  },
+  "grid": {
+    "projection": "EPSG:3035",
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "cells": 400,
+    "spacing_m": 4000,
+    "extent_m": 1600000
+  },
+  "display": {
+    "camera_radius_m": 740000,
+    "max_illustrative_ice_relief_m": 16000.0,
+    "ramp_distance_m": 120000.0,
+    "land_water_datum_m": 0,
+    "note": "All ice height is illustrative, not measured or simulated thickness. No reconstructed ground elevation."
+  },
+  "classes": [
+    "water",
+    "forest",
+    "open forest/taiga",
+    "grassland/steppe",
+    "tundra",
+    "bare or other",
+    "ice overlay"
+  ],
+  "palette_rgb": [
+    [
+      117,
+      166,
+      190
+    ],
+    [
+      88,
+      132,
+      83
+    ],
+    [
+      157,
+      179,
+      119
+    ],
+    [
+      209,
+      186,
+      130
+    ],
+    [
+      173,
+      163,
+      153
+    ],
+    [
+      211,
+      208,
+      196
+    ],
+    [
+      233,
+      246,
+      251
+    ]
+  ],
+  "anchors": [
+    {
+      "ka_bp": 202,
+      "approximate_bce": 200051,
+      "source_member": "gis/i202.npy",
+      "source_sha256": "1a04ff4b6c1ee16d672b8be438cd0ccb7354712e0353936edc80754426fe9c98",
+      "ice_source": "Krapp et al. 2021 climate mask",
+      "urks_source_class": 1,
+      "urks_source_ice": 0,
+      "ice_cells": 4936,
+      "all_cells": 160000,
+      "display_class_counts": [
+        43385,
+        72071,
+        34041,
+        1815,
+        3752,
+        0,
+        4936
+      ],
+      "fields": {
+        "classes": {
+          "name": "202_classes.bin",
+          "sha256": "2ceda63dd31f1c34d13f291b13ded41568f3c021d9a34372859cd7fecb4d8943",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "202_ice.bin",
+          "sha256": "e5e0005638bfcce197552e5b0cbf27867bc5cac776602f10f678b1fdfa98874c",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "202_rgb.bin",
+          "sha256": "a5b65e338ad6d1835cbf762ed63d335d5dc96b24579fe6073bf784c276b75ff5",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "202_display_height.bin",
+          "sha256": "a71450a14933e4df1f2d5cd61273f02425a782a855205f424496cec43feb58a3",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 190,
+      "approximate_bce": 188051,
+      "source_member": "gis/i190.npy",
+      "source_sha256": "5fff71cfc5d1fe3a9b21fd4afd12b84faf23963186c01cc2177c67876df509ad",
+      "ice_source": "Krapp et al. 2021 climate mask",
+      "urks_source_class": 1,
+      "urks_source_ice": 0,
+      "ice_cells": 11080,
+      "all_cells": 160000,
+      "display_class_counts": [
+        22420,
+        63627,
+        42505,
+        8396,
+        11972,
+        0,
+        11080
+      ],
+      "fields": {
+        "classes": {
+          "name": "190_classes.bin",
+          "sha256": "85990aa3982adde4eed78e38d3c2bf4d42b8b9cae32ba5f9d5d86fe723eb08b2",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "190_ice.bin",
+          "sha256": "db7609b9a33c7407e5982c21f80f118acf5be1276e0b5602275d863a3b393e50",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "190_rgb.bin",
+          "sha256": "82e07703147585388b9a6ded087a3d1cc0359c9f9c27737220a72ec3ea0ced93",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "190_display_height.bin",
+          "sha256": "f36b8a1a190ffb45cdb9ce9913b415582790fb1bcae0b9481132176987af0013",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 150,
+      "approximate_bce": 148051,
+      "source_member": "gis/i150.npy",
+      "source_sha256": "ec2893db814b06ffd0f17638323457fda0bacfecbc5cca400e964f097dcbd1ea",
+      "ice_source": "Batchelor et al. 2019 MIS 6 best-estimate extent placed at illustrative 150 ka BP",
+      "urks_source_class": 2,
+      "urks_source_ice": 1,
+      "ice_cells": 87116,
+      "all_cells": 160000,
+      "display_class_counts": [
+        2807,
+        3212,
+        57992,
+        3224,
+        5649,
+        0,
+        87116
+      ],
+      "fields": {
+        "classes": {
+          "name": "150_classes.bin",
+          "sha256": "01e2ce24f7e235b04aaf442d29d619e95c8847de0f4602aa81a29c227a93890e",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "150_ice.bin",
+          "sha256": "135736c42c3762b2c12ba906a4649af456a7c2dd9fc6e61f3f7fce523834a27b",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "150_rgb.bin",
+          "sha256": "af293a17e8d6fc3de416798ff995e8d484f66b19d2b242f30a48ac5cc284417d",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "150_display_height.bin",
+          "sha256": "154a8ca728c3afeafc7e8d04721f46fb29a733b93f415ea7af563f81f718714c",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 132,
+      "approximate_bce": 130051,
+      "source_member": "gis/i132.npy",
+      "source_sha256": "8314b69d8b3d986236991c129426d5225838ecc883297f06ec947bc91a7d73ce",
+      "ice_source": "Krapp et al. 2021 climate mask",
+      "urks_source_class": 1,
+      "urks_source_ice": 0,
+      "ice_cells": 5994,
+      "all_cells": 160000,
+      "display_class_counts": [
+        7277,
+        100969,
+        39011,
+        2190,
+        4559,
+        0,
+        5994
+      ],
+      "fields": {
+        "classes": {
+          "name": "132_classes.bin",
+          "sha256": "a95ab512b6d07cb06f9ec1e51ed7bd2ad2c7d40c92f42fd9930018b85ac02c37",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "132_ice.bin",
+          "sha256": "fe5484f1c6bd772d0b77062b786e20f4a9bcd35beb834a7d3ef65f2acd649016",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "132_rgb.bin",
+          "sha256": "55d7f6a3f0749d6cb7d6089d8687fb685115789eea8be1341125d7e8ba1d3827",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "132_display_height.bin",
+          "sha256": "1a0cc7990cf0331d4efc31efb48bc3c5a4c419e2accb77d66afdcfca28783ac5",
+          "bytes": 643204
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Krapp et al. 2021",
+      "doi": "10.1038/s41597-021-01009-3",
+      "limit": "0.5 degree, 1000-year global model; raster resampling does not add native detail."
+    },
+    {
+      "name": "Batchelor et al. 2019",
+      "doi": "10.1038/s41467-019-11601-2",
+      "limit": "MIS 6 maximum-stage reconstruction not independently dated to exactly 150 ka BP."
+    }
+  ],
+  "timeline": "Discrete source states only; no interpolation in this bite. Approximate BP-to-BCE conversion assumes 1950 reference; no precise event dates.",
+  "scope": "Separate regional visual trial. No changes to main historical map or building data."
+}

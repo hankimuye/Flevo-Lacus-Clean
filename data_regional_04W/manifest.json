@@ -1,0 +1,53 @@
+{
+  "format": "flevo-lacus-regional-extension-v1",
+  "years": [
+    1500,
+    1600
+  ],
+  "grid": {
+    "nx": 321,
+    "nz": 241,
+    "step": 128,
+    "x0": -12288,
+    "z0": -21120,
+    "frame": "Urk atlas, EPSG:3035 nominal local axes, +X east, +Z south. Display sampling, not historical precision."
+  },
+  "channels": [
+    "signed shoreline field in display metres, positive = land",
+    "peatland weight on dry surface",
+    "drowned peat weight on water"
+  ],
+  "frames": [
+    {
+      "year": 1600,
+      "file": "1600.rgbf",
+      "sha256": "0339ea52acadffff2e80b29858a21603093fb13cca2a612257ad941f1ddc5d17",
+      "dry": 17294
+    }
+  ],
+  "previous": {
+    "year": 1500,
+    "dry": 18103,
+    "file": "1500.rgbf",
+    "sha256": "b27f89382c5aa11b6a7f156635312780db4853aa963f25915ba6f4433b9a405c"
+  },
+  "base_manifest_sha256": "0a8a05610d8610f5d16e9e962479ce716814ca1d6a2aa859b740d158b55641c6",
+  "region_coverage": {
+    "file": "region_weight.u8",
+    "sha256": "80bd52109536cc89ea5fe51a9704b1c8f429599b03402fa2f461a5bdf2029a19"
+  },
+  "source_archive": "Urk_door_de_tijd_bronpakket.zip",
+  "sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "inputs": {
+    "gis/poptareg.npy": "fbf72a411f7f151da1032493ab8e70ac03c77a9e15a3650ad0de7022934eeb84",
+    "paleovideo_v3/popta_derived_masks.npz": "d31164917e82ddd905275ea1927bf8b103a9ea02cd885a563e467e5e9a81bfd5",
+    "gis/1500.npy": "53306a37278ff313715d3714024d3b1b68c7f3ecd1c0f427a2dfaa7ad440aa72"
+  },
+  "method": "Approximate Van Popta 1600 registration, same padded domain, source polygon, 128 m sampling and 2048 m edge blend as 04V. The RCE background outside regional coverage stays at 1500. The start reproduces the 04V 1500 field byte for byte. Interpolate all three channels between 1500 and 1600 only. Hold the regional reconstruction at 1600 after this date.",
+  "limits": "No measured shorelines, building sites, church-islet position, or cliff elevations. The local Urk detail is a separate, dimensionless hypothesis.",
+  "sources": [
+    "Y.T. van Popta, K.M. Cohen, P.C. Vos & T. Spek (2020), Landscape History 41(2), 27–56, figs. 7–10, https://doi.org/10.1080/01433768.2020.1835180",
+    "Vos et al., Atlas van Nederland in het Holoceen, RCE 2021 derivative grids."
+  ],
+  "rights": "Regional derivation used under CC BY 4.0 as confirmed by project owner. Retain all original attributions. Figures and publications not embedded."
+}

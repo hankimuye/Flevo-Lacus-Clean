@@ -1,0 +1,97 @@
+{
+  "format": "flevo-lacus-medieval-urk-later-guide-v2",
+  "status": "Dimensionless visual shape constraint only; not a dated coastline or geographic registration.",
+  "source_1652": "data_urk_1652/classes.bin; RCE Het Nederland van Blaeu (nominal 1652; Koel 1668, Vos 2019, Dou 1729)",
+  "source_1850": "data_urk_1652_1850/1850_classes.bin; directly sampled RCE 1850 native 70 m raster",
+  "source_hashes": {
+    "data_urk_1652/classes.bin": "bbdae7ebf68d291ea7dd689b6fae40246dc7aaa38d5b2dd408218fb15908145c",
+    "data_urk_1652_1850/1850_classes.bin": "76aa3c6dea000b4e637a047e6b740ce0f606325930558a8d77d0f3d10e00860d"
+  },
+  "method": "Smoothed outer envelope of land, salt marsh and inland-water classes for 1652, with interior water intentionally included ONLY as a form cue; 1850 land envelope independently computed for comparison. Gaussian sigma five display pixels and 6 pixel Douglas-Peucker simplification. Normalized into a hand-selected non-metric drawing frame. No historical coastline or local metric mapping is asserted.",
+  "normalized_drawing_extent": [
+    -1.12,
+    -1.34,
+    2.83,
+    1.06
+  ],
+  "outline_1652": [
+    [
+      1.967,
+      -1.336
+    ],
+    [
+      2.83,
+      -1.047
+    ],
+    [
+      1.789,
+      0.506
+    ],
+    [
+      0.298,
+      1.06
+    ],
+    [
+      -1.061,
+      0.663
+    ],
+    [
+      -0.951,
+      0.168
+    ],
+    [
+      0.21,
+      -0.295
+    ],
+    [
+      1.241,
+      -1.142
+    ]
+  ],
+  "outline_1850_comparison_only": [
+    [
+      2.276,
+      -1.274
+    ],
+    [
+      2.622,
+      -1.263
+    ],
+    [
+      2.713,
+      -1.089
+    ],
+    [
+      1.92,
+      0.261
+    ],
+    [
+      1.022,
+      0.587
+    ],
+    [
+      -0.754,
+      0.501
+    ],
+    [
+      -0.688,
+      0.041
+    ],
+    [
+      0.539,
+      -0.459
+    ],
+    [
+      1.437,
+      -1.109
+    ]
+  ],
+  "orientation_deg_north_of_east_diagnostic": [
+    29.6,
+    26.0
+  ],
+  "guide_usage": "1652 generalized envelope is a qualitative late-form influence; 1850 is an orientation cross-check only. Envelopes do not prove earlier dry ground or land loss. Model main terrain adds independent schematic southwest bult, western shoulder and changing church remnant and neck. No exact RD coordinates, elevations or calendar-derived retreat rates.",
+  "registered_model": false,
+  "historic_church_location": null,
+  "historic_elevation": null
+}

@@ -1,0 +1,109 @@
+{
+  "format": "flevo-lacus-lakes-v1",
+  "grid": {
+    "nx": 1025,
+    "nz": 865,
+    "step": 128,
+    "x0": -73728,
+    "z0": -61824
+  },
+  "source": "Vos e.a. 2018, RCE, TNO en Deltares. GIS 2021, CC BY 4.0. Reprojected project rasters.",
+  "source_manifest": "11def9fd3e0f3ae4bc84d663f83088134d05f92ed45fa4a75ed652466ad36960",
+  "basin_manifest": "b21ed315ed20c0bdfd5371aef92c9c7f1df1c48b50f0a5cde4da8fcc4f87450b",
+  "join_sha256": "dd4a2ff79b9477e1c10b59ac02dea354134e73cc195ac0331f846bc678f470e5",
+  "calendar": "astronomical, year 0 = 1 BCE",
+  "shore": "Same signed distance, peat weight and zero drowned-peat channel as 05A. No salinity or survey elevations.",
+  "sites_xz": {
+    "Urk": [
+      0,
+      0
+    ],
+    "Schokland": [
+      12032,
+      2176
+    ],
+    "noord": [
+      0,
+      -9984
+    ],
+    "zuid": [
+      -12032,
+      12032
+    ],
+    "strook": [
+      -9984,
+      0
+    ],
+    "boven Urk": [
+      0,
+      -4992
+    ]
+  },
+  "frames": [
+    {
+      "year": -1499,
+      "epoch": -1500,
+      "source_sha256": "2ba89b60ca75556d8480035b45a96394e92a1cfed332bf5b2ac9946a44ba5bd7",
+      "file": "-1500.rgbf",
+      "sha256": "9c0060e3323ff34a547c3515af4a2815ffc165a439114cdbedb1c297eada3b12",
+      "land_04V": 62909,
+      "peat_04V": 61279,
+      "lake_link": false,
+      "classes": {
+        "Urk": 8,
+        "Schokland": 4,
+        "noord": 2,
+        "zuid": 2,
+        "strook": 4,
+        "boven Urk": 4
+      }
+    },
+    {
+      "year": -499,
+      "epoch": -500,
+      "source_sha256": "2f7bdb842c39acafb654c245d71e2024c68aa20442f4f7fe29f28026ddb2163f",
+      "file": "-500.rgbf",
+      "sha256": "e19988f230cbe323844ddfea3e6e1115c52562b5cf675a06d47d31d071114297",
+      "land_04V": 57252,
+      "peat_04V": 56041,
+      "lake_link": false,
+      "classes": {
+        "Urk": 8,
+        "Schokland": 4,
+        "noord": 2,
+        "zuid": 2,
+        "strook": 4,
+        "boven Urk": 2
+      }
+    },
+    {
+      "year": -399,
+      "epoch": null,
+      "file": "passage.rgbf",
+      "sha256": "7dec9c8bc2e88a203995f31b71046dff53b4c901e6eedc72df659717fd515c99",
+      "status": "Illustrative local timing only, not an observed shoreline",
+      "rationale": "Vos, De Koning & Van Eerden (2015), fig. 5F-G, doi:10.1017/njg.2015.27",
+      "local_phase": 0.85,
+      "background_phase": 0.4
+    },
+    {
+      "year": -249,
+      "epoch": -250,
+      "source_sha256": "e0cf22c545160d56fc43d70e707fa5e1517953e8779e9d0e68636335b99f714c",
+      "file": "-250.rgbf",
+      "sha256": "18f348bfaaffb0931d22d05cee3c0191eeabf65dc101c0623fcde86a82854e7a",
+      "land_04V": 52475,
+      "peat_04V": 51330,
+      "lake_link": true,
+      "classes": {
+        "Urk": 4,
+        "Schokland": 4,
+        "noord": 1,
+        "zuid": 2,
+        "strook": 1,
+        "boven Urk": 1
+      }
+    }
+  ],
+  "link_phase": 0.845219
+}

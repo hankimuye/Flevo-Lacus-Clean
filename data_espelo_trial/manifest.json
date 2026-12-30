@@ -1,0 +1,41 @@
+{
+  "format": "flevo-lacus-espelo-topology-trial-v1",
+  "status": "dimensionless_illustration_not_registered_geography",
+  "historical_evidence": "../data_espelo_evidence/constraints.json",
+  "requirement": "FL-HIST-01",
+  "coordinate_system": "unitless normalized illustration panel, not projected coordinates; no scale, orientation, real-world locations or area conversion",
+  "precise_church_location": null,
+  "historical_shoreline": null,
+  "historical_island_area": null,
+  "historical_elevation_and_depth": null,
+  "actual_disappearance_date": null,
+  "qualification": {
+    "source": "Cornelis Koel, Het Eijlandt Urck, gelegen in de Zuijder Zee (1668)",
+    "published_comparison": "Anne Post, Het territorium Urck, Urcker Kroniek 2020/1, figs 13–14",
+    "url": "https://www.dorpshistorie.nl/SUUmagazine20201.pdf",
+    "result": "not qualified for registered geometry",
+    "reason": "Bibliographic identity and published cadastral comparison identified; no original-resolution map, map control coordinates, independent registration residuals or vector shoreline obtained. Direct facsimile inspection not completed. The 1668 map postdates the historical separation and cannot directly supply the old island outline.",
+    "next": "Obtain a legible archive facsimile or documented georeferenced derivative, identify stable distributed controls, quantify registration uncertainty, distinguish shoreline, shoal and drowned land, and retain source provenance"
+  },
+  "illustrative_parameters": {
+    "main_center": [0.64, 0.50],
+    "remnant_center": [0.23, 0.53],
+    "bridge_end": [0.51, 0.50],
+    "urk_symbol": [0.50, 0.50],
+    "replacement_symbol": [0.64, 0.41]
+  },
+  "keyframes_comment": "The years are narrative reference points and interpolation handles, not surveyed land states. Each row is [model year, main horizontal radius, remnant radius, bridge radius]. Positive radii describe schematic land, negative radii no emerged land. The model timing of intermediate thinning and eventual submergence is an authored illustration only.",
+  "keyframes": [
+    [1559, 0.25, 0.150, 0.074],
+    [1568, 0.25, 0.137, 0.035],
+    [1570, 0.25, 0.125, -0.010],
+    [1585, 0.24, 0.100, -0.020],
+    [1600, 0.235, 0.070, -0.020],
+    [1630, 0.230, 0.036, -0.020],
+    [1663, 0.225, -0.006, -0.020],
+    [1668, 0.225, -0.006, -0.020]
+  ],
+  "building_symbols": "Old church symbol before separation, question-mark symbol on remnant thereafter until ca. 1600: exact survival and collapse unknown. Replacement shown separately from around 1600 for teaching only; not the 1786 building. Neither symbol is a surveyed location.",
+  "integration": "Standalone F6 scene only. Existing F5 source-derived map remains byte-identical; no arbitrary local geographic patch or marker on incompatible 64 m grid.",
+  "palette": {"land": "#719561", "coast": "#b9af7d", "water": "#477e99"}
+}

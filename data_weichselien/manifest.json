@@ -1,0 +1,453 @@
+{
+  "format": "flevo-lacus-weichselien-trial-v1",
+  "source_archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "prior_saalien_manifest_sha256": "1d2bf25f495d3731618b5b4957169976d80fa2bd6204a0e5da6948c6a11cb349",
+  "source_crs": "EPSG:28992",
+  "source_raster": {
+    "shape": [
+      684,
+      760
+    ],
+    "west_m": -1030874.21,
+    "top_m": 1599524.326,
+    "spacing_m": 3157.8947368421054,
+    "registration_source_sha256": "3bb9aaa2f5292f5afee723b85adc39c0977e539607a1f31ec82026a436f03ab8"
+  },
+  "grid": {
+    "projection": "EPSG:3035",
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "cells": 400,
+    "spacing_m": 4000,
+    "extent_m": 1600000
+  },
+  "display": {
+    "camera_radius_m": 740000,
+    "max_illustrative_ice_relief_m": 16000.0,
+    "ramp_distance_m": 120000.0,
+    "land_water_datum_m": 0,
+    "note": "All ice height is illustrative, not measured or simulated thickness. No reconstructed ground elevation."
+  },
+  "classes": [
+    "water",
+    "forest",
+    "open forest/taiga",
+    "grassland/steppe",
+    "tundra",
+    "bare or other",
+    "ice overlay"
+  ],
+  "palette_rgb": [
+    [
+      117,
+      166,
+      190
+    ],
+    [
+      88,
+      132,
+      83
+    ],
+    [
+      157,
+      179,
+      119
+    ],
+    [
+      209,
+      186,
+      130
+    ],
+    [
+      173,
+      163,
+      153
+    ],
+    [
+      211,
+      208,
+      196
+    ],
+    [
+      233,
+      246,
+      251
+    ]
+  ],
+  "anchors": [
+    {
+      "ka_bp": 125,
+      "approximate_bce": 123051,
+      "era": "Eemian",
+      "source_member": "gis/i125.npy",
+      "source_sha256": "d68b9c51aa158a27a2223912ab11990553fa06e0801560f2f636afe1a663d600",
+      "ice_source_id": "KRAPP_MASK",
+      "ice_source": "Krapp et al. 2021 climate mask",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 1,
+      "urks_source_ice": 0,
+      "ice_cells": 0,
+      "all_cells": 160000,
+      "display_class_counts": [
+        50811,
+        92108,
+        15999,
+        741,
+        341,
+        0,
+        0
+      ],
+      "fields": {
+        "classes": {
+          "name": "125_classes.bin",
+          "sha256": "b9ccbbbcf23dc8a13eb4133591b30957f22f859bd57bca43c19f3cd0724abd0e",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "125_ice.bin",
+          "sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "125_rgb.bin",
+          "sha256": "20239f80ac5ccc21cc852a5224c78b102a78e3455c2363afef6e977834271a24",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "125_display_height.bin",
+          "sha256": "5340736973d29d62d7a90a622fef9dc4d85c3d9813b21659d0f5f0bd1531a1b3",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 115,
+      "approximate_bce": 113051,
+      "era": "Eemian / Weichselian transition",
+      "source_member": "gis/i115.npy",
+      "source_sha256": "5002338a56c3fb7b9b5082cd4ed7ab85e0f43b62a818a260e80628585f395290",
+      "ice_source_id": "KRAPP_MASK",
+      "ice_source": "Krapp et al. 2021 climate mask",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 1,
+      "urks_source_ice": 0,
+      "ice_cells": 6366,
+      "all_cells": 160000,
+      "display_class_counts": [
+        34721,
+        105874,
+        8063,
+        213,
+        4763,
+        0,
+        6366
+      ],
+      "fields": {
+        "classes": {
+          "name": "115_classes.bin",
+          "sha256": "0224d9a326dd88e9ea673a2526c631f160da4eb796c64a9a9d61e81ca4b0d418",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "115_ice.bin",
+          "sha256": "c9445046a7fdbdb191f3eff5b73f65c3593c49136b32c0982652c294d9b881d5",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "115_rgb.bin",
+          "sha256": "e1ef83f686bec97e87d5e0bacb609def20cf9a5c2d2a186f48cd00a292992961",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "115_display_height.bin",
+          "sha256": "ac825e6afff00148f0e7bf908a35f685c0e3ff4c47426eff7467b123cfda43b3",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 70,
+      "approximate_bce": 68051,
+      "era": "Weichselian",
+      "source_member": "gis/i70.npy",
+      "source_sha256": "a591979975b2cb37e5a601d195734d1484c7dac4ef07b4a686bd714e68ebe0af",
+      "ice_source_id": "KRAPP_MASK",
+      "ice_source": "Krapp et al. 2021 climate mask",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 2,
+      "urks_source_ice": 0,
+      "ice_cells": 29927,
+      "all_cells": 160000,
+      "display_class_counts": [
+        16296,
+        13446,
+        78453,
+        4887,
+        16991,
+        0,
+        29927
+      ],
+      "fields": {
+        "classes": {
+          "name": "70_classes.bin",
+          "sha256": "15382c448d963ef4253e5a77d9b07dc358d08beb6081f7caea15b657369ca68a",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "70_ice.bin",
+          "sha256": "3a5f1851e6add0f94458d0e271b279fdce042eb3e63fcf0150c43523b499563e",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "70_rgb.bin",
+          "sha256": "ab76335fab37b0935cdfa1338f9349ce2f5fd6d0a6718a5a7ebd2c5049863c1e",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "70_display_height.bin",
+          "sha256": "638ab5bd4f64441cc073119801134ab9d4b9da43451ac09f20bfe3ab75e9e27a",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 30,
+      "approximate_bce": 28051,
+      "era": "Late Weichselian",
+      "source_member": "gis/i30.npy",
+      "source_sha256": "02e673dd8287be58d7bf1685556e78c792d1244a61e1abf54943ed2919332e5d",
+      "ice_source_id": "KRAPP_MASK",
+      "ice_source": "Krapp et al. 2021 climate mask",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 2,
+      "urks_source_ice": 0,
+      "ice_cells": 50401,
+      "all_cells": 160000,
+      "display_class_counts": [
+        2804,
+        1109,
+        82342,
+        3566,
+        19778,
+        0,
+        50401
+      ],
+      "fields": {
+        "classes": {
+          "name": "30_classes.bin",
+          "sha256": "1d37565586d124b36987afa86d0ed48ceeadbb05887c56a6f3d5fb6b75c19185",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "30_ice.bin",
+          "sha256": "1de3b2e92a8ea357fbccd5b46262566740c7298933356086ddc0c19116ef22c8",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "30_rgb.bin",
+          "sha256": "431eb323903441262b4166617eb9add66e3e79d9e317b95bff9c261414833c4b",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "30_display_height.bin",
+          "sha256": "a5f77027caeb40592b072dfb833b5c365ac87eaf5fc5e5520cac8594415c9d81",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 25,
+      "approximate_bce": 23051,
+      "era": "Late Weichselian",
+      "source_member": "gis/i25.npy",
+      "source_sha256": "6a514c85ed188973cbfeac7f71bba2fa9b38026e08baa9634a673543d711a6fe",
+      "ice_source_id": "DATED1_MC",
+      "ice_source": "DATED-1 most-credible ice margin",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 2,
+      "urks_source_ice": 0,
+      "ice_cells": 51420,
+      "all_cells": 160000,
+      "display_class_counts": [
+        1225,
+        993,
+        63186,
+        2147,
+        32405,
+        8624,
+        51420
+      ],
+      "fields": {
+        "classes": {
+          "name": "25_classes.bin",
+          "sha256": "558aef6556ea19b8e5a97d3040d5c74cce2f9dd56a1569e78eba4bc4f53bc49f",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "25_ice.bin",
+          "sha256": "fcf7bd33994e60389f2675e36cba5f7c9b30bb23d5ec688ceed22acf7a15f40e",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "25_rgb.bin",
+          "sha256": "4669bb7fc6eead3549e285eccd193fbe895f972ef99c0ee2d4fb814e274df599",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "25_display_height.bin",
+          "sha256": "5d7db0a5e36482a6a14cb301475854f796f866fd29b0e7cb4d32f0c8799300a2",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 20,
+      "approximate_bce": 18051,
+      "era": "Late Weichselian",
+      "source_member": "gis/i20.npy",
+      "source_sha256": "96a6fc542900ff81040b2497ba7898b108b0da7f801affeddf0b850e6897464f",
+      "ice_source_id": "DATED1_MC",
+      "ice_source": "DATED-1 most-credible ice margin",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 2,
+      "urks_source_ice": 0,
+      "ice_cells": 57227,
+      "all_cells": 160000,
+      "display_class_counts": [
+        2502,
+        6495,
+        78938,
+        2183,
+        10087,
+        2568,
+        57227
+      ],
+      "fields": {
+        "classes": {
+          "name": "20_classes.bin",
+          "sha256": "5da4688a3d32ad856071140fdb31384f68dae765248527cded6016be0da5ceb3",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "20_ice.bin",
+          "sha256": "8217b89a86e8f0ebdd0c17ec8e75464401884889ee4f9be615b82b81fda9efeb",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "20_rgb.bin",
+          "sha256": "ba726f2889da132145712a82e60b474a44698e22d56dc2807039bc56c78e8268",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "20_display_height.bin",
+          "sha256": "df505e974b6cae884ff4f5f9aaf2109787227a846e11b69bd450e3817909733b",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 15,
+      "approximate_bce": 13051,
+      "era": "Deglaciation",
+      "source_member": "gis/i15.npy",
+      "source_sha256": "0bffc54e0f92d5a78c7d8068e20585c43f40f48ab53868e07d812b70e648bbf4",
+      "ice_source_id": "DATED1_MC",
+      "ice_source": "DATED-1 most-credible ice margin",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 1,
+      "urks_source_ice": 0,
+      "ice_cells": 15418,
+      "all_cells": 160000,
+      "display_class_counts": [
+        11314,
+        84644,
+        32255,
+        242,
+        8823,
+        7304,
+        15418
+      ],
+      "fields": {
+        "classes": {
+          "name": "15_classes.bin",
+          "sha256": "d6f441a64a9a43756889dcf9bd15b93d8a64fa12808fd381803819396b80a45a",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "15_ice.bin",
+          "sha256": "d4d3bc6174a67f224bd5add5e4a4ad51b06a38c743663754e0b4a6ed8f59c174",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "15_rgb.bin",
+          "sha256": "6dd5dc363e4d4253866015d99eb89bacd14ca0fca26fd03b3d675ca4394168da",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "15_display_height.bin",
+          "sha256": "d1b1f803cb8c5e395ed3ed240449c45a81ea878b9f8f0810cc1a5c5a1db8f9e5",
+          "bytes": 643204
+        }
+      }
+    },
+    {
+      "ka_bp": 11,
+      "approximate_bce": 9051,
+      "era": "Early Holocene transition",
+      "source_member": "gis/i11.npy",
+      "source_sha256": "fd7a7c8a6b4acfe2736a7cf5c2df1df460004106797e1ca83f28226c0810b2c6",
+      "ice_source_id": "DATED1_MC",
+      "ice_source": "DATED-1 most-credible ice margin",
+      "background_source": "Krapp et al. 2021 broad model land/water and biome classes",
+      "urks_source_class": 1,
+      "urks_source_ice": 0,
+      "ice_cells": 1527,
+      "all_cells": 160000,
+      "display_class_counts": [
+        30272,
+        104043,
+        19451,
+        2394,
+        2313,
+        0,
+        1527
+      ],
+      "fields": {
+        "classes": {
+          "name": "11_classes.bin",
+          "sha256": "a0456c185e6ef444eb4b44066066d424bc702118e02258e3a2b0530132791ee9",
+          "bytes": 160000
+        },
+        "ice": {
+          "name": "11_ice.bin",
+          "sha256": "7c4d6f9d305f3fa948dfb57f0fc8b9e20f759546c7ec60cf8fe5c6a08752b36d",
+          "bytes": 160000
+        },
+        "rgb": {
+          "name": "11_rgb.bin",
+          "sha256": "dabbaa70273769ab316d545206f770f7c170dbb017c8d9fb1eed7fec87209eaa",
+          "bytes": 480000
+        },
+        "display_height": {
+          "name": "11_display_height.bin",
+          "sha256": "ad7b470c3acfe61230af8891bcd2adbf5e316a16197319cd83fdda1163ab66c4",
+          "bytes": 643204
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Krapp et al. 2021",
+      "doi": "10.1038/s41597-021-01009-3",
+      "limit": "0.5 degree, 1000-year global model; raster resampling does not add native detail."
+    },
+    {
+      "name": "Hughes et al. DATED-1",
+      "doi": "10.1111/bor.12142",
+      "limit": "Most-credible model/geomorphological margin from archived TS25_mc through TS11_mc; minimum and maximum bounds not retained in animation derivatives."
+    }
+  ],
+  "timeline": "Discrete snapshots; 30 to 25 ka BP switches ice sources, differences are not necessarily observed advance. No interpolation.",
+  "scope": "Separate expanded regional trial; unchanged Saalien source bundle, main timeline, and building geometry."
+}

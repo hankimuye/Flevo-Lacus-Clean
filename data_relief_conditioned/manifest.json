@@ -1,0 +1,150 @@
+{
+  "format": "flevo-lacus-ahn2-ground-reference-v1",
+  "source": {
+    "authority": "AHN Dataroom / Ellipsis Drive WCS",
+    "source_product": "AHN2 DTM 0.5m, downsampled numeric coverage",
+    "url": "https://api.ellipsis-drive.com/v3/ogc/wcs/e96b10b9-e964-414c-958c-57a9dbe24e62?SERVICE=WCS&VERSION=1.1.1&REQUEST=GetCoverage&IDENTIFIER=f380e0a0-4446-4d79-b2d1-3d4df40cbc93&BOUNDINGBOX=618800,6916900,626500,6924700,urn:ogc:def:crs:EPSG::3857&FORMAT=GeoTIFF&GRIDBASECRS=urn:ogc:def:crs:EPSG::3857&GRIDCS=urn:ogc:def:cs:OGC:0.0:Grid2dSquareCS&GRIDTYPE=urn:ogc:def:method:WCS:1.1:2dSimpleGrid&GRIDORIGIN=618800,6924700&GRIDOFFSETS=8,-8",
+    "sha256": "314a4716733f5bc5b5dbc39b6a8d3b82e5837f899f676dfd61b5611a029c9d40",
+    "asset": "source/ahn2_urk_reference_3857.tif",
+    "acquired": "2026-12-22",
+    "survey_period": "2007\u20132012; local date not verified",
+    "vertical_units": "AHN2 interpreted in metres; AHN1 centimetre conversion supported by comparison, not explicit WCS metadata",
+    "raster_size": [
+      963,
+      976
+    ],
+    "web_mercator_pixel_size": [
+      7.995846313603323,
+      -7.991803278688525
+    ]
+  },
+  "grid": {
+    "extent_m": 16384,
+    "origin": {
+      "lat": 52.6623,
+      "lon": 5.5934,
+      "easting": 4023052.38099789,
+      "northing": 3292726.19320179
+    },
+    "projection": "EPSG:3035",
+    "fine_extent_m": 4096,
+    "fine_spacing_m": 16,
+    "fine_samples": 257,
+    "coarse_spacing_m": 64,
+    "edge_blend_m": 256
+  },
+  "samples": {
+    "strict_land": 23700,
+    "valid_reference_land": 22639,
+    "estimated_nearest_land": 1061,
+    "furthest_gap_m": 80.0,
+    "unblended_valid_reference": 17292,
+    "fine_mesh_nodes_changed_or_recoloured": 23326,
+    "centre_height_m": 9.103681564331055,
+    "max_reference_land_m": 9.380123138427734
+  },
+  "comparison": {
+    "paired_strict_land": 22627,
+    "ahn1_gt_ahn2_by_2m": 2138,
+    "ahn1_lt_ahn2_by_2m": 64,
+    "centre_ahn1_m": 15.27745246887207,
+    "centre_ahn2_m": 9.103681564331055,
+    "polder_pairs": 13376,
+    "polder_selection": "both heights below -1m and RCE distance >128m",
+    "polder_median_delta_m": 0.0202370285987854,
+    "polder_correlation": 0.9502618168950803,
+    "polder_delta_05_95_m": [
+      -0.28040701150894165,
+      0.49551573395729065
+    ],
+    "difference_05_50_95_m": [
+      -0.2841779112815857,
+      0.07065916061401367,
+      2.7542295694351195
+    ],
+    "interpretation": "AHN1 urban areas >1 km\u00b2 were not filtered (AHN products documentation). Positive differences are candidates, not proven individual rooftops; epoch and interpolation also differ."
+  },
+  "stitch": {
+    "base_triangles": 254720,
+    "internal_edge_incidence_verified": true,
+    "paired_patch_segments": 1024,
+    "serialized_mesh_edges": 387125,
+    "serialized_all_internal_edges_paired": true,
+    "projected_area_m2": 268435456.0,
+    "shoreline_policy": "piecewise linear interpolation of original 64m RCE signed-distance triangles; no new shoreline evidence"
+  },
+  "fields": {
+    "reference_height_m.f32": "f2d41041ba3a181d55ccc7b4837319e1fe130f8fdcff0b531499c2a8aa3fa98a",
+    "reference_valid.u8": "e256e6277d6cab45240f295ce71c9867fd73ba19baad5605490765cde2f6578c",
+    "paired_delta_m.f32": "f54455bd097f2f5eb5cee02de1af40aa1ef663f86f14849b2cfe4875362b7fab",
+    "paired_valid.u8": "6bf2ab37b998fc4dfea0d02a94b09bea822fcdb0331b870829d89a17bb54c06a",
+    "positive_difference_gt2m.u8": "90d68f8e4cd03983723f4a40f712a5e0c969d1f5370b3ec41080212fc2ebe6d6",
+    "land_provenance.u8": "32d1f7d12fbc82e48793e9f3a9dcf829519744e21fcca47a9151f6700a02480e",
+    "land_height_m.f32": "addcaf345e7e69ab5b691af12cfb91854daf0c088ccfe5800a58356f0b32cde1",
+    "shore_distance.f32": "56182e4763206ed22bdf8e316ad7b22c517bc25af9c4308c76f8b6a89e871626",
+    "blend_weight.f32": "dbeaa41982361b0e0c5e6412960d36f0faa0e755a2286a115af9e3dde79a29ea"
+  },
+  "meshes": {
+    "land": {
+      "vertices": 50873,
+      "triangles": 99280,
+      "projected_area_m2": 108520272.31120981,
+      "min_y": -6.0,
+      "max_y": 9.380123138427734,
+      "files": {
+        "vertices": {
+          "name": "land_vertices.f32",
+          "sha256": "599e704ae8d1c6d140311f2d7914673317fcc7b0d649b10be0fc1a63f8f79d3f"
+        },
+        "normals": {
+          "name": "land_normals.f32",
+          "sha256": "54145bf0fafdadd5c8492fd4a92aeaeff102e7102278a521d7e141edc0f55112"
+        },
+        "colors": {
+          "name": "land_colors.f32",
+          "sha256": "e469f42a451b6c4755749fc5746f6a562f457467c5441fe5632498f936a09136"
+        },
+        "indices": {
+          "name": "land_indices.i32",
+          "sha256": "d55abd7faa4cfd54e743100ee8fbee3df0a32f46497d63634a7024bcd35b97fa"
+        }
+      },
+      "removed_float_degenerate": 0
+    },
+    "water": {
+      "vertices": 80471,
+      "triangles": 158460,
+      "projected_area_m2": 159915183.6887902,
+      "min_y": 0.0,
+      "max_y": 0.0,
+      "files": {
+        "vertices": {
+          "name": "water_vertices.f32",
+          "sha256": "79c8a07566ad8d136d01f57fc78fe9f954717768b5f5760a3624ae6411df4856"
+        },
+        "normals": {
+          "name": "water_normals.f32",
+          "sha256": "ee2e4792cebdae38518653eb10ef46f8b7af4f845ae17eb002bfec764aedf88d"
+        },
+        "colors": {
+          "name": "water_colors.f32",
+          "sha256": "cc5c5732df07e3f3b8f6ed817a19a2519f6c70f72dd80469ab7d30f69bc28310"
+        },
+        "indices": {
+          "name": "water_indices.i32",
+          "sha256": "3d60d6096bee0f2bdd89c2f37f7bf8297b18d2cc5153ff233ff2f07204852c74"
+        }
+      },
+      "removed_float_degenerate": 0
+    }
+  },
+  "display": {
+    "vertical_exaggeration": 4,
+    "coverage_radius_m": 5000
+  },
+  "limitations": [
+    "Isolated visual proxy: filtered AHN2 measured 2007\u20132012 within central patch, blends to AHN1 at edge, unchanged coarse AHN1 elsewhere (which may contain buildings).",
+    "Not a historical 2000 survey. Reference gaps are nearest-land estimates and blended boundaries are modeled.",
+    "RCE shoreline and schematic water unchanged; buildings and vegetation not added. No automatic application to other dates."
+  ]
+}

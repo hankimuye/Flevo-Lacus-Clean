@@ -1,0 +1,133 @@
+{
+  "format": "flevo-lacus-building-source-qualification-v1",
+  "presentation_year": 2027,
+  "retrieved_date": "2026-12-22",
+  "scope": {
+    "crs": "EPSG:3035",
+    "origin_easting": 4023052.38099789,
+    "origin_northing": 3292726.19320179,
+    "half_extent_m": 2048,
+    "selection": "entire BAG footprints intersecting central 4096m square",
+    "coordinate_order": "local Godot x east, z south; ring closure retained; rounded to 0.001m (not source accuracy)",
+    "vertical_datum": "NAP, metres, source heights not rescaled",
+    "camera_max_tested_corner_radius_m": 1605.95
+  },
+  "source": {
+    "bag_collection_updated": "2026-12-21T00:00:00Z",
+    "bag_license": "Public Domain Mark 1.0; Kadaster/PDOK",
+    "bag_url": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/pand",
+    "3dbag_layer": "BAG3D:lod12 (2D footprint + height attributes)",
+    "3dbag_wfs": "https://data.3dbag.nl/api/BAG3D/wfs",
+    "3dbag_attribution": "© 3DBAG by tudelft3d and 3DGI",
+    "3dbag_license": "CC BY 4.0",
+    "3dbag_license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "3dbag_copyright_url": "https://docs.3dbag.nl/en/copyright/",
+    "3dbag_schema_url": "https://docs.3dbag.nl/en/schema/layers/",
+    "3dbag_release": "WFS release not independently identified; per-model AHN survey years retained",
+    "transform": "RD New (EPSG:28992) to EPSG:3035; current footprint used, 3DBAG height attributes matched by BAG ID and IoU"
+  },
+  "counts": {
+    "bag_downloaded": 11033,
+    "3dbag_downloaded_parts": 8365,
+    "3dbag_unique_buildings": 8361,
+    "bag_in_scope": 9276,
+    "confirmed_standing_candidates": 7832,
+    "qualified": 6592,
+    "held": 1240,
+    "excluded_inventory": 1444,
+    "3dbag_ids_in_query_not_present_in_bag_response": 0
+  },
+  "scope_status_counts": {
+    "Pand gesloopt": 1123,
+    "Pand in gebruik": 7820,
+    "Verbouwing pand": 21,
+    "Pand ten onrechte opgevoerd": 274,
+    "Sloopvergunning verleend": 6,
+    "Niet gerealiseerd pand": 14,
+    "Pand in gebruik (niet ingemeten)": 6,
+    "Bouwvergunning verleend": 8,
+    "Bouw gestart": 4
+  },
+  "held_reasons": {
+    "model_quality_review": 147,
+    "footprint_changed_or_generalised": 239,
+    "construction_year_after_survey_or_unknown": 10,
+    "no_3dbag_match": 840,
+    "multipart_model_review": 4
+  },
+  "qualified_height_survey": {
+    "ahn3 / 2016": 2,
+    "ahn4 / 2022": 6450,
+    "ahn3 / 2015": 140
+  },
+  "matched_iou_percentiles": {
+    "0": 0.14,
+    "5": 0.987,
+    "50": 0.997,
+    "95": 0.999,
+    "100": 1.0
+  },
+  "qualified_height_percentiles_m": {
+    "0": 1.865,
+    "5": 2.382,
+    "50": 6.429,
+    "95": 8.169,
+    "100": 18.039
+  },
+  "qualification": {
+    "iou_min": 0.95,
+    "height_range_m": [
+      0.5,
+      100
+    ],
+    "require_single_valid_model": true,
+    "require_standard_extrusion_valid_quality": true,
+    "require_construction_year_not_after_survey": true,
+    "eligible_bag_status": [
+      "Pand buiten gebruik",
+      "Pand in gebruik",
+      "Pand in gebruik (niet ingemeten)",
+      "Sloopvergunning verleend"
+    ],
+    "height_definition": "3DBAG 70th percentile roof NAP minus 3DBAG ground NAP; not actual ridge or individual roof form"
+  },
+  "limitations": [
+    "Qualified is a conservative screening, not an assertion that roofs remain unchanged since the survey. Same-footprint renovations may be newer.",
+    "Unqualified footprints retained separately, no fabricated height. Excluded lifecycle states retained for audit only.",
+    "No modern buildings placed on 3D ground yet; terrain contact, building scale under vertical exaggeration, water conflicts and actual roof geometry are next-step checks.",
+    "Neighborhood only; no buildings outside central scope. 2027 is presentation year, not source observation year."
+  ],
+  "source_sha256": {
+    "3dbag_00000.geojson": "11f6b1c449de3960835949f5da0447cbd3017c0e795a103d4ff34540ce6ddf91",
+    "3dbag_01000.geojson": "2123e6a31e49ede2ad30caefe3e017a8ddd105538df76c93aceec8490e2077ff",
+    "3dbag_02000.geojson": "b5d6facd956aa4300375d425932229c6e304d11dd0d4d3e3ae24539d26f5d6a4",
+    "3dbag_03000.geojson": "b6752af74f6f74c4d634bcdf169fe77b7740fcaaff347769d857e5b17b3b5523",
+    "3dbag_04000.geojson": "fe2fe14296adc6229c0abb0fbfd1aadf7c8fc50bedbe2ac7e4345b5a440c28bb",
+    "3dbag_05000.geojson": "25a7e3a9d050b6bd01d69512491b82981b137cf6e59ca3370c3072248dad709f",
+    "3dbag_06000.geojson": "dd515d381da6cec281c273d409aaa2a3a0478ae980917fdd61f81c5053b96074",
+    "3dbag_07000.geojson": "c18ffa11f2614607ce99b35d1c4c7fbc728c17333180c7d2ce476dc2bca81880",
+    "3dbag_08000.geojson": "fecc6d9e5794e5f3b90db40ba5fc556d0d2285e48d499ac2c9a8d323556b603a",
+    "3dbag_capabilities.xml": "cb87041c7545efbd14f0dd7b8762f4e61d6e63ad90debfefc3cbed492a321816",
+    "3dbag_hits.xml": "f53734435af388459348a4aecd07d4ab1426582e779ce7c8b6e4b851b2acf597",
+    "bag_000.geojson": "c10683f86c774f04af8eda2f3c58423dd67d4205dbd57ca8cae1c64b9e15d544",
+    "bag_001.geojson": "70c32d09ef09481a56f5210d78a7964fb37068069a2cf40f1784d13b5b91cd43",
+    "bag_002.geojson": "3482ebd4d1c88aa15a4ca17e5d8c5c0c1e2706ab301c499fc20c2e5db947e0a7",
+    "bag_003.geojson": "4ca35740bd91a07108be50a89993eec09b54c680659da657c1b754eca780d848",
+    "bag_004.geojson": "f4b9f263a3ce3bed5164cd24c23bbbf2b409cb30cf78f9ef67e3151244502074",
+    "bag_005.geojson": "fea03437c1fcec969fe0120b33bdd5bb70387db2cbe4a4e3d84f0c265f3ddff1",
+    "bag_006.geojson": "b7914d73c8a8717db3d012a72cb5ac814481f52e950183777fc4df04d216f92c",
+    "bag_007.geojson": "0311273592539a2ce6077ebe8b6c20c91dda9967cab0be2f6d636695255bf833",
+    "bag_008.geojson": "44614929bdec0eb916622dda6feb925c1f22e5a4e95c47e7bd6a33c0fd69314b",
+    "bag_009.geojson": "3f0e3856fef7617c3009ebbbf3054646fa6151485f8b944ff0e2bc4b2e4d0262",
+    "bag_010.geojson": "f190015eb7b1b7a81fc5edfcba6e7550b7968ba05e0548723e3976189b8f0c88",
+    "bag_011.geojson": "e3df3f4675e5b7b37a9a58c855ff790108553968afe1a2cab6c72542a86bdb07",
+    "bag_collection.json": "4d5e6f75fd9fe6d7c5433a97e80279d5d6101f40af806651a2f1d45a8b332fc3",
+    "bag_collections.json": "c06132842d7f53a48630b8515d9eb4b8d2c1bb6e3da4a70458a05e8edd64635a",
+    "request_pages.json": "2e75a44788c5be7b16c9bcd18b0fc781898063ed4ee8afcaf3368c53b352ce0d"
+  },
+  "derived_sha256": {
+    "qualified_buildings.json": "2c525ba64c3eb05d4e601ed88a9c8458955d6936b0d84892dee6b848f26343c4",
+    "held_buildings.json": "2230336fc125160aeeccf3f6e9e6c6d0146c7eeb4101e5a5ba0f884a7a7e11d3",
+    "excluded_inventory.json": "d9f0c7c0e6564a86aafe342da77fcbdb047473d6f8204da80413829b35fa2bd5"
+  }
+}

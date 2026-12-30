@@ -1,0 +1,1746 @@
+{
+  "format": "flevo-lacus-regional-engineering-v1",
+  "source_archive_sha256": "9ba9d9336eca1c608b772bb9648a65d214ed82c86f8544799c17ed70498d729e",
+  "archive_members": {
+    "engineering/polders.geojson": "63f8b8e93daba9d1049185baa87b3f8cb2ff89a7f7661b30e4a90bd984111471",
+    "engineering/dikes.geojson": "09fa83309398abbf9b95b6ad42abba0bbcc832082d1cfc7826f86bf973d86e57",
+    "engineering/README.md": "fcd6cb941edc39e92e7cfbe7269921545fc7df78462b76ca45cb4a30fb9c478a",
+    "research/animation_anchors_v1.0.csv": "c59ccfd850f07a0d45e00b625c0b1c1a20796ce96f3634768100b478aae1502e"
+  },
+  "dependencies": {
+    "data_regional_base/manifest.json": "b63239c3f8af937d61b36b96b9976fafc9b52b11ba2e53fcbc4c1949dcfff6e8",
+    "data_regional_base/rce1850.u8": "2fef4c1e3fd8ecab59582f33588057518f93409a8d7f55aabe401aee45645589",
+    "data_regional_base/rce2000.u8": "ef000fe06e2eb8dc3410b3412f545c11a09982390f90fe6fabd892695380450d",
+    "data_historical/nop_basin.u8": "fa428ce351ac1cfc590a23b16a04de3632ff3a2c07282ed90579a2a6b3af350d",
+    "data_historical/nop_eligible.u8": "bf79499f37f6c864b89aedd731bfa1406e11ab62b3f4798edad330dffdbc5c58",
+    "data_historical/nop_schematic_bed.f32": "d05025f2a70cf21f342efdff0845c2e68fba7c6c3dd96297281053028d386942",
+    "data_historical/drainage_basin.json": "07c605ceb8c614776c1164e888b6de4119c9e9a6e81368abd95ecd602652c362",
+    "data_coverage_review/spatial_audit.json": "58e3662bf5263706dc6a85f948e7070debbb6289776a06e57a5a9d5e012d168d"
+  },
+  "nodes": 2501,
+  "pitch_m": 64,
+  "extent_m": 160000,
+  "owner": {
+    "name": "polder_owner.u8",
+    "bytes": 6255001,
+    "sha256": "e477e261bfa1587c1c25a56901a22a7da70c0397d1ebac9622d13f3ca82be7c3"
+  },
+  "bed": {
+    "name": "emergence_carrier.f32",
+    "bytes": 25020004,
+    "sha256": "85534cb67e4b5534fb8e03e513660b68918370f0ddf3d5aa541e8c5831074aaf"
+  },
+  "polders": [
+    {
+      "id": "wm",
+      "owner": 1,
+      "source_properties": {
+        "id": "wm",
+        "name": "Wieringermeer",
+        "start": 1930.11,
+        "end": 1930.635616,
+        "flood": 1945.290411,
+        "redrain": 1945.60274,
+        "restored": 1945.942466
+      },
+      "eligible_count": 48114,
+      "old_land_inside": 430,
+      "modern_water_or_unknown_inside": 43,
+      "shared_eligible_nodes_assigned_earlier": 0
+    },
+    {
+      "id": "nop",
+      "owner": 2,
+      "source_properties": {
+        "id": "nop",
+        "name": "Noordoostpolder",
+        "start": 1941.016438,
+        "end": 1942.687671
+      },
+      "eligible_count": 116247,
+      "old_land_inside": 1934,
+      "modern_water_or_unknown_inside": 761,
+      "shared_eligible_nodes_assigned_earlier": 0
+    },
+    {
+      "id": "of",
+      "owner": 3,
+      "source_properties": {
+        "id": "of",
+        "name": "Oostelijk Flevoland",
+        "start": 1956.699454,
+        "end": 1957.487671
+      },
+      "eligible_count": 130118,
+      "old_land_inside": 0,
+      "modern_water_or_unknown_inside": 1080,
+      "shared_eligible_nodes_assigned_earlier": 0
+    },
+    {
+      "id": "zf",
+      "owner": 4,
+      "source_properties": {
+        "id": "zf",
+        "name": "Zuidelijk Flevoland",
+        "start": 1967.813699,
+        "end": 1968.407104
+      },
+      "eligible_count": 106066,
+      "old_land_inside": 0,
+      "modern_water_or_unknown_inside": 858,
+      "shared_eligible_nodes_assigned_earlier": 0
+    }
+  ],
+  "dikes": [
+    {
+      "id": "wm_east",
+      "name": "Wieringermeerdijk",
+      "activation": "wm_dike",
+      "vertices_xz_m": [
+        [
+          -33042.087,
+          -12574.969
+        ],
+        [
+          -32283.153,
+          -20501.816
+        ],
+        [
+          -34612.727,
+          -25153.177
+        ],
+        [
+          -34597.852,
+          -25478.657
+        ],
+        [
+          -34773.389,
+          -25783.01
+        ],
+        [
+          -34945.775,
+          -25839.065
+        ],
+        [
+          -36650.751,
+          -29237.993
+        ]
+      ],
+      "source_properties": {
+        "id": "wm_east",
+        "name": "Wieringermeerdijk",
+        "start": 1927.4,
+        "end": 1929.572603,
+        "both": true
+      }
+    },
+    {
+      "id": "afsluitdijk",
+      "name": "Afsluitdijk",
+      "activation": "afsluit",
+      "vertices_xz_m": [
+        [
+          -37345.821,
+          -29976.915
+        ],
+        [
+          -37213.319,
+          -30219.967
+        ],
+        [
+          -37312.79,
+          -30319.354
+        ],
+        [
+          -37221.006,
+          -30387.847
+        ],
+        [
+          -37261.499,
+          -30452.372
+        ],
+        [
+          -37169.615,
+          -30422.529
+        ],
+        [
+          -36219.387,
+          -31107.169
+        ],
+        [
+          -20032.471,
+          -44989.158
+        ],
+        [
+          -19632.511,
+          -45230.799
+        ],
+        [
+          -16476.298,
+          -46110.51
+        ],
+        [
+          -14831.254,
+          -47650.494
+        ],
+        [
+          -14346.686,
+          -47835.092
+        ]
+      ],
+      "source_properties": {
+        "id": "afsluitdijk",
+        "name": "Afsluitdijk",
+        "start": 1927.1,
+        "end": 1932.404372,
+        "both": true
+      }
+    },
+    {
+      "id": "urk_lemmer",
+      "name": "Urk – Lemmer",
+      "activation": "urk_lemmer",
+      "vertices_xz_m": [
+        [
+          90.422,
+          -193.907
+        ],
+        [
+          -9.303,
+          -668.914
+        ],
+        [
+          129.225,
+          -11250.696
+        ],
+        [
+          260.994,
+          -11591.469
+        ],
+        [
+          4522.585,
+          -18458.631
+        ],
+        [
+          4744.197,
+          -18679.131
+        ],
+        [
+          5053.857,
+          -18819.781
+        ],
+        [
+          7962.241,
+          -19227.863
+        ],
+        [
+          8079.275,
+          -19583.866
+        ],
+        [
+          8029.129,
+          -19598.999
+        ],
+        [
+          8034.345,
+          -19672.107
+        ],
+        [
+          7980.555,
+          -19672.244
+        ],
+        [
+          8004.994,
+          -19855.535
+        ],
+        [
+          7986.804,
+          -20060.04
+        ]
+      ],
+      "source_properties": {
+        "id": "urk_lemmer",
+        "name": "Urk – Lemmer",
+        "start": 1936.75,
+        "end": 1939.753425,
+        "both": true
+      }
+    },
+    {
+      "id": "nop_south",
+      "name": "Urk – Ramspol",
+      "activation": "nop_close",
+      "vertices_xz_m": [
+        [
+          599.867,
+          -32.574
+        ],
+        [
+          616.33,
+          470.034
+        ],
+        [
+          629.663,
+          562.999
+        ],
+        [
+          556.832,
+          578.621
+        ],
+        [
+          582.23,
+          612.796
+        ],
+        [
+          1602.056,
+          1344.898
+        ],
+        [
+          3899.213,
+          4987.161
+        ],
+        [
+          4234.735,
+          5312.309
+        ],
+        [
+          4466.915,
+          5410.823
+        ],
+        [
+          4656.342,
+          5460.214
+        ],
+        [
+          10191.683,
+          5492.502
+        ],
+        [
+          10307.828,
+          5540.409
+        ],
+        [
+          10914.57,
+          5453.304
+        ],
+        [
+          16181.987,
+          5492.354
+        ]
+      ],
+      "source_properties": {
+        "id": "nop_south",
+        "name": "Urk – Ramspol",
+        "start": 1937.6,
+        "end": 1940.948087,
+        "both": true
+      }
+    },
+    {
+      "id": "knardijk",
+      "name": "Knardijk",
+      "activation": "of_close",
+      "vertices_xz_m": [
+        [
+          -12790.11,
+          18511.109
+        ],
+        [
+          -11792.205,
+          20549.934
+        ],
+        [
+          -11561.443,
+          21351.804
+        ],
+        [
+          -11544.096,
+          22323.213
+        ],
+        [
+          -11396.47,
+          22816.762
+        ],
+        [
+          -10784.184,
+          23768.625
+        ],
+        [
+          -9418.384,
+          25214.52
+        ],
+        [
+          -6675.27,
+          27932.26
+        ],
+        [
+          -3436.067,
+          31349.453
+        ],
+        [
+          -1999.556,
+          32778.789
+        ]
+      ],
+      "source_properties": {
+        "id": "knardijk",
+        "name": "Knardijk",
+        "start": 1950.5,
+        "end": 1956.35,
+        "both": true
+      }
+    },
+    {
+      "id": "of_north",
+      "name": "IJsselmeerdijk",
+      "activation": "of_close",
+      "vertices_xz_m": [
+        [
+          -12790.11,
+          18511.109
+        ],
+        [
+          -12720.654,
+          18449.056
+        ],
+        [
+          -11934.144,
+          17694.51
+        ],
+        [
+          -11814.25,
+          17724.017
+        ],
+        [
+          -11846.554,
+          17691.525
+        ],
+        [
+          -11836.675,
+          17662.338
+        ],
+        [
+          -11788.13,
+          17678.664
+        ],
+        [
+          -11749.076,
+          17656.052
+        ],
+        [
+          -11761.779,
+          17548.88
+        ],
+        [
+          -11628.468,
+          17425.863
+        ],
+        [
+          -11082.743,
+          17012.554
+        ],
+        [
+          -10768.211,
+          16832.263
+        ],
+        [
+          -10511.693,
+          16444.152
+        ],
+        [
+          -10404.378,
+          16140.904
+        ],
+        [
+          -10605.856,
+          15858.102
+        ],
+        [
+          -10674.6,
+          15698.173
+        ],
+        [
+          -10700.135,
+          15278.454
+        ],
+        [
+          -10753.008,
+          15272.522
+        ],
+        [
+          -10765.447,
+          15106.93
+        ],
+        [
+          -10827.125,
+          15103.476
+        ],
+        [
+          -10873.054,
+          15298.135
+        ],
+        [
+          -11090.49,
+          15291.095
+        ],
+        [
+          -11112.458,
+          15028.143
+        ],
+        [
+          -11056.614,
+          14791.293
+        ],
+        [
+          -10907.337,
+          14788.361
+        ],
+        [
+          -10902.859,
+          14651.721
+        ],
+        [
+          -10842.082,
+          14655.473
+        ],
+        [
+          -10819.459,
+          14681.439
+        ],
+        [
+          -10810.264,
+          14863.329
+        ],
+        [
+          -10614.123,
+          14870.216
+        ],
+        [
+          -9882.727,
+          14203.678
+        ],
+        [
+          -9298.396,
+          12708.677
+        ],
+        [
+          -9132.765,
+          12469.4
+        ],
+        [
+          -8930.048,
+          12304.842
+        ],
+        [
+          -6704.842,
+          12142.6
+        ],
+        [
+          -6427.729,
+          12010.239
+        ],
+        [
+          -4164.686,
+          9757.861
+        ],
+        [
+          -2525.782,
+          8001.928
+        ],
+        [
+          -2232.337,
+          7752.273
+        ],
+        [
+          -1848.484,
+          7529.654
+        ],
+        [
+          2316.991,
+          6373.763
+        ],
+        [
+          2626.022,
+          6236.089
+        ],
+        [
+          3139.915,
+          5850.446
+        ]
+      ],
+      "source_properties": {
+        "id": "of_north",
+        "name": "IJsselmeerdijk",
+        "start": 1950.5,
+        "end": 1956.699454,
+        "both": true
+      }
+    },
+    {
+      "id": "of_east",
+      "name": "Randmeerdijken",
+      "activation": "of_close",
+      "vertices_xz_m": [
+        [
+          -1999.556,
+          32778.789
+        ],
+        [
+          -1848.441,
+          32875.294
+        ],
+        [
+          -702.974,
+          33294.445
+        ],
+        [
+          -391.496,
+          33280.701
+        ],
+        [
+          843.435,
+          32919.688
+        ],
+        [
+          1230.05,
+          33074.99
+        ],
+        [
+          1336.027,
+          33188.99
+        ],
+        [
+          1422.013,
+          33113.273
+        ],
+        [
+          1317.612,
+          32970.366
+        ],
+        [
+          1484.054,
+          32793.209
+        ],
+        [
+          1457.928,
+          32766.936
+        ],
+        [
+          1224.468,
+          32993.447
+        ],
+        [
+          1140.27,
+          32923.415
+        ],
+        [
+          1347.568,
+          32647.223
+        ],
+        [
+          1541.424,
+          32537.658
+        ],
+        [
+          1496.567,
+          32449.616
+        ],
+        [
+          1517.064,
+          32411.753
+        ],
+        [
+          1601.37,
+          32441.07
+        ],
+        [
+          1610.123,
+          32420.784
+        ],
+        [
+          1537.515,
+          32353.582
+        ],
+        [
+          1720.825,
+          32112.244
+        ],
+        [
+          2021.457,
+          31443.04
+        ],
+        [
+          2121.437,
+          31293.831
+        ],
+        [
+          4181.752,
+          29691.914
+        ],
+        [
+          4719.069,
+          29351.713
+        ],
+        [
+          7794.239,
+          27821.941
+        ],
+        [
+          8609.308,
+          27372.894
+        ],
+        [
+          8949.677,
+          27288.403
+        ],
+        [
+          9286.727,
+          27285.233
+        ],
+        [
+          10229.258,
+          27436.606
+        ],
+        [
+          10472.415,
+          27437.205
+        ],
+        [
+          10661.526,
+          27347.041
+        ],
+        [
+          11921.885,
+          26394.029
+        ],
+        [
+          13746.806,
+          24796.207
+        ],
+        [
+          14775.512,
+          22890.43
+        ],
+        [
+          15347.469,
+          22321.263
+        ],
+        [
+          16752.305,
+          19626.486
+        ],
+        [
+          17155.09,
+          18769.716
+        ],
+        [
+          17319.009,
+          18207.047
+        ],
+        [
+          17621.452,
+          16756.644
+        ],
+        [
+          17771.395,
+          15789.715
+        ],
+        [
+          17719.167,
+          14175.982
+        ],
+        [
+          17749.084,
+          13374.908
+        ],
+        [
+          17572.801,
+          12478.89
+        ],
+        [
+          17426.261,
+          12213.941
+        ],
+        [
+          14865.531,
+          9433.864
+        ],
+        [
+          14718.573,
+          9320.061
+        ],
+        [
+          14514.862,
+          9228.922
+        ],
+        [
+          14322.322,
+          9183.025
+        ],
+        [
+          12879.47,
+          9179.409
+        ],
+        [
+          12297.713,
+          9234.67
+        ],
+        [
+          11074.131,
+          9194.494
+        ],
+        [
+          11065.514,
+          9022.617
+        ],
+        [
+          11013.345,
+          8942.961
+        ],
+        [
+          4273.252,
+          7292.26
+        ],
+        [
+          4082.247,
+          7199.352
+        ],
+        [
+          3920.976,
+          7057.101
+        ],
+        [
+          3362.359,
+          6352.97
+        ],
+        [
+          3135.666,
+          6045.501
+        ],
+        [
+          3139.915,
+          5850.446
+        ]
+      ],
+      "source_properties": {
+        "id": "of_east",
+        "name": "Randmeerdijken",
+        "start": 1950.5,
+        "end": 1956.521858,
+        "both": true
+      }
+    },
+    {
+      "id": "zf_north",
+      "name": "Oostvaardersdijk",
+      "activation": "zf_close",
+      "vertices_xz_m": [
+        [
+          -12790.11,
+          18511.109
+        ],
+        [
+          -13446.28,
+          19097.016
+        ],
+        [
+          -13558.158,
+          19134.054
+        ],
+        [
+          -13994.636,
+          19159.59
+        ],
+        [
+          -14209.4,
+          19236.091
+        ],
+        [
+          -22958.407,
+          25381.868
+        ],
+        [
+          -24454.699,
+          26247.169
+        ],
+        [
+          -24813.251,
+          26853.342
+        ],
+        [
+          -25086.223,
+          27015.043
+        ],
+        [
+          -25080.049,
+          27135.207
+        ],
+        [
+          -25125.508,
+          27161.007
+        ],
+        [
+          -25229.143,
+          27108.833
+        ],
+        [
+          -25245.579,
+          27160.715
+        ],
+        [
+          -25394.559,
+          27092.224
+        ],
+        [
+          -25352.679,
+          27170.158
+        ],
+        [
+          -25580.126,
+          27318.965
+        ],
+        [
+          -26287.111,
+          27338.252
+        ],
+        [
+          -26761.843,
+          27614.811
+        ],
+        [
+          -29312.762,
+          29152.949
+        ],
+        [
+          -29649.733,
+          29807.205
+        ],
+        [
+          -29793.897,
+          29956.017
+        ],
+        [
+          -31798.157,
+          31136.156
+        ]
+      ],
+      "source_properties": {
+        "id": "zf_north",
+        "name": "Oostvaardersdijk",
+        "start": 1959.161644,
+        "end": 1966.70411,
+        "both": true
+      }
+    },
+    {
+      "id": "zf_south",
+      "name": "Zuidelijke randmeerdijken",
+      "activation": "zf_close",
+      "vertices_xz_m": [
+        [
+          -31798.157,
+          31136.156
+        ],
+        [
+          -31958.271,
+          31306.141
+        ],
+        [
+          -32054.615,
+          31518.897
+        ],
+        [
+          -32076.407,
+          31705.324
+        ],
+        [
+          -32050.282,
+          31881.062
+        ],
+        [
+          -31637.061,
+          32585.16
+        ],
+        [
+          -31467.583,
+          32915.71
+        ],
+        [
+          -31420.113,
+          33072.892
+        ],
+        [
+          -31150.528,
+          35768.388
+        ],
+        [
+          -31060.445,
+          35917.769
+        ],
+        [
+          -30296.784,
+          36807.789
+        ],
+        [
+          -30123.837,
+          36925.356
+        ],
+        [
+          -29935.876,
+          36998.341
+        ],
+        [
+          -29795.726,
+          37004.482
+        ],
+        [
+          -29221.323,
+          36798.28
+        ],
+        [
+          -29045.407,
+          36700.164
+        ],
+        [
+          -28134.491,
+          36382.83
+        ],
+        [
+          -28006.538,
+          36350.725
+        ],
+        [
+          -28016.63,
+          36386.816
+        ],
+        [
+          -27604.168,
+          36249.655
+        ],
+        [
+          -27183.004,
+          36187.246
+        ],
+        [
+          -26787.888,
+          36258.831
+        ],
+        [
+          -26407.984,
+          36488.044
+        ],
+        [
+          -26208.035,
+          36565.26
+        ],
+        [
+          -26122.712,
+          36511.043
+        ],
+        [
+          -25874.038,
+          36650.002
+        ],
+        [
+          -25828.677,
+          36736.348
+        ],
+        [
+          -25929.218,
+          36798.931
+        ],
+        [
+          -25940.441,
+          36922.355
+        ],
+        [
+          -25670.487,
+          36991.336
+        ],
+        [
+          -25519.875,
+          36897.361
+        ],
+        [
+          -25573.62,
+          36881.624
+        ],
+        [
+          -25374.59,
+          36738.646
+        ],
+        [
+          -25380.289,
+          36776.448
+        ],
+        [
+          -25247.426,
+          36703.038
+        ],
+        [
+          -24233.47,
+          36970.7
+        ],
+        [
+          -22967.293,
+          37398.737
+        ],
+        [
+          -21878.546,
+          37893.571
+        ],
+        [
+          -20879.12,
+          38443.511
+        ],
+        [
+          -19901.075,
+          39065.428
+        ],
+        [
+          -18842.967,
+          39887.117
+        ],
+        [
+          -18339.405,
+          40316.907
+        ],
+        [
+          -14569.925,
+          43920.447
+        ],
+        [
+          -13575.597,
+          44907.036
+        ],
+        [
+          -13600.173,
+          44976.704
+        ],
+        [
+          -13678.445,
+          45049.544
+        ],
+        [
+          -13646.982,
+          45100.04
+        ],
+        [
+          -13548.963,
+          45007.34
+        ],
+        [
+          -13425.881,
+          45120.181
+        ],
+        [
+          -13470.024,
+          45178.698
+        ],
+        [
+          -13404.086,
+          45197.264
+        ],
+        [
+          -13355.047,
+          45139.859
+        ],
+        [
+          -13017.219,
+          45371.365
+        ],
+        [
+          -12661.193,
+          45486.768
+        ],
+        [
+          -12368.589,
+          45500.179
+        ],
+        [
+          -12143.761,
+          45471.009
+        ],
+        [
+          -8383.984,
+          44370.149
+        ],
+        [
+          -7577.324,
+          44091.39
+        ],
+        [
+          -7256.624,
+          43912.797
+        ],
+        [
+          -4846.835,
+          43156.136
+        ],
+        [
+          -4705.68,
+          43047.536
+        ],
+        [
+          -4532.264,
+          42874.891
+        ],
+        [
+          -4461.495,
+          42727.706
+        ],
+        [
+          -3217.878,
+          38998.623
+        ],
+        [
+          -2965.162,
+          38061.588
+        ],
+        [
+          -2990.736,
+          37825.638
+        ],
+        [
+          -3149.476,
+          37321.465
+        ],
+        [
+          -3096.964,
+          37274.975
+        ],
+        [
+          -3073.469,
+          37199.404
+        ],
+        [
+          -2968.467,
+          37115.128
+        ],
+        [
+          -2880.416,
+          36824.235
+        ],
+        [
+          -2947.395,
+          36821.17
+        ],
+        [
+          -3011.82,
+          36986.975
+        ],
+        [
+          -3134.203,
+          37027.392
+        ],
+        [
+          -3134.303,
+          37065.306
+        ],
+        [
+          -3172.111,
+          37071.016
+        ],
+        [
+          -3232.738,
+          36896.104
+        ],
+        [
+          -3020.042,
+          36806.388
+        ],
+        [
+          -3252.857,
+          36791.216
+        ],
+        [
+          -3270.231,
+          36744.656
+        ],
+        [
+          -3107.125,
+          36692.634
+        ],
+        [
+          -3051.889,
+          36713.176
+        ],
+        [
+          -3028.494,
+          36675.319
+        ],
+        [
+          -3176.657,
+          36596.329
+        ],
+        [
+          -3267.008,
+          36622.319
+        ],
+        [
+          -3301.609,
+          36511.593
+        ],
+        [
+          -3278.275,
+          36497.045
+        ],
+        [
+          -3243.544,
+          36558.352
+        ],
+        [
+          -3205.428,
+          36474.013
+        ],
+        [
+          -3182.31,
+          36540.995
+        ],
+        [
+          -3135.58,
+          36450.875
+        ],
+        [
+          -3115.354,
+          36514.948
+        ],
+        [
+          -3071.432,
+          36427.722
+        ],
+        [
+          -3042.56,
+          36512.224
+        ],
+        [
+          -2998.792,
+          36445.406
+        ],
+        [
+          -2801.085,
+          36541.923
+        ],
+        [
+          -2853.829,
+          36675.744
+        ],
+        [
+          -2794.593,
+          36695.696
+        ],
+        [
+          -2763.239,
+          36521.708
+        ],
+        [
+          -3088.751,
+          36360.755
+        ],
+        [
+          -3289.68,
+          36424.29
+        ],
+        [
+          -3498.808,
+          36260.72
+        ],
+        [
+          -3824.807,
+          35188.327
+        ],
+        [
+          -3836.196,
+          35071.856
+        ],
+        [
+          -3777.235,
+          34780.791
+        ],
+        [
+          -3724.553,
+          34670.279
+        ],
+        [
+          -3625.271,
+          34556.978
+        ],
+        [
+          -2390.548,
+          33179.682
+        ],
+        [
+          -1999.556,
+          32778.789
+        ]
+      ],
+      "source_properties": {
+        "id": "zf_south",
+        "name": "Zuidelijke randmeerdijken",
+        "start": 1960.0,
+        "end": 1967.813699,
+        "both": true
+      }
+    },
+    {
+      "id": "houtribdijk",
+      "name": "Houtribdijk",
+      "activation": "houtrib",
+      "vertices_xz_m": [
+        [
+          -21392.174,
+          -3702.335
+        ],
+        [
+          -20860.36,
+          -3192.819
+        ],
+        [
+          -20250.392,
+          -3369.161
+        ],
+        [
+          -19818.692,
+          -3368.082
+        ],
+        [
+          -16090.702,
+          -1630.937
+        ],
+        [
+          -15786.625,
+          -1401.494
+        ],
+        [
+          -13128.408,
+          1476.381
+        ],
+        [
+          -9285.79,
+          7660.378
+        ],
+        [
+          -9184.996,
+          7940.13
+        ],
+        [
+          -8480.279,
+          10203.296
+        ],
+        [
+          -8506.454,
+          10482.732
+        ],
+        [
+          -8710.179,
+          10685.5
+        ],
+        [
+          -8989.875,
+          10811.851
+        ],
+        [
+          -9600.014,
+          11013.611
+        ],
+        [
+          -9981.572,
+          11241.348
+        ],
+        [
+          -10312.693,
+          11596.257
+        ],
+        [
+          -10491.234,
+          11875.317
+        ],
+        [
+          -11207.226,
+          13652.199
+        ],
+        [
+          -11309.861,
+          14033.086
+        ],
+        [
+          -11363.183,
+          14947.694
+        ],
+        [
+          -10779.178,
+          14974.547
+        ],
+        [
+          -10525.443,
+          15051.402
+        ]
+      ],
+      "source_properties": {
+        "id": "houtribdijk",
+        "name": "Houtribdijk",
+        "start": 1963,
+        "end": 1975.673973,
+        "both": true
+      }
+    }
+  ],
+  "stages": [
+    {
+      "t": 1850.0,
+      "id": "base",
+      "label": "1850 · bronkaart",
+      "info": "Situatie vóór de Zuiderzeewerken. RCE-reconstructie, geen kaart van 1927.",
+      "source_anchor": null
+    },
+    {
+      "t": 1929.572603,
+      "id": "wm_dike",
+      "label": "ca. 1929 · Wieringermeerdijk",
+      "info": "Globaal voltooid tracé; geen exacte bouwdatum. Het water blijft binnen de dijk.",
+      "source_anchor": null
+    },
+    {
+      "t": 1930.11,
+      "id": "wm_pump",
+      "label": "1930 · drooglegging Wieringermeer",
+      "info": "Schematisch begin van de drooglegging; geen exact dagpeil.",
+      "source_anchor": null
+    },
+    {
+      "t": 1930.635616,
+      "id": "wm_dry",
+      "label": "1930 · Wieringermeer droog",
+      "info": "Officieel jaar; resterend water benaderd met de bronkaart 2000.",
+      "source_anchor": "1930",
+      "evidence": {
+        "date_or_interval": "1930",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Wieringermeer dry",
+        "confidence_or_limit": "drying not identical to dike closure"
+      }
+    },
+    {
+      "t": 1932.4043715846994,
+      "id": "afsluit",
+      "label": "28 mei 1932 · Afsluitdijk dicht",
+      "info": "De Zuiderzee wordt afgesloten. Het water verzoet geleidelijk; de kaart modelleert geen zoutgehalte.",
+      "source_anchor": "1932-05-28",
+      "evidence": {
+        "date_or_interval": "1932-05-28",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Afsluitdijk closed",
+        "confidence_or_limit": "salinity changes gradually"
+      }
+    },
+    {
+      "t": 1939.7534246575342,
+      "id": "urk_lemmer",
+      "label": "3 oktober 1939 · Urk–Lemmer",
+      "info": "Verbindingsdijk gereed. De Noordoostpolder is nog niet droog.",
+      "source_anchor": "1939-10-03",
+      "evidence": {
+        "date_or_interval": "1939-10-03",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Urk–Lemmer connection",
+        "confidence_or_limit": "dike only; region still water"
+      }
+    },
+    {
+      "t": 1940.948087431694,
+      "id": "nop_close",
+      "label": "13 december 1940 · ringdijk NOP dicht",
+      "info": "Ring gesloten; water blijft aanwezig.",
+      "source_anchor": "1940-12-13",
+      "evidence": {
+        "date_or_interval": "1940-12-13",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "NOP perimeter closed",
+        "confidence_or_limit": "not yet dry"
+      }
+    },
+    {
+      "t": 1941.0164383561644,
+      "id": "nop_pump",
+      "label": "7 januari 1941 · bemaling NOP begint",
+      "info": "Buma begint te malen; tussenliggende droogval is schematisch.",
+      "source_anchor": "1941-01-07",
+      "evidence": {
+        "date_or_interval": "1941-01-07",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Buma pumping started",
+        "confidence_or_limit": "gradual water lowering"
+      }
+    },
+    {
+      "t": 1942.6876712328767,
+      "id": "nop_dry",
+      "label": "9 september 1942 · NOP officieel droog",
+      "info": "Officieel droog; oude eilandgrond en resterend water behouden.",
+      "source_anchor": "1942-09-09",
+      "evidence": {
+        "date_or_interval": "1942-09-09",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "NOP officially dry",
+        "confidence_or_limit": "official milestone, residual water remains"
+      }
+    },
+    {
+      "t": 1945.2904109589042,
+      "id": "wm_flood",
+      "label": "17 april 1945 · Wieringermeer overstroomd",
+      "info": "Overstroming schematisch over de nieuw gewonnen grond; werkelijke omvang niet gereconstrueerd.",
+      "source_anchor": "1945-04-17",
+      "evidence": {
+        "date_or_interval": "1945-04-17",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Wieringermeer inundated",
+        "confidence_or_limit": "separate event"
+      }
+    },
+    {
+      "t": 1945.60274,
+      "id": "wm_redrain",
+      "label": "1945 · opnieuw bemalen",
+      "info": "Representatief begin van herstel; geen exact dagpeil.",
+      "source_anchor": null
+    },
+    {
+      "t": 1945.9424657534246,
+      "id": "wm_restore",
+      "label": "11 december 1945 · herstel Wieringermeer",
+      "info": "Documentair droogleggingsmoment; geen gereconstrueerde precieze watergrens.",
+      "source_anchor": "1945-12-11",
+      "evidence": {
+        "date_or_interval": "1945-12-11",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Wieringermeer drainage restored",
+        "confidence_or_limit": "documentary milestone"
+      }
+    },
+    {
+      "t": 1956.6994535519125,
+      "id": "of_close",
+      "label": "13 september 1956 · ringdijk Oostelijk Flevoland dicht",
+      "info": "Dijken gereed; water binnen de ring.",
+      "source_anchor": "1956-09-13",
+      "evidence": {
+        "date_or_interval": "1956-09-13",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Eastern Flevoland ring dike closed",
+        "confidence_or_limit": "water remains within perimeter"
+      }
+    },
+    {
+      "t": 1957.487671,
+      "id": "of_dry",
+      "label": "juni 1957 · Oostelijk Flevoland droog",
+      "info": "Bronnen verschillen over de dag; toon alleen de maand.",
+      "source_anchor": "1957-06",
+      "evidence": {
+        "date_or_interval": "1957-06",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Eastern Flevoland dry",
+        "confidence_or_limit": "27 and 29 June disputed; use month"
+      }
+    },
+    {
+      "t": 1967.813698630137,
+      "id": "zf_close",
+      "label": "25 oktober 1967 · ringdijk Zuidelijk Flevoland dicht",
+      "info": "Dijken gereed; water binnen de ring.",
+      "source_anchor": "1967-10-25",
+      "evidence": {
+        "date_or_interval": "1967-10-25",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Southern Flevoland ring dike closed",
+        "confidence_or_limit": "not dry"
+      }
+    },
+    {
+      "t": 1968.4071038251366,
+      "id": "zf_dry",
+      "label": "29 mei 1968 · streefpeil Zuidelijk Flevoland",
+      "info": "Hydraulisch moment, geen exacte droogvaldag voor elk stukje land.",
+      "source_anchor": "1968-05-29",
+      "evidence": {
+        "date_or_interval": "1968-05-29",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Southern Flevoland target level",
+        "confidence_or_limit": "supported hydraulic milestone; alternative 23 May noted"
+      }
+    },
+    {
+      "t": 1975.6739726027397,
+      "id": "houtrib",
+      "label": "4 september 1975 · Houtribdijk dicht",
+      "info": "Markerwaard blijft water; geen niet-uitgevoerde polder.",
+      "source_anchor": "1975-09-04",
+      "evidence": {
+        "date_or_interval": "1975-09-04",
+        "anchor_type": "engineering / modern",
+        "scale": "Urk context",
+        "source_ref": "RWS rounds 1–6",
+        "depiction": "Houtribdijk closure",
+        "confidence_or_limit": "no Markerwaard reclamation"
+      }
+    },
+    {
+      "t": 2000.0,
+      "id": "reference",
+      "label": "ca. 2000 · bronkaart",
+      "info": "Onafhankelijke RCE-reconstructie. Geen exacte overgang tussen 1975 en 2000.",
+      "source_anchor": null
+    }
+  ],
+  "drainage": [
+    {
+      "id": "wm",
+      "start": 1930.11,
+      "end": 1930.635616,
+      "flood": 1945.2904109589042,
+      "redrain": 1945.60274,
+      "restored": 1945.9424657534246
+    },
+    {
+      "id": "nop",
+      "start": 1941.0164383561644,
+      "end": 1942.6876712328767
+    },
+    {
+      "id": "of",
+      "start": 1956.6994535519125,
+      "end": 1957.487671
+    },
+    {
+      "id": "zf",
+      "start": 1967.813698630137,
+      "end": 1968.4071038251366
+    }
+  ],
+  "notes": "Generalized modern envelopes; only prior water/modern known land eligible. All between-stage drainage and flood extents illustrative; no real height or water levels. Dikes shown as completed symbolic alignments; no invented build fronts. 1850 reference held until independent 2000 anchor. Unknown preserved."
+}
