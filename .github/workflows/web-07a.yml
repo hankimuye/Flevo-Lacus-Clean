@@ -87,8 +87,15 @@ jobs:
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8073/revision.txt
           opts=()
           if [[ "$COMMIT_SUBJECT" == *"[atlas]"* ]]; then opts+=(--atlas); fi
-          timeout 820s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results" "${opts[@]}"
-          echo "$?" >"$RUNNER_TEMP/exit-code"
+          if [[ "$COMMIT_SUBJECT" == *"[play]"* ]]; then
+            timeout 380s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results" --play
+            desktop=$?
+            timeout 380s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results/phone" --phone
+            echo "$((desktop + $?))" >"$RUNNER_TEMP/exit-code"
+          else
+            timeout 820s node tools/benchmark_web.cjs http://127.0.0.1:8073/ "$RUNNER_TEMP/results" "${opts[@]}"
+            echo "$?" >"$RUNNER_TEMP/exit-code"
+          fi
           ) </dev/null >"$RUNNER_TEMP/results/driver.log" 2>&1 &
           for _ in {1..18}; do
             if [[ -f "$RUNNER_TEMP/exit-code" || -s "$RUNNER_TEMP/results/01-ice.png" ]]; then break; fi

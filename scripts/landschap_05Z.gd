@@ -633,6 +633,16 @@ func _ready()->void:
 	presentation.install(self)
 	add_child(layers)
 	layers.install(self)
+	# Keep playback next to the date, outside the changing shortcut groups.
+	var timeline_row:Node=interface.date_label.get_parent()
+	play.reparent(timeline_row,false)
+	timeline_row.move_child(play,0)
+	play.pressed.disconnect(_play)
+	play.pressed.connect(_play_here)
+	PlayButton.install(play)
+	PlayButton.install(presentation.play)
+	play.tooltip_text="Afspelen of pauzeren bij het gekozen jaar"
+	presentation.play.tooltip_text="Afspelen of pauzeren (spatiebalk)"
 	shore_key=_button(field,"Kust van nu",110,true)
 	shore_key.position=Vector2(525.,13.)
 	shore_key.tooltip_text="Toon of verberg de kustlijn als oriëntatie (K)"
@@ -745,7 +755,18 @@ func _map_style(on:bool)->void:
 	if board.visible:board.set_projection()
 	else:field.draw_frame()
 
+const PlayButton=preload("res://scripts/play_button.gd")
 var map_archive:Button
+
+func _play_here()->void:
+	if not canvas.visible:
+		# The reference maps are static. Hand the selected date back to
+		# the existing 3D clock before asking it to advance.
+		if comparison.visible:comparison.close_comparison()
+		if holocene_comparison.visible:holocene_comparison.close_comparison()
+		_open_east()
+		if not canvas.visible:return
+	_play()
 
 func _atlas_home()->void:
 	_pause()

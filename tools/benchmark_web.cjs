@@ -14,7 +14,10 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
 (async()=>{
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_BIN,
     args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-  const page = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+  const phone=process.argv.includes('--phone');
+  const page = await browser.newPage(phone
+    ? {viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true}
+    : {viewport:{width:1280,height:720},deviceScaleFactor:1});
   page.setDefaultTimeout(90000);
   function log(msg){
     fs.appendFileSync(path.join(dir,'browser.log'),msg+'\n');
@@ -81,6 +84,71 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
     }));
     const initial=await get();record('opening',initial);
     await shot('01-ice');
+    if(phone || process.argv.includes('--play')){
+      const click=rect=>page.mouse.click(rect.x+rect.w/2,rect.y+rect.h/2);
+      const play=async()=>{
+        if(phone)await page.locator('#start').tap();
+        else await click((await get()).play);
+      };
+      const playing=on=>waitFor(v=>{
+        const s=JSON.parse(window.flevoProbe);
+        const label=v?'Pauze':'Afspelen';
+        return !s.atlas && s.moving===v && s.label===label &&
+          (!window.flevoControls || document.querySelector('#start').textContent===label);
+      },on);
+      const layout=async name=>{
+        const rects=await page.evaluate(()=>['canvas','start','back'].map(id=>{
+          const {x,y,width,height,bottom,right}=document.getElementById(id).getBoundingClientRect();
+          return {x,y,width,height,bottom,right};
+        }));
+        record(name,rects);
+        const [canvas,...buttons]=rects, screen=page.viewportSize();
+        if(!canvas.width || !canvas.height || buttons.some(b=>b.height<44 || b.y<canvas.bottom-1 ||
+              b.bottom>screen.height+1 || b.right>screen.width+1))throw Error('Touch controls outside safe layout');
+      };
+      if(phone)await layout('portrait');
+      await play();
+      await playing(true);
+      await waitFor(y=>JSON.parse(window.flevoProbe).year>y,initial.year);
+      record('running',await get());
+      await shot('02-playing');
+      await play();
+      await playing(false);
+      if(phone){
+        await page.setViewportSize({width:844,height:390});
+        await frames(3);
+        await layout('landscape');
+        await shot('03-landscape');
+        await play();
+        await playing(true);
+        await play();
+        await playing(false);
+        await page.locator('#back').tap();
+      }else{
+        await page.evaluate(()=>{window.flevoYear=1570;});
+        await waitFor(()=>JSON.parse(window.flevoProbe).year===1570);
+        await click((await get()).openMaps);
+        await waitFor(()=>JSON.parse(window.flevoProbe).atlas);
+        await frames(2);
+        const archive=await get();record('maps',archive);
+        await shot('03-kaarten');
+        await click(archive.back);
+        await waitFor(()=>{const s=JSON.parse(window.flevoProbe);return !s.atlas&&s.year===1570;});
+        record('returned',await get());
+        await click((await get()).openMaps);
+        await waitFor(()=>JSON.parse(window.flevoProbe).atlas);
+        await frames(2);
+        await play();
+        await playing(true);
+        await play();
+        await playing(false);
+        await click((await get()).home);
+      }
+      await waitFor(y=>{const s=JSON.parse(window.flevoProbe);return !s.atlas&&!s.moving&&s.year===y&&s.slider.value===0;},initial.year);
+      record('home',await get());
+      if(report.errors.length)process.exitCode=1;
+      return;
+    }
     if(process.argv.includes('--atlas')){
       const click = rect => page.mouse.click(rect.x+rect.w/2,rect.y+rect.h/2);
       await page.evaluate(()=>{window.flevoYear=1570;});

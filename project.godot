@@ -3,13 +3,14 @@ config_version=5
 
 [application]
 config/name="Flevo Lacus — Urk door de tijd"
-config/version="0.99.48"
+config/version="0.99.49"
 run/main_scene="res://landschap_05Z.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
 
 MapPacks="*res://scripts/map_packs.gd"
+BrowserControls="*res://scripts/browser_controls.gd"
 BrowserProbe="*res://scripts/browser_probe.gd"
 
 [display]

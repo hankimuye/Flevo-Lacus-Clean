@@ -236,7 +236,8 @@ func present(amount:float,year:float,plants:bool)->void:
 
 func credit(b)->void:
 	if not is_visible_in_tree() or not b.camera.get_cull_mask_value(19):return
-	var pos:=Vector2(b.names.size.x-438.,b.names.size.y-9.)
+	# In the ordinary view the local time slider and compass use the last 57 px.
+	var pos:=Vector2(b.names.size.x-438.,b.names.size.y-(67. if b.show_distance_scale else 9.))
 	if detail:
 		var caption:="© 3DBAG by tudelft3d and 3DGI"
 		var above:=pos-Vector2(0.,18.)
