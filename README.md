@@ -6,15 +6,15 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 ## Testen zonder Godot
 
-[Download de testversie](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.48-test.1) of kies je computer hieronder. De kaarten zitten in de download. Je kunt de atlas daarna zonder internet gebruiken.
+[Download de testversie](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.49-test.2) of kies je computer hieronder. De kaarten zitten in de download. Je kunt de atlas daarna zonder internet gebruiken.
 
 | Computer | Download | Eerste keer starten |
 | --- | --- | --- |
-| Mac met Apple Silicon of Intel | [macOS · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.48-test.1/Flevo-Lacus-0.99.48-macOS-universal.zip) | Pak uit, sleep **Flevo Lacus.app** naar Programma’s en open de app. |
-| Windows met Intel of AMD, 64-bit | [Windows · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.48-test.1/Flevo-Lacus-0.99.48-Windows-x86_64.zip) | Kies **Alles uitpakken** en dubbelklik op **Flevo-Lacus.exe**. |
-| Linux met Intel of AMD, 64-bit | [Linux · tar.gz](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.48-test.1/Flevo-Lacus-0.99.48-Linux-x86_64.tar.gz) | Pak uit en start `./Flevo-Lacus` vanuit de uitgepakte map. |
+| Mac met Apple Silicon of Intel | [macOS · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/Flevo-Lacus-0.99.49-macOS-universal.zip) | Pak uit, sleep **Flevo Lacus.app** naar Programma’s en open de app. |
+| Windows met Intel of AMD, 64-bit | [Windows · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/Flevo-Lacus-0.99.49-Windows-x86_64.zip) | Kies **Alles uitpakken** en dubbelklik op **Flevo-Lacus.exe**. |
+| Linux met Intel of AMD, 64-bit | [Linux · tar.gz](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/Flevo-Lacus-0.99.49-Linux-x86_64.tar.gz) | Pak uit en start `./Flevo-Lacus` vanuit de uitgepakte map. |
 
-Laat op Windows en Linux **Flevo-Lacus.pck** en de andere bestanden bij het programma staan. De Mac-app is lokaal ondertekend en heeft geen Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Een waarschuwing bij het openen is dus mogelijk. Controleer eerst de herkomst en de [SHA-256-controlesommen](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.48-test.1/SHA256SUMS.txt). Lees bij twijfel de [uitleg van Apple](https://support.apple.com/nl-nl/102445).
+Laat op Windows en Linux **Flevo-Lacus.pck** en de andere bestanden bij het programma staan. De Mac-app is lokaal ondertekend en heeft geen Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Een waarschuwing bij het openen is dus mogelijk. Controleer eerst de herkomst en de [SHA-256-controlesommen](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/SHA256SUMS.txt). Lees bij twijfel de [uitleg van Apple](https://support.apple.com/nl-nl/102445).
 
 Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-Lacus-Clean/issues/new) met je besturingssysteem, het kaartjaar en wat je deed. Een schermafbeelding helpt bij het terugvinden van de plek.
 
