@@ -189,8 +189,12 @@ func set_projection()->void:
 	buurten.present(urban.amount,morgen.year if morgen.lesson else 0.,forest_enabled)
 	picture.self_modulate=Color.WHITE.lerp(Color(.49,.62,.82),polder.dusk)
 
+# The touch layout draws the same source lines in points, outside the
+# downsampled labels. Leave the original attribution on other platforms.
+var mobile_credits := false
+
 func _captions()->void:
-	if in_works:buurten.credit(self)
+	if in_works and not mobile_credits:buurten.credit(self)
 	if mode in DISTRICTS and in_works and not muted:
 		tag_rects.clear()
 		if camera.get_cull_mask_value(19):

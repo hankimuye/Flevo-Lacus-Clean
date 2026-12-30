@@ -35,7 +35,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   native:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -46,11 +46,6 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          # Prefer the iOS 26 SDK when the runner also has Xcode 16 installed.
-          for xcode in /Applications/Xcode_26*.app; do
-            if [[ -d "$xcode" ]]; then export DEVELOPER_DIR="$xcode/Contents/Developer"; fi
-          done
-          if [[ -n "${DEVELOPER_DIR:-}" ]]; then echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"; fi
           xcodebuild -version
           xcrun simctl list devices available | sed -n '1,40p'
           base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
@@ -79,6 +74,8 @@ jobs:
           folder="$RUNNER_TEMP/FlevoLacusXcode"
           cp NOTICE.md LICENSE DATA.md "$folder/"
           cp -R notices "$folder/"
+          mkdir -p "$folder/docs"
+          cp -R docs/poc-07b "$folder/docs/"
           for dir in data_urk_alignment data_oost_06X2; do
             mkdir -p "$folder/$dir"
             cp "$dir"/*.md "$folder/$dir/"

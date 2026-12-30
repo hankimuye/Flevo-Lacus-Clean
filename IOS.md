@@ -2,6 +2,14 @@
 
 POC-07B gebruikt de bestaande Godot-scène met dezelfde tijdlijn en alle 48 kaartpakketten. De atlas werkt na installatie zonder internet. Deze branch bevat een ontwikkelversie voor iOS en iPadOS. Het doel is één arm64-app voor beide apparaten, vanaf systeemversie 15.0.
 
+## Beelden uit Godot
+
+De [telefoon in staande stand](docs/poc-07b/telefoon.png) toont het begin van de reis. [In liggende stand](docs/poc-07b/liggend.png) zie je de Zuiderzee in 1570. Vergelijk ook het huidige Urk op de [tablet met uitleg](docs/poc-07b/tablet.png) en de [grotere kaart](docs/poc-07b/grote-kaart.png).
+
+![De mobiele weergave van de Zuiderzee in 1570](docs/poc-07b/liggend.png)
+
+Deze voorbeelden komen uit de Godot-scène op Linux, met een gesimuleerde schermindeling en één pixel per punt. Je kunt ze opnieuw maken met `godot --path . --script tests/preview_ios.gd -- --ios-preview`. Gebruik daarvoor een grafische omgeving die groot genoeg is voor de testvensters.
+
 ## Uitproberen op een toestel
 
 1. Open op een Mac de [GitHub Actions-builds van deze branch](https://github.com/hankimuye/Flevo-Lacus-Clean/actions?query=branch%3Apoc-07b-ios). Kies een geslaagde run van **Flevo Lacus · native iPhone and iPad**. Meld je aan bij GitHub, download onder **Artifacts** het pakket **Flevo-Lacus-Xcode** en pak ook de binnenste ZIP uit. GitHub bewaart dit pakket 14 dagen. Daarna kun je het zelf maken met de opdracht hieronder.
@@ -13,7 +21,7 @@ De controle op GitHub bouwt zonder handtekening. Installeren op een toestel vraa
 
 ## Zelf bouwen vanuit de broncode
 
-Gebruik een Mac met Xcode, de iOS SDK, Python 3, de standaardeditie van [Godot 4.8 stable](https://godotengine.org/download/archive/) en de bijpassende iOS-exporttemplates. Installeer de templates via **Editor → Manage Export Templates**. Gebruik voor elke export een nieuwe of lege map buiten de broncode.
+Gebruik een Mac met Xcode, de iOS SDK, Python 3.10 of hoger, de standaardeditie van [Godot 4.8 stable](https://godotengine.org/download/archive/) en de bijpassende iOS-exporttemplates. Installeer de templates via **Editor → Manage Export Templates**. Gebruik voor elke export een nieuwe of lege map buiten de broncode.
 
 ```sh
 git clone --branch poc-07b-ios --single-branch https://github.com/hankimuye/Flevo-Lacus-Clean.git
@@ -23,7 +31,7 @@ python3 tools/export_ios.py ../FlevoLacusXcode --check device
 open ../FlevoLacusXcode/FlevoLacus.xcodeproj
 ```
 
-Staat Godot ergens anders, stel dan vooraf `GODOT` in op het uitvoerbare bestand binnen de Mac-app. Het exportscript haalt de tijdelijke Team ID uit het Xcode-project. Het controleert de processorarchitectuur, de twee apparaatfamilies en of het kaartpakket ongewijzigd in de app terechtkomt.
+Staat Godot ergens anders, stel dan vooraf `GODOT` in op het uitvoerbare bestand binnen de Mac-app. Het exportscript haalt de tijdelijke Team ID uit het Xcode-project. Het controleert de processorarchitectuur, de twee apparaatfamilies, de schermstanden en of het kaartpakket ongewijzigd in de app terechtkomt.
 
 De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon-simulator](https://github.com/godotengine/godot/issues/126450). Het script controleert de architectuur van de bibliotheek zelf. Met een compatibele simulatorbibliotheek kan `--check both` beide builds maken. De workflow start alleen dan een tijdelijke iPhone en iPad in Simulator. De apparaatbuild is onafhankelijk van die controle.
 
@@ -33,7 +41,7 @@ De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon
 - Tik op **Periodes** om een hoofdstuk te kiezen. Met **Atlas** keer je terug naar het begin rond 200.000 v.Chr.
 - Veeg horizontaal over het landschap om te draaien. Beweeg twee vingers uit elkaar om in te zoomen en naar elkaar toe om uit te zoomen. **Boven** en **Schuin** veranderen de kijkhoek.
 - Draai het scherm voor uitleg naast de kaart. Kies in liggende stand **Menu → Grotere kaart** voor meer ruimte. Via **Menu → Kaart met uitleg** keer je terug.
-- **Menu** bevat onder meer de hele reis, het tempo, de kijkrichting, begroeiing, dieren, bewoning en bronnen. Veeg omhoog om verder te lezen. Kies na **Kaarten vergelijken** de grote knop **Terug naar 3D** om bij hetzelfde jaar verder te gaan.
+- **Menu** bevat onder meer de hele reis, het tempo, de kijkrichting, begroeiing, dieren, bewoning en bronnen. Bij de huidige kaart van Urk kun je ook de gebouwen van 3DBAG inschakelen. Veeg omhoog om verder te lezen. Kies na **Kaarten vergelijken** de grote knop **Terug naar 3D** om bij hetzelfde jaar verder te gaan.
 - De tijdlijn pauzeert zodra de app de focus verliest.
 
 ## Controle en prestaties

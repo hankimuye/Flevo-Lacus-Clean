@@ -185,7 +185,10 @@ func install(viewer) -> void:
 	content.add_child(map)
 	map.mouse_filter = Control.MOUSE_FILTER_STOP
 	map.clip_contents = true
-	credit = _label(map, "© OpenStreetMap-bijdragers · BAG", 11, LIGHT)
+	credit = _label(map, "", 11, LIGHT)
+	app.board.mobile_credits = true
+	app.board.names.queue_redraw()
+	credit.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	credit.add_theme_constant_override("outline_size", 4)
 	credit.add_theme_color_override("font_outline_color", INK)
@@ -289,8 +292,8 @@ func layout(pixels: Vector2, safe: Rect2, density: float) -> void:
 	map.size = Vector2(16., 9.) * k
 	map.position = Vector2.ONE * gap + (pane - map.size) * .5
 	map_rect = map.get_global_rect()
-	credit.position = Vector2(4., map.size.y - 18.)
-	credit.size = Vector2(map.size.x - 10., 17.)
+	credit.position = Vector2(4., map.size.y - 58.)
+	credit.size = Vector2(map.size.x - 10., 54.)
 	_fit_surface()
 
 func _fit_surface() -> void:
@@ -353,8 +356,12 @@ func tick() -> void:
 	elapsed.text = app.presentation.elapsed.text
 	var above: bool = app.board.overhead if app.board.visible else app.field.angle == "top"
 	angle.text = "Schuin" if above else "Boven"
-	credit.visible = app.board.visible and app.board.buurten.is_visible_in_tree() and app.board.camera.get_cull_mask_value(19)
-	credit.text = "© 3DBAG · OpenStreetMap · BAG" if app.board.buurten.detail else "© OpenStreetMap-bijdragers · BAG"
+	credit.visible = app.board.visible and app.board.in_works and app.board.buurten.is_visible_in_tree() and app.board.camera.get_cull_mask_value(19)
+	if credit.visible:
+		var caption: String = app.board.buurten.CREDIT
+		if map.size.x < 390.: caption = caption.replace("  ·  ", "\n")
+		if app.board.buurten.detail: caption = "© 3DBAG by tudelft3d and 3DGI\n" + caption
+		credit.text = caption
 	var story: String = app.topic.text
 	if story != _last_story:
 		story_scroll.scroll_vertical = 0
@@ -491,12 +498,18 @@ func _show_menu() -> void:
 		row.text += "   ·   " + ("Aan" if on else "Uit")
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		row.add_theme_color_override("font_color", MINT if on else LIGHT)
+	if credit.visible:
+		_item("Terug naar de basiskaart" if app.board.buurten.detail else "Gebouwen van 3DBAG", _building_detail)
 	if app.layers._off_urk():
 		_item("Dieptekleuren wisselen", app.layers._colour_depth.bind(not app.board.pilot.depths))
 	if app.shore_key.visible or app.coast_button.visible:
 		_item("Kust van nu wisselen", app._line_changed.bind(not app.field.regional.coast_on))
 	_section("Over de atlas")
 	_item("Bronnen en licenties", _sources)
+
+func _building_detail() -> void:
+	app.board.buurten.set_detail(not app.board.buurten.detail)
+	app.board.names.queue_redraw()
 
 func _switch(key: String) -> void:
 	var offset := scroll.scroll_vertical

@@ -65,6 +65,12 @@ def check_build(project, target):
     plist = plistlib.loads((app / "Info.plist").read_bytes())
     if set(plist.get("UIDeviceFamily", ())) != {1, 2}:
         raise SystemExit(f"{sdk} did not build for both iPhone and iPad.")
+    required = {"UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft",
+                "UIInterfaceOrientationLandscapeRight"}
+    base = plist.get("UISupportedInterfaceOrientations", [])
+    for orientations in [base, plist.get("UISupportedInterfaceOrientations~ipad", base)]:
+        if not required.issubset(orientations):
+            raise SystemExit(f"Missing iPhone or iPad orientations: {orientations}")
     print("Family", plist["UIDeviceFamily"], "minimum OS", plist.get("MinimumOSVersion"),
           "orientations", plist.get("UISupportedInterfaceOrientations"), flush=True)
     if not (app / plist["CFBundleExecutable"]).is_file():

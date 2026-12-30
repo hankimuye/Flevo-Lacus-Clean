@@ -86,6 +86,13 @@ func run() -> void:
 	check(shell.rows.get_child_count()>=app.book.item_count-2,"Retain period and chapter choices")
 	await click(shell.rows.get_child(1))
 	check(app.board.visible and app.selected_date==app.MODERN_DATE,"Modern Urk")
+	check(app.board.mobile_credits and shell.credit.is_visible_in_tree() and shell.credit.text.contains("openstreetmap.org/copyright"), "Attribution at display resolution")
+	shell._building_detail()
+	await settle()
+	check(app.board.buurten.detail and shell.credit.text.contains("3DBAG"), "Switch building layer and credit")
+	shell._building_detail()
+	await settle()
+	check(not app.board.buurten.detail and not shell.credit.text.contains("3DBAG"), "Restore the OSM map")
 	var span:float=app.board.current.y
 	finger(0,center-Vector2(60,0))
 	finger(1,center+Vector2(60,0))
