@@ -53,7 +53,7 @@ func _snapshot(app) -> Dictionary:
     var town = app.board.buurten
     return {
         "frame": _draws, "ticks": Time.get_ticks_msec(), "width": size.x, "height": size.y,
-        "atlas": false, "openAtlas": _area(app.atlas_button),
+        "atlas": false, "home": _area(app.atlas_button), "openMaps": _area(app.map_archive),
         "year": app.selected_date, "modern": app.MODERN_DATE, "bearing": app.bearing,
         "board": local, "detail": town.detail, "moving": app.moving_time, "expanded": expanded,
         "camera": [camera.position.x, camera.position.y, camera.position.z, camera.size],

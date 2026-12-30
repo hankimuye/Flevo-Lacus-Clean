@@ -606,6 +606,18 @@ func _early_caption(t:int)->void:
 func _ready()->void:
 	super._ready()
 	if not unified or not board.view_ready:return
+	# Atlas is the home action. Historical comparisons remain available
+	# independently, including at the current year and while paused.
+	atlas_button.pressed.disconnect(_show_original)
+	atlas_button.pressed.connect(_atlas_home)
+	atlas_button.tooltip_text="Terug naar het begin van de reis · ca. 200.000 v.Chr."
+	atlas_button.custom_minimum_size.x=54
+	refs_button.custom_minimum_size.x=113
+	var actions:=atlas_button.get_parent()
+	map_archive=_button(actions,"Kaarten",66)
+	map_archive.tooltip_text="Bekijk en vergelijk kaarten bij het gekozen jaar."
+	map_archive.pressed.connect(_show_original)
+	actions.move_child(map_archive,1)
 	future_button=_button(board,"Een blik in de toekomst",200)
 	future_button.position=Vector2(14.,61.)
 	future_button.focus_mode=Control.FOCUS_NONE
@@ -732,6 +744,30 @@ func _map_style(on:bool)->void:
 	board.names.queue_redraw()
 	if board.visible:board.set_projection()
 	else:field.draw_frame()
+
+var map_archive:Button
+
+func _atlas_home()->void:
+	_pause()
+	_release_journey()
+	_cancel_orbit()
+	_hide_references()
+	overview_requested=false
+	_atlas_view={}
+	_bookmark=-1.
+	_wait_for_region=false
+	board.touring=false
+	board.port_only=false
+	lock_target=0.
+	field.regional.lock_amount=0.
+	steady_view.set_pressed_no_signal(false)
+	book.select(0)
+	pick_year(_opening_year())
+	counter=selected_date
+	field.move_to("region","tilt",0.)
+	_orient(0.)
+	_refresh_transport()
+	_feedback()
 
 # Use the existing Atlas clock and its glacial and modern bookmarks.
 # Only restore a camera when returning to the original date and map.

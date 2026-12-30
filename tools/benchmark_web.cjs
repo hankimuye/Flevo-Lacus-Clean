@@ -83,7 +83,15 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
     await shot('01-ice');
     if(process.argv.includes('--atlas')){
       const click = rect => page.mouse.click(rect.x+rect.w/2,rect.y+rect.h/2);
-      await click(initial.openAtlas);
+      await page.evaluate(()=>{window.flevoYear=1570;});
+      await waitFor(()=>JSON.parse(window.flevoProbe).year===1570);
+      await click((await get()).home);
+      await waitFor(()=>{const s=JSON.parse(window.flevoProbe);return !s.atlas && s.slider.value===0;});
+      const home=await get();
+      record('home',home);
+      if(home.year!==initial.year || home.moving || home.bearing!==0 || home.board)
+        throw Error('Atlas did not reset the landscape and pause at the first year');
+      await click(home.openMaps);
       await waitFor(()=>JSON.parse(window.flevoProbe).atlas);
       await frames(2);
       const atlas=await get();

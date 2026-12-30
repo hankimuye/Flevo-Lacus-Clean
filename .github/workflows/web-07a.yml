@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: web-07a-checks-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
