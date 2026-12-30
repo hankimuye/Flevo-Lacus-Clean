@@ -68,7 +68,7 @@ Kaartgegevens © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyri
 
 De [navigatietest](../../tests/test_atlas_return_07A.gd) stuurt muisklikken en toetsaanslagen naar de huidige Godot-scène. Alle 48 controles slaagden, waaronder teruggaan vanuit 1570, de haven in 1832, de polder in 1942 en het huidige Urk.
 
-![Vergelijkingskaart met de knop Terug naar 3D linksboven](07-kaarten.png)
+![1570 met Terug naar 3D linksboven en Afspelen bij het jaar](11-terug-1570.png)
 
 Bij een kaartvullend hoofdstuk ga je eerst met **Terug** of **Esc** naar de gewone bediening. De [17 controles van de hoofdstukken en tijdschuif](../../tests/test_atlas_chapters_07A.gd) slaagden op 1024 × 768 pixels. We controleerden onder meer de loodsdienst, de groei van de vloot, de woonwijken en het toekomstbeeld.
 
@@ -81,6 +81,8 @@ De [balk onder de kaart](../../tools/web_07a.html) heeft knoppen van 48 CSS-pixe
 De afbeeldingen van de telefoon komen uit Chrome met gesimuleerde aanraakinvoer, bij 390 × 844 en 844 × 390 CSS-pixels. Ze tonen de volledige webexport. De kaarttekst is in portretstand klein. Liggend krijgt de kaart meer ruimte. De opnamen zeggen niets over de prestaties van Safari op een iPhone.
 
 Bij de eerste proef las de telefoonbalk de datum uit voordat de kaart naar het volgende beeld ging. De balk liep daardoor één beeld achter. De [test in Godot](../../tests/test_browser_controls_07A.gd) liet dat verschil zien. Nadat we de volgorde hebben aangepast, slaagden alle 43 controles. De test vergelijkt onder meer twaalf opeenvolgende beelden en controleert of **Terug naar 3D** het gekozen jaar behoudt.
+
+In [de afsluitende browserproef](https://github.com/hankimuye/Flevo-Lacus-Clean/actions/runs/52738894318) werkte **Afspelen** in beide schermstanden. In [de telefoonmeting](meting-10-telefoon.json) kwam het jaartal op de balk in alle elf gecontroleerde beelden overeen met dat in Godot. Bij [de muisbediening](meting-10.json) keerde **Terug naar 3D** vanuit de vergelijkingskaart van 1570 terug naar hetzelfde jaar. Beide proeven eindigden bij de stilstaande openingskaart.
 
 ## De proef herhalen
 

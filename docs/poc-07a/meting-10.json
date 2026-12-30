@@ -1,0 +1,385 @@
+{
+  "version": "9a2678f4b992153b4095dc9a55061530c202beef",
+  "url": "http://127.0.0.1:8073/",
+  "phases": [],
+  "errors": [],
+  "browser": "158.0.8127.88",
+  "startup": {
+    "ready_ms": 42865,
+    "canvas": [
+      1280,
+      720
+    ],
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "maxTexture": 8192,
+    "samplers": [
+      32,
+      32,
+      64
+    ],
+    "floatFiltering": true,
+    "resources": [
+      [
+        "index.js",
+        283119,
+        27
+      ],
+      [
+        "index.wasm-122725f3b8200bab.bin",
+        12583212,
+        576
+      ],
+      [
+        "index.pck-c628fc171475c527.bin",
+        12583212,
+        537
+      ],
+      [
+        "index.pck-274be43335a4fd42.bin",
+        12583212,
+        749
+      ],
+      [
+        "index.wasm-478c4b277ac19ac4.bin",
+        12583212,
+        738
+      ],
+      [
+        "index.wasm-073dd8c79fe33b38.bin",
+        6846891,
+        934
+      ],
+      [
+        "index.pck-d4ef04988534b52c.bin",
+        12583212,
+        960
+      ],
+      [
+        "index.pck-4a9d48e4b1a922fd.bin",
+        12583212,
+        1230
+      ],
+      [
+        "index.pck-c64195a25ef1faea.bin",
+        12583212,
+        1323
+      ],
+      [
+        "index.pck-1e14090c59794408.bin",
+        12583212,
+        1422
+      ],
+      [
+        "index.pck-598b4d23c642d451.bin",
+        12583212,
+        1498
+      ],
+      [
+        "index.pck-6a319e2ae0a380bf.bin",
+        12583212,
+        1570
+      ],
+      [
+        "index.pck-bf19d324a9d8de16.bin",
+        12583212,
+        1642
+      ],
+      [
+        "index.pck-c6989176f6e3594f.bin",
+        8491300,
+        1709
+      ]
+    ],
+    "largestTask_ms": 22049
+  },
+  "opening": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 5,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "label": "Afspelen",
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "play": {
+      "h": 38,
+      "visible": true,
+      "w": 122,
+      "x": 44,
+      "y": 590
+    },
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1194,
+      "x": 44,
+      "y": 635
+    },
+    "stamp": "ca. 200.000 v.Chr.",
+    "ticks": 41687,
+    "width": 1280,
+    "year": -199999
+  },
+  "running": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 13,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "label": "Pauze",
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": true,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "play": {
+      "h": 38,
+      "visible": true,
+      "w": 122,
+      "x": 44,
+      "y": 590
+    },
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0.0138923759310403,
+      "visible": true,
+      "w": 1194,
+      "x": 44,
+      "y": 635
+    },
+    "stamp": "ca. 199.850 v.Chr.",
+    "ticks": 61488,
+    "width": 1280,
+    "year": -199833
+  },
+  "maps": {
+    "atlas": true,
+    "back": {
+      "h": 34,
+      "visible": true,
+      "w": 133,
+      "x": 26,
+      "y": 59
+    },
+    "backLabel": "Terug naar 3D",
+    "frame": 25,
+    "label": "Afspelen",
+    "play": {
+      "h": 38,
+      "visible": true,
+      "w": 122,
+      "x": 44,
+      "y": 590
+    },
+    "year": 1570
+  },
+  "returned": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      8192,
+      38525.66015625,
+      26111.19921875,
+      22960
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 33,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "label": "Afspelen",
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "play": {
+      "h": 38,
+      "visible": true,
+      "w": 122,
+      "x": 44,
+      "y": 590
+    },
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 24.2,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 635
+    },
+    "stamp": "1570 n.Chr.",
+    "ticks": 101160,
+    "width": 1280,
+    "year": 1570
+  },
+  "home": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 51,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "label": "Afspelen",
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "play": {
+      "h": 38,
+      "visible": true,
+      "w": 122,
+      "x": 44,
+      "y": 590
+    },
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1194,
+      "x": 44,
+      "y": 635
+    },
+    "stamp": "ca. 200.000 v.Chr.",
+    "ticks": 144026,
+    "width": 1280,
+    "year": -199999
+  }
+}
