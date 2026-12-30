@@ -103,7 +103,9 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
       record('returned', restored);
       if(restored.year!==initial.year || !atlas.back.visible || atlas.backLabel!=='Terug naar 3D')
         throw Error('Atlas did not return to the opening date');
-      await page.keyboard.press('End');
+      // End belongs to the focused time slider. The return button has focus
+      // here, so use the same explicit year selection as the historical shots.
+      await page.evaluate(y=>{window.flevoYear=y;},restored.modern);
       await waitFor(()=>{const s=JSON.parse(window.flevoProbe);return s.year===s.modern&&s.board;},null,180000);
       record('present',await get());
       // Record four timestamps independently of the cost of a screenshot.
@@ -118,7 +120,11 @@ const sleep = n=>new Promise(r=>setTimeout(r,n));
       }));
       const intervals=times.slice(1).map((t,i)=>Math.round(t-times[i]));
       record('presentTiming',{intervals_ms:intervals,fps:+(3000/(times[3]-times[0])).toFixed(3)});
-      await page.screenshot({path:path.join(dir,'06-urk.png'),timeout:200000});
+      // Read the composited frame without pausing for a web font layout.
+      const cdp=await page.context().newCDPSession(page);
+      const image=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});
+      fs.writeFileSync(path.join(dir,'06-urk.png'),Buffer.from(image.data,'base64'));
+      await cdp.detach();
       if(report.errors.length)process.exitCode=1;
       return;
     }
