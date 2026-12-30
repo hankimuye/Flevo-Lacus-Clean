@@ -4,6 +4,8 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Vrije uitgave 0.99.48** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
+**Webproef POC-07A** · Op deze branch testen we de volledige atlas in de browser. [Bekijk de metingen, schermafbeeldingen en bouwinstructies](docs/poc-07a/).
+
 ## Testen zonder Godot
 
 [Download de testversie](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.48-test.1) of kies je computer hieronder. De kaarten zitten in de download. Je kunt de atlas daarna zonder internet gebruiken.
@@ -31,6 +33,7 @@ Voor deze stappen heb je geen GitHub-account, Python, Git LFS, API-sleutels of a
 
 | Wat wil je zien? | Bediening |
 | --- | --- |
+| Terug naar het begin in de webproef | Kies **Atlas** om de eerste kaart stil te zetten. Kies **Kaarten** voor de vergelijkingskaarten. |
 | Een bepaald jaar | Sleep de tijdschuif of kies **Ga naar periode…**. |
 | Een andere kijkhoek | Sleep over het landschap. Zoom met het muiswiel. Kies **Boven** voor een kaart van bovenaf. |
 | Het verdwijnen van de oude kerk | Vergelijk 1559, 1570 en 1600 vanuit dezelfde richting. |

@@ -1,0 +1,284 @@
+{
+  "version": "257065b65a5196f205d68f12036e9d535867f08f",
+  "url": "http://127.0.0.1:8073/",
+  "phases": [],
+  "errors": [],
+  "browser": "158.0.8127.88",
+  "startup": {
+    "ready_ms": 33096,
+    "canvas": [
+      1280,
+      720
+    ],
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "maxTexture": 8192,
+    "samplers": [
+      32,
+      32,
+      64
+    ],
+    "floatFiltering": true,
+    "resources": [
+      [
+        "index.js",
+        283119,
+        63
+      ],
+      [
+        "index.wasm-122725f3b8200bab.bin",
+        12583212,
+        519
+      ],
+      [
+        "index.pck-28f0fb7af5d68403.bin",
+        12583212,
+        488
+      ],
+      [
+        "index.pck-99f6b81ede71a578.bin",
+        12583212,
+        685
+      ],
+      [
+        "index.wasm-478c4b277ac19ac4.bin",
+        12583212,
+        645
+      ],
+      [
+        "index.wasm-073dd8c79fe33b38.bin",
+        6846891,
+        963
+      ],
+      [
+        "index.pck-6ba2aeb41eeda9b8.bin",
+        12583212,
+        991
+      ],
+      [
+        "index.pck-5cf816e4d2c10e82.bin",
+        12583212,
+        1130
+      ],
+      [
+        "index.pck-a419b70e830d58a8.bin",
+        12583212,
+        1181
+      ],
+      [
+        "index.pck-425bebe8c6ae52e0.bin",
+        12583212,
+        1236
+      ],
+      [
+        "index.pck-04510f706a38318c.bin",
+        12583212,
+        1290
+      ],
+      [
+        "index.pck-1c759e1b8bd5555b.bin",
+        12583212,
+        1340
+      ],
+      [
+        "index.pck-02deb200767a4ae0.bin",
+        12583212,
+        1393
+      ],
+      [
+        "index.pck-72b9f93b54492940.bin",
+        8486784,
+        1440
+      ]
+    ],
+    "largestTask_ms": 17303
+  },
+  "opening": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 5,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 632
+    },
+    "ticks": 32004,
+    "width": 1280,
+    "year": -199999
+  },
+  "home": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 22,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 632
+    },
+    "ticks": 54253,
+    "width": 1280,
+    "year": -199999
+  },
+  "atlas": {
+    "atlas": true,
+    "back": {
+      "h": 34,
+      "visible": true,
+      "w": 133,
+      "x": 26,
+      "y": 59
+    },
+    "backLabel": "Terug naar 3D",
+    "frame": 29,
+    "year": -199999
+  },
+  "returned": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 41,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 632
+    },
+    "ticks": 70790,
+    "width": 1280,
+    "year": -199999
+  },
+  "failure": "TimeoutError: page.waitForFunction: Timeout 180000ms exceeded."
+}

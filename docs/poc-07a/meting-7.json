@@ -1,0 +1,349 @@
+{
+  "version": "75b8cd030cacef40a1eb724bccdebe25c9346102",
+  "url": "http://127.0.0.1:8073/",
+  "phases": [],
+  "errors": [],
+  "browser": "158.0.8127.88",
+  "startup": {
+    "ready_ms": 56861,
+    "canvas": [
+      1280,
+      720
+    ],
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "maxTexture": 8192,
+    "samplers": [
+      32,
+      32,
+      64
+    ],
+    "floatFiltering": true,
+    "resources": [
+      [
+        "index.js",
+        283119,
+        106
+      ],
+      [
+        "index.wasm-122725f3b8200bab.bin",
+        12583212,
+        716
+      ],
+      [
+        "index.pck-2e3e454b5d4a615a.bin",
+        12583212,
+        676
+      ],
+      [
+        "index.pck-8080ac7898b5f064.bin",
+        12583212,
+        907
+      ],
+      [
+        "index.wasm-478c4b277ac19ac4.bin",
+        12583212,
+        971
+      ],
+      [
+        "index.pck-e64e204651d23bbd.bin",
+        12583212,
+        1138
+      ],
+      [
+        "index.wasm-073dd8c79fe33b38.bin",
+        6846891,
+        1127
+      ],
+      [
+        "index.pck-628d244b3eac29ce.bin",
+        12583212,
+        1493
+      ],
+      [
+        "index.pck-a5796bffe8d5a8e9.bin",
+        12583212,
+        1590
+      ],
+      [
+        "index.pck-0b212b3be8ae51b1.bin",
+        12583212,
+        1666
+      ],
+      [
+        "index.pck-01323100779fa98a.bin",
+        12583212,
+        1748
+      ],
+      [
+        "index.pck-ce6d564632ca1b77.bin",
+        12583212,
+        1824
+      ],
+      [
+        "index.pck-c44619a6069b6972.bin",
+        12583212,
+        1910
+      ],
+      [
+        "index.pck-ba0a159499841a9c.bin",
+        8486784,
+        1981
+      ]
+    ],
+    "largestTask_ms": 29509
+  },
+  "opening": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 5,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 632
+    },
+    "ticks": 55556,
+    "width": 1280,
+    "year": -199999
+  },
+  "home": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 22,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 632
+    },
+    "ticks": 105109,
+    "width": 1280,
+    "year": -199999
+  },
+  "atlas": {
+    "atlas": true,
+    "back": {
+      "h": 34,
+      "visible": true,
+      "w": 133,
+      "x": 26,
+      "y": 59
+    },
+    "backLabel": "Terug naar 3D",
+    "frame": 29,
+    "year": -199999
+  },
+  "returned": {
+    "atlas": false,
+    "bearing": 0,
+    "board": false,
+    "camera": [
+      0,
+      653395.25,
+      326535.5625,
+      800000
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 40,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 0,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 632
+    },
+    "ticks": 138989,
+    "width": 1280,
+    "year": -199999
+  },
+  "present": {
+    "atlas": false,
+    "bearing": 0,
+    "board": true,
+    "camera": [
+      525,
+      53329.05859375,
+      96283.171875,
+      1480
+    ],
+    "detail": false,
+    "expanded": false,
+    "frame": 44,
+    "height": 720,
+    "home": {
+      "h": 33,
+      "visible": true,
+      "w": 54,
+      "x": 24,
+      "y": 527
+    },
+    "kern": 8766,
+    "layers": {
+      "habitation": true,
+      "vegetation": true,
+      "wildlife": true
+    },
+    "map": {
+      "h": 549,
+      "visible": true,
+      "w": 976,
+      "x": 287,
+      "y": 11
+    },
+    "modern": 2027,
+    "moving": false,
+    "openMaps": {
+      "h": 33,
+      "visible": true,
+      "w": 66,
+      "x": 83,
+      "y": 527
+    },
+    "panden": 2497,
+    "slider": {
+      "h": 25,
+      "max": 44,
+      "min": 0,
+      "value": 44,
+      "visible": true,
+      "w": 1192,
+      "x": 44,
+      "y": 632
+    },
+    "ticks": 174992,
+    "width": 1280,
+    "year": 2027
+  },
+  "presentTiming": {
+    "intervals_ms": [
+      16715,
+      16791,
+      16763
+    ],
+    "fps": 0.06
+  }
+}
