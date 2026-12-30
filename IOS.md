@@ -31,7 +31,7 @@ python3 tools/export_ios.py ../FlevoLacusXcode --check device
 open ../FlevoLacusXcode/FlevoLacus.xcodeproj
 ```
 
-Staat Godot ergens anders, stel dan vooraf `GODOT` in op het uitvoerbare bestand binnen de Mac-app. Het exportscript haalt de tijdelijke Team ID uit het Xcode-project. Het controleert de processorarchitectuur, de twee apparaatfamilies, de schermstanden en of het kaartpakket ongewijzigd in de app terechtkomt.
+Staat Godot ergens anders, stel dan vooraf `GODOT` in op het uitvoerbare bestand binnen de Mac-app. Het exportscript haalt de tijdelijke Team ID en de lege vermeldingen voor camera, microfoon en fotobibliotheek uit het Xcode-project. De atlas gebruikt die drie functies niet. Het controleert de processorarchitectuur, de twee apparaatfamilies, de schermstanden en of het kaartpakket ongewijzigd in de app terechtkomt.
 
 De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon-simulator](https://github.com/godotengine/godot/issues/126450). Het script controleert de architectuur van de bibliotheek zelf. Met een compatibele simulatorbibliotheek kan `--check both` beide builds maken. De workflow start alleen dan een tijdelijke iPhone en iPad in Simulator. De apparaatbuild is onafhankelijk van die controle.
 
@@ -46,7 +46,7 @@ De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon
 
 ## Controle en prestaties
 
-De tekst en bediening volgen de schermdichtheid. Voor het 3D-beeld blijft de logische projectie 1280 × 720. De drie 3D-weergaven gebruiken een schaalfactor van 0,75 bij een korte zijde onder 600 punten en 0,875 op grotere schermen. MSAA staat daar uit. Dit verlaagt het aantal te tekenen pixels. De werkelijke beeldsnelheid en het geheugengebruik moeten op fysieke apparaten worden gemeten.
+Voor iOS is de bovengrens op 60 beelden per seconde ingesteld. De tekst en bediening volgen de schermdichtheid. Voor het 3D-beeld blijft de logische projectie 1280 × 720. De drie 3D-weergaven gebruiken een schaalfactor van 0,75 bij een korte zijde onder 600 punten en 0,875 op grotere schermen. MSAA staat daar uit. Dit verlaagt het aantal te tekenen pixels. De werkelijke beeldsnelheid en het geheugengebruik moeten op fysieke apparaten worden gemeten.
 
 Een snelle controle op de computer kan met `godot --path . -- --ios-preview`. Dit toont de mobiele interface. Voor de geautomatiseerde scherm- en aanraakproeven gebruik je na import de volgende opdracht.
 

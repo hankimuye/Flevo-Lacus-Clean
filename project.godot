@@ -6,6 +6,7 @@ config/name="Flevo Lacus — Urk door de tijd"
 config/name.ios="Flevo Lacus"
 config/icon="res://assets/flevo_lacus.svg"
 config/version="0.99.49"
+run/max_fps.ios=60
 run/main_scene="res://landschap_05Z.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 

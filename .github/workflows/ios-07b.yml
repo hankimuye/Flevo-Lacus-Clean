@@ -84,6 +84,20 @@ jobs:
           git rev-parse HEAD > "$folder/revision.txt"
           cd "$RUNNER_TEMP"
           ditto -c -k --keepParent FlevoLacusXcode FlevoLacusXcode.zip
+          python3 - <<'PYTHON'
+          from zipfile import ZipFile
+          from pathlib import Path
+          with ZipFile("FlevoLacusXcode.zip") as archive:
+              if archive.testzip() is not None:
+                  raise SystemExit("Corrupt Xcode archive")
+              for item in ["FlevoLacus.xcodeproj/project.pbxproj", "FlevoLacus.pck",
+                           "FlevoLacus.xcframework/ios-arm64/libgodot.a", "revision.txt",
+                           "IOS.md", "NOTICE.md", "notices/Godot.txt"]:
+                  path = Path("FlevoLacusXcode") / item
+                  if archive.getinfo(str(path)).file_size != path.stat().st_size:
+                      raise SystemExit(f"Incomplete Xcode project: {path}")
+              print(f"Verified {len(archive.namelist())} Xcode archive entries")
+          PYTHON
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: Flevo-Lacus-Xcode

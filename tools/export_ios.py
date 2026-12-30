@@ -37,6 +37,17 @@ def clean_team(project):
             opts.write_bytes(plistlib.dumps(values))
 
 
+def remove_empty_usage_strings(project):
+    # The stock iOS template emits blank descriptions for three permissions
+    # the atlas never requests. Preserve any explicitly supplied descriptions.
+    info = project.parent / NAME / f"{NAME}-Info.plist"
+    values = plistlib.loads(info.read_bytes())
+    for key in ("NSCameraUsageDescription", "NSMicrophoneUsageDescription", "NSPhotoLibraryUsageDescription"):
+        if values.get(key) == "":
+            del values[key]
+    info.write_bytes(plistlib.dumps(values, sort_keys=False))
+
+
 def simulator_available(project):
     # The 4.8-stable framework Info.plist can claim arm64 even when the
     # simulator archive contains only x86_64. Check the actual binary.
@@ -102,6 +113,7 @@ def main():
     run(editor, "--headless", "--path", ROOT, "--import")
     run(editor, "--headless", "--path", ROOT, "--export-release", PRESET, project)
     clean_team(project)
+    remove_empty_usage_strings(project)
     if not (out / f"{NAME}.pck").is_file():
         raise SystemExit("Godot did not generate the offline data package.")
     print("Open in Xcode:", project, flush=True)
