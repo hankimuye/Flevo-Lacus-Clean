@@ -1,0 +1,472 @@
+extends CanvasLayer
+## Native layout over the same timeline, camera and landscape as the desktop atlas.
+## Only the display adapter knows about physical pixels and safe insets.
+const Gestures = preload("res://scripts/ios_gestures.gd")
+const PlayStyle = preload("res://scripts/play_button.gd")
+const INK := Color("#102b36")
+const TEAL := Color("#1e4450")
+const LIGHT := Color("#fff9eb")
+const MINT := Color("#99dfd0")
+const GOLD := Color("#f1c87d")
+var app
+var gestures := Gestures.new()
+var content := Control.new()
+var info := Panel.new()
+var controls := HBoxContainer.new()
+var drawer := Panel.new()
+var sheet := PanelContainer.new()
+var rows := VBoxContainer.new()
+var scroll := ScrollContainer.new()
+var story_scroll := ScrollContainer.new()
+var map := Control.new()
+var play: Button
+var home: Button
+var angle: Button
+var chapters: Button
+var menu: Button
+var back: Button
+var clock := HSlider.new()
+var scenario := HSlider.new()
+var date: Label
+var category: Label
+var heading: Label
+var description: Label
+var credit: Label
+var title: Label
+var panel_title: Label
+var panel_close: Button
+var area := Rect2()
+var map_rect := Rect2()
+var _last_bounds := Rect2()
+var _last_size := Vector2.ZERO
+var _last_scale := -1.0
+var _archive := false
+var _original_transform := Transform2D.IDENTITY
+var _first := true
+var _last_story := ""
+var _page := ""
+var _ready_printed := false
+
+func _box(fill: Color, radius: int = 0, inset: int = 0) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.set_corner_radius_all(radius)
+	style.set_content_margin_all(inset)
+	return style
+
+func _button(parent: Control, caption: String, callback: Callable, w: int = 0) -> Button:
+	var btn := Button.new()
+	btn.text = caption
+	btn.custom_minimum_size = Vector2(w, 46)
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn.add_theme_stylebox_override("normal", _box(TEAL, 10, 8))
+	for style in ["pressed", "hover", "hover_pressed"]:
+		btn.add_theme_stylebox_override(style, _box(Color("#32606a"), 10, 8))
+	btn.add_theme_font_size_override("font_size", 16)
+	btn.add_theme_color_override("font_color", LIGHT)
+	btn.pressed.connect(callback)
+	parent.add_child(btn)
+	return btn
+
+func _label(parent: Control, caption: String, pt: int, color: Color, wrap := false) -> Label:
+	var label := Label.new()
+	label.text = caption
+	label.add_theme_font_size_override("font_size", pt)
+	label.add_theme_color_override("font_color", color)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+	label.clip_text = not wrap
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(label)
+	return label
+
+func _fill(node: Control, padding: float = 0.) -> void:
+	node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	node.offset_left = padding
+	node.offset_right = -padding
+	node.offset_top = padding
+	node.offset_bottom = -padding
+
+func _stack(parent: Control, gap: int) -> VBoxContainer:
+	var stack := VBoxContainer.new()
+	parent.add_child(stack)
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.add_theme_constant_override("separation", gap)
+	return stack
+
+func _transport() -> void:
+	content.add_child(controls)
+	controls.add_theme_constant_override("separation", 10)
+	play = _button(controls, "Afspelen", app._play_here)
+	PlayStyle.install(play)
+	play.custom_minimum_size = Vector2(122, 48)
+	for line in [clock, scenario]:
+		controls.add_child(line)
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.custom_minimum_size = Vector2(66, 48)
+		line.focus_mode = Control.FOCUS_NONE
+		line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		line.add_theme_stylebox_override("slider", _box(Color("#366270"), 4, 3))
+		for key in ["grabber_area", "grabber_area_highlight"]:
+			line.add_theme_stylebox_override(key, _box(MINT, 4, 3))
+	app.interface.link_timeline(clock)
+	scenario.max_value = app.DURATION_V
+	scenario.step = .01
+	scenario.value_changed.connect(app.presentation._future_seek)
+	scenario.hide()
+	menu = _button(controls, "Menu", _show_menu, 68)
+	back = _button(controls, "Terug naar 3D", _return_to_map, 138)
+	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	back.hide()
+
+func _build_info() -> void:
+	content.add_child(info)
+	info.add_theme_stylebox_override("panel", _box(INK, 16))
+	var col := _stack(info, 6)
+	_fill(col, 10.)
+	var head := HBoxContainer.new()
+	col.add_child(head)
+	title = _label(head, "FLEVO LACUS", 16, MINT)
+	home = _button(head, "Atlas", _home, 68)
+	date = _label(col, "", 23, GOLD)
+	story_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	story_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(story_scroll)
+	var text := _stack(story_scroll, 5)
+	category = _label(text, "", 13, MINT, true)
+	heading = _label(text, "", 20, LIGHT, true)
+	description = _label(text, "", 16, Color("#deeeea"), true)
+	var row := HBoxContainer.new()
+	col.add_child(row)
+	row.add_theme_constant_override("separation", 7)
+	chapters = _button(row, "Periodes", _show_periods, 94)
+	chapters.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	angle = _button(row, "Boven", _look, 83)
+	angle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+func _build_drawer() -> void:
+	content.add_child(drawer)
+	drawer.add_theme_stylebox_override("panel", _box(Color("#071e2ae8")))
+	drawer.mouse_filter = Control.MOUSE_FILTER_STOP
+	drawer.add_child(sheet)
+	sheet.add_theme_stylebox_override("panel", _box(INK, 16, 12))
+	var col := _stack(sheet, 8)
+	var line := HBoxContainer.new()
+	col.add_child(line)
+	panel_title = _label(line, "", 19, MINT)
+	panel_close = _button(line, "Sluiten", _close, 78)
+	col.add_child(scroll)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.scroll_deadzone = 8
+	scroll.add_child(rows)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 6)
+	drawer.hide()
+
+func install(viewer) -> void:
+	app = viewer
+	_original_transform = app.interface.transform
+	layer = app.interface.layer + 5
+	process_priority = 5
+	add_child(content)
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(map)
+	map.mouse_filter = Control.MOUSE_FILTER_STOP
+	map.clip_contents = true
+	credit = _label(map, "© OpenStreetMap-bijdragers · BAG", 11, LIGHT)
+	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	credit.add_theme_constant_override("outline_size", 4)
+	credit.add_theme_color_override("font_outline_color", INK)
+	_build_info()
+	_transport()
+	_build_drawer()
+	get_window().focus_exited.connect(_suspend)
+	get_viewport().size_changed.connect(_resize)
+	_resize()
+	tick()
+
+func _suspend() -> void:
+	gestures.reset()
+	if is_instance_valid(app):
+		app._pause()
+		app._cancel_orbit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_suspend()
+	if what == NOTIFICATION_APPLICATION_RESUMED and is_inside_tree():
+		_resize.call_deferred()
+
+func _resize() -> void:
+	if not is_instance_valid(app): return
+	var pixels := Vector2(get_window().size)
+	var safe := Rect2(Vector2.ZERO, pixels)
+	var density := 1.0
+	if OS.has_feature("ios"):
+		density = maxf(DisplayServer.screen_get_scale(), 1.)
+		var display := Rect2(DisplayServer.get_display_safe_area())
+		display.position -= Vector2(DisplayServer.window_get_position())
+		if display.intersects(safe): safe = safe.intersection(display)
+	layout(pixels, safe, density)
+
+func layout(pixels: Vector2, safe: Rect2, density: float) -> void:
+	if pixels.x <= 0. or pixels.y <= 0. or not safe.has_area(): return
+	var view := get_viewport().get_visible_rect().size
+	if view.x <= 0. or view.y <= 0.: return
+	gestures.reset()
+	_last_size = pixels
+	_last_bounds = safe
+	_last_scale = density
+	# All dimensions below are in points. Keep the system's safe area on
+	# all four sides, including landscape cutouts and the home indicator.
+	var points := (safe.size / density).floor()
+	var sx := view / pixels
+	content.scale = sx * density
+	content.position = safe.position * sx
+	content.size = points
+	var gap := 10. if points.x >= 360. else 6.
+	area = Rect2(Vector2.ONE * gap, points - Vector2.ONE * gap * 2.)
+	var width := area.size.x
+	var height := area.size.y
+	controls.position = Vector2(gap, area.end.y - 48.)
+	controls.size = Vector2(width, 48.)
+	controls.add_theme_constant_override("separation", int(gap))
+	drawer.size = points
+	sheet.size = area.size.min(Vector2(620, 860))
+	sheet.position = (points - sheet.size) * .5
+	var room := Vector2(width, height - 48. - gap)
+	var pane := room
+	var landscape := points.x > points.y
+	if landscape:
+		var col := clampf(width * .29, 222., 340.)
+		pane.x = width - col - gap
+		info.position = Vector2(gap + pane.x + gap, gap)
+		info.size = Vector2(col, room.y)
+	else:
+		pane.y = minf(width * 9. / 16., room.y - gap - 217.)
+		info.position = Vector2(gap, pane.y + gap * 2.)
+		info.size = Vector2(width, room.y - pane.y - gap)
+	var k := maxf(.01, minf(pane.x / 16., pane.y / 9.))
+	map.size = Vector2(16., 9.) * k
+	map.position = Vector2.ONE * gap + (pane - map.size) * .5
+	map_rect = map.get_global_rect()
+	credit.position = Vector2(4., map.size.y - 18.)
+	credit.size = Vector2(map.size.x - 10., 17.)
+	_fit_surface()
+
+func _fit_surface() -> void:
+	if not is_instance_valid(app): return
+	if _archive:
+		# Keep both the reference map and the large return action reachable.
+		var screen := get_viewport().get_visible_rect().size
+		var room := Vector2(area.size.x, area.size.y - 58.) * content.scale
+		var scale_factor := minf(room.x / screen.x, room.y / screen.y)
+		var origin := content.position + area.position * content.scale + (room - screen * scale_factor) * .5
+		app.interface.transform = Transform2D.IDENTITY.scaled(Vector2.ONE * scale_factor).translated(origin)
+		return
+	app.interface.transform = _original_transform
+	if not app.presentation.active: return
+	var zoom: Vector2 = map_rect.size / app.field.size
+	app.ui.scale = zoom
+	app.ui.position = map_rect.position - app.field.position * zoom
+
+func _process(_delta: float) -> void:
+	if OS.has_feature("ios"): _resize_if_needed()
+	tick()
+
+func _resize_if_needed() -> void:
+	# Rotation may update the insets one frame after the window size.
+	var r := Rect2(DisplayServer.get_display_safe_area())
+	r.position -= Vector2(DisplayServer.window_get_position())
+	var size := Vector2(get_window().size)
+	var frame := Rect2(Vector2.ZERO, size)
+	r = r.intersection(frame) if r.intersects(frame) else frame
+	if _last_size != size or r != _last_bounds: _resize()
+
+func tick() -> void:
+	if not is_instance_valid(app): return
+	var archive: bool = not app.canvas.visible
+	if _archive != archive or _first:
+		_close()
+		_archive = archive
+		_first = false
+		info.visible = not archive
+		map.visible = not archive
+		menu.visible = not archive
+		back.visible = archive
+		_fit_surface()
+	if not archive and not app.presentation.active and app._can_turn():
+		app.presentation.toggle()
+	var hud: Control = app.presentation.hud
+	hud.modulate.a = 0.
+	hud.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	hud.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	_fit_surface()
+	var future: bool = not archive and app.board.morgen.lesson and app.on_bult
+	clock.visible = not archive and not future
+	scenario.visible = future
+	if future: scenario.set_value_no_signal(app.board.morgen.seconds)
+	play.text = app.play.text
+	if archive: return
+	var stamp: String = app.interface.date_label.text
+	if future: stamp += " · toekomstbeeld"
+	date.text = stamp
+	date.add_theme_font_size_override("font_size", 17 if stamp.length() > 17 else 22)
+	var above: bool = app.board.overhead if app.board.visible else app.field.angle == "top"
+	angle.text = "Schuin" if above else "Boven"
+	credit.visible = app.board.visible and app.board.buurten.is_visible_in_tree() and app.board.camera.get_cull_mask_value(19)
+	credit.text = "© 3DBAG · OpenStreetMap · BAG" if app.board.buurten.detail else "© OpenStreetMap-bijdragers · BAG"
+	var story: String = app.topic.text
+	if story != _last_story:
+		story_scroll.scroll_vertical = 0
+		_last_story = story
+	category.text = app.evidence.text
+	heading.text = story
+	description.text = app.intro.text
+	if not _ready_printed:
+		_ready_printed = true
+		print("FLEVO_IOS_READY ", content.size, " ", map_rect)
+
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(app) or drawer.visible or _archive or not app._can_turn(): return
+	if not (event is InputEventScreenTouch or event is InputEventScreenDrag): return
+	var touch = event.duplicate()
+	touch.position = (event.position - content.position) / content.scale
+	var result: Dictionary = gestures.feed(touch, Rect2(map.position, map.size))
+	if not result.handled: return
+	get_viewport().set_input_as_handled()
+	if not is_zero_approx(result.drag.x):
+		app._cancel_orbit()
+		app._orient(app.bearing - result.drag.x * TAU / map.size.x)
+	if not is_equal_approx(result.pinch, 1.):
+		if app.board.visible:
+			var b = app.board
+			app._release_journey()
+			b.moving = false
+			b.set_process(false)
+			b.current.y = clampf(b.current.y / result.pinch, minf(b.current.y,120.), maxf(b.current.y,42000.))
+			b.held_view = b.current
+			b.set_projection()
+		else:
+			app._scrub_distance(clampf(app.field.depth + log(result.pinch) * .45, 0., 1.))
+	if result.pinch_end and not app.board.visible: app._settle(true)
+
+func _look() -> void:
+	var above: bool = app.board.overhead if app.board.visible else app.field.angle == "top"
+	app.presentation._look(not above)
+
+func _home() -> void:
+	_close()
+	app._atlas_home()
+	tick()
+
+func _return_to_map() -> void:
+	if app.comparison.visible: app.comparison.close_comparison()
+	if app.holocene_comparison.visible: app.holocene_comparison.close_comparison()
+	app._open_east()
+	tick()
+
+func _close() -> void:
+	gestures.reset()
+	drawer.hide()
+	_page = ""
+
+func _open(caption: String) -> void:
+	gestures.reset()
+	app._cancel_orbit()
+	_page = caption
+	panel_title.text = caption
+	for child in rows.get_children():
+		rows.remove_child(child)
+		child.queue_free()
+	scroll.scroll_vertical = 0
+	drawer.show()
+
+func _perform(cb: Callable) -> void:
+	_close()
+	cb.call()
+	tick()
+
+func _item(caption: String, cb: Callable) -> Button:
+	var btn := _button(rows, caption, _perform.bind(cb))
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return btn
+
+func _section(caption: String) -> void:
+	var node := _label(rows, caption, 14, GOLD, true)
+	node.custom_minimum_size.y = 30.
+	node.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+
+func _show_periods() -> void:
+	_open("Periodes")
+	_item("Begin · ca. 200.000 v.Chr.", _home)
+	_item("Heden · Heel Urk", app._districts.bind("hele_urk", true))
+	for index in range(1, app.book.item_count):
+		var label: String = app.book.get_item_text(index)
+		if label.is_empty(): continue
+		if app.book.is_item_separator(index) or app.book.is_item_disabled(index):
+			_section(label)
+		else:
+			_item(label, app._book_date.bind(index))
+
+func _show_menu() -> void:
+	_open("Flevo Lacus")
+	_item(app.journey_button.text, app._toggle_journey)
+	if app.journey != app.Leg.OFF: _item("10 seconden terug", app._rewind)
+	_item("Kaarten vergelijken", app._show_original)
+	_item("Periodes", _show_periods)
+	_section("Afspeeltempo")
+	var tempos := HBoxContainer.new()
+	rows.add_child(tempos)
+	for rate in app.SPEEDS:
+		var chip := _button(tempos, app.SPEEDS[rate], _perform.bind(app._choose_speed.bind(rate)), 50)
+		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if app.speed == rate: chip.add_theme_color_override("font_color", GOLD)
+	_section("Kijkrichting")
+	_item("Noorden boven", app._north_up)
+	if app.board.visible:
+		_item("Urk", app._focus_work.bind("urk"))
+		if app.harbour_button.visible: _item("Haven", app._toggle_port)
+		if app.entire.visible:
+			_item("Heel Urk", app._districts.bind("hele_urk"))
+			_item("Oostelijke wijken", app._districts.bind("wijken"))
+		if app.future_button.visible: _item(app.future_button.text, app._future_toggle)
+	else:
+		for key in app.route:
+			if app.route[key].visible: _item(app.route[key].text, app.go.bind(key))
+		if app.resume_view.visible: _item("Camera laten volgen", app._follow_here)
+	_section("Kaartlagen")
+	for key in app.layers.enabled:
+		var on: bool = app.layers.enabled[key]
+		var row := _button(rows, app.layers.NAMES[key], _switch.bind(key))
+		row.text += "   ·   " + ("Aan" if on else "Uit")
+		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		row.add_theme_color_override("font_color", MINT if on else LIGHT)
+	if app.layers._off_urk():
+		_item("Dieptekleuren wisselen", app.layers._colour_depth.bind(not app.board.pilot.depths))
+	if app.shore_key.visible or app.coast_button.visible:
+		_item("Kust van nu wisselen", app._line_changed.bind(not app.field.regional.coast_on))
+	_section("Over de atlas")
+	_item("Bronnen en licenties", _sources)
+
+func _switch(key: String) -> void:
+	var offset := scroll.scroll_vertical
+	app.layers.set_layer(key, not app.layers.enabled[key])
+	_show_menu()
+	scroll.set_deferred("scroll_vertical", offset)
+
+func _sources() -> void:
+	_open("Bronnen en licenties")
+	var refs := RichTextLabel.new()
+	refs.bbcode_enabled = true
+	refs.fit_content = true
+	refs.scroll_active = false
+	refs.add_theme_font_size_override("normal_font_size", 16)
+	refs.add_theme_font_size_override("bold_font_size", 17)
+	refs.text = app.refs_text.text
+	refs.meta_clicked.connect(app._open_credit_link)
+	rows.add_child(refs)

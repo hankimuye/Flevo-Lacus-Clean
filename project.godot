@@ -4,6 +4,7 @@ config_version=5
 [application]
 config/name="Flevo Lacus — Urk door de tijd"
 config/name.ios="Flevo Lacus"
+config/icon="res://assets/flevo_lacus.svg"
 config/version="0.99.49"
 run/main_scene="res://landschap_05Z.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
@@ -18,6 +19,7 @@ BrowserProbe="*res://scripts/browser_probe.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="viewport"
+window/stretch/mode.ios="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation.ios=6
 window/dpi/allow_hidpi.ios=true

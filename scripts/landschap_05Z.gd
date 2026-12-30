@@ -603,6 +603,8 @@ func _early_caption(t:int)->void:
 		else:
 			_show_story(["NIEUWE STEENTIJD","Meer dan akkerbouw","De bewoners van Swifterbant teelden graan en hielden runderen. Ze bleven ook vissen, jagen en wilde planten verzamelen."])
 
+var ios_viewer
+
 func _ready()->void:
 	super._ready()
 	if not unified or not board.view_ready:return
@@ -653,6 +655,10 @@ func _ready()->void:
 	_water_planes()
 	_map_style(false)
 	_feedback()
+	if OS.has_feature("ios") or "--ios-preview" in OS.get_cmdline_user_args():
+		ios_viewer = preload("res://scripts/ios_viewer.gd").new()
+		add_child(ios_viewer)
+		ios_viewer.install(self)
 
 func _swatches(group:Control,colours:Array)->void:
 	for i in colours.size():group.get_child(2*i).color=Color(colours[i])
