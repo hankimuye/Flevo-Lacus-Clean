@@ -20,7 +20,7 @@ func _run()->void:
 	check(p.active and f.get_global_rect().is_equal_approx(p.hud.get_global_rect()) and f.top==1. and f.area=="region","Same 3D terrain and camera fill the presentation")
 	check(p.date.text=="5.770" and p.era.text.strip_edges()=="v.Chr." and p.elapsed.text=="194.230 jaar verstreken","Dutch civil date and elapsed time from 200,000 BCE")
 	p.tick(3.)
-	check(not p.tools.visible and p.card.is_visible_in_tree(),"Transient controls fade away")
+	check(p.tools.visible and p.play.is_visible_in_tree() and p.card.is_visible_in_tree(),"Play remains available while paused")
 	_motion(_at(250,220),_at(400,220),false)
 	_step(.05)
 	check(p.tools.is_visible_in_tree(),"Pointer movement brings back transport")

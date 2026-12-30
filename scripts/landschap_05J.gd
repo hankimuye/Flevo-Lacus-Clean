@@ -58,7 +58,6 @@ func _show_selected_date()->void:
 		selected_date=MODERN_DATE if regional_position-DETAIL_STOP>=TodayBoard.ARRIVAL-.00000001 else CORRECTED_DATE
 	super._show_selected_date()
 	if unified and modern_active and not canvas.visible and is_instance_valid(board) and board.view_ready:
-		east_button.text="Regio 3D"
 		east_button.visible=true
 		interface.date_label.text="Heden"
 

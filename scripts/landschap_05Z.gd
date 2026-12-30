@@ -606,6 +606,18 @@ func _early_caption(t:int)->void:
 func _ready()->void:
 	super._ready()
 	if not unified or not board.view_ready:return
+	# Atlas is the home action. Historical comparisons remain available
+	# independently, including at the current year and while paused.
+	atlas_button.pressed.disconnect(_show_original)
+	atlas_button.pressed.connect(_atlas_home)
+	atlas_button.tooltip_text="Terug naar het begin van de reis · ca. 200.000 v.Chr."
+	atlas_button.custom_minimum_size.x=54
+	refs_button.custom_minimum_size.x=113
+	var actions:=atlas_button.get_parent()
+	map_archive=_button(actions,"Kaarten",66)
+	map_archive.tooltip_text="Bekijk en vergelijk kaarten bij het gekozen jaar."
+	map_archive.pressed.connect(_show_original)
+	actions.move_child(map_archive,1)
 	future_button=_button(board,"Een blik in de toekomst",200)
 	future_button.position=Vector2(14.,61.)
 	future_button.focus_mode=Control.FOCUS_NONE
@@ -621,6 +633,16 @@ func _ready()->void:
 	presentation.install(self)
 	add_child(layers)
 	layers.install(self)
+	# Keep playback next to the date, outside the changing shortcut groups.
+	var timeline_row:Node=interface.date_label.get_parent()
+	play.reparent(timeline_row,false)
+	timeline_row.move_child(play,0)
+	play.pressed.disconnect(_play)
+	play.pressed.connect(_play_here)
+	PlayButton.install(play)
+	PlayButton.install(presentation.play)
+	play.tooltip_text="Afspelen of pauzeren bij het gekozen jaar"
+	presentation.play.tooltip_text="Afspelen of pauzeren (spatiebalk)"
 	shore_key=_button(field,"Kust van nu",110,true)
 	shore_key.position=Vector2(525.,13.)
 	shore_key.tooltip_text="Toon of verberg de kustlijn als oriëntatie (K)"
@@ -732,6 +754,77 @@ func _map_style(on:bool)->void:
 	board.names.queue_redraw()
 	if board.visible:board.set_projection()
 	else:field.draw_frame()
+
+const PlayButton=preload("res://scripts/play_button.gd")
+var map_archive:Button
+
+func _play_here()->void:
+	if not canvas.visible:
+		# The reference maps are static. Hand the selected date back to
+		# the existing 3D clock before asking it to advance.
+		if comparison.visible:comparison.close_comparison()
+		if holocene_comparison.visible:holocene_comparison.close_comparison()
+		_open_east()
+		if not canvas.visible:return
+	_play()
+
+func _atlas_home()->void:
+	_pause()
+	_release_journey()
+	_cancel_orbit()
+	_hide_references()
+	overview_requested=false
+	_atlas_view={}
+	_bookmark=-1.
+	_wait_for_region=false
+	board.touring=false
+	board.port_only=false
+	lock_target=0.
+	field.regional.lock_amount=0.
+	steady_view.set_pressed_no_signal(false)
+	book.select(0)
+	pick_year(_opening_year())
+	counter=selected_date
+	field.move_to("region","tilt",0.)
+	_orient(0.)
+	_refresh_transport()
+	_feedback()
+
+# Use the existing Atlas clock and its glacial and modern bookmarks.
+# Only restore a camera when returning to the original date and map.
+var _atlas_view:Dictionary={}
+
+func _show_original()->void:
+	_atlas_view={"date":selected_date,"works":board.visible,"mode":board.mode,
+		"overhead":board.overhead,"port":board.port_only,"area":field.area,
+		"angle":field.angle,"depth":field.depth,"local":board.visible and not on_bult and work_clock<0.}
+	super._show_original()
+
+func _open_east()->void:
+	var saved:=_atlas_view
+	_atlas_view={}
+	dragging=false
+	has_pending=false
+	super._open_east()
+	if not canvas.visible or saved.is_empty() or not is_equal_approx(selected_date,saved.date):return
+	if saved.local and not board.visible:
+		_open_urk(saved.date,saved.port)
+	if board.visible!=saved.works:return
+	if board.visible:
+		board.port_only=saved.port
+		board.set_camera(saved.mode,saved.overhead,0.)
+		_refresh_camera()
+	else:
+		field.move_to(saved.area,saved.angle,0.,saved.depth)
+	_feedback()
+
+func _unhandled_input(event:InputEvent)->void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
+		if unified and not canvas.visible and east_button.is_visible_in_tree() and not _zoom_blocked() and not help_dialog.visible and not source_credits_dialog.visible:
+			get_viewport().set_input_as_handled()
+			_open_east()
+			return
+	super._unhandled_input(event)
 
 func _input(event:InputEvent)->void:
 	if layers.capture(event) or presentation.capture(event):return

@@ -166,7 +166,7 @@ func capture(event:InputEvent)->bool:
 			toggle()
 			get_viewport().set_input_as_handled()
 			return true
-	if active and (event is InputEventMouse or (event is InputEventKey and event.pressed and (slider.has_focus() or scenario.has_focus()))):_idle=0.
+	if active and (event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag or (event is InputEventKey and event.pressed and (slider.has_focus() or scenario.has_focus()))):_idle=0.
 	return false
 
 func _update_card()->void:
@@ -215,7 +215,8 @@ func tick(delta:float)->void:
 	journey.text=app.journey_button.text
 	var top:bool=app.board.overhead if app.board.visible else app.field.angle=="top"
 	for above in angles:angles[above].set_pressed_no_signal(above==top)
-	if tools.get_global_rect().has_point(hud.get_global_mouse_position()) or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):_idle=0.
+	# A paused map should always explain how to continue.
+	if not (app.moving_time or app.work_playing) or tools.get_global_rect().has_point(hud.get_global_mouse_position()) or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):_idle=0.
 	else:_idle+=delta
 	tools.modulate.a=1.-smoothstep(2.4,2.85,_idle)
 	tools.visible=tools.modulate.a>.001

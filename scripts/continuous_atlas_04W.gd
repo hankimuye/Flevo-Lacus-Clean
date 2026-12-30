@@ -306,7 +306,6 @@ func _show_selected_date()->void:
 		_leave()
 		return
 	if overview_requested:
-		east_button.text="Regio 3D"
 		east_button.visible=true
 		return
 	if not canvas.visible:
@@ -340,7 +339,6 @@ func _show_original()->void:
 	overview_requested=true
 	_leave()
 	_show_selected_date()
-	east_button.text="Regio 3D"
 	east_button.visible=_inside_range()
 	if selected_date>=1350:espelo_button.visible=true
 

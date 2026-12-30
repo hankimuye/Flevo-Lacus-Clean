@@ -2,7 +2,7 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en eindigt bij het huidige Urk. Daarna kun je een mogelijk toekomstbeeld tot 2040 bekijken.
 
-**Vrije uitgave 0.99.48** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
 ## Testen zonder Godot
 
@@ -27,10 +27,19 @@ Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-L
 
 Voor deze stappen heb je geen GitHub-account, Python, Git LFS, API-sleutels of aparte downloads van kaartgegevens nodig. Een eigen Mac-app maak je met het meegeleverde [exportprofiel voor macOS](MACOS.md).
 
+## Nieuw in 0.99.49
+
+De gouden knop **Afspelen** staat links van het jaartal. Tijdens het afspelen verandert de knop in **Pauze**. In de kaartvullende weergave blijven de knoppen zichtbaar zolang de tijd stilstaat. Beweeg tijdens het afspelen de muis om ze weer te zien.
+
+Met **Atlas** keer je terug naar de eerste kaart. Voor historische vergelijkingen kies je nu **Kaarten**. Je kunt op elk moment terug naar het 3D-landschap.
+
 ## Probeer dit eens
 
 | Wat wil je zien? | Bediening |
 | --- | --- |
+| Naar het begin | Klik op **Atlas**. Je ziet de openingskaart rond 200.000 v.Chr. De tijd staat stil. |
+| Kaarten vergelijken | Kies **Kaarten**. Met **Terug naar 3D** linksboven ga je verder bij het gekozen jaar. Met **Esc** sluit je eerst een eventuele vergelijking. |
+| De tijd laten lopen | Kies **Afspelen**. Vanuit **Kaarten** ga je hiermee direct naar het bewegende 3D-landschap. |
 | Een bepaald jaar | Sleep de tijdschuif of kies **Ga naar periode…**. |
 | Een andere kijkhoek | Sleep over het landschap. Zoom met het muiswiel. Kies **Boven** voor een kaart van bovenaf. |
 | Het verdwijnen van de oude kerk | Vergelijk 1559, 1570 en 1600 vanuit dezelfde richting. |
