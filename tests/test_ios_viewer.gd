@@ -177,6 +177,14 @@ func exercise_touch_scroll() -> void:
 		check(not shell.drawer.visible, "Touch closed drawer")
 	await touch_path(shell.play.get_global_rect().get_center())
 	check(app.moving_time, "Tap Play with the touch parser")
+	var reading_rect: Rect2 = shell.story_scroll.get_global_rect()
+	await touch_path(reading_rect.get_center(), Vector2(0., -40. * shell.content.scale.y))
+	var year: float = app.selected_date
+	await settle()
+	check(shell.story_scroll.scroll_vertical > 0 and not app.moving_time and app.selected_date == year,
+			"Scrolling the story pauses playback and keeps the same date")
+	await touch_path(shell.play.get_global_rect().get_center())
+	check(app.moving_time, "Play resumes after reading")
 	await touch_path(shell.play.get_global_rect().get_center())
 	check(not app.moving_time, "Tap Pause with the touch parser")
 	await touch_path(shell.clock.get_global_rect().get_center())

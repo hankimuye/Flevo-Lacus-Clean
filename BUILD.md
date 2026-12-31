@@ -60,7 +60,13 @@ godot --headless --path . --script res://tests/test_viewer_06A.gd
 godot --headless --path . --script res://tests/test_landscape_05H.gd
 godot --headless --path . --script res://tests/test_oost_06X2.gd
 godot --headless --path . --script res://tests/test_leven_06Y.gd
+godot --headless --path . --script res://tests/test_chronology_07C.gd
+godot --headless --path . --script res://tests/test_leestijd_07C.gd
+godot --headless --path . --script res://tests/test_fauna_06F.gd
+godot --headless --path . --script res://tests/test_ios_viewer.gd -- --ios-preview
 ```
+
+De leestijdtest doorloopt **Afspelen** en **Hele reis** vanaf het begin. De richttijd bij 1× is vier seconden om je te oriënteren plus de leestijd bij 150 woorden per minuut, met een minimum van tien seconden. Bij een nieuwe titel of alinea begint de meting opnieuw. De test controleert ook of de vier mammoeten en drie rendieren minstens twintig seconden samen goed in beeld zijn. Voer de test opnieuw uit na aanpassingen aan teksten, camerabewegingen of de tijdlijn.
 
 De controle van het [exportpakket](MACOS.md) test daarnaast of alle kaartarchieven en vermeldingen de export hebben gehaald. Een visuele proef op het doelapparaat blijft nodig. Controleer met name de oude kerk, het sluiten van de polderdijk, de haven en de oostelijke wijken. Vergelijk bij **Heden** ook de twee standen van **B**.
 

@@ -48,7 +48,7 @@ func _guided()->void:
 	var seen:Array[String]=[]
 	var charter_year:=-1
 	var prompts:=false
-	for tick in 1500:
+	for tick in 2600:
 		app._process(.0625 if app.selected_date<975. else .125)
 		if app.selected_date>=1663.:break
 		if app.selected_date<930.:continue

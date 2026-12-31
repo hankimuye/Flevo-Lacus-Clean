@@ -9,6 +9,9 @@ const Grove=preload("res://scripts/grove_mesh_06C.gd")
 enum Kind { MAMMOTH, REINDEER, BEAVER }
 enum View { NORMAL, PLAIN, BANK }
 var view:=View.NORMAL
+# The main routes can borrow the Doggerland framing without changing
+# a chosen bookmark or extending the animals' dated habitat windows.
+var follow_plain:=false
 
 class Animal:
 	var kind:Kind
@@ -85,8 +88,9 @@ func select_view(plain:bool,bank:bool)->void:
 static func _window(t:float,start:float,rise:float,fall:float,end:float)->float:
 	return smoothstep(start,rise,t)*(1.-smoothstep(fall,end,t))
 
-func plain_lens(t:float)->float:
-	return _window(t,-48050.,-42550.,-40050.,-35050.) if view==View.PLAIN else 0.
+func plain_lens(t:float,wildlife:bool)->float:
+	if view!=View.PLAIN and not (view==View.NORMAL and follow_plain and wildlife):return 0.
+	return _window(t,-48050.,-42550.,-40050.,-35050.)
 
 func bank_lens(t:float)->float:
 	return _window(t,-5299.,-4599.,-4099.,-3399.) if view==View.BANK else 0.

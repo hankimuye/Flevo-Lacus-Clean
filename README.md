@@ -4,7 +4,7 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-**Testversie 07C-02 · Chronologie** · In de broncode op deze branch volgen **Afspelen** en **Hele reis** de veranderingen in het landschap. Korte verhalen zoals *Zeven paar schoenen* en het bezoek van Nicolaas Witsen in 1710 vind je onder **Ga naar periode…**. De kaart en de jaartallen lopen in hetzelfde tempo door. De oudere desktopdownloads hieronder bevatten deze aanpassing nog niet.
+**Testversie 07C-03 · Leestijd en Doggerland** · Bij **Afspelen** en **Hele reis** krijgt een langere tekst meer tijd. Op Doggerland komt de camera dichterbij. Bij het normale tempo zie je de mammoeten en rendieren samen ruim twintig seconden. De oudere desktopdownloads hieronder bevatten deze aanpassingen nog niet.
 
 **iPhone en iPad · POC-07B** · Deze branch bevat de native Godot-app voor iOS en iPadOS. [Open de handleiding voor Xcode en de aanraakbediening](IOS.md).
 
@@ -48,12 +48,16 @@ Op je telefoon zit er ook een grote knop **Afspelen** onder de kaart. Als je je 
 | Naar het begin | Klik op **Atlas**. Je ziet de openingskaart rond 200.000 v.Chr. De tijd staat stil. |
 | Kaarten vergelijken | Kies **Kaarten**. Met **Terug naar 3D** linksboven ga je verder bij het gekozen jaar. Met **Esc** sluit je eerst een eventuele vergelijking. |
 | De tijd laten lopen | Kies **Afspelen**. Vanuit **Kaarten** ga je hiermee direct naar het bewegende 3D-landschap. |
+| Tijd om te lezen | Kies **Pauze** of druk op de spatiebalk. Op iPhone en iPad pauzeert de reis ook als je door de uitleg scrolt. Kies **Afspelen** om verder te gaan. |
+| De dieren op Doggerland | Kies **Ga naar periode…** → **ca. 41.050 v.Chr. · Mammoeten op Doggerland**. De kaart opent op pauze. Zet zo nodig de laag **Dieren** aan. |
 | Een bepaald jaar | Sleep de tijdschuif of kies **Ga naar periode…**. |
 | Een andere kijkhoek | Sleep over het landschap. Zoom met het muiswiel. Kies **Boven** voor een kaart van bovenaf. |
 | Het verdwijnen van de oude kerk | Vergelijk 1559, 1570 en 1600 vanuit dezelfde richting. |
 | Het ontstaan van de polder | Volg de dijken vanaf 1938 en kijk wat er rond 1942 verandert. |
 | De huidige bebouwing | Kies **Heden · Heel Urk** of **Heden · Oostelijke wijken**. Druk op **B** voor de gedetailleerde daken in het kleinere 3DBAG-gebied. Druk opnieuw op **B** voor het hele dorp. |
 | Een rondleiding | Kies **Hele reis**. Je kunt ook zelf de tijd en camera blijven bedienen. |
+
+Een volledige reis duurt bij 1× ongeveer 25 minuten. De tijd op de kaart loopt langzamer wanneer je een nieuwe uitleg krijgt. Korte verhalen zoals *Zeven paar schoenen* en het bezoek van Nicolaas Witsen in 1710 kun je zelf kiezen onder **Ga naar periode…**.
 
 Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. Het eindbeeld **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Het toekomstbeeld is een scenario.
 

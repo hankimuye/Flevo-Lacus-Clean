@@ -27,7 +27,7 @@ func _complete_trip(above:bool)->void:
 	var zoom:=0.
 	var move:=0.
 	var interval:=.125
-	while steps<8500 and (app.moving_time or app.work_playing):
+	while steps<35*60*8 and (app.moving_time or app.work_playing):
 		var span:float=cam.size
 		var place:Vector3=board.current
 		var state:int=app.journey
@@ -75,9 +75,17 @@ func _in_village(time:float)->void:
 	app.valley_clock=216.
 	app._process(.25)
 	app._process(.25)
-	app.valley_clock=time-.125
-	app._process(.125)
+	app.valley_clock=time
+	app._process(0.)
 	await flush()
+
+# Model coordinates no longer advance one second per second of reading.
+func _next_leg()->void:
+	var leg:int=app.journey
+	for i in 12:
+		app._process(.125)
+		if app.journey!=leg:return
+	check(false,"Expected the next leg near the end of the current clock")
 
 func _take_control()->void:
 	click(app.play)
@@ -121,7 +129,7 @@ func _take_control()->void:
 	click(app.views.tilt)
 	f.advance(.09)
 	var pitch:float=f.top
-	app._process(.125)
+	_next_leg()
 	check(board.visible and not board.overhead and board.moving and absf(pitch-board.top)<.00001,"A tilt requested just before the handover continues on the new terrain")
 	await flush()
 	_step(.9)
@@ -139,7 +147,7 @@ func _take_control()->void:
 	drag(box.get_center(),box.get_center()+Vector2(28,0))
 	check(app.journey==app.Leg.OFF and app.on_bult and not app.work_playing and board.picture.material==null and board.names.modulate.a==1. and board.year>1668. and _matches(90.),"1668–1832 slider clears both blend layers immediately")
 	await _in_village(320.375)
-	app._process(.125)
+	_next_leg()
 	app._process(.25)
 	await flush()
 	box=app.interface.slider.get_global_rect()
@@ -147,10 +155,10 @@ func _take_control()->void:
 	_step(.25)
 	check(app.journey==app.Leg.OFF and one_canvas() and app.selected_date<1350. and not app.work_playing and not app.moving_time and board.picture.material==null and _matches(90.),"Master slider exits the blend and keeps the bearing")
 	await _in_village(320.375)
-	app._process(.125)
+	_next_leg()
 	for i in 12:app._process(.25)
 	app.work_clock=app.LEAD-.125
-	app._process(.125)
+	_next_leg()
 	app.work_clock=11.6
 	app._drive_works()
 	await flush()
@@ -164,10 +172,10 @@ func _take_control()->void:
 	check(app.journey==app.Leg.OFF and app.work_playing and board.current.y>50000. and board.held_view==Vector3.ZERO,"Ordinary playback eases out from the stopped view")
 	click(app.play)
 	await _in_village(320.375)
-	app._process(.125)
+	_next_leg()
 	for i in 12:app._process(.25)
 	app.work_clock=app.LEAD-.125
-	app._process(.125)
+	_next_leg()
 	await flush()
 	box=app.seek.get_global_rect()
 	drag(box.get_center(),box.get_center()+Vector2(12.,0.))

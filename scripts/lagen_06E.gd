@@ -193,7 +193,11 @@ func set_layer(key:String,on:bool)->void:
 		f.village.plants.visible=enabled.vegetation
 		f.village.animals.visible=enabled.wildlife
 		r.ecology.set_layers(enabled.vegetation,enabled.wildlife)
-		if not app.board.in_works and r.paint.shader!=r.GROUND_SHADER:
+		if key=="wildlife" and r.fauna.follow_plain and r.fauna.plain_lens(r.year,true)>0.:
+			# Update the automatic crop immediately even when playback is paused.
+			f.draw_frame()
+			app._feedback()
+		elif not app.board.in_works and r.paint.shader!=r.GROUND_SHADER:
 			r.ecology.sync(r)
 			r.north_cover.sync(r)
 			r.fauna.sync(r)

@@ -87,7 +87,10 @@ func _play()->void:
 		counter=resume
 
 func _present_date()->void:
-	if not self_driven:_paused_year=NAN
+	if not self_driven:
+		_paused_year=NAN
+		_read_title=""
+		_read_body=""
 	super._present_date()
 
 func _next_counter(delta:float)->float:
@@ -103,6 +106,44 @@ func _work_step(delta:float)->float:
 	if stop_at>=0.:dt=minf(dt,maxf(0.,stop_at-work_clock))
 	return super._work_step(dt)
 
+# "Travel seconds" include the time spent reading. Only the landscape
+# clock slows down. Keep input, pause, orbit and the speed buttons live.
+var _read_title:=""
+var _read_body:=""
+var _read_elapsed:=0.
+var _read_duration:=0.
+var _read_rate:=1.
+
+static func reading_seconds(body:String)->float:
+	# Four seconds to find the text and look at the map, then 150 words/min.
+	var words:=body.replace("\n"," ").replace("\t"," ").split(" ",false).size()
+	return maxf(10.,4.+words/2.5)
+
+# Model seconds available before the next change of text. Individual
+# chapters can retain their authored pacing by returning zero.
+func _reading_span()->float:
+	return 0.
+
+func _same_passage()->bool:
+	return topic.text==_read_title and intro.text==_read_body
+
+func _start_passage()->void:
+	_read_title=topic.text
+	_read_body=intro.text
+	_read_elapsed=0.
+	_read_duration=reading_seconds(_read_body)
+	var span:=_reading_span()
+	_read_rate=minf(1.,span/_read_duration) if span>0. else 1.
+
+func _paced_seconds(step:float)->float:
+	if not _same_passage():_start_passage()
+	var elapsed:=_read_elapsed
+	_read_elapsed+=step
+	if _read_rate>=1. or crossing_time>=0.:return step
+	# Ease back to the original speed when a long scene outlasts its text.
+	var weight:=smoothstep(_read_duration,_read_duration+1.,elapsed)
+	return step*lerpf(_read_rate,1.,weight)
+
 func _process(delta:float)->void:
 	if not unified or not canvas.visible or not (moving_time or work_playing) or has_pending:
 		super._process(delta)
@@ -113,7 +154,7 @@ func _process(delta:float)->void:
 	var count:=2 if dt>.25 else 1
 	for i in count:
 		var tracking:=journey!=Leg.OFF and (moving_time or work_playing)
-		_frame_seconds=dt/count
+		_frame_seconds=_paced_seconds(dt/count)
 		super._process(delta/count)
 		_frame_seconds=-1.
 		if tracking and journey!=Leg.OFF:
@@ -129,6 +170,7 @@ class Moment:
 	var leg:int
 	var clock:float
 	var phase:=-1.
+	var reading:float
 
 var travel_seconds:=0.
 var _trail:Array[Moment]=[]
@@ -152,6 +194,7 @@ func _record_moment()->void:
 	if not _trail.is_empty() and travel_seconds-_trail[-1].seconds<.10 and journey==_trail[-1].leg:return
 	var m:=Moment.new()
 	m.seconds=travel_seconds
+	m.reading=_read_elapsed if _same_passage() else 0.
 	m.leg=journey
 	match journey:
 		Leg.ICE:
@@ -181,15 +224,18 @@ func _rewind()->void:
 	journey=m.leg
 	_journey_caption()
 	_feedback()
+	_start_passage()
+	_read_elapsed=m.reading
 	travel_seconds=target
 	var remainder:=target-m.seconds
 	if playing or remainder>.0000001:_play()
 	# Replay only the fraction following the saved position. It is
 	# already measured in journey seconds, irrespective of today's rate.
 	while remainder>.0000001:
-		_frame_seconds=minf(.25,remainder)
+		var step:=minf(.25,remainder)
+		_frame_seconds=_paced_seconds(step)
 		super._process(0.)
-		remainder-=_frame_seconds
+		remainder-=step
 	_frame_seconds=-1.
 	if not playing:_pause()
 	_refresh_transport()

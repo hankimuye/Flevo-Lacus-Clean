@@ -116,9 +116,37 @@ func _run()->void:
 	check(not wildlife.visible and _counts()==Vector3i.ZERO and cam.size>700000.,"No herds on the 25.5 ka BP map, ordinary overview restored")
 	_goto(-41050.,"region")
 	check(saved==_poses() and size==cam.size,"Rewind restores the identical view and mesh transforms")
+	await work_book(app.STEPPE_EXAMPLE)
+	app._play()
+	for i in 64:app._process(.25)
+	check(app.moving_time and app.selected_date> -41050. and _counts()==pack and cam.size==size,
+		"Starting at the bookmark still gives both herds sixteen seconds in close view")
+	app.pick_year(-41050.)
 	key(KEY_ESCAPE)
 	await flush()
 	check(not app.presentation.active and cam.size>700000. and saved==_poses(),"Exit close view without losing the animals")
+	# Automatic playback borrows the same camera. The date and animals
+	# remain independent of the crop, including while paused.
+	click(app.play)
+	click(app.play)
+	check(not app.moving_time and app.topic.text=="Mammoeten en rendieren","Pause holds the Doggerland story")
+	check(wildlife.view==Fauna.View.NORMAL and cam.size==size and saved==_poses(),"Doggerland playback frames both herds without opening the bookmark")
+	var legible:=true
+	for a in wildlife.animals:
+		if not a.body.visible:continue
+		var foot:=cam.unproject_position(a.body.global_position)
+		var head:=cam.unproject_position(a.body.global_position+a.body.global_basis.y)
+		legible=legible and foot.distance_to(head)>32. and cam.is_position_in_frustum(a.body.global_position)
+	check(legible and _counts()==pack,"All seven animals are in frame and tall enough to see at 1280 × 720")
+	app.layers.set_layer("wildlife",false)
+	check(not wildlife.visible and cam.size>700000. and app.selected_date==-41050.,"Dieren off restores the wide map during a paused visit")
+	app.layers.set_layer("wildlife",true)
+	check(saved==_poses() and cam.size==size and app.selected_date==-41050.,"Dieren on restores the same paused view")
+	wildlife.select_view(false,true)
+	check(wildlife.plain_lens(-41050.,true)==0.,"A chosen riverbank view takes precedence over automatic framing")
+	wildlife.select_view(false,false)
+	app.pick_year(-41050.)
+	check(not wildlife.follow_plain,"Picking a year leaves automatic framing")
 	app.layers.set_layer("wildlife",false)
 	await work_book(app.BANK_EXAMPLE)
 	check(not wildlife.visible and app.selected_date==-4399. and f.area=="sch","An off preference survives a jump between illustrations")

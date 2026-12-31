@@ -51,6 +51,7 @@ var _archive := false
 var _original_transform := Transform2D.IDENTITY
 var _first := true
 var _last_story := ""
+var _last_body := ""
 var _landscape := false
 var _wide_map := false
 var mini_date: Label
@@ -149,6 +150,7 @@ func _build_info() -> void:
 	story_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	story_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(story_scroll)
+	story_scroll.scroll_started.connect(app._pause)
 	var text := _stack(story_scroll, 5)
 	category = _label(text, "", 13, MINT, true)
 	heading = _label(text, "", 20, LIGHT, true)
@@ -382,9 +384,10 @@ func tick() -> void:
 		if app.board.buurten.detail: caption = "© 3DBAG by tudelft3d and 3DGI\n" + caption
 		credit.text = caption
 	var story: String = app.topic.text
-	if story != _last_story:
+	if story != _last_story or app.intro.text != _last_body:
 		story_scroll.scroll_vertical = 0
 		_last_story = story
+		_last_body = app.intro.text
 	category.text = app.evidence.text
 	heading.text = story
 	description.text = app.intro.text

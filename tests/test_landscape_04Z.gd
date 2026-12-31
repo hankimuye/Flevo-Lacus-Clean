@@ -5,7 +5,8 @@ extends "res://tests/test_works_04Y.gd"
 const CLOSURE_CLOCK:=151.4
 # 05L slows the lake crossing and shows the lost church before 1668.
 # 05P adds the harbour visit, forest and northbound A6 to normal playback.
-const FROM_800_LIMIT:=8*325
+# Include the reading time on the same underlying engineering clock.
+const FROM_800_LIMIT:=8*1100
 
 func _step_to_closure(delta:float=.125)->void:
 	if app.work_playing and app.work_clock<CLOSURE_CLOCK:
@@ -27,7 +28,7 @@ func _continue_to_urk()->void:
 	var reference_clock:float=app.REGIONAL_CLOCK
 	var detail_clock:float=app.URK_CLOCK
 	var ticks:=0
-	while app.work_playing and ticks<240 and app.work_clock<detail_clock:
+	while app.work_playing and ticks<8*70 and app.work_clock<detail_clock:
 		var before:float=cam.size
 		var target:float=reference_clock if app.work_clock<reference_clock else detail_clock
 		app._process(minf(.125,target-app.work_clock))
@@ -49,7 +50,7 @@ func _continue_to_urk()->void:
 	var passed_transition:=false
 	var last_phase:=0.
 	ticks=0
-	while app.work_playing and app.work_clock<final_clock and ticks<150:
+	while app.work_playing and app.work_clock<final_clock and ticks<8*45:
 		app._process(minf(.125,final_clock-app.work_clock))
 		ticks+=1
 		continuous=continuous and working() and board.screen==screen and f.wide==screen and f.regional.ground.mesh==mesh and board.camera==cam and f.regional.camera==cam and board.surface==material and f.regional.paint==material

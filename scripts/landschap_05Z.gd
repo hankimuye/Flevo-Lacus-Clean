@@ -593,11 +593,77 @@ func _narration()->Narration:
 	if _ordinary_story and valley_clock<0. and journey==Leg.OFF:return Narration.PLAY
 	return Narration.DETAIL
 
+# Seconds on the shared playback clock mapped to the original model years.
+# The herds overlap from -42000 to -40900. Give visitors who start at
+# the -41050 bookmark time to look too, without moving the dated masks.
+const DOGGERLAND_TIMES:=[
+	[0.,-53050.],[8.,-48050.],[14.,-44990.],[18.,-42690.],
+	[20.5,-42000.],[26.5,-41050.],[42.5,-40900.],[45.,-40360.],
+	[47.,-40200.],[54.,-35050.],[59.,-28050.]]
+
+func _watching_plain()->bool:
+	return field.regional.fauna.follow_plain and field.regional.ecology.wildlife
+
+# Conservative spans of the original clocks in each stretch of the
+# overview, in model seconds. Never speed up an already long passage.
+func _reading_span()->float:
+	var t:=selected_date
+	if on_bult:
+		if board.amstel.patrol or not _local_stops().is_empty():return 0.
+		if t>=1711. and t<1786.:return 18.
+		return 6.
+	if _narration()==Narration.DETAIL or till_trip:return 0.
+	if board.visible:
+		if journey==Leg.MODERN:return _guided_span(t)
+		if board.mode!="follow":return 0.
+		# The shortest polder and bridge stages are two seconds apart.
+		if t>=1856. and t<1903.:return 14.
+		if t>=1941. and t<1965.:return 2.35
+		if t>=1968.4 and t<1972.9:return 3.2
+		if t>=1973.65:return 4.1
+		return 1.4
+	if episode_active:
+		var phase:float=episode.progress
+		if phase<.32 or (phase>.54 and phase<.70):return 17.
+	if t< -130050.:return 6.25
+	if t< -126050.:return 3.
+	if t>= -53050. and t< -28050. and _watching_plain():return 0.
+	if t< -23050.:return 11.
+	if t< -9050.:return 5.3
+	if t< -8999.:return 9.
+	if t< -7899. and journey==Leg.OFF:return 3.
+	if t>= -5499. and t< -3849.:return 13.
+	if t< -1499.:return 5.9 if journey!=Leg.OFF else 4.5
+	if t<1350.:return 8.6 if journey!=Leg.OFF else 6.4
+	if t>=1600.:return 12.
+	return 5.6
+
+func _guided_span(t:float)->float:
+	if t<1903.:return 12.
+	if t<1909.:return 3.4
+	if t<1935.5:return 11.
+	if t<1940.:return 2.8
+	if t<1941.:return 1.4
+	if t<1942.:return 17.
+	if t<1946.:return 7.5
+	if t<1966.4:return 4.5
+	if t<1967.5:return 3.
+	if t>=1986. and board.present_position<.48:return 16.
+	return 3.8
+
 func _early_caption(t:int)->void:
 	super._early_caption(t)
 	if _study_weight()>=.5:return
+	if t>= -42690 and t< -40360 and field.regional.ecology.wildlife:
+		_show_story(["DOGGERLAND","Mammoeten en rendieren","Waar nu de Noordzee ligt, groeiden grassen en kruiden. Mammoeten en rendieren vonden er voedsel. De dieren op de kaart zijn uitvergroot."])
+		return
+	if t>= -40360 and t< -28050 and _watching_plain():
+		_show_story(["DOGGERLAND","Een vlakte tussen twee kusten","Veel water zat vast in het landijs. Daardoor lag de zeespiegel lager. Volg de vlakte van Nederland naar Engeland."])
+		return
 	if _narration()!=Narration.DETAIL:
-		if t>= -11900 and t<= -9050:
+		if t> -9050 and t< -8999:
+			_show_story(["BEGIN VAN HET HOLOCEEN","Dichter bij Urk","We kijken nu van dichterbij naar de plek waar later Urk ligt. Zoek de paarse markering."])
+		elif t>= -11900 and t<= -9050:
 			_show_story([evidence.text,"De zee stijgt","Het landijs smelt. Hoeveel land ligt er nog tussen Nederland en Engeland?"])
 		return
 	if t>= -3399 and t<= -2999:
@@ -725,6 +791,12 @@ func _bridge_visit(t:float)->Array:
 var _grouped_caption:=false
 
 func _feedback()->void:
+	if unified and canvas.visible and not board.visible:
+		var fauna=field.regional.fauna
+		var follow:=_narration()!=Narration.DETAIL and not till_trip
+		if fauna.follow_plain!=follow:
+			fauna.follow_plain=follow
+			if selected_date>= -48050. and selected_date<= -35050.:field.draw_frame()
 	var copy:Array=[]
 	if unified and canvas.visible and board.visible and board.view_ready:
 		copy=_regional_overview(selected_date)
@@ -905,6 +977,10 @@ func _input(event:InputEvent)->void:
 # A plate of the itinerary can stay in the same year for several seconds.
 # Only update the chapter coordinate through the normal pause/speed clock.
 func _next_counter(delta:float)->float:
+	if _watching_plain() and counter>=DOGGERLAND_TIMES[0][1] and counter<DOGGERLAND_TIMES[-1][1]:
+		var seconds:=_between(DOGGERLAND_TIMES,counter,1)
+		var step:=_frame_seconds if _frame_seconds>=0. else delta
+		return _between(DOGGERLAND_TIMES,seconds+clampf(step,0.,.25))
 	var value:=super._next_counter(delta)
 	if field.regional.voyage.inspect and valley_clock>=0.:
 		field.regional.voyage.seconds=valley_clock
@@ -913,6 +989,7 @@ func _next_counter(delta:float)->float:
 func _present_date()->void:
 	if not self_driven and unified:
 		_ordinary_story=false
+		field.regional.fauna.follow_plain=false
 		field.islet.active=false
 		board.amstel.patrol=false
 		board.pilot.lesson=false
@@ -1069,7 +1146,10 @@ func _play()->void:
 		work_clock=LEAD-DURATION_V
 		_drive_works()
 	super._play()
-	if not unified or journey!=Leg.OFF or _ordinary_story:return
+	if not unified or _ordinary_story or till_trip:return
+	if journey!=Leg.OFF:
+		_feedback()
+		return
 	if (moving_time and valley_clock<0.) or (work_playing and board.mode=="follow" and not on_bult):
 		_ordinary_story=true
 		_feedback()

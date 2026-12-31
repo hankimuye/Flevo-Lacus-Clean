@@ -110,7 +110,7 @@ func _plain_name()->void:
 	weight*=smoothstep(-115050.,-113050.,year)
 	# Keep the geographic name legible as the optional close view fades
 	# out the modern reference. Honour edge and collision fades.
-	var zoom:=fauna.plain_lens(year)
+	var zoom:=fauna.plain_lens(year,ecology.wildlife)
 	if zoom>0.:
 		var opacity:=smoothstep(115000.,415000.,camera.size)
 		plate.modulate.a*=lerpf(1.,1./maxf(.01,opacity),zoom)
@@ -129,10 +129,10 @@ func _plain_name()->void:
 # orthographic view, without moving the data, the labels or the wildlife.
 func _northern_frame()->Vector3:
 	var wide:=super._northern_frame()
-	return _interpolate(wide,Vector3(-198000.,620000.,-84000.),fauna.plain_lens(year))
+	return _interpolate(wide,Vector3(-198000.,620000.,-84000.),fauna.plain_lens(year,ecology.wildlife))
 
 func _frame_camera(centre:Vector3,angle:float,distance:float,northern:bool)->void:
-	var lens:=fauna.plain_lens(year) if northern else 0.
+	var lens:=fauna.plain_lens(year,ecology.wildlife) if northern else 0.
 	if lens>0.:
 		angle=lerpf(angle,lerpf(deg_to_rad(32.),PI*.5,smoothstep(deg_to_rad(50.4),PI*.5,angle)),lens)
 	super._frame_camera(centre,angle,distance,northern)
