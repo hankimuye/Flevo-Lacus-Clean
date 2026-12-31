@@ -150,11 +150,39 @@ func _basin_view(pullback:float)->Vector3:
 	return _interpolate(wide,Vector3(p.x,ridge_size,p.y),focus)
 
 func _regional_view(frame:Vector3)->Vector3:
+	if _valley_frame.y>0.:return _valley_frame
 	if full_map and coast.inspect:return coast.view(self,frame)
 	if full_map and peat_farms.inspect:return peat_farms.view(self,frame)
 	if full_map and voyage.inspect:return voyage.view(self,frame)
 	if full_map and early.inspect:return early.view(self,frame)
 	return frame
+
+# The calendar continues while the caption changes. First retreat far
+# enough to see both banks, then approach the next site. Keep this path
+# a function of date so replay, tilt and seeking need no transition state.
+var _valley_frame:=Vector3.ZERO
+
+func _valley_flight(t:float,top:float)->Vector3:
+	var hunter:=_site_view(camps.Places.HUNTERS,1160.)
+	var dune:=_site_view(camps.Places.DUNE,1160.)
+	var beavers:=Vector3(14400.,2020.,2050.)
+	var levee:=_site_view(camps.Places.LEVEE-Vector2(0.,185.),lerpf(1530.,2160.,top))
+	var ridge:=_site_view(Ridge.REF+Ridge.CENTER,lerpf(1530.,2350.,top))
+	var marsh:=Vector3(0.,10300.,1250.)
+	var valley:=Vector3(5100.,26800.,2550.)
+	var banks:=Vector3(6650.,18500.,5630.)
+	if t< -6880.:return _interpolate(LAKES,hunter,smoothstep(-7499.,-7125.,t))
+	if t< -6490.:return _interpolate(hunter,marsh,smoothstep(-6880.,-6490.,t))
+	if t< -5639.:return _interpolate(marsh,dune,smoothstep(-6490.,-6089.,t))
+	if t< -5070.:return _interpolate(dune,valley,smoothstep(-5639.,-5070.,t))
+	if t< -4260.:return _interpolate(valley,beavers,smoothstep(-5070.,-4550.,t))
+	if t< -4229.:return _interpolate(beavers,banks,smoothstep(-4260.,-4229.,t))
+	if t< -3999.:return _interpolate(banks,levee,smoothstep(-4229.,-4199.,t))
+	if t< -3824.:return _interpolate(levee,banks,smoothstep(-3999.,-3824.,t))
+	return _interpolate(banks,ridge,smoothstep(-3824.,-3649.,t))
+
+func _site_view(point:Vector2,span:float)->Vector3:
+	return Vector3(point.x,span,point.y)
 
 func project_frame(frame:Vector3,angle:float,depth:float)->void:
 	# In the enlarged map, lower the eye for the closer woodland views.
@@ -168,7 +196,14 @@ func project_frame(frame:Vector3,angle:float,depth:float)->void:
 		frame=_interpolate(frame,Vector3(14400.,2020.,2050.),bank)
 		frame=camps.lens(frame,year,depth,angle)
 	var stop:=camps.hunter_lens(year)
-	if stop>0.:
+	_valley_frame=Vector3.ZERO
+	if full_map and camps.follow_hunters and year> -7499. and year< -3649.:
+		var top:=smoothstep(deg_to_rad(50.4),PI*.5,angle)
+		_valley_frame=_valley_flight(year,top)
+		var pitch:=30.+3.*(1.-smoothstep(-6880.,-6490.,year))+smoothstep(-3824.,-3649.,year)
+		pitch=lerpf(pitch,50.4,smoothstep(2200.,25000.,_valley_frame.y))
+		angle=lerpf(deg_to_rad(pitch),PI*.5,top)
+	elif stop>0.:
 		var center:=camps.Places.HUNTERS
 		var top:=smoothstep(deg_to_rad(50.4),PI*.5,angle)
 		angle=lerpf(angle,lerpf(deg_to_rad(33.),PI*.5,top),stop)

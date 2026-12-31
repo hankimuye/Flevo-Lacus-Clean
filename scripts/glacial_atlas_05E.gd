@@ -125,22 +125,6 @@ func _line_changed(on:bool)->void:
 func _map_input(event:InputEvent)->void:
 	if selected_date>=Polar.JOIN:super._map_input(event)
 
-func _draw_scale()->void:
-	if selected_date>=Polar.JOIN:
-		super._draw_scale()
-		return
-	if not unified or not field.active:return
-	var h:float=field.regional.camera.size
-	if h<=0.:return
-	var km:=100 if h>=400000. else (50 if h>=200000. else (20 if h>=80000. else (10 if h>=38000. else (5 if h>=17000. else 1))))
-	var length:float=km*1000.*field.size.y/h
-	for style in [[Color("#142d38"),4.],[CREAM,2.]]:
-		ruler.draw_line(Vector2.ZERO,Vector2(length,0),style[0],style[1],true)
-		for x in [0.,length]:ruler.draw_line(Vector2(x,-5),Vector2(x,2),style[0],style[1],true)
-	var title:="%d km"%km
-	ruler.draw_string_outline(ThemeDB.fallback_font,Vector2(-1,-10),title,HORIZONTAL_ALIGNMENT_LEFT,-1,14,4,Color("#142d38"))
-	ruler.draw_string(ThemeDB.fallback_font,Vector2(-1,-10),title,HORIZONTAL_ALIGNMENT_LEFT,-1,14,CREAM)
-
 func _feedback()->void:
 	if not unified or not canvas.visible:return
 	var previous:=ice_row

@@ -65,17 +65,27 @@ func _process(delta:float)->void:
 		reg.lock_amount=move_toward(reg.lock_amount,lock_target,minf(delta,.1)/1.35)
 		if _early_active:field.draw_frame()
 
+# The camera also zooms all the way down to a single camp or vessel.
+# Choose a shorter ground distance, never crop a line labelled as 1 km.
+func _ruler_metres()->int:
+	var zoom_row:Control=gauge.get_parent()
+	var room:=minf(ruler.size.x,zoom_row.position.x-ruler.position.x-14.)
+	if room<72. or field.size.y<=0.:return 0
+	var limit:float=room*field.regional.camera.size/field.size.y
+	for metres in [200000,100000,50000,20000,10000,5000,2000,1000,500,200,100,50,20,10,5,2,1]:
+		if metres<=limit:return metres
+	return 0
+
 func _draw_scale()->void:
 	if not unified or not field.active:return
-	var h:float=field.regional.camera.size
-	if h<=0.:return
-	var km:=10 if h>=38000. else (5 if h>=17000. else (2 if h>=6800. else 1))
-	var length:float=float(km)*1000.*field.size.y/h
+	var metres:=_ruler_metres()
+	if metres==0:return
+	var length:float=metres*field.size.y/field.regional.camera.size
 	var ink:=Color("#142d38")
 	for style in [[ink,4.],[CREAM,2.]]:
 		ruler.draw_line(Vector2.ZERO,Vector2(length,0),style[0],style[1],true)
 		for a in [0.,length]:ruler.draw_line(Vector2(a,-5),Vector2(a,2),style[0],style[1],true)
-	var title:="%d km"%km
+	var title:="%d m"%metres if metres<1000 else "%d km"%int(metres/1000)
 	ruler.draw_string_outline(ThemeDB.fallback_font,Vector2(-1,-10),title,HORIZONTAL_ALIGNMENT_LEFT,-1,14,4,ink)
 	ruler.draw_string(ThemeDB.fallback_font,Vector2(-1,-10),title,HORIZONTAL_ALIGNMENT_LEFT,-1,14,CREAM)
 

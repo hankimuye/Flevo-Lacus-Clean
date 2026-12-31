@@ -1,12 +1,18 @@
-# Urk door de tijd · de reis van 07C-04
+# Urk door de tijd · de reis van 07C-05
 
 ## De reis bekijken
 
 Met **Hele reis** begint de geschiedenis bij de ijstijden en eindigt ze bij **Heden**. De kaart gaat ook naar de plekken waar iets gebeurt. Zo reist de kijker van de Urker haven mee naar de boomkorkotter op de Noordzee. Bij de drooglegging past de hele Noordoostpolder in beeld. Daarna komt de camera terug bij Urk voor een doorsnede van gemaal Vissering.
 
-Met **Afspelen** kun je in de gewone atlas vanaf het gekozen jaar verder kijken. Vanaf het begin duurt dit overzicht op normaal tempo ongeveer 26 minuten. **Pauze** houdt de tekst in beeld. Kies daarna **Afspelen** om dezelfde reis te vervolgen. Met de terugspoelknop kun je de laatste tien seconden opnieuw zien.
+Met **Afspelen** kun je in de gewone atlas vanaf het gekozen jaar verder kijken. Vanaf het begin duurt dit overzicht op normaal tempo ongeveer 27 minuten. **Pauze** houdt de tekst in beeld. Kies daarna **Afspelen** om dezelfde reis te vervolgen. Met de terugspoelknop kun je de laatste tien seconden opnieuw zien.
 
-In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie een ander jaar kiest of zelf de tijdschuif versleept, verlaat de rondleiding. De toekomstbeelden na **Heden** zijn apart te bekijken.
+In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie in het menu een periode kiest, verlaat de rondleiding. De toekomstbeelden na **Heden** zijn apart te bekijken.
+
+### Een animatie opnieuw bekijken
+
+Tijdens **Hele reis** geeft de grote tijdschuif je positie in de rondleiding aan. De jaarteller mag even stilstaan terwijl de schuif verderloopt. Zo kun je bij het jaar 1225 apart terugkijken hoe de bezoeker uit Keulen aankomt en wat hij meebrengt. Bij Urk heb je bovendien een fijnere schuif voor een deel van de tijdlijn. Bij **Afspelen** in de gewone atlas blijft de grote schuif de tijdschaal van de kaart gebruiken.
+
+Beide schuiven onthouden of je aan het kijken was of op pauze stond. Na het loslaten kun je meteen **10 s terug** gebruiken in de rondleiding. Ook de schuif in de kaartvullende weergave werkt zo. De pijltoetsen op de grote schuif gaan in de rondleiding vijf seconden vooruit of terug. Met Ctrl erbij is dat een minuut.
 
 ## Wat de jaarteller vertelt
 
@@ -26,11 +32,21 @@ Het [Rijksmuseum van Oudheden over Doggerland](https://www.rmo.nl/onderzoek/publ
 
 Het kamp rond 7.000 v.Chr. laat zien hoe jagers en verzamelaars in dit landschap konden leven. De klokbekercultuur komt pas duizenden jaren later aan bod. De [klokbeker in het Rijksmuseum van Oudheden](https://www.rmo.nl/collectie/topstukken/standvoetbeker-3/) geeft een voorbeeld van de vorm en de datering tussen 2.500 en 2.000 v.Chr. De getekende beker is een illustratie van het type.
 
+De tekst bij de mammoeten legt een verband met de Urker visserij. In [Straatgras 15 (2003)](https://natuurtijdschriften.nl/pub/538129/STGR2003015001003.pdf#page=2) beschrijft Dick Mol hoe Urker vissers bij het vissen op platvis geregeld ook botten van mammoeten en andere dieren in de netten kregen. Dat laat zien hoe we iets kunnen weten over een landschap dat nu onder water ligt.
+
+De camera volgt rond het rivierduin één route. Zij trekt geleidelijk terug naar het dal, gaat naar de bevers en daarna naar de akker. Het schaalstreepje gebruikt meters als kilometers bij dit zoomniveau te veel ruimte zouden innemen.
+
 ### Romeinse schepen en het Almere
 
 De [Canon van Urk over de Romeinse tijd](https://www.urkeruitgaven.nl/canon/urk-in-de-tijd-van-de-romeinen/) bespreekt de beschrijving van Pomponius Mela. Het schema in de reis laat zien hoe een Rijntak via het meer Flevo met de zee in verbinding stond. De plaats van elke bocht en de route van een individueel schip zijn onzeker.
 
 De [Canon van Almere](https://www.canonvanalmere.nl/aelmere) behandelt de tocht van Germanicus en de latere naam van het meer. Het Almere is hier het middeleeuwse water waaraan de moderne stad haar naam ontleent. De reis laat open of Romeinse schepen precies langs Urk voeren.
+
+### De schenkingen van 966 en 968
+
+In 966 schenkt keizer Otto I de helft van Urk aan het Sint-Pantaleonklooster in Keulen. De [illustratie van Otto en een monnik](../../assets/otto_966.webp) is voor deze atlas gegenereerd. Het is een verbeelding van de schenking in de stijl van een miniatuur. We weten niet of Otto de oorkonde zo overhandigde.
+
+Graaf Wichman stichtte in Elten een vrouwenklooster en schonk daar bezittingen aan. Het deel van Urk dat hij in leen had, kon hij niet als eigen grond overdragen. De oorkonde van 968 noemt Otto als degene die dit deel aan het klooster in Elten schonk. De kaart tekent geen grens tussen de twee delen. Zie de [Canon van Urk over Elten](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-968/) en [V. Vreugdenhil, *Het verdronken land van Urk* (1999)](https://journal-archive.aup.nl/tijdschrift-voor-historische-geografie/1999/Vreugdenhil_V._-_Het_verdronken_land_van_Urk_-_jaargang_1999-1.pdf#page=3).
 
 ### Het eiland
 
@@ -54,6 +70,8 @@ De tests volgen beide routes, controleren de tekst en datum per stap en kijken b
 godot --headless --path . --script tests/test_chronology_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_reis_07C.gd
+godot --headless --path . --script tests/test_tijdschuif_07C.gd
+godot --headless --path . --script tests/test_rivierduin_07C.gd
 godot --headless --path . --script tests/test_landscape_05W.gd
 godot --headless --path . --script tests/test_kerk_07C.gd
 godot --headless --path . --script tests/test_water_07C.gd

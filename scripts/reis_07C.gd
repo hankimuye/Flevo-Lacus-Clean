@@ -2,6 +2,19 @@ extends RefCounted
 ## Each shot starts at the preceding end date. A date may stand still
 ## while an action plays out (the visit, the cog, the nets and the port).
 ## Dates before the common era use the atlas' astronomical year numbers.
+# Opening chapter seek markers measured at 1x. Normal playback and
+# replay still use the live ice model and its exact fractional clock.
+# During the Saalien the demonstration has phases, not dated snapshots.
+const INTRO:=446.
+const ICE_PHASES:=[[29.5,0.],[54.5,.32],[75.25,.45],[88.,.54],[106.,.70],
+	[123.5,.80],[138.25,.84],[159.5,.895],[177.,.927],[195.5,.962],[214.,1.]]
+const ICE_DATES:=[[0.,-199999.],[16.25,-194044.],[29.5,-188050.],[214.,-130050.],
+	[229.75,-126041.],[246.75,-113050.],[268.25,-77748.],[284.75,-52943.],
+	[292.5,-48050.],[298.5,-44990.],[302.5,-42690.],[305.,-42000.],
+	[311.,-41050.],[327.,-40900.],[329.5,-40360.],[340.5,-35050.],
+	[350.5,-32050.],[359.75,-28050.],[367.5,-24050.],[379.,-23050.],
+	[397.,-18968.],[413.,-16040.],[430.75,-11882.],[INTRO,-9050.]]
+
 class Shot:
 	var start:float
 	var finish:float
@@ -10,6 +23,9 @@ class Shot:
 	var action:Vector2
 	var seconds:float
 	var at:float
+
+const KEULEN:=["966","Urch in de oorkonde","Keizer Otto I, ook wel Otto de Grote genoemd, schenkt de helft van Urk aan het Sint-Pantaleonklooster in Keulen. In de oorkonde heet het eiland Urch."]
+const ELTEN:=["968","Wichman en het klooster in Elten","Graaf Wichman geeft grond aan het vrouwenklooster dat hij in Elten sticht. Zijn deel van Urk heeft hij in leen van Otto. Daarom draagt de keizer dat deel over."]
 
 var shots:Array[Shot]=[]
 var duration:=0.
@@ -78,7 +94,8 @@ func _vroeg()->void:
 	add(754.,"almere",["VROEGE MIDDELEEUWEN","Van Flevo naar het Almere","In de middeleeuwen heet het water hier het Almere. Dit is de naam van een meer. De huidige stad Almere is pas veel later op drooggelegde grond gebouwd."])
 	add(900.,"almere",["HET ALMERE","Langs de veenoever","Tussen de hoge gronden van Urk en Schokland ligt nog veen. Water stroomt door de geulen naar het meer. Wind en golven tasten de oevers aan."])
 	add(966.,"almere",["URK","Een erf aan het water","Op de hogere grond bij Urk is ruimte voor een boerderij. Vanaf het erf kunnen bewoners zowel het weiland als het water bereiken. De gebouwen zijn een reconstructie."])
-	add(1000.,"almere",["966","Urch in de oorkonde","In een oorkonde uit 966 heet Urk Urch. Keizer Otto I schenkt de helft van het eiland aan het Sint-Pantaleonklooster in Keulen."])
+	add(968.,"otto",KEULEN,Vector2.ZERO,20.)
+	add(1000.,"almere",ELTEN,Vector2.ZERO,20.)
 	add(1100.,"erven",["VEENDORPEN","Het veen zakt","Boeren graven sloten om hun grond droger te maken. Het veen klinkt in en zakt. Daardoor komt het land steeds lager te liggen ten opzichte van het water."])
 	add(1120.,"vaart",["ROND 1100","Zilver in Stavoren","Adelhardus beheert een hof op Urk. Bij Nagele haalt hij de geldbeheerder van de abdij op. In Stavoren moet hij de pacht in zilver betalen."],Vector2(0,10))
 	add(1155.,"erven",["NAGELE","Akkers in lange stroken","De sloten verdelen de grond in smalle akkers. In de polder vonden onderzoekers sporen van een verdwenen dorp. Mogelijk lag hier het middeleeuwse Nagele."])

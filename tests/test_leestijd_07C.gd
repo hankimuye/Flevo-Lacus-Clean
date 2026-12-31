@@ -75,6 +75,7 @@ func _route(guided:bool)->void:
 		name+" reaches Heden in chronological order")
 	check(not repeats,name+" has no returning passages")
 	check(short.is_empty(),name+" meets the reading budget for every passage. Short: "+", ".join(short))
+	check("Urker vissers" in " ".join(seen.keys()) and "mammoetbotten" in " ".join(seen.keys()),name+" connects the herds to Urk's North Sea fishermen")
 	check(animals>=20.,name+" gives both herds at least twenty seconds at normal speed")
 
 func _run()->void:

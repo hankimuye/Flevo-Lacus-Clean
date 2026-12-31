@@ -656,7 +656,7 @@ func _early_caption(t:int)->void:
 	super._early_caption(t)
 	if _study_weight()>=.5:return
 	if t>= -42690 and t< -40360 and field.regional.ecology.wildlife:
-		_show_story(["DOGGERLAND","Mammoeten en rendieren","Waar nu de Noordzee ligt, groeiden grassen en kruiden. Mammoeten en rendieren vonden er voedsel. De dieren op de kaart zijn uitvergroot."])
+		_show_story(["DOGGERLAND","Mammoeten en rendieren","Mammoeten en rendieren grazen op de vlakte. Tienduizenden jaren later vissen Urker vissers hier mammoetbotten op uit de Noordzee. De dieren zijn uitvergroot."])
 		return
 	if t>= -40360 and t< -28050 and _watching_plain():
 		_show_story(["DOGGERLAND","Kuddes komen en gaan","Duizenden jaren lang leven hier in verschillende perioden kuddes. Hun leefgebied verschuift met het klimaat en het voedselaanbod. De dieren op de kaart laten enkele momenten zien."])

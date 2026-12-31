@@ -50,6 +50,26 @@ func _camps(r)->void:
 	_goto(Places.DUNE_YEAR,"urk")
 	check(c.visible and c.current==Places.Site.DUNE and not c.hunters[0].renderer.visible,"The later Urk-E4 vignette remains distinct")
 
+func _ruler_clearance(r)->void:
+	var zoom_row:Control=app.gauge.get_parent()
+	var old_size:Vector2i=root.size
+	var height:float=r.camera.size
+	check(app.ruler.is_visible_in_tree() and zoom_row.is_visible_in_tree() and app._ruler_metres()==200,
+		"The hunter camp has a 200 m scale beside the zoom row")
+	for viewport in [Vector2i(1280,720),Vector2i(1024,768),Vector2i(1728,1117)]:
+		root.size=viewport
+		await flush()
+		var fits:=true
+		for span in [75.,380.,height,1820.,3390.,6799.,16999.,37999.,115000.,450000.,1600000.]:
+			r.camera.size=span
+			var width:float=app._ruler_metres()*f.size.y/r.camera.size
+			var end:Vector2=app.ruler.get_global_transform()*Vector2(width+2.,0.)
+			fits=fits and width>0. and width<=app.ruler.size.x and end.x<zoom_row.get_global_rect().position.x
+		r.camera.size=height
+		check(fits,"The entire scale stays left of the zoom controls at "+str(viewport))
+	root.size=old_size
+	await flush()
+
 func _run()->void:
 	root.size=Vector2i(1280,720)
 	app=load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
@@ -94,6 +114,7 @@ func _run()->void:
 	app._book_date(app.book.get_item_index(app.JAGERS))
 	check(app.selected_date==-6999. and r.camps.current==Places.Site.HUNTERS and r.camera.size<1350. and not app.moving_time,
 		"Period selection opens a paused hunter-gatherer scene at 7000 BCE")
+	await _ruler_clearance(r)
 	var stop:=false
 	for shot in app.reis.shots:
 		if not (shot.start<=-6999. and shot.finish> -6999.):continue

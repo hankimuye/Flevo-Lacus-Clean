@@ -15,10 +15,12 @@ func _menu()->void:
 		seen[id]=i
 		last=t
 	check(valid and seen.size()>=310 and seen[16]<seen[1400] and seen[16]>seen[1350] and seen[15]<seen[app.PLAY_TOEKOMST],"Every period command is unique and chronological, including 1385 and future scenarios")
-	for id in [app.JAGERS,app.BEKER,app.MELA,app.LOTERIJ]:
+	for id in [app.JAGERS,app.BEKER,app.MELA,app.CHARTER,app.ELTEN,app.LOTERIJ]:
 		await work_book(id)
 		var date:float=app._period_key(id)
 		check(app.selected_date==(date+1. if date<0. else date) and app.intro.is_visible_in_tree() and app.intro.text==app._detail_copy[2],"New bookmark has a stationary date and visible text: "+str(id))
+		if id==app.CHARTER:check(app._kaartje=="otto" and app.OTTO_BEELD.get_width()>=400 and "Keulen" in app.intro.text,"Otto and the Cologne charter have a dedicated illustration")
+		if id==app.ELTEN:check(app._kaartje=="" and "Wichman" in app.intro.text and "Elten" in app.intro.text,"The Elten charter is separate")
 		if id==app.BEKER:check(app._kaartje=="beker","Beaker illustration")
 		if id==app.MELA:check(app._kaartje=="mela" and _framed(f.regional.travel.vessel,f.regional.camera),"Schematic river, lake and sea, with ship in frame")
 	app._atlas_home()
@@ -49,6 +51,7 @@ func _landmarks()->void:
 		match shot.copy[1]:
 			"Jagers en verzamelaars":found.jagers=_framed(r.camps.hunters[0].renderer,r.camera)
 			"De verbinding die Mela beschrijft":found.mela=_framed(r.travel.vessel,r.camera) and app._kaartje=="mela"
+			"Urch in de oorkonde":found.otto=app._kaartje=="otto" and app._illustratie.is_visible_in_tree() and app.selected_date>=966. and app.selected_date<968.
 			"Aan land bij de hof":found.keulen=_framed(r.voyage.visitor.body,r.camera)
 			"Een kogge bij Urk":found.kogge=_framed(r.voyage.cog,r.camera)
 			"De Sterkte":found.sterkte=f.local_part==1. and _framed(f.village.keep,f.close.camera)
@@ -67,7 +70,7 @@ func _landmarks()->void:
 	print("Complete journey ",app.reis.shots.size()," shots after the ice age, ",app.reis.duration," s")
 	check(order_ok,"Year and both sliders advance through all changes of lens")
 	check(fit and texts,"Captions are visible, fit and contain no quiz prompts")
-	check(found.size()==16,"All landmarks were visited")
+	check(found.size()==17,"All landmarks were visited")
 	for id in found:check(found[id],"Visible through the active camera: "+str(id))
 	click(app.journey_button)
 

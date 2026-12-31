@@ -5,13 +5,18 @@ const JAGERS:=280224
 const BEKER:=280225
 const MELA:=280226
 const LOTERIJ:=280227
+const ELTEN:=280228
+const OTTO_BEELD=preload("res://assets/otto_966.webp")
 const GRENS:=280230
 const GRENSJAREN:=[1950.25,1963.42,1978.34,1992.,2001.,2019.]
 const OLD_TIMES:=[[0.,1617.68],[10.,1668.],[DURATION_V,1832.]]
 var reis:=Reis.new()
 var reis_tijd:=-1.
 var _kaart_start:=0.
-var _drag_reis:=false
+var _sleep_actief:=false
+var _hervat:=false
+var _ijsduur:=Reis.INTRO
+var _kaartwaarde:=0.
 var beeld:=-1
 var _kaartje:=""
 var _illustratie:=Control.new()
@@ -26,12 +31,17 @@ func _ready()->void:
 			_kaart_start=shot.at
 			break
 	_perioden()
-	seek.drag_started.connect(_begin_drag)
-	seek.drag_ended.connect(_finish_drag)
+	# Range.share propagates the value but not the start/end of a drag.
+	var controls:Array=[interface.slider,presentation.slider,fine_year,seek]
+	if is_instance_valid(ios_viewer):controls.append(ios_viewer.clock)
+	for control in controls:
+		control.drag_started.connect(_begin_drag)
+		control.drag_ended.connect(_finish_drag)
 	field.add_child(_illustratie)
 	_illustratie.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_illustratie.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_illustratie.draw.connect(_teken_voorbeeld)
+	_illustratie.resized.connect(_illustratie.queue_redraw)
 
 func _tour_position()->float:return reis_tijd
 
@@ -55,28 +65,142 @@ func _sync_island_seek()->void:
 	seek.tooltip_text="Kies een moment tussen de eerste vuurbaak en het huidige Urk."
 	seek.set_value_no_signal(inverse_lerp(_kaart_start,reis.duration,reis_tijd)*seek.max_value)
 
+# Godot may emit value_changed before drag_started on a track click.
+# Remember the running state only once, including for a drag across maps.
+func _hold_seek()->void:
+	if moving_time or work_playing or _wait_for_region:
+		_hervat=true
+		_pause()
+
 func _begin_drag()->void:
-	_drag_reis=reis_tijd>=0. and journey!=Leg.OFF
+	_sleep_actief=true
+	_hold_seek()
 
 func _finish_drag(_changed:bool)->void:
-	if not _drag_reis:return
-	_drag_reis=false
-	_pause()
-	_release_journey()
-	_feedback()
+	_sleep_actief=false
+	_resume_seek()
+
+func _resume_seek()->void:
+	if not _hervat or _sleep_actief or has_pending:return
+	_hervat=false
+	if moving_time or work_playing or not canvas.visible:return
+	if journey==Leg.OFF and selected_date>=MODERN_DATE and not on_bult:return
+	_play()
+
+func _process(delta:float)->void:
+	super._process(delta)
+	# Keyboard / wheel changes have no drag_ended. Ordinary timeline
+	# requests also need the underlying pending date to be applied first.
+	_resume_seek()
+	if is_instance_valid(_illustratie):
+		_illustratie.visible=layers.enabled.habitation and not _kaartje.is_empty()
+
+func _toggle_journey()->void:
+	if journey==Leg.OFF:_ijsduur=Reis.INTRO
+	super._toggle_journey()
+
+func _refresh_transport()->void:
+	super._refresh_transport()
+	if journey!=Leg.OFF and reis.duration>0.:
+		_sync_reis()
+
+func _sync_reis()->void:
+	# Several animations share a date. Only elapsed time gives each one
+	# its own place on the slider, including the holds at 1225 and 1975.
+	var seconds:=travel_seconds if reis_tijd<0. else _ijsduur+reis_tijd
+	interface.slider.set_value_no_signal(interface.slider.max_value*seconds/(_ijsduur+reis.duration))
+
+func _request_slider(p:float)->void:
+	_hold_seek()
+	if journey==Leg.OFF:
+		super._request_slider(p)
+		return
+	_seek_trip((p/interface.slider.max_value)*(_ijsduur+reis.duration))
+
+func _keyboard_date(key:int,control:bool)->void:
+	if journey==Leg.OFF:
+		super._keyboard_date(key,control)
+		return
+	var delta:=60. if control or key in [KEY_PAGEUP,KEY_PAGEDOWN] else 5.
+	if key in [KEY_LEFT,KEY_DOWN,KEY_PAGEDOWN]:delta*= -1.
+	var target:=travel_seconds+delta
+	if key==KEY_HOME:target=0.
+	if key==KEY_END:target=_ijsduur+reis.duration
+	_hold_seek()
+	_seek_trip(target)
 
 func _seek_works(value:float)->void:
-	if reis_tijd<0. or journey==Leg.OFF:
+	_hold_seek()
+	if journey==Leg.OFF or reis_tijd<0.:
 		super._seek_works(value)
 		return
 	var u:=clampf(value/seek.max_value,0.,1.)
-	# Keep one coordinate system throughout the entire drag. A keyboard
-	# seek, unlike a drag, has no later drag_ended notification.
-	_render_tour(lerpf(_kaart_start,reis.duration,u))
+	_seek_trip(_ijsduur+lerpf(_kaart_start,reis.duration,u))
+
+func _pick_local_year(y:float)->void:
+	_hold_seek()
+	if journey==Leg.OFF:
+		super._pick_local_year(y)
+		return
+	# This particular slider is labelled in years. Some shots use the
+	# non-linear calendars of the individual chapters.
+	for shot in reis.shots:
+		if y<shot.start or y>=shot.finish:continue
+		var lo:=0.
+		var hi:=1.
+		for i in 20:
+			var mid:=(lo+hi)*.5
+			if _shot_year(shot,mid)<y:lo=mid
+			else:hi=mid
+		_seek_trip(_ijsduur+shot.at+hi*shot.seconds)
+		return
+
+func _seek_trip(seconds:float)->void:
+	var above:bool=board.overhead if board.visible else field.angle=="top"
 	_pause()
-	if not _drag_reis and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		_release_journey()
+	_end_crossing()
+	has_pending=false
+	_trail.clear()
+	travel_seconds=clampf(seconds,0.,_ijsduur+reis.duration)
+	if travel_seconds>=_ijsduur:
+		# A direct jump bypasses the normal end of the ice demonstration.
+		if episode_active:
+			episode_active=false
+			episode.hide()
+			source_button.hide()
+		_tour_restore(travel_seconds-_ijsduur,above)
+	else:
+		# Reset both models when dragging backwards across the handover.
+		_clear_chapters()
+		_clear_lenses()
+		journey=Leg.OFF
+		field.church_trip=false
+		field.guided=false
+		valley_clock=-1.
+		var m:=Moment.new()
+		m.leg=Leg.ICE
+		var intro:=travel_seconds*Reis.INTRO/_ijsduur
+		m.clock=_between(Reis.ICE_DATES,intro)
+		if intro>=Reis.ICE_PHASES[0][0] and intro<Reis.ICE_PHASES[-1][0]:
+			m.phase=_between(Reis.ICE_PHASES,intro)
+		_restore_landscape(m,above)
+		journey=Leg.ICE
+		_journey_caption()
 		_feedback()
+		_start_passage()
+		_kaartwaarde=interface.slider.value
+	_pause()
+	_record_moment()
+	_refresh_transport()
+
+func _rewind()->void:
+	# Just after a seek the previous ten seconds need not be in the trail.
+	if journey!=Leg.OFF and (_trail.is_empty() or _trail[0].seconds>maxf(0.,travel_seconds-REPLAY_SECONDS)):
+		_hold_seek()
+		_seek_trip(travel_seconds-REPLAY_SECONDS)
+		_resume_seek()
+		return
+	super._rewind()
 
 func _local_stops()->Array:
 	if reis_tijd>=0. and journey!=Leg.OFF:return []
@@ -109,6 +233,7 @@ func _tour_step(seconds:float)->bool:
 	if journey==Leg.OFF:return false
 	if reis_tijd<0.:
 		if journey!=Leg.ICE or counter<Polar.FINAL:return false
+		_ijsduur=travel_seconds
 		reis_tijd=0.
 	if reis_tijd+seconds>=reis.duration:
 		_pause()
@@ -140,7 +265,7 @@ func _shot_year(shot:Reis.Shot,u:float)->float:
 		"amstel":path=board.amstel.TIMES
 		"pilot":path=board.pilot.TIMES
 		"flevo","mela":path=FLEVO_TIMES
-		"almere":path=ALMERE_TIMES
+		"almere","otto":path=ALMERE_TIMES
 		"rug","beker":path=RIDGE_TIMES
 	if path.is_empty() or shot.start<path[0][1] or shot.finish>path[-1][1]:
 		return lerpf(shot.start,shot.finish,u)
@@ -163,6 +288,8 @@ func _render_tour(seconds:float)->void:
 		_board_shot(t,shot.lens,phase,elapsed)
 	_voorbeeld(shot.lens,elapsed)
 	_show_story(shot.copy)
+	_kaartwaarde=interface.slider.value
+	_sync_reis()
 
 func _clear_lenses()->void:
 	var r=field.regional
@@ -191,6 +318,8 @@ func _clear_chapters()->void:
 	board.polder.pompseconden=-1.
 
 func _release_journey()->void:
+	if journey!=Leg.OFF:
+		interface.slider.set_value_no_signal(_kaartwaarde)
 	if journey!=Leg.OFF and reis_tijd>=0.:
 		reis_tijd=-1.
 		beeld=-1
@@ -222,7 +351,7 @@ func _landscape_shot(t:float,lens:String,phase:float)->void:
 	r.fauna.select_view(false,lens=="bevers")
 	r.p14.inspect=lens in ["rug","beker"]
 	r.travel.inspect=lens in ["flevo","mela"]
-	r.early.inspect=lens=="almere"
+	r.early.inspect=lens in ["almere","otto"]
 	r.peat_farms.inspect=lens=="erven"
 	r.coast.inspect=lens=="kust"
 	r.voyage.inspect=lens=="vaart"
@@ -231,16 +360,18 @@ func _landscape_shot(t:float,lens:String,phase:float)->void:
 	field.islet.moment=t
 	field.church_trip=field.islet.active
 	field.guided=field.church_trip
-	valley_clock=reis_tijd
+	# The independent short chapter must not expire during a guided pause.
+	valley_clock=-1.
 	counter=t
-	var area:="region"
-	if lens in ["west","duin","akker"]:area="urk"
-	elif lens=="bevers":area="sch"
+	# All prehistoric sites share one regional camera. Its position follows
+	# the date across chapter boundaries, including after a backward seek.
+	var area:="urk" if lens=="west" else "region"
 	if field.area!=area:field.move_to(area,field.angle,0.)
 	field.guided=field.church_trip
 	moving_time=true
 	self_driven=true
 	if selected_date!=floorf(t):apply_date(floorf(t))
+	else:interface.slider.set_value_no_signal(_kaartwaarde)
 	self_driven=false
 	r.set_year(t)
 	board.past(t)
@@ -331,8 +462,32 @@ func _chapter_view(lens:String,t:float,phase:float,elapsed:float)->void:
 	board.grenzen.jaar=floori(t)
 	board.grenzen.seconden=elapsed
 
+# The overview also stops at the two charters. A single ordinary tick can
+# otherwise step over 966 and 968. The guided route has its own shot clock.
+func _next_counter(delta:float)->float:
+	var overview:bool=journey==Leg.OFF and valley_clock<0. and field.area=="region" and not field.joining
+	if overview and counter>=966. and counter<1000.:
+		var step:=clampf(_frame_seconds if _frame_seconds>=0. else delta,0.,.25)
+		if counter<968.:return minf(968.,counter+step*2./26.)
+		return minf(1000.,counter+step*32./20.)
+	var value:=super._next_counter(delta)
+	if overview and counter<966. and value>=965.5:return 966.
+	return value
+
+func _reading_span()->float:
+	if journey==Leg.OFF and valley_clock<0. and selected_date>=966. and selected_date<1000.:return 0.
+	return super._reading_span()
+
 func _feedback()->void:
 	super._feedback()
+	if journey==Leg.OFF and _detail_copy.is_empty() and unified and canvas.visible:
+		var ledger:bool=not board.visible and field.area=="region" and field.shown_source=="model" and not field.regional.early.inspect
+		if ledger and selected_date>=966. and selected_date<(1000. if _ordinary_story else 985.):
+			_show_story(Reis.KEULEN if selected_date<968. else Reis.ELTEN)
+			_voorbeeld("otto" if selected_date<968. else "",0.)
+		elif _kaartje=="otto":_voorbeeld("",0.)
+	if journey==Leg.ICE and reis_tijd<0. and canvas.visible:
+		_kaartwaarde=interface.slider.value
 	if not _detail_copy.is_empty() and canvas.visible:
 		_show_story(_detail_copy)
 	if beeld<0 or journey==Leg.OFF or not canvas.visible:return
@@ -350,7 +505,7 @@ func _period_key(id:int)->float:
 		ALLEROD:-11550.,DRYAS:-10250.,250011:-9050.,PLAY_VALLEY:-9050.,5:-9000.,
 		JAGERS:-7000.,DUNE_EXAMPLE:-5900.,MAP_EXAMPLE:-5770.,GROVE_EXAMPLE:-4400.,BANK_EXAMPLE:-4400.,
 		PLAY_FARM:-4260.,FARM_EXAMPLE:-4210.,LEVEE_EXAMPLE:-4150.,HUNEBED:-3300.,BEKER:-2400.,
-		PLAY_PEAT:-1500.,6:-250.,SILVER:1.,MELA:44.,7:100.,PEAT_EXAMPLE:800.,CHARTER:966.,8:1100.,
+		PLAY_PEAT:-1500.,6:-250.,SILVER:1.,MELA:44.,7:100.,PEAT_EXAMPLE:800.,CHARTER:966.,ELTEN:968.,8:1100.,
 		AT_NAGELE:1120.,STRIPS:1140.,MOUNDS:1180.,URBAR:1225.,INVERSION:1315.,HANSE:1340.,NEIGHBOURS:1410.,
 		PLAY_CHURCH:1350.,16:1385.,9:1570.,PLAY_BULT:1668.,LOTERIJ:1711.,
 		10:1850.,PLAY_TOUR:1832.,280003:1832.,11:board.dates[4],12:board.dates[8],13:board.dates[16],
@@ -375,6 +530,7 @@ func _perioden()->void:
 	book.add_item("7.000 v.Chr. · Jagers en verzamelaars",JAGERS)
 	book.add_item("2.400 v.Chr. · De klokbekercultuur",BEKER)
 	book.add_item("44 n.Chr. · Mela en het meer Flevo",MELA)
+	book.add_item("968 · Wichman en het klooster in Elten",ELTEN)
 	book.add_item("1711 · De loterij voor de zeewering",LOTERIJ)
 	for i in GRENSJAREN.size():book.add_item(str(int(GRENSJAREN[i]))+" · De grens van Urk",GRENS+i)
 	var items:=[]
@@ -404,7 +560,7 @@ func _present_date()->void:
 
 func _book_date(index:int)->void:
 	var id:=book.get_item_id(index)
-	if id not in [JAGERS,BEKER,MELA,LOTERIJ] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
+	if id not in [JAGERS,BEKER,MELA,LOTERIJ,ELTEN,CHARTER] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
 		super._book_date(index)
 		return
 	_pause()
@@ -445,23 +601,33 @@ func _visit_lottery(t:float)->void:
 
 func _voorbeeld(lens:String,elapsed:float)->void:
 	if not is_instance_valid(_illustratie):return
-	var key:=lens if lens in ["beker","mela"] else ""
+	var key:=lens if lens in ["beker","mela","otto"] else ""
 	if _kaartje==key and (key!="mela" or _illustratie_tijd==elapsed):return
 	_kaartje=key
+	_illustratie.visible=layers.enabled.habitation and not key.is_empty()
 	_illustratie_tijd=elapsed
 	_illustratie.queue_redraw()
 
 func _teken_voorbeeld()->void:
-	if _kaartje.is_empty() or not layers.enabled.habitation:return
+	if _kaartje.is_empty():return
 	var c:=_illustratie
 	var font:=ThemeDB.fallback_font
 	var ink:=Color("faf3d8")
 	var gold:=Color("efbb60")
 	var sea:=Color("102f39ed")
-	var origin:=Vector2(12.,c.size.y-162.)
+	# Keep the entire lower strip clear for the scale and zoom control.
+	var bottom:=c.size.y-62.
+	var origin:=Vector2(12.,bottom-148.)
+	if _kaartje=="otto":
+		var side:=floorf(minf(212.,minf(c.size.y*.42,c.size.x*.34)))
+		var frame:=Rect2(Vector2(12.,bottom-side-30.),Vector2(side+8.,side+30.))
+		c.draw_rect(frame,sea)
+		c.draw_texture_rect(OTTO_BEELD,Rect2(frame.position+Vector2(4,4),Vector2(side,side)),false)
+		c.draw_string(font,frame.position+Vector2(4,side+21.),"Otto I · reconstructie",HORIZONTAL_ALIGNMENT_CENTER,side,13,ink)
+		return
 	if _kaartje=="mela":
 		var width:=minf(336.,c.size.x-24.)
-		var box:=Rect2(Vector2(12.,c.size.y-87.),Vector2(width,74.))
+		var box:=Rect2(Vector2(12.,bottom-74.),Vector2(width,74.))
 		c.draw_rect(box,sea)
 		c.draw_string(font,box.position+Vector2(12,21),"Mela  ·  schematische verbinding",HORIZONTAL_ALIGNMENT_LEFT,width-18.,14,ink)
 		var start:=box.position+Vector2(44,40)

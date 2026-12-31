@@ -21,6 +21,7 @@ func _overview()->void:
 	var repeated:Array[String]=[]
 	for title in seen:
 		if seen.count(title)>1 and not repeated.has(title):repeated.append(title)
+	check(seen.has("Urch in de oorkonde") and seen.has("Wichman en het klooster in Elten"),"The overview includes both charters")
 	check(repeated.is_empty(),"No returning medieval cards after interruptions. Repeated: "+", ".join(repeated))
 	for detail in ["Zilver in Stavoren","Sloten in het veen","Wonen op een terp","Zeven paar schoenen"]:
 		check(not seen.has(detail),"Optional detail stays out of Afspelen: "+detail)
@@ -45,6 +46,7 @@ func _guided()->void:
 		if shot.start==900.:app._render_tour(shot.at)
 	var seen:Array[String]=[]
 	var charter_year:=-1
+	var elten_year:=-1
 	var prompts:=false
 	for tick in 4600:
 		if tick%60==0:await flush(1)
@@ -53,10 +55,14 @@ func _guided()->void:
 		if app.selected_date<930.:continue
 		var title:String=app.topic.text
 		if title=="Urch in de oorkonde" and charter_year<0:charter_year=int(app.selected_date)
+		if title=="Wichman en het klooster in Elten" and elten_year<0:
+			elten_year=int(app.selected_date)
+			check(app._kaartje=="" and "in leen" in app.intro.text,"Otto and the monk in Cologne leave the frame before Elten")
 		prompts=prompts or "Schuif terug" in app.intro.text or "?" in title+app.intro.text
 		if seen.is_empty() or seen[-1]!=title:seen.append(title)
+	check(elten_year==968,"The second donation first appears in 968")
 	check(charter_year==966,"The charter first appears in 966")
-	check(seen.slice(0,4)==["Een erf aan het water","Urch in de oorkonde","Het veen zakt","Zilver in Stavoren"],
+	check(seen.slice(0,5)==["Een erf aan het water","Urch in de oorkonde","Wichman en het klooster in Elten","Het veen zakt","Zilver in Stavoren"],
 		"The longer journey explains the landscape and the first rent in sequence")
 	var ordered:=["Bezoek uit Keulen","Zeven paar schoenen","Een kogge bij Urk","De Sterkte","De hoge westkant","De klok van de oude kerk","Fuiken op het oude land","Stenen in het water","Bezoek uit Amsterdam"]
 	var prev:=-1

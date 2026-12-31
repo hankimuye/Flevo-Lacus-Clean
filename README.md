@@ -4,7 +4,7 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-**Testversie 07C-04 · De hele reis** · Kies **Hele reis** voor het uitgebreide verhaal van de ijstijden tot nu, inclusief de bezoeken uit Keulen en Amsterdam, de aanleg van de polder en de visserij op de Noordzee. Reken op ongeveer 68 minuten bij normaal tempo. **Afspelen** geeft vanaf het begin een overzicht van ongeveer 26 minuten. Je kunt ook via **Ga naar periode** naar één gebeurtenis springen. De oudere desktopdownloads hieronder bevatten deze wijzigingen nog niet.
+**Testversie 07C-05 · Terugkijken tijdens de reis** · Kies **Hele reis** voor het uitgebreide verhaal van de ijstijden tot nu, inclusief de bezoeken uit Keulen en Amsterdam, de aanleg van de polder en de visserij op de Noordzee. Reken op ongeveer 68 minuten bij normaal tempo. **Afspelen** geeft vanaf het begin een overzicht van ongeveer 27 minuten. Je kunt ook via **Ga naar periode** naar één gebeurtenis springen. De oudere desktopdownloads hieronder bevatten deze wijzigingen nog niet.
 
 [Verhaal en bediening](docs/poc-07c/verhaal.md) · [Reliëf, begroeiing en dieren](docs/poc-07c/landschap.md) · [Dijken, gemaal, brug en gemeentegrenzen](docs/poc-07c/water.md)
 
@@ -59,7 +59,7 @@ Op je telefoon zit er ook een grote knop **Afspelen** onder de kaart. Als je je 
 | De huidige bebouwing | Kies **Heden · Heel Urk** of **Heden · Oostelijke wijken**. Druk op **B** voor de gedetailleerde daken in het kleinere 3DBAG-gebied. Druk opnieuw op **B** voor het hele dorp. |
 | Een rondleiding | Kies **Hele reis**. Je kunt ook zelf de tijd en camera blijven bedienen. |
 
-Een volledige reis duurt bij 1× ongeveer 25 minuten. De tijd op de kaart loopt langzamer wanneer je een nieuwe uitleg krijgt. Korte verhalen zoals *Zeven paar schoenen* en het bezoek van Nicolaas Witsen in 1710 kun je zelf kiezen onder **Ga naar periode…**.
+Tijdens **Hele reis** volgt de grote tijdschuif de speeltijd. Ook als het jaar stilstaat kun je zo binnen een animatie teruggaan. Tijdens het slepen staat de tijd stil. Laat je los, dan gaat de reis verder, tenzij je al had gepauzeerd. Met **10 s terug** herhaal je een kort stukje. Kies **Stop reis** om terug te keren naar de gewone tijdlijn.
 
 Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. Het eindbeeld **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Het toekomstbeeld is een scenario.
 
