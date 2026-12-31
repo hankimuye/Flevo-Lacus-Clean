@@ -78,18 +78,18 @@ static func calendar(t:float)->String:
 	return str(floori(t))
 
 func story(t:float)->Array:
-	if t<1809.:return ["URK","Een toren wijst de weg","Schippers herkennen Urk aan de kerktoren. Bij de herbouw van de kerk komt er een houten baken bij de vuurbaak. Kun je die kaap vinden?"]
-	if t<1875.:return ["URK","Twee bakens naast elkaar","De kaap blijft staan, ook als in 1845 de ronde vuurtoren er komt. Welk baken heb je overdag nodig en welk in het donker?"]
+	if t<1809.:return ["URK","Een toren wijst de weg","Overdag herkennen schippers Urk aan de kerktoren. Tijdens de herbouw staat bij de vuurbaak een houten baken, de kaap."]
+	if t<1875.:return ["URK","Twee bakens naast elkaar","In 1845 komt er een ronde vuurtoren. Overdag richten schippers zich op de houten kaap en in het donker op het licht van de toren."]
 	if t<1905.:return veer.story(t)
 	if t<1915.:return zouterij.story(t)
 	if t<1919.:return ["URK","Veertig meter diep","De meeste Urkers vangen regenwater op. Bij de barak van de geïnterneerde officieren boren arbeiders in 1915 een put. Op veertig meter diepte vinden ze schoon water."]
 	if t<1924.:return ["URK","De kaap verdwijnt","Het houten baken was tijdelijk bedoeld. Pas in 1923 halen de Urkers het weg. De gemeente heeft intussen de waterput van het kamp overgenomen."]
 	if t<1924.+242./366.:return veer.story(t)
-	if t<1939.:return ["URK","Een kraan in huis","Op 30 augustus 1924 opent Urk zijn eigen waterleiding. Er zijn 55 aansluitingen. Hoe komen de andere gezinnen aan drinkwater als het lang droog blijft?"]
+	if t<1939.:return ["URK","Een kraan in huis","Op 30 augustus 1924 opent Urk zijn eigen waterleiding met 55 aansluitingen. Veel gezinnen vangen nog regenwater op. Bij lange droogte kan hun voorraad opraken."]
 	if t<1944.:return ["URK","De putten vallen droog","Voor de bouw van de sluis pompen arbeiders de bouwput leeg. Ook het grondwater op Urk zakt. In 1939 valt de watervoorziening uit. Schepen en tankwagens brengen drinkwater."]
-	if t<SINK:return ["URKERSLUIS","Een smalle doorgang","De sluis verbindt de Urkervaart met het IJsselmeer. Wat betekent het voor de scheepvaart als deze doorgang dichtgaat?"]
+	if t<SINK:return ["URKERSLUIS","Een smalle doorgang","Via de sluis varen schepen tussen de Urkervaart en het IJsselmeer. Als de sluis geblokkeerd raakt, kunnen ze hier de polder niet meer in of uit."]
 	if t<1946.:return ["URKERSLUIS","De doorgang versperd","Op 15 april 1945 laten Duitse militairen twee schepen zinken om de sluis te blokkeren. De volgende ochtend verlaten de laatste Duitse militairen Urk."]
-	if t>=1948.70 and t<1948.79:return ["URKERWEG","Naar Kampen over de weg","De bus rijdt langs de Urkervaart naar Emmeloord. Vandaar kun je verder naar Kampen. Waarom is de boot voor een reis naar Enkhuizen nog steeds handig?"]
+	if t>=1948.70 and t<1948.79:return ["URKERWEG","Naar Kampen over de weg","De bus rijdt via Emmeloord naar Kampen. Wie naar Enkhuizen wil, kan met de boot rechtstreeks het IJsselmeer oversteken."]
 	if t<zouterij.OPEN_EAST:return veer.story(t)
 	if t<1950.:return zouterij.story(t)
 	return ["URK","Water uit Overijssel","Een pomp stuwt het water omhoog naar de Bult. Op 10 maart 1950 draait de burgemeester een brandkraan open. In een jaar tijd zijn ruim 900 aansluitingen gemaakt."]

@@ -346,6 +346,36 @@ vec4 sample_ground(ivec2 p) {
 	if(recent_phase>0.)return toward_reference(p,g);
 	return g;
 }
+// The grid is sampled at 64 m centres. A narrow, dry strip can otherwise
+// turn into a second strip of open lake behind the dike. Evaluate the
+// landward edge in drawing metres on the 04C segments around the bridge.
+// The narrow lock and canal by Urk have their own measured mask.
+float at_line(float x,vec2 a,vec2 b){
+	return mix(a.y,b.y,(x-a.x)/(b.x-a.x));
+}
+float ring_margin(vec2 p){
+	if(p.y< -1300. && p.y> -11250. && abs(p.x)<320.)
+		return p.x-at_line(p.y,vec2(-669.,-9.3),vec2(-11250.7,129.2));
+	if(p.x>1100. && p.x<10191. && p.y>800. && p.y<5590.){
+		float z;
+		if(p.x<1602.)z=at_line(p.x,vec2(582.,613.),vec2(1602.,1345.));
+		else if(p.x<3899.)z=at_line(p.x,vec2(1602.,1345.),vec2(3899.,4987.));
+		else if(p.x<4235.)z=at_line(p.x,vec2(3899.,4987.),vec2(4235.,5312.));
+		else if(p.x<4467.)z=at_line(p.x,vec2(4235.,5312.),vec2(4467.,5411.));
+		else if(p.x<4656.)z=at_line(p.x,vec2(4467.,5411.),vec2(4656.,5460.));
+		else z=at_line(p.x,vec2(4656.,5460.),vec2(10192.,5493.));
+		return (z-p.y)*(p.x<3900. ? .54 : .83);
+	}
+	if(later_polders.x>=1. && p.x>2317. && p.x<3920. && p.y>5700. && p.y<7057.){
+		float north=p.x<2626.?at_line(p.x,vec2(2317.,6374.),vec2(2626.,6236.)):
+			at_line(p.x,vec2(2626.,6236.),vec2(3140.,5850.));
+		float east=p.y<6046.?at_line(p.y,vec2(5850.,3140.),vec2(6046.,3136.)):
+			(p.y<6353.?at_line(p.y,vec2(6046.,3136.),vec2(6353.,3362.)):
+			at_line(p.y,vec2(6353.,3362.),vec2(7057.,3921.)));
+		return min(p.y-north,east-p.x)*.8;
+	}
+	return -1000.;
+}
 void fragment(){
 	if(north_weight>=1.){
 		ALBEDO=northern_colour(world_point);
@@ -379,6 +409,12 @@ void fragment(){
 		// Retain the longer falloff for tint only. The shore itself
 		// still uses the original triangulation and the original zero.
 		estuary=(1.-smoothstep(80.,3150.,-past.x))*(1.-resolution_blend);
+	}
+	// Only after drainage, before the independent RCE 2000 survey.
+	if(dry_progress.y>=1. && recent_phase<1.){
+		float d=ring_margin(world_point);
+		float w=(1.-smoothstep(80.,128.,abs(d)))*(1.-recent_phase);
+		g.xy=mix(g.xy,vec2(clamp(.12*d,-6.,5.),1.),w);
 	}
 	// The dike geometry already carries the bank line. In a bridge view
 	// use it to eliminate the stair-step silhouette of fully drained grids.

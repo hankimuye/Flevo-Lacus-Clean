@@ -97,7 +97,7 @@ func _setup_atlas_comparisons()->void:
 	for node in holocene_comparison.panel.find_children("*","Label",true,false):
 		var label:=node as Label
 		if label.text==holocene_comparison.manifest.footer:
-			label.text="In 966 noemt een oorkonde Urk een eiland. Op welke kaart zie je al water rondom Urk?"
+			label.text="In 966 noemt een oorkonde Urk al een eiland. Wanneer het water Urk en Schokland van elkaar scheidde, weten we niet precies."
 		elif label.text.begins_with("Twee RCE-"):
 			label.text="Het gele punt geeft op beide kaarten de plek van het huidige Urk aan."
 	_format_source_comparison_dates()
@@ -108,7 +108,7 @@ func _format_source_comparison_dates()->void:
 		holocene_comparison.dates[i].text=DutchDates.year_label(anchor.year)
 		holocene_comparison.site_labels[i].text="Bij Urk · "+str(anchor.site_label)
 		if anchor.year==-249:
-			holocene_comparison.summaries[i].text="Veen en water wisselen elkaar af. Welke meren staan met elkaar in verbinding?"
+			holocene_comparison.summaries[i].text="Ten westen van Urk verbindt een doorgang het noordelijke en het zuidelijke meer."
 
 func _update_view_feedback()->void:
 	super._update_view_feedback()
@@ -139,14 +139,14 @@ func _atlas_story()->void:
 	if regional_active:
 		_atlas_works()
 	elif modern_active:
-		_atlas_card(DutchDates.year_label(t),"Urk aan het IJsselmeer","Volg de kustlijn en zoek de haven. Aan welke kant is het dorp de polder in gegroeid?")
+		_atlas_card(DutchDates.year_label(t),"Urk aan het IJsselmeer","Vanuit de oude kern bij de haven groeide Urk naar het oosten, de polder in.")
 	elif corrected_active:
-		_atlas_card("ca. 2000","Het oude eiland","Kijk vanaf een lage hoek. Waar komt het oude eiland boven de vlakke polder uit?")
+		_atlas_card("ca. 2000","Het oude eiland","De Bult steekt nog steeds boven de vlakke polder uit. Daar liggen de oude straten van Urk.")
 	elif learner_profile_id=="ice_maximum" or episode_active:
 		var phase:="grootste ijsdek"
 		if not source_peek and episode_active and episode.progress!=.5:
 			phase="opmars" if episode.progress<.5 else "terugtocht"
-		_atlas_card("Saalien · "+phase,"IJs uit het noorden","Volg de rand van het landijs. Wanneer ligt de plek van het huidige Urk onder het ijs?")
+		_atlas_card("Saalien · "+phase,"IJs uit het noorden","Tijdens het Saalien schoof het landijs over de plek van het huidige Urk. Bij het smelten van het ijs kwam die grond weer vrij.")
 	elif t<Early.START:
 		# The Atlas holds the earlier map throughout this gap in its ice series.
 		var age:float=Ice.YEARS[7] if t>Ice.YEARS[7] and t<Ice.YEARS[8] else t
@@ -157,7 +157,7 @@ func _atlas_story()->void:
 		elif t< -113050:
 			_atlas_card(stamp,"Het Eemien","Het werd warmer en de zee steeg. Kijk naar het water tussen Nederland en Engeland.")
 		elif t< -9700:
-			_atlas_card(stamp,"Het Weichselien","Veel water zat vast in het ijs. Welk deel van de huidige Noordzee lag droog?")
+			_atlas_card(stamp,"Het Weichselien","Veel water zat in het landijs. De zeespiegel lag zo laag dat je over de bodem van de zuidelijke Noordzee naar Engeland kon lopen.")
 		else:
 			_atlas_card(stamp,"Het wordt warmer","De zee stijgt. Kijk hoeveel land er nog tussen Nederland en Engeland ligt.")
 	elif t==Early.START:
@@ -167,17 +167,17 @@ func _atlas_story()->void:
 	elif t<800:
 		_atlas_card(DutchDates.year_label(t),"Meren in het veen","Golven slaan stukken veen weg. Kijk hoe de meren groter worden en elkaar bereiken.")
 	elif t<1500:
-		_atlas_card(DutchDates.year_label(t),"Urk en de veeneilanden","Vergelijk het veen rond Urk met de stevige keileembult. Wat blijft er over als de golven land wegslaan?")
+		_atlas_card(DutchDates.year_label(t),"Urk en de veeneilanden","De golven sloegen het zachte veen makkelijk weg. De stevige keileembult van Urk hield langer stand.")
 	else:
 		_atlas_card(DutchDates.year_label(t),"De kust van Urk","De golven slaan tegen de steile westkant. Zoek de hogere grond bij Urk.")
 
 func _atlas_works()->void:
 	var index:=mini(floori(regional_position-REGION_START+0.00000001),17)
 	if index==0:
-		_atlas_card("1850","De Zuiderzee","Zoek Urk en Schokland. Hoe zou je vanaf het vasteland naar deze eilanden reizen?")
+		_atlas_card("1850","De Zuiderzee","Urk en Schokland lagen in de Zuiderzee. Wie van het vasteland kwam, reisde meestal per schip.")
 		return
 	if index==17:
-		_atlas_card("ca. 2000","Het IJsselmeer","Vergelijk de oevers met die van 1850. Waar herken je nog de oude eilanden?")
+		_atlas_card("ca. 2000","Het IJsselmeer","Urk en Schokland steken nog boven de Noordoostpolder uit. De oude haven van Urk ligt nog aan het water. Schokland ligt midden in de polder.")
 		return
 	# Retain the documented event date. During a transition show the years
 	# it spans, keeping 1975 as the last view before the map of ca. 2000.
@@ -191,10 +191,10 @@ func _atlas_works()->void:
 		var last:=floori(stages[index+1].t)
 		stamp=str(first) if first==last else "%d–%d"%[first,last]
 		heading="De Zuiderzeewerken"
-	var body:="Kijk naar de Wieringermeer. Wat gebeurt er met het water binnen de dijk?"
+	var body:="Gemalen pompen water uit de Wieringermeer. Binnen de dijk zakt het water en komt de bodem droog te liggen."
 	if index==4:body="De Afsluitdijk scheidt de Zuiderzee van de Waddenzee. Zo ontstaat het IJsselmeer."
-	elif index in [5,6,7,8]:body="Volg de dijk van Lemmer naar Urk. Hoe verandert de omgeving van Urk en Schokland als het water zakt?"
+	elif index in [5,6,7,8]:body="Binnen de dijken komt de bodem van het IJsselmeer droog te liggen. Urk ligt nu aan de rand van de polder en Schokland midden op het land."
 	elif index in [9,10,11]:body="In 1945 liep de Wieringermeer opnieuw onder water. Volg de polder tot de bodem weer droogvalt."
-	elif index in [12,13,14,15]:body="Ten zuiden van de Noordoostpolder komen twee nieuwe polders. Waar blijft water tussen de polders liggen?"
+	elif index in [12,13,14,15]:body="Tussen de Noordoostpolder en Oostelijk Flevoland blijft het Ketelmeer liggen. Langs het oude land blijven smalle randmeren over."
 	elif index==16:body="Aan de ene kant van de Houtribdijk ligt het IJsselmeer. Aan de andere kant ligt het Markermeer."
 	_atlas_card(stamp,heading,body)

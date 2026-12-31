@@ -107,12 +107,12 @@ func _early_caption(t:int)->void:
 			intro.text="Waar later Schokland ligt, zie je op de kaart van 3.850 v.Chr. een kwelder. Vergelijk die plek met het veen en de meren in 2.750 v.Chr."
 		elif field.area=="kuin":
 			topic.text="Richting Kuinre"
-			intro.text="Zoek de lichtgroene en donkergroene gebieden. Ga terug naar Regio. Aan welke kant van Urk vind je het meeste wad?"
+			intro.text="Rond het latere Kuinre liggen begroeide kwelders en veen. Het grote wad met zijn geulen ligt verder naar het westen, voorbij Urk."
 	if _study_weight()>=.50:
 		topic.text="Volg de ring"
-		if t== -3849:intro.text="In de ring ligt een getijdengebied. Geulen voerden het water aan en af. Kies nu 2.750 v.Chr. Wat is er veranderd?"
+		if t== -3849:intro.text="Bij vloed stroomt zeewater door de geulen naar binnen. Bij eb valt het wad droog. Zand en klei hopen zich op en na verloop van tijd gaan er planten groeien."
 		elif t== -2749:intro.text="In de ring ligt nu een kwelder. Deze begroeide vlakte stroomt af en toe bij hoogwater over. Kies nu 1.500 v.Chr."
-		elif t== -1499:intro.text="In de ring ligt nu veen. Ga terug naar 3.850 v.Chr. Kun je uitleggen hoe een deel van het getijdengebied in veenland veranderde?"
+		elif t== -1499:intro.text="Eerst lag hier wad. Zand en klei maakten de bodem hoger. Er gingen planten groeien. Hun resten hoopten zich op in de natte grond en vormden veen."
 		else:intro.text="De ring blijft op dezelfde plek. Vergelijk het wad van 3.850 v.Chr., de kwelder van 2.750 v.Chr. en het veen van 1.500 v.Chr."
 	key_box.show()
 	_fit_caption()

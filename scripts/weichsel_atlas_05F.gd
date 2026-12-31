@@ -85,7 +85,7 @@ func _early_caption(t:int)->void:
 	evidence.text="WEICHSELIEN    /    LAATSTE IJSTIJD"
 	if t< -126050:
 		evidence.text="EINDE VAN HET SAALIEN"
-		topic.text="Waar bleef het ijs?"
+		topic.text="De grens van het landijs"
 		intro.text="Zoek Urk. Hier lag eerder een dikke laag landijs. Het ijs liet leem, zand en stenen achter. Samen vormen die de keileem van de Urker bult."
 	elif t< -113050:
 		evidence.text="EEMIEN    /    TUSSENIJSTIJD"
@@ -96,12 +96,12 @@ func _early_caption(t:int)->void:
 		intro.text="In het noorden groeiden weer ijskappen. Het bleef niet de hele ijstijd even koud. Soms smolt een deel van het ijs weer."
 	elif t< -53050:
 		topic.text="Land onder de zee"
-		intro.text="Een deel van de Noordzee van nu lag droog. Zoek de Britse eilanden en volg de kust. Wanneer kun je vanuit deze streek over land naar Engeland?"
+		intro.text="Toen de zeespiegel laag stond, lag een groot deel van de Noordzee droog. Over de uitgestrekte vlakte van Doggerland kon je naar Engeland lopen."
 	elif t< -28050:
-		topic.text="Kou zonder landijs"
-		intro.text="Ook toen het landijs ver naar het zuiden kwam, bereikte het Nederland in deze ijstijd niet. De bodem kon wel lange tijd bevroren blijven."
+		topic.text="Neanderthalers op Doggerland"
+		intro.text="Op de bodem van de Noordzee zijn werktuigen en een deel van een schedel van een neanderthaler gevonden. Op het drooggevallen land leefden dus ook mensen."
 	else:
 		topic.text="De rand van het ijs"
-		intro.text="Het ijs bedekt een groot deel van de Britse eilanden. Tussen Engeland en Nederland ligt een uitgestrekte vlakte. Waar ligt Urk ten opzichte van het ijs?"
+		intro.text="Het landijs bedekt een groot deel van de Britse eilanden. De plek van het huidige Urk ligt buiten de ijskap, in een koude, open vlakte."
 	key_box.show()
 	_fit_caption()

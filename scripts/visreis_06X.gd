@@ -98,12 +98,12 @@ func captions(b)->void:
 				b._tag(mark[0],Vector3(mark[1],0.,mark[2]),Vector2.ZERO,false,false,14)
 
 func story()->Array:
-	if seconds<6.:return ["URK","Van de haven naar zee","In de jaren zeventig liggen er grote kotters in de haven. Waar vangen de Urker vissers hun schol en tong?"]
+	if seconds<6.:return ["URK","Van de haven naar zee","In de jaren zeventig varen Urker vissers met grote kotters naar de Noordzee. Daar vangen ze onder meer schol en tong."]
 	if seconds<18.:return ["NOORDZEE","De visgronden","We kijken over Noord-Holland naar de Noordzee. Voor de kust vist een Urker kotter op platvis."]
 	if seconds<27.:return ["1975","Twee netten tegelijk","Vanaf de mast steken twee lange gieken naar buiten. Aan de kabels sleept de kotter aan elke kant een net over de zeebodem."]
-	if seconds<41.:return ["BOOMKOR","Wat gebeurt er op de bodem?","Een stalen buis voor elk net houdt de opening breed. Die buis heet de boom. Kettingen bewegen over de bodem en schrikken platvis op. De netten volgen vlak erachter."]
-	if seconds<55.:return ["AAN WAL","Waar wordt de vis gelost?","Steeds vaker lossen de vissers hun vangst in een zeehaven. Koelwagens brengen de kisten naar de veiling op Urk."]
+	if seconds<41.:return ["BOOMKOR","Kettingen schrikken platvis op","Een stalen buis voor elk net houdt de opening breed. Die buis heet de boom. Kettingen bewegen over de bodem en schrikken platvis op. De netten volgen vlak erachter."]
+	if seconds<55.:return ["AAN WAL","Van de zeehaven naar Urk","Steeds vaker lossen de vissers hun vangst in een zeehaven. Koelwagens brengen de kisten naar de veiling op Urk."]
 	if seconds<68.:return ["WESTWAL","De afslag verhuist","In 1997 verhuist de veiling van zeevis van de haven naar het bedrijventerrein aan de overkant van de Urkervaart. De veiling voor IJsselmeervis blijft bij de haven."]
 	if seconds<80.:return ["WESTWAL","Vis de veiling in en uit","Koelwagens leveren de vis af aan de westkant. Binnen sorteren medewerkers de vis op soort en maat. Na de verkoop gaat de vis aan de oostkant weer de wagens in."]
 	if seconds<91.:return ["DOMINEESWEG","Onderweg met de vangst","Vrachtwagens rijden af en aan. In de gekoelde laadruimte blijft de vis koud tijdens het vervoer naar de visbedrijven en hun klanten."]
-	return ["HAVEN VAN URK","Een zomer in de haven","In de Westhaven en Oosthaven liggen veel zeiljachten en motorboten. Kijk ook bij de Dormakade. Waaraan herken je de zeiljachten als de zeilen zijn opgeborgen?"]
+	return ["HAVEN VAN URK","Een zomer in de haven","In de Westhaven en Oosthaven liggen veel zeiljachten en motorboten. Ook als de zeilen zijn opgeborgen, steken de hoge masten van de zeiljachten boven de kade uit."]

@@ -62,7 +62,7 @@ func configure()->bool:
 	_terrain()
 	for s in spec.places:_marker(s)
 	north=_label("N",Color("#fcf4d8"),18.0)
-	river=_label("Naeghel?",Color("#cef1ec"),14.7)
+	river=_label("Mogelijk de Naeghel",Color("#cef1ec"),14.7)
 	set_view("tilt")
 	return true
 

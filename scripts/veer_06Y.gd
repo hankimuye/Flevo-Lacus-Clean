@@ -200,7 +200,7 @@ func refresh(b)->void:
 
 func story(t:float)->Array:
 	if t<1890.:return ["WESTHAVEN","Een boot op vaste tijden","In de zomer van 1875 vaart De Vrijheid tussen Enkhuizen, Urk en Kampen. De haven is te ondiep. Al na enkele maanden stopt de dienst."]
-	if t<1903.:return ["WESTHAVEN","De Minister Havelaar","Vanaf 1 april 1890 vaart deze stoomboot van Kampen via Urk naar Enkhuizen en terug. Bij laag water moeten mensen soms op de dam uitstappen. Waarom lukt het dan niet om de haven in te varen?"]
-	if t<1924.:return ["URK","Post over water","Sinds 1892 brengt de stoomboot ook de post. Wat gebeurt er met een brief als het zo hard vriest dat de boot niet meer kan varen?"]
-	if t<LAST:return ["URK","Met de Insula naar de wal","In 1924 komt de Insula in de vaart. Aan boord is zelfs plaats voor een zieke die liggend naar de overkant moet. Welke andere reizen maken Urkers met de boot?"]
+	if t<1903.:return ["WESTHAVEN","De Minister Havelaar","Vanaf 1 april 1890 vaart de stoomboot van Kampen via Urk naar Enkhuizen en terug. Bij laag water is de haven soms te ondiep. Dan stappen de reizigers uit op de dam."]
+	if t<1924.:return ["URK","Post over water","Sinds 1892 brengt de stoomboot ook de post. Als de boot door vorst niet kan varen, trekken mannen een ijsvlet over het ijs. Dat is een schuit die ook als slee dient."]
+	if t<LAST:return ["URK","Met de Insula naar de wal","In 1924 komt de Insula in de vaart. De boot brengt reizigers naar Kampen en Enkhuizen. Aan boord is zelfs plaats voor een zieke die liggend mee moet."]
 	return ["URK","Van de boot in de bus","Op 26 mei 1948 vaart de boot voor het laatst naar Kampen. Over de weg kun je nu met de bus via Emmeloord naar Kampen. De boot naar Enkhuizen blijft varen."]

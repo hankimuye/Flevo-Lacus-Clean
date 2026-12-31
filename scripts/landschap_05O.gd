@@ -108,12 +108,12 @@ func _road_story(t:float)->Array:
 	if t<1950.:return ["NOORDOOSTPOLDER","Een weg naar Emmeloord","De Urkerweg volgt de Urkervaart. Vanaf 1948 kun je over deze weg van het voormalige eiland naar Emmeloord rijden."]
 	if t<1954.2:return ["URK","Langs de sluis","Volg de weg vanaf het dorp over de Urkersluis. Aan de zuidkant van de vaart buigt de Domineesweg af naar het oosten, richting Nagele."]
 	if t<1958.:return ["URK","Een bos op de zeebodem","Ten noorden van Urk planten mensen een bos. Langs de dijk liggen stenen die het landijs hier ooit achterliet. Daar blijft een stuk grond open."]
-	if t<1963.5:return ["URK","Door het jonge bos","De Staartweg loopt langs de zuidrand van het Urkerbos. Volg de bocht van de Vormtweg door het bos. Waar komen beide wegen bij elkaar?"]
+	if t<1963.5:return ["URK","Door het jonge bos","De Vormtweg buigt door het Urkerbos en komt aan de zuidrand van het bos uit op de Staartweg."]
 	if t<1970.+195./365.:return ["KETELMEER","Van oever naar oever","Aan weerszijden van het Ketelmeer komen wegen naar de nieuwe brug. Zoek de plek waar de weg vanaf de noordelijke oever de Domineesweg bereikt."]
 	if t<1972.+335./366.:return ["KETELMEER","Over de Ketelbrug","Vanaf 15 juli 1970 kun je over de Ketelbrug naar Urk. Bij de Domineesweg moet het verkeer nog van de snelweg af."]
 	if t<1980.:return ["NOORDOOSTPOLDER","Verder naar het noorden","In december 1972 gaat het wegvak naar Emmeloord open. Later loopt de weg ook langs de oostkant van de stad naar de Muntweg."]
-	if t>=1986. and board.present_position<.48:return ["URK","Het bos groeit mee","De bomen zijn nu een stuk hoger. Volg de Vormtweg door het bos naar de Staartweg. Aan welke kant van die weg bouwen de mensen huizen?"]
-	return ["URK","Tussen bos en water","De huizen van Urk komen steeds dichter bij het bos te staan. Kun je de oude dorpskern bij de haven nog herkennen?"]
+	if t>=1986. and board.present_position<.48:return ["URK","Het bos groeit mee","Langs de Staartweg naderen de nieuwe huizen de rand van het Urkerbos. De bomen aan de andere kant van de weg worden steeds hoger."]
+	return ["URK","Tussen bos en water","De nieuwe huizen naderen het Urkerbos. Bij de haven staat de oude dorpskern nog dicht opeen op de Bult."]
 
 func _feedback()->void:
 	super._feedback()

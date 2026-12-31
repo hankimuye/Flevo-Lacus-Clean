@@ -89,10 +89,10 @@ func _fit_caption()->void:
 	fine.text=""
 	topic.size.y=1.
 	intro.position.y=maxf(180.,topic.position.y+topic.get_minimum_size().y+12.)
-	var bottom:=minf(380.,key_box.position.y-6.)
+	var bottom:=minf(375.,key_box.position.y-6.)
 	for pt in [16,15,14,13]:
 		intro.add_theme_font_size_override("font_size",pt)
-		intro.size.y=1.
+		intro.size.y=intro.get_minimum_size().y
 		if intro.position.y+intro.get_minimum_size().y<=bottom:break
 	fine.position.y=intro.position.y+intro.get_minimum_size().y
 	fine.size.y=1.

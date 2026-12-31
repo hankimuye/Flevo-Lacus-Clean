@@ -49,6 +49,8 @@ func configure()->bool:
 	fauna.configure(ICE_ANGLE)
 	add_child(north_cover)
 	north_cover.hide()
+	add_child(north_cover.grasses)
+	north_cover.grasses.hide()
 	if not ecology.configure():return false
 	if not super.configure():return false
 	add_child(peat_farms)
@@ -73,9 +75,8 @@ func _north_texture(img:Image,columns:int)->ImageTexture:
 		var q:=img.get_pixelv(at)
 		samples.append(Vector2(-q.r,q.g)*unit)
 	if columns==4:_younger_plain=samples
-	else:
-		_older_plain=samples
-		fauna.retain(img)
+	else:_older_plain=samples
+	fauna.retain(img,columns)
 	return super._north_texture(img,columns)
 
 # Use the same limited slopes and eased source handover as ice_shore().
@@ -166,6 +167,12 @@ func project_frame(frame:Vector3,angle:float,depth:float)->void:
 		var bank:=fauna.bank_lens(year)*(1.-smoothstep(100.,3000.,Vector2(frame.x,frame.z).distance_to(Vector2(12200.,1700.))))
 		frame=_interpolate(frame,Vector3(14400.,2020.,2050.),bank)
 		frame=camps.lens(frame,year,depth,angle)
+	var stop:=camps.hunter_lens(year)
+	if stop>0.:
+		var center:=camps.Places.HUNTERS
+		var top:=smoothstep(deg_to_rad(50.4),PI*.5,angle)
+		angle=lerpf(angle,lerpf(deg_to_rad(33.),PI*.5,top),stop)
+		frame=_interpolate(frame,Vector3(center.x,1160.,center.y),stop)
 	if full_map and p14.inspect:
 		var top:=smoothstep(deg_to_rad(50.4),PI*.5,angle)
 		ridge_size=lerpf(1530.,2350.,top)

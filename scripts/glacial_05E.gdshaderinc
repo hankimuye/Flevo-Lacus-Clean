@@ -30,7 +30,11 @@ vec3 northern_colour(vec2 p) {
 		float open_mix=clamp(cover_ink.y+.28*w.z-.51*w.w+.38*fleck-.28*cold,0.,1.);
 		vec3 heath=mix(vec3(.457,.533,.496),vec3(.745,.659,.389),open_mix);
 		vec3 gravel=mix(vec3(.740,.673,.514),vec3(.776,.799,.725),.82*cold+.13*w.w);
-		vec3 plain=mix(heath,gravel,clamp(cover_ink.z+.20*fleck+.41*cold,0.,1.));
+		// Patchy low growth, retaining extensive bare ground in the coldest
+		// stages. The habitat mask below keeps unknown areas neutral.
+		float pocket=smoothstep(-.16,.45,fleck)*smoothstep(.15,.65,cover_ink.z);
+		vec3 low=mix(heath,vec3(.414,.530,.283),.68*pocket);
+		vec3 plain=mix(low,gravel,clamp(cover_ink.z+.20*fleck+.41*cold-.50*pocket,0.,1.));
 		vec3 trees=mix(vec3(.349,.554,.293),vec3(.222,.447,.359),cover_ink.w);
 		float shade=tree_mark(w,q)*clamp(.98+.56*fleck,.54,1.15);
 		// Leave a neutral, pale substrate wherever classes 0/5 have weight.
@@ -65,6 +69,13 @@ vec3 northern_colour(vec2 p) {
 		vec3 meadow=vec3(.535,.633,.424);
 		dry+=(1.-cover_tiles.w)*rim*(meadow-land)*.70*(1.-.52*valley_context);
 		dry+=vec3(.139,.134,.112)*brush;
+	}
+	if(upland_weight>0.) {
+		vec2 mountain=uplands(uv);
+		float slope=mountain.y-128./255.;
+		float strength=exposed_uplands(q);
+		dry=mix(dry,vec3(.583,.464,.338),strength*.57*smoothstep(.04,.90,mountain.x));
+		dry+=strength*slope*vec3(.43,.405,.378);
 	}
 	vec3 surface=mix(mix(sea,dry,coast),snow,ice);
 	if(line_alpha>0.) {

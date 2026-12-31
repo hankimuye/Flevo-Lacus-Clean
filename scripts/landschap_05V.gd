@@ -84,6 +84,9 @@ func _drive_works()->void:
 	var i:=_shore_stage(selected_date)
 	var u:=inverse_lerp(timeline_stages[i].date,timeline_stages[i+1].date,selected_date)
 	interface.slider.set_value_no_signal(ICE_OFFSET+EARLY_OFFSET+i+u)
+	_display_works_date()
+
+func _display_works_date()->void:
 	# Later chapters can reach the Wieringermeer drainage and the
 	# Afsluitdijk while using this same local timeline.
 	var wm:=0.
@@ -144,19 +147,19 @@ func _island_story(t:float)->Array:
 	if t<1676.:
 		return ["URK","Een licht op de klif","De vuurbaak wijst schippers de weg over de Zuiderzee. De zee slaat ook grond weg. Zoek de rij palen waarmee de Urkers de klif bij het vuur beschermen."]
 	if t<1711.:
-		return ["URK","Twee rijen huizen","De huizen staan op de hoge kant van het eiland. Tussen de rijen blijft een open plek. Waarom zouden de Urkers hier wonen en het lage land vrijlaten?"]
+		return ["URK","Twee rijen huizen","Bij storm loopt het lage land het eerst onder. De huizen staan daarom hoog op de Bult. Op de lagere grond kan het vee grazen."]
 	if t<1751.:
-		return ["URK","Palen tegen de golven","Na de storm van 1710 krijgt de zuidwestkant meer bescherming. Volg de donkere rand langs het water. Waar ligt het dorp ten opzichte van de palen?"]
+		return ["URK","Palen tegen de golven","In 1711 organiseert Amsterdam een loterij. Met de opbrengst betaalt het stadsbestuur mee aan de zeeweringen van Urk en Emmeloord op Schokland."]
 	if t<1786.:
-		return ["URK","De rand van het eiland","Langs een steeds groter deel van de kust staan palen. Bij de vuurbaak liggen ook zware stenen. Aan de lage kant van Urk graast het vee."]
+		return ["URK","De rand van het eiland","Op het lage land grazen melkkoeien. Een koe geeft melk nadat ze een kalf heeft gekregen. Er is weinig grasland op Urk. Boeren kunnen dus niet alle kalveren houden."]
 	if t<1804.:
-		return ["URK","Een nieuwe kerk","In 1786 nemen de Urkers het Kerkje aan de Zee in gebruik. Ten oosten van de kerk staan rond 1789 ongeveer honderd huizen. Zoek de open ruimte tussen de huizen."]
+		return ["URK","Een nieuwe kerk","Op 17 december 1786 nemen de Urkers het Kerkje aan de Zee in gebruik. Ten oosten van de kerk staan rond 1789 ongeveer honderd huizen."]
 	if t<1819.:
-		return ["URK","Naar het zuiden","Op de bult komen huizen tussen de oudere rijen. Ook dichter bij het water verschijnen gebouwen. Waar kunnen de vissers hun schepen beschut laten liggen?"]
+		return ["URK","Naar het zuiden","Urk heeft nog geen haven. Aan de oostkant liggen de schuiten voor anker op de rede. Dat is een ankerplaats voor de kust. Bij storm zijn de schepen er kwetsbaar."]
 	if t<1819.9:
-		return ["URK","De eerste havendammen","Eén dam begint aan de wal. De andere ligt los in het water. Kijk aan welke kanten een schip de haven straks in kan varen."]
+		return ["URK","De eerste havendammen","Eén dam begint aan de wal. De andere ligt los in het water. Aan beide uiteinden van de losse dam blijft een doorgang voor de schepen."]
 	if t<1830.:
-		return ["URK","Twee ingangen","De haven biedt vanaf 1819 beschutting aan de zuidkant van Urk. Zoek de opening tussen de dammen en de doorgang tussen de losse dam en het eiland."]
+		return ["URK","Twee ingangen","Vanaf 1819 liggen schuiten beschut aan de zuidkant van Urk. Ze varen de haven in tussen de dammen of tussen de losse dam en het eiland."]
 	if t<1832.:
-		return ["URK","Meer ruimte voor schepen","In 1830 wordt de haven groter en dieper. Kijk hoe ver de westelijke dam nu in zee steekt. Kun je nog steeds van twee kanten naar binnen?"]
+		return ["URK","Meer ruimte voor schepen","In 1830 maken de bouwers de haven langer en dieper. De westelijke dam steekt nu verder in zee en biedt meer schuiten beschutting."]
 	return ["URK","Urk op de minuutkaart","In 1832 legt het kadaster de percelen van Urk vast. Vergelijk de dichte bebouwing op de bult met de open strook tussen het dorp en de haven."]

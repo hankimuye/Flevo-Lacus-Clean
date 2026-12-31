@@ -12,12 +12,27 @@ var island_focus:=0.
 var _dyke_focus:=0.
 var weights:=PackedFloat32Array()
 
+# Locally align the polder with the last reach of the Westermeerdijk.
+# Extend the signed inside field to that crest, ending beneath the
+# 1924 shore. The dated coasts and 04C emergence order stay intact.
+static func meet_urk(hydro:PackedByteArray,route:PackedVector3Array)->void:
+	var head:=route[0]
+	var bend:=route[1]
+	for row in range(ceili(bend.z/8.),ceili(head.z/8.)):
+		var z:=row*8.
+		var crest:=lerpf(bend.x,head.x,inverse_lerp(bend.z,head.z,z))
+		for col in range(-4,31):
+			var offset:=((288+row)*513+168+col)*16+8
+			var land:=minf(col*8.-crest,head.z-z)
+			if land>hydro.decode_float(offset):hydro.encode_float(offset,land)
+
 func setup(base,works)->bool:
 	if not super.setup(base,works):return false
 	var hydro:=FileAccess.get_file_as_bytes(HYDRO)
 	var village:=FileAccess.get_file_as_bytes(GROWTH)
 	if hydro.size()!=513*513*16 or FileAccess.get_sha256(HYDRO)!=HYDRO_HASH:return false
 	if village.size()!=513*1026*4 or FileAccess.get_sha256(GROWTH)!=GROWTH_HASH:return false
+	meet_urk(hydro,embankments.paths.urk_lemmer.pts)
 	island_maps.ages=ImageTexture.create_from_image(Image.create_from_data(513,513,false,Image.FORMAT_RGBAF,hydro))
 	island_maps.present_line=ImageTexture.create_from_image(Image.create_from_data(513,1026,false,Image.FORMAT_RGBA8,village))
 	weights.resize(8)

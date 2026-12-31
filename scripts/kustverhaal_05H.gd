@@ -13,7 +13,7 @@ static func region(t:int,area:String)->Array:
 		if t<1375:return [period,"Wonen op terpen","Op Schokland liggen de boerderijen verspreid over het veen. De bewoners hogen de grond onder hun huizen op om droge voeten te houden."]
 		return [period,"Schokland","Op het smalle eiland wonen mensen dicht bij elkaar op hogere terpen. In het noorden ligt Emmeloord en in het zuiden Ens."]
 	if area=="urk":
-		if t<1350:return [period,"De hoogte van Urk","Golven slaan stukken veen weg. De stevige keileem van de bult biedt meer weerstand. Waar blijft het land het langst liggen?"]
+		if t<1350:return [period,"De hoogte van Urk","De golven slaan stukken veen weg. De keileem van de Bult is steviger. Daardoor blijft de hoge kern van Urk langer liggen."]
 		return [period,"De westkant van Urk","Aan de westkant slaan de golven tegen de steile rand van de keileembult. Aan de andere kant van de bult loopt het land geleidelijk af."]
 	if t<1050:return [period,"Veen rond Urk","Urk en Schokland hoorden mogelijk bij hetzelfde veeneiland. Tussen beide plekken krijgt het water steeds meer ruimte."]
 	if t<1300:return [period,"Van meer naar zee","In het noorden wordt de verbinding met de Waddenzee breder. Bij storm kan het water verder het veenland binnendringen. Zo groeit het Almere uit tot de Zuiderzee."]
@@ -36,6 +36,6 @@ static func urk(t:int,cliff:bool,line:int)->Array:
 static func maps(key:String)->Array:
 	match key:
 		"1652":return ["Rond 1652","Langs de kust","Het land strekt zich uit naar het zuidwesten. In het groen liggen de landbouwgronden. Oker geeft kwelders aan en lichtblauw het wad."]
-		"1850":return ["Rond 1850","Urk in de Zuiderzee","Volg de grens tussen het groene land en het blauwe water. Aan welke kant van het eiland zie je een lange, vlakke oever?"]
-		"pair":return ["1652 en 1850","Dezelfde kust","Kijk naar de zuidwestkant van Urk. Op welke van de twee kaarten steekt het land verder de zee in?"]
+		"1850":return ["Rond 1850","Urk in de Zuiderzee","Aan de oostkant van Urk loopt het lage land geleidelijk af naar zee. In het westen ligt de steile rand van de Bult."]
+		"pair":return ["1652 en 1850","Dezelfde kust","Op de kaart van 1652 steekt Urk verder naar het zuidwesten uit. In 1850 ligt daar al een stuk zee."]
 		_:return ["1652 en 1850","Land en water","Groen is op beide kaarten land. Oker is vooral land rond 1652 en lichtblauw rond 1850. Donkerblauw is op beide kaarten vooral water. Grijs geeft een menging aan."]

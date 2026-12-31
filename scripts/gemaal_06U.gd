@@ -191,3 +191,68 @@ class Station:
 			panel(g+n*.14+S*5.52+U*FLOOR,n,.97,3.76,STEEL)
 			glazing(g-S*(5.5 if side>0. else 4.79)+U*(FLOOR+1.13),n,.72,2.21,2,2)
 		roof()
+
+# Animated principle in cross section. One vertical shaft and one pump,
+# seen from the south. The harbour and the higher IJsselmeer are west.
+const FLOW:=[Vector2(289,125),Vector2(171,125),Vector2(171,107),
+	Vector2(150,107),Vector2(118,81),Vector2(45,81)]
+
+static func water_at(fraction:float)->Vector2:
+	var length:=0.
+	for i in range(1,FLOW.size()):length+=FLOW[i].distance_to(FLOW[i-1])
+	var along:=clampf(fraction,0.,1.)*length
+	for i in range(1,FLOW.size()):
+		var d:float=FLOW[i].distance_to(FLOW[i-1])
+		if along<=d:return FLOW[i-1].lerp(FLOW[i],along/d)
+		along-=d
+	return FLOW[-1]
+
+static func doorsnede(n:Control,seconds:float)->Rect2:
+	var size:=Vector2(340.,156.)
+	var scale:=minf(1.,minf((n.size.x-20.)/size.x,(n.size.y-105.)/size.y))
+	if scale<=0.:return Rect2()
+	var anchor:=Vector2(n.size.x-size.x*scale-13.,62.)
+	n.draw_set_transform(anchor,0.,Vector2.ONE*scale)
+	var font:=ThemeDB.fallback_font
+	var ink:=Color("102e3ef5")
+	var paper:=Color("fffbed")
+	var water:=Color("276889")
+	var stream:=Color("80dad6")
+	var gold:=Color("ffdb88")
+	n.draw_rect(Rect2(Vector2.ZERO,size),ink)
+	# Different, constant levels. Arrows always travel west and upwards.
+	n.draw_rect(Rect2(10,67,103,79),water)
+	n.draw_rect(Rect2(231,111,99,35),water)
+	n.draw_line(Vector2(10,67),Vector2(113,67),stream,2.)
+	n.draw_line(Vector2(231,111),Vector2(330,111),stream,2.)
+	n.draw_rect(Rect2(113,61,118,85),Color("846c4d"))
+	n.draw_rect(Rect2(113,59,118,5),Color("dec392"))
+	n.draw_string(font,Vector2(12.,44.),"IJsselmeer",HORIZONTAL_ALIGNMENT_CENTER,98.,15,paper)
+	n.draw_string(font,Vector2(12.,60.),"hoger",HORIZONTAL_ALIGNMENT_CENTER,98.,13,stream)
+	n.draw_string(font,Vector2(231.,88.),"Urkervaart",HORIZONTAL_ALIGNMENT_CENTER,99.,15,paper)
+	n.draw_string(font,Vector2(231.,104.),"lager",HORIZONTAL_ALIGNMENT_CENTER,99.,13,stream)
+	n.draw_polyline(PackedVector2Array(FLOW),water,16.,true)
+	for i in 7:
+		var phase:=fposmod(seconds*.28+i/7.,1.)
+		var p:=water_at(phase)
+		var heading:=(water_at(phase+.008)-water_at(phase-.008)).normalized()
+		var tail:=p-6.*heading
+		var fin:=4.*heading.orthogonal()
+		n.draw_polyline(PackedVector2Array([tail+fin,p,tail-fin]),paper,2.4,true)
+	# Simplified impeller seen obliquely from above. Its vertical shaft
+	# connects to the steam drive in the hall. Speed is illustrative.
+	n.draw_string(font,Vector2(80.,23.),"Stoommachine",HORIZONTAL_ALIGNMENT_CENTER,180.,15,paper)
+	n.draw_rect(Rect2(138,32,66,27),Color("cc8e54"))
+	n.draw_line(Vector2(171.,46.),Vector2(171.,107.),gold,4.)
+	n.draw_line(Vector2(145.,45.),Vector2(197.,45.),ink,8.)
+	var slider:=Vector2(171.+17.*cos(seconds*4.),45.)
+	n.draw_line(slider-Vector2(6.,0.),slider+Vector2(6.,0.),gold,6.)
+	var hub:=Vector2(171.,107.)
+	n.draw_circle(hub,14.,water)
+	for i in 4:
+		var a:=seconds*4.+i*PI*.5
+		n.draw_line(hub,hub+Vector2(12.*cos(a),9.*sin(a)),gold,3.,true)
+	n.draw_circle(hub,3.8,ink)
+	n.draw_string(font,Vector2(129.,85.),"pomp",HORIZONTAL_ALIGNMENT_LEFT,-1.,13,paper)
+	n.draw_set_transform(Vector2.ZERO)
+	return Rect2(anchor,size*scale)

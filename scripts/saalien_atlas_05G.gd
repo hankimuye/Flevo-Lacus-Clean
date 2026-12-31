@@ -143,11 +143,11 @@ func _early_caption(t:int)->void:
 		if p<.32:
 			interface.date_label.text="Saalien  ·  opmars"
 			topic.text="IJs uit het noorden"
-			intro.text="Landijs stroomt naar het zuiden. Het neemt stenen mee uit Scandinavië en schuurt ook hier grond los. Kijk hoe de witte rand dichter bij Urk komt."
+			intro.text="Landijs stroomt langzaam naar het zuiden. Het neemt stenen mee uit Scandinavië en schuurt onderweg ook hier grond los."
 		elif p<.45:
 			interface.date_label.text="Saalien  ·  landijs"
 			topic.text="Onder het ijs"
-			intro.text="Onder de ijskap raken klei, zand, grind en stenen vermengd. Het mengsel dat onder het ijs achterblijft, heet keileem."
+			intro.text="Een morene bestaat uit grond en stenen die het ijs heeft meegevoerd en achtergelaten. Onder het ijs vormt zich een grondmorene van keileem, een mengsel van klei, zand, grind en stenen."
 		elif p<=.54:
 			interface.date_label.text="Saalien  ·  grootste ijsdek"
 			topic.text="Tot voorbij Urk"
@@ -159,7 +159,7 @@ func _early_caption(t:int)->void:
 		elif p<=.80:
 			interface.date_label.text="Saalien  ·  opstuwing"
 			topic.text="De Urker bult"
-			intro.text="De ijsrand blijft op dezelfde plek. Toch stroomt er ijs van achteren toe. Het duwt de grond op. Zo ontstaat een lage rug van keileem."
+			intro.text="De ijsrand blijft een tijd op zijn plaats. Toch stroomt er van achteren ijs naar voren. Het duwt de keileem op tot een lage rug, de Bult van Urk."
 		elif p<.90:
 			interface.date_label.text="Saalien  ·  de bult blijft"
 			topic.text="Het ijs verdwijnt"
@@ -167,6 +167,6 @@ func _early_caption(t:int)->void:
 		else:
 			interface.date_label.text="Saalien  ·  terugtocht"
 			topic.text="Terug naar het noorden"
-			intro.text="De ijskap wordt kleiner. Op Urk vind je nog altijd keileem uit deze ijstijd. Wat gebeurt er met de zee als het landijs smelt?"
+			intro.text="Als het landijs smelt, stroomt er water naar zee en stijgt de zeespiegel. Op Urk ligt nog altijd keileem uit deze ijstijd."
 	key_box.show()
 	_fit_caption()

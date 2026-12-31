@@ -148,11 +148,11 @@ func _island_story(t:float)->Array:
 	if t<d[7]:
 		return ["URK","De ring is dicht","De dijken sluiten het water ten oosten van Urk af van het IJsselmeer. Aan weerszijden van de dijk staat het water nu nog bijna even hoog."]
 	if t<d[8]:
-		return ["URK","Het water zakt","Gemalen pompen water uit de polder. De bodem komt stukje bij beetje boven water. Kijk naar de oostpunt van Urk. Wanneer raakt die het nieuwe land?"]
+		return ["URK","Het water zakt","Gemalen pompen water uit de polder. In 1942 valt de Noordoostpolder droog. Aan de oostkant sluit Urk nu aan op het nieuwe land."]
 	if t<1946.:
 		return ["URK","De polder valt droog","Je kunt nu vanaf Urk de polder in lopen. De Urkervaart ligt ten zuiden van het oude eiland. Aan de westkant van Urk klotsen nog steeds de golven van het IJsselmeer."]
 	if t<1961.:
-		return ["URK","Voorbij de oude kust","Na de oorlog komen er huizen tussen de Singel en De Akkers. Het dorp groeit over de lage kant van het eiland en de polder in. Waar liep de kust vroeger?"]
+		return ["URK","Voorbij de oude kust","Na de oorlog komen er huizen tussen de Singel en De Akkers. De nieuwe straten lopen over de vroegere kustlijn de polder in."]
 	if t<1980.:
 		return ["URK","Nieuwe buurten","Aan de noordkant en langs de Staartweg komen nieuwe woonbuurten. Ten zuiden van de Urkervaart vestigen zich steeds meer bedrijven."]
 	return ["URK","Van hoog naar laag","Het dorp groeit steeds verder de polder in. De oude kern bij het IJsselmeer ligt hoger dan de nieuwe wijken. Vanuit de polder is de bult nog altijd te herkennen."]

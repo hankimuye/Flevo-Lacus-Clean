@@ -196,7 +196,7 @@ func _update_guide(enabled:bool)->void:
 
 func _bridge_visit(t:float)->Array:
 	if t<S.PIERS:return ["KETELMEER","Twee oevers","Vanaf beide oevers komen de opritten het meer in. Kijk hoeveel water er tussen de twee uiteinden overblijft."]
-	if t<1968.9:return ["KETELMEER","Pijlers in het meer","Boven het water zie je de pijlers van de Ketelbrug. Waar zou je het wegdek laten beginnen?"]
+	if t<1968.9:return ["KETELMEER","Pijlers in het meer","Eerst bouwen de arbeiders de pijlers van de Ketelbrug. Daarop komen de delen van het wegdek te rusten."]
 	if t<S.FROST:return ["KETELMEER","In evenwicht","Aan beide kanten van een pijler komt tegelijk een stuk van de rijbaan te liggen. Zo blijft het brugdek tijdens de bouw in evenwicht."]
 	if t<S.THAW:return ["KETELMEER","IJs op het meer","De vorst legt de bouw stil. De drijvende kraan kan door het ijs de brug niet bereiken."]
 	if t<S.K_OPEN-.000001:return ["KETELMEER","Ruimte voor schepen","De twee brugkleppen liggen naast elkaar bij de zuidelijke oever. Als ze omhooggaan, kunnen ook hoge schepen passeren."]
@@ -228,15 +228,15 @@ func _feedback()->void:
 			else:copy=["ZUIDERZEE","Van eiland naar zee","Vanaf de haven van Urk kijk je uit over de Zuiderzee. Volg het water naar het noorden. Daar gaan arbeiders straks de Afsluitdijk bouwen."]
 		"houtrib":
 			stamp+="   ·   aanleg Houtribdijk"
-			copy=["IJSSELMEER","De Houtribdijk","Volg de dijk tussen Enkhuizen en Lelystad. Waar is hij nog open?"]
+			copy=["IJSSELMEER","De Houtribdijk","Tussen Enkhuizen en Lelystad groeit de dijk het water in. Door de opening kunnen schepen voorlopig nog van de ene kant naar de andere varen."]
 		"bridge":
 			if absf(t-S.K_OPEN)<.000001:stamp="15 juli 1970"
 			elif t>=S.FROST and t<S.THAW:stamp="Winter 1969–1970"
 			copy=_bridge_visit(t)
 		"quay":
-			if t<1981.:copy=["URK","Tussen twee havens","Zoek de strook land tussen de Nieuwe Haven en de Werkhaven. Aan beide kanten kunnen schepen aanleggen. Wat verandert er aan de kade?"]
+			if t<1981.:copy=["URK","Tussen twee havens","De strook land tussen de Nieuwe Haven en de Werkhaven wordt breder. Aan beide kanten kunnen schepen aanleggen."]
 			else:copy=["URK","Een bredere kade","Tussen de Nieuwe Haven en de Werkhaven is meer ruimte voor bedrijven. Kijk langs de kade naar de doorgang voor de schepen."]
-		"today":copy=["URK","Tussen bos en water","Vanaf de haven loopt het dorp nu door tot aan de bosrand. Waar zie je nog het hoogteverschil tussen het vroegere eiland en de polder?"]
+		"today":copy=["URK","Tussen bos en water","Vanaf de haven loopt het dorp nu door tot aan de bosrand. De Bult bij de vuurtoren steekt nog steeds boven de vlakke polder uit."]
 		_:copy=_road_story(t)
 	if t==MODERN_DATE:stamp="Heden"
 	elif board.present_position>.1:stamp="2000 – nu"

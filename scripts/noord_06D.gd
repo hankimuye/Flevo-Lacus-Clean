@@ -19,6 +19,10 @@ const MAXIMUM:=Vector4(0.,.30,.79,.90)
 const SHADE:=preload("res://scripts/kronen_06D.gdshader")
 const SIDE:=2048
 const TILE:=50
+const MOUNTAIN_SIDE:=400
+const MOUNTAIN_PATH:="res://data_hoogte_07C/europa.json"
+var grasses:=MultiMeshInstance3D.new()
+var blades:=ShaderMaterial.new()
 var enabled:=true
 var dates:=PackedFloat64Array()
 var empty_early:=PackedFloat32Array()
@@ -68,6 +72,17 @@ func pack_maps(ridges:PackedByteArray,sequence)->ImageTexture:
 			k+=4*SIDE*TILE
 			data[k]=values[cell*4+2]
 			data[k+1]=values[cell*4+3]
+	# The free BA rows below the vegetation contain both relative height
+	# and hillshade, registered to the 400 x 400 glacial grid.
+	var relief=JSON.parse_string(FileAccess.get_file_as_string(MOUNTAIN_PATH))
+	if not relief is Dictionary or relief.get("grid",{}).get("cells",0)!=MOUNTAIN_SIDE:return null
+	var count:=MOUNTAIN_SIDE*MOUNTAIN_SIDE
+	var pixels:=Marshalls.base64_to_raw(relief.get("data","")).decompress(count*2,FileAccess.COMPRESSION_DEFLATE)
+	if pixels.size()!=count*2:return null
+	for j in count:
+		var k:=((2*TILE+j/MOUNTAIN_SIDE)*SIDE+j%MOUNTAIN_SIDE)*4+2
+		data[k]=pixels[2*j]
+		data[k+1]=pixels[2*j+1]
 	img.set_data(SIDE,SIDE,false,Image.FORMAT_RGBA8,data)
 	return ImageTexture.create_from_image(img)
 @warning_ignore_restore("integer_division")
@@ -103,6 +118,7 @@ static func ice_free(flags:PackedFloat32Array,index:float)->float:
 
 func clear_map(surface:ShaderMaterial)->void:
 	hide()
+	grasses.hide()
 	if tiles==Vector4.ZERO:return
 	tiles=Vector4.ZERO
 	ink=Vector4.ZERO
@@ -111,6 +127,10 @@ func clear_map(surface:ShaderMaterial)->void:
 	surface.set_shader_parameter("empty_ice",0.)
 
 func sync(r)->void:
+	# Relief is independent of the vegetation filter, and fades before
+	# the close views of the Dutch ridges and the river valley.
+	var hills:=smoothstep(255000.,520000.,r.camera.size) if r.installed and r.year<r.JOIN else 0.
+	r.paint.set_shader_parameter("upland_weight",hills)
 	if not enabled or not r.installed or r.year>=r.JOIN:
 		clear_map(r.paint)
 		return
@@ -122,14 +142,57 @@ func sync(r)->void:
 	r.paint.set_shader_parameter("empty_ice",empty)
 	var size:=smoothstep(220000.,570000.,r.camera.size)*tiles.w
 	visible=size>0. and ink.x>.105
-	if not visible:return
-	if not multimesh:_grow()
-	crowns.set_shader_parameter("crown_scale",size)
+	# At the Doggerland close scale the tufts remain legible between the
+	# animals. Their size falls with the camera, unlike tree symbols.
+	var tuft_size:=smoothstep(90000.,230000.,r.camera.size)*tiles.w
+	tuft_size*=lerpf(.36,1.,smoothstep(245000.,665000.,r.camera.size))
+	grasses.visible=tuft_size>0. and ink.x<.61
+	if not visible and not grasses.visible:return
+	if visible:
+		if not multimesh:_grow()
+		crowns.set_shader_parameter("crown_scale",size)
+	if grasses.visible:
+		if not grasses.multimesh:_sow()
+		blades.set_shader_parameter("crown_scale",tuft_size)
 	# Follow the actual material, including the special ice and coast fields
 	# at source handovers. The exact same shader functions gate the symbols.
 	for key in ["ages","present_line","saale","climate_pair","climate_outer","ice_stop",
-			"map_metres","ridge_mix","cover_tiles","cover_ink","empty_ice"]:
-		crowns.set_shader_parameter(key,r.paint.get_shader_parameter(key))
+			"map_metres","ridge_mix","cover_tiles","cover_ink","empty_ice","upland_weight"]:
+		var value=r.paint.get_shader_parameter(key)
+		if visible:crowns.set_shader_parameter(key,value)
+		if grasses.visible:blades.set_shader_parameter(key,value)
+
+# Short fans represent grasses, sedges and other low vegetation. A separate
+# batch keeps the treeless periods treeless, even with both layers enabled.
+func _sow()->void:
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=70703
+	var batch:=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.use_custom_data=true
+	batch.mesh=_tuft_mesh()
+	batch.instance_count=3900
+	batch.custom_aabb=AABB(Vector3(-840000.,-2000.,-840000.),Vector3(1680000.,50000.,1680000.))
+	for i in batch.instance_count:
+		var at:=Vector3(rng.randf_range(-760000.,760000.),0.,rng.randf_range(-760000.,760000.))
+		batch.set_instance_transform(i,Transform3D(Basis(Vector3.UP,rng.randf()*TAU),at))
+		batch.set_instance_custom_data(i,Color(rng.randf(),rng.randf(),rng.randf(),rng.randf()))
+	blades.shader=SHADE
+	blades.set_shader_parameter("low_cover",true)
+	grasses.material_override=blades
+	grasses.multimesh=batch
+
+static func _tuft_mesh()->ArrayMesh:
+	var s:=SurfaceTool.new()
+	s.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in 7:
+		var direction:=Vector3.RIGHT.rotated(Vector3.UP,TAU*j/7.)
+		var width:=direction.cross(Vector3.UP)*.16
+		var foot:=direction*.14
+		var tip:=direction*(.72 if j%2==0 else .44)+Vector3.UP*(.46 if j%2==0 else .81)
+		s.set_uv(Vector2(0.,.17+.12*j))
+		for p in [foot-width,foot+width,tip]:s.add_vertex(p)
+	return s.commit()
 
 func _grow()->void:
 	var rng:=RandomNumberGenerator.new()

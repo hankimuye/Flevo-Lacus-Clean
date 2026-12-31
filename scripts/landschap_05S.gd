@@ -59,16 +59,16 @@ func _early_caption(t:int)->void:
 	elif t< -6550:
 		_show_story(["VROEG HOLOCEEN","De zee komt dichterbij","Na de laatste ijstijd smolt veel landijs en steeg de zeespiegel. Vanuit het westen bereikte het water de lage delen van het dal."])
 	elif t< -5499:
-		_show_story(["VROEG HOLOCEEN","Hoe ontstaat veen?","Ook verder landinwaarts steeg het grondwater. In de natte bodem vergingen plantenresten maar langzaam. Zo groeide er veen."])
+		_show_story(["VROEG HOLOCEEN","Veen groeit uit plantenresten","Ook verder landinwaarts steeg het grondwater. In de natte bodem vergingen plantenresten maar langzaam. Zo groeide er veen."])
 	elif t< -3849:
-		_show_story(["HET DAL VAN DE OER-VECHT","Het getij trekt landinwaarts","Rond 5.500 v.Chr. lagen er in het dal wadden en geulen. Volg het donkergroene veen ten noordwesten van Urk. Wat komt ervoor in de plaats?"])
+		_show_story(["HET DAL VAN DE OER-VECHT","Het getij trekt landinwaarts","Rond 5.500 v.Chr. stroomt bij vloed zeewater door geulen het dal in. Ten noordwesten van Urk verandert een deel van het veenland in wad."])
 	elif t< -3360:
 		_show_story(["NIEUWE STEENTIJD","Water over het veen","Ten noordwesten van Urk strekt het wad zich nu uit over een deel van het vroegere veen. Bij eb vallen de platen droog."])
 	elif t< -2749:
 		_show_story(["NIEUWE STEENTIJD","Geulen slibben dicht","De zee en de rivieren voerden zand en klei aan. Geulen werden ondieper en planten kregen op steeds meer plekken voet aan de grond."])
 	elif t< -2250:
-		_show_story(["NIEUWE STEENTIJD","Veen tussen de meren","Zoek het donkergroen ten zuidwesten van Urk. Rond 2.750 v.Chr. lag hier veen op de plek van het vroegere wad. Wat komt er daarna?"])
+		_show_story(["NIEUWE STEENTIJD","Veen tussen de meren","Rond 2.750 v.Chr. ligt er ten zuidwesten van Urk veen op het vroegere wad. Later breidt een meer zich over dit veen uit."])
 	elif t< -1499:
-		_show_story(["BRONSTIJD","De meren groeien","Het meer ten zuiden van Urk breidt zich uit. Golven kunnen stukken veen van de oevers losmaken. Blijft er tussen de meren nog land over?"])
+		_show_story(["BRONSTIJD","De meren groeien","Ten zuiden van Urk slaan golven veen los van de oever. Het meer groeit, maar een strook veen scheidt het nog van het noordelijke meer."])
 	else:
 		_show_story(["BRONSTIJD    /    VEENLAND","Twee meren","Ten zuidwesten van Urk ligt nu een meer. Ten noordwesten ligt weer veen. Volg de strook land die de twee meren nog van elkaar scheidt."])

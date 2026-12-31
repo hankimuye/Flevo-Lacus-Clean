@@ -132,6 +132,9 @@ func look(key:String)->void:
 
 func _process(delta:float)->void:
 	super._process(delta)
+	_advance_orbit(delta)
+
+func _advance_orbit(delta:float)->void:
 	if not unified or not _can_turn():return
 	if _spin_length>0.:
 		_spin_time=minf(_spin_length,_spin_time+maxf(0.,delta))

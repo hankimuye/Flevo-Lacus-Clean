@@ -1,7 +1,9 @@
 extends RefCounted
 ## Locations in regional display metres. Their difference from the published
 ## archaeological area centres is documented in design/Bewoning_06G.md.
-enum Site { NONE, DUNE, LEVEE }
+enum Site { NONE, DUNE, LEVEE, HUNTERS }
+# An illustrative clearing on dry terrain, not a recorded find site.
+const HUNTERS:=Vector2(-1750.,1580.)
 const DUNE:=Vector2(1740.,890.)
 const LEVEE:=Vector2(-620.,9710.)
 const DUNE_YEAR:=-5899.
@@ -9,6 +11,9 @@ const LEVEE_YEAR:=-4149.
 
 static func window(t:float,a:float,b:float,c:float,d:float)->float:
 	return smoothstep(a,b,t)*(1.-smoothstep(c,d,t))
+
+static func hunters(t:float)->float:
+	return window(t,-7439.,-7249.,-6700.,-6560.)
 
 static func activity(t:float)->Vector2:
 	# Presentation intervals within the excavated periods. These numbers

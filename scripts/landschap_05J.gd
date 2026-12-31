@@ -145,7 +145,7 @@ func _feedback()->void:
 		if board.mode=="urk":
 			_show_story(["URK","De haven","Tussen de havendammen varen schepen het IJsselmeer op. Verder naar het oosten ligt de Urkersluis. Die verbindt het meer met de lager gelegen Urkervaart."])
 			return
-		_show_story(["URK","Urk aan het IJsselmeer","De oude dorpskern ligt op de hoge grond bij de haven. Verder naar het oosten staan de huizen in de polder. Waar zie je hoog en laag het duidelijkst?"])
+		_show_story(["URK","Urk aan het IJsselmeer","De oude dorpskern ligt op de Bult bij de haven. Naar het oosten lopen de straten af naar de lager gelegen huizen in de polder."])
 	elif board.present_position>.10:
 		interface.date_label.text="2000 – nu"
 		_show_story(["URK","Van meer naar polder","Aan de zuidkant van het oude dorp liggen de havens. Via de Urkersluis varen schepen van het IJsselmeer naar de Urkervaart, de polder in."])

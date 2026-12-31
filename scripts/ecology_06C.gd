@@ -321,6 +321,7 @@ func sync(r)->void:
 	var tint:=Vector4(Ridge.REF.x,Ridge.REF.y,local,smoothstep(-3699.,-1649.,r.year))
 	r.paint.set_shader_parameter("ridge_ink",tint if vegetation and local>0. else Vector4.ZERO)
 	var occupation:=Places.activity(r.year)
+	var stop:=Places.hunters(r.year)
 	var farm:=Vector3(Places.cultivation(r.year),Places.herding(r.year),Places.fishery(r.year))
 	var local_bank:=Places.wetland(r.year)
 	var local_dune:=Places.window(r.year,-6649.,-6099.,-5659.,-5499.)
@@ -437,6 +438,8 @@ func sync(r)->void:
 			_draw_site(r,s,4,h*current.deer*smoothstep(275.,600.,r.sample_at(s.p.x,s.p.y))*(1.-peat))
 			continue
 		h*=opening*(1.-s.opening.dot(occupation))
+		if stop>0.:
+			h*=1.-stop*(1.-smoothstep(432.,640.,s.p.distance_to(Places.HUNTERS)))
 		var woodland:=lerpf(.90*style.x-.10*style.w,.50*style.y,wet)
 		# Dense bog interiors stay open. Floodplains and wet woodland differ.
 		var bog:=smoothstep(8.,40.,peat_code)

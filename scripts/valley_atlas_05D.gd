@@ -66,7 +66,7 @@ func _early_caption(t:int)->void:
 	if t>= -3849:
 		super._early_caption(t)
 		if t==-1499 and _study_weight()>=.50:
-			intro.text="Hier ligt nu veen. Kijk nog eens naar 5.500 v.Chr. Toen lag er ook al veen in de ring. Wat zag je op deze plek in de tussenliggende tijd?"
+			intro.text="Rond 5.500 v.Chr. groeide hier al veen. Daarna werd het gebied eerst wad en later kwelder. Rond 1.500 v.Chr. ligt er opnieuw veen."
 			_fit_caption()
 		return
 	interface.date_label.text=DutchDates.year_label(t)
@@ -88,16 +88,16 @@ func _early_caption(t:int)->void:
 		intro.text="De paarse grond lag hoger dan het dal. Het landijs liet hier lang geleden keileem achter. Kijk wat er aan de zuidkant van de bult verandert."
 	elif field.area=="sch":
 		topic.text="Bij het latere Schokland"
-		intro.text="Zoek de bruine stroken tussen de zandgronden. Volg de lage delen naar het westen. Wat verandert er als de zee stijgt?"
+		intro.text="Tussen de zandgronden liggen lage delen van het rivierdal. Bij een stijgende zeespiegel bereikt het water die laagten als eerste."
 	elif field.area=="kuin":
 		topic.text="De oostkant van het dal"
 		intro.text="Kijk langs welke laagtes het water naar het westen kon stromen. Kies Regio om te zien waar de zee het land binnendrong."
 	elif _study_weight()>=.50:
 		topic.text="Volg de ring"
 		if t== -8999:
-			intro.text="Hier lag waarschijnlijk zandgrond. Kies 5.500 v.Chr. Welke kleuren verschijnen er op dezelfde plek?"
+			intro.text="Hier lag waarschijnlijk zandgrond. Rond 5.500 v.Chr. is het veel natter. In de ring liggen dan veen en een begroeide vlakte die soms overstroomt."
 		elif t== -5499:
-			intro.text="In de ring liggen veen en kwelder naast elkaar. Aan de rand zie je een smalle waterloop. Wat zie je hier in 3.850 v.Chr.?"
+			intro.text="In de ring liggen veen en kwelder naast elkaar. Een kwelder is een begroeide vlakte die bij hoog water kan overstromen. Rond 3.850 v.Chr. ligt hier wad."
 		else:
 			intro.text="De ring blijft boven hetzelfde gebied. Vergelijk de zandgrond van 9.000 v.Chr. met het natte landschap van 5.500 v.Chr."
 	key_box.show()

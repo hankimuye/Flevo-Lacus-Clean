@@ -3,6 +3,7 @@ render_mode unshaded, cull_disabled;
 uniform float span : hint_range(0.,1.);
 uniform float width;
 uniform bool western_work=false;
+uniform bool ring_edge=false;
 uniform vec4 face=vec4(0.);
 varying float work_detail;
 // Only the final approach to Urk supplies this ground texture. At close
@@ -52,6 +53,12 @@ void vertex() {
 		VERTEX.xz=ground_xz+across*(UV.y-.5)*span_m;
 	} else {
 		VERTEX.xz += UV2 * span_m;
+	}
+	// At an oblique angle the far toe used to float above the lake.
+	if(ring_edge){
+		elevation=mix(min(elevation,max(8.,span_m*.67)),elevation,detail);
+		float toe=step(.49,abs(UV.y-.5))*(1.-detail);
+		elevation=mix(elevation,0.,toe);
 	}
 	VERTEX.y = mix(elevation,.14,work_detail) + VERTEX.y * span_m;
 }

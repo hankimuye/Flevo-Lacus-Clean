@@ -92,7 +92,7 @@ func _feedback()->void:
 		if not board.visible and field.shown_source=="model" and selected_date>800. and selected_date<900. and field.area=="region":
 			evidence.text="ALMERE    /    NA 800"
 			topic.text="Eén groot veeneiland"
-			intro.text="Urk en Schokland horen mogelijk bij één veeneiland. Kijk naar het land tussen de twee plekken. Wat gebeurt er met die verbinding?"
+			intro.text="Urk en Schokland lagen mogelijk op één veeneiland. Langs de oevers sloegen de golven steeds meer veen weg."
 			_fit_caption()
 		return
 	_early_caption(int(selected_date))
@@ -109,17 +109,17 @@ func _early_caption(t:int)->void:
 		topic.text="Het water wint terrein"
 		intro.text="Veen bestaat uit plantenresten die zich ophopen in natte grond. Golven kunnen stukken van de zachte oever wegslaan. Zo wordt een meer groter."
 	elif t<800:
-		topic.text="Waar komt water?"
-		intro.text="Volg het land van Urk naar Schokland. Kijk dan naar het zuidoosten. Waar zie je een nieuwe doorgang voor het water?"
+		topic.text="Een nieuwe doorgang"
+		intro.text="Ten zuidoosten van Urk dringt het water verder het veen binnen. Tussen Urk en Schokland ligt in deze reconstructie nog land."
 	else:
 		topic.text="Het Almere"
-		intro.text="Rond 800 lag hier een groot meer, het Almere. Water stroomde naar het noorden af. Urk en Schokland hoorden mogelijk bij hetzelfde veeneiland."
+		intro.text="Rond 800 lag hier het Almere. Dit meer gaf veel later de stad Almere haar naam. Urk en Schokland hoorden mogelijk bij hetzelfde veeneiland."
 	if field.area=="urk":
 		topic.text="De hoogte van Urk"
 		intro.text="Het landijs liet bij Urk een stevige bult van keileem achter. De golven konden het zachte veen eromheen makkelijker wegslaan."
 	elif field.area=="sch":
 		topic.text="Nog één veengebied"
-		intro.text="De plek van het latere Schokland lag in het veen. Ga terug naar Regio en kijk of je over land bij Urk kon komen."
+		intro.text="Het latere Schokland lag in het veen. Mogelijk liep er toen nog een strook land door tot aan Urk."
 	elif field.area=="kuin":
 		topic.text="Aan de oostkant"
 		intro.text="Hier ligt nu Kuinre. Kijk waar de geulen door het veen lopen. Kies Regio om de afstand tot de meren bij Urk te zien."

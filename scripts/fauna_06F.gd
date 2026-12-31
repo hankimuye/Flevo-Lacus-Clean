@@ -1,5 +1,5 @@
 extends Node3D
-## Two dated illustrations on the existing surface. The anchors are
+## Dated illustrations on the existing surface. The anchors are
 ## composition choices, never find spots or inferred migration routes.
 const Mammoth=preload("res://scripts/mammoet_06F.gd")
 const Reindeer=preload("res://scripts/rendier_06F.gd")
@@ -17,6 +17,9 @@ class Animal:
 	var kind:Kind
 	var cell:Vector2i
 	var distances:=PackedVector2Array()
+	var late_cell:Vector2i
+	var late_place:Vector2
+	var late_distances:=PackedVector2Array()
 	var site:Ecology.Site
 	var place:Vector2
 	var height:float
@@ -67,6 +70,11 @@ func _plain(kind:Kind,v:int,cell:Vector2i,h:float,heading:float)->void:
 	var a:=_animal(kind,v,h,heading)
 	a.cell=cell
 	a.place=(Vector2(cell)-Vector2(199.5,199.5)).rotated(-_angle)*4000.
+	# Separate Late Glacial illustration in the northeastern lowlands.
+	# Reuse the three shapes, without suggesting a known migration path.
+	if kind==Kind.REINDEER:
+		a.late_cell=[Vector2i(220,180),Vector2i(229,183),Vector2i(226,195)][v]
+		a.late_place=(Vector2(a.late_cell)-Vector2(199.5,199.5)).rotated(-_angle)*4000.
 
 func _bank(v:int,p:Vector2,h:float,heading:float)->void:
 	var a:=_animal(Kind.BEAVER,v,h,heading)
@@ -74,9 +82,16 @@ func _bank(v:int,p:Vector2,h:float,heading:float)->void:
 	a.place=p
 
 # Capture only the relevant texels while the original texture is loaded.
-func retain(img:Image)->void:
+func retain(img:Image,columns:int)->void:
 	for a in animals:
 		if a.kind==Kind.BEAVER:continue
+		if columns==4:
+			if a.kind!=Kind.REINDEER:continue
+			a.late_distances.resize(15)
+			for k in 15:
+				var q:=img.get_pixelv(a.late_cell+Vector2i(k%4,k/4)*400)
+				a.late_distances[k]=Vector2(-q.r,q.g)*.001
+			continue
 		a.distances.resize(100)
 		for k in 100:
 			var q:=img.get_pixelv(a.cell+Vector2i(k%10,k/10)*400)
@@ -139,8 +154,8 @@ static func _footprint(kind:Kind,turn:float,v:int)->ArrayMesh:
 	_patch(s,base+.51*down,axis.x*length*1.12+.32*down*signf(axis.x.dot(down)),axis.z*width*1.34,.53)
 	return s.finish(true)
 
-func _show(a:Animal,y:float,h:float,ground:Basis)->void:
-	var at:=Vector3(a.place.x,y,a.place.y)
+func _show(a:Animal,p:Vector2,y:float,h:float,ground:Basis)->void:
+	var at:=Vector3(p.x,y,p.y)
 	var axis:=Basis(Vector3.UP,a.turn)
 	var transform3:=ground.scaled(Vector3.ONE*h)
 	a.body.transform=Transform3D(transform3*axis,at)
@@ -157,13 +172,17 @@ func sync(r)->void:
 	var bp:float=1950.-r.year
 	var mammoth:=_window(bp,42310.,42850.,43950.,44640.)
 	var reindeer:=_window(bp,42150.,42750.,44800.,46940.)
+	# Brief examples of other periods, not dates of arrival/extinction.
+	reindeer+=_window(bp,32700.,33400.,34900.,35500.)
+	var late:=_window(bp,13900.,14200.,14600.,14900.)+_window(bp,11700.,12000.,12600.,12900.)
 	var bank:=_window(r.year,-4899.,-4599.,-3999.,-3699.)
 	bank*=1.-smoothstep(10000.,15500.,r.camera.size)
-	if maxf(bank,maxf(mammoth,reindeer))<=0.:
+	if maxf(bank,maxf(mammoth,reindeer+late))<=0.:
 		clear_map()
 		return
 	var any:=false
 	for a in animals:
+		var p:=a.place
 		var y:=72.
 		var ground:=Basis.IDENTITY
 		var amount:=0.
@@ -173,6 +192,11 @@ func sync(r)->void:
 				if amount>0.:
 					y=r.ecology._height(r,a.site)
 					ground=r.ecology.tangent(r,a.site)
+		elif late>0. and a.kind==Kind.REINDEER and a.late_distances.size()==15:
+			var k:=mini(13,floori(r.age_index))
+			var cleared:=a.late_distances[k].lerp(a.late_distances[k+1],r.age_index-k)
+			amount=late*smoothstep(28.,42.,minf(cleared.x,cleared.y))
+			p=a.late_place
 		elif r.climate_index>=0. and not a.distances.is_empty():
 			var clearance:Vector2=r.ice_clearance(a.distances)
 			var space:=minf(clearance.x,clearance.y)
@@ -183,6 +207,6 @@ func sync(r)->void:
 			a.body.hide()
 			a.shade.hide()
 			continue
-		_show(a,y,h,ground)
+		_show(a,p,y,h,ground)
 		any=true
 	visible=any

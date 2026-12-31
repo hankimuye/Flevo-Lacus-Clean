@@ -143,7 +143,7 @@ func _show_original()->void:
 
 func _island_story(t:float)->Array:
 	if t<1856.:
-		return ["URK","Dorp op de bult","De huizen staan in groepjes op de hoge grond. Aan de zuidkant ligt de eerste haven. Hoeveel open ruimte zie je tussen het dorp en de kade?"]
+		return ["URK","Dorp op de bult","De huizen staan in groepjes op de Bult. Tussen het dorp en de eerste haven aan de zuidkant ligt nog een open strook land."]
 	if t<1903.:
 		return ["URK","Naar de haven","Aan de westkant komt er een haven bij. Tussen de oude dorpskern en het water komen rijen huizen te staan. Langs de kade wordt het drukker."]
 	if t<1914.:

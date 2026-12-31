@@ -4,7 +4,9 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-**Testversie 07C-03 · Leestijd en Doggerland** · Bij **Afspelen** en **Hele reis** krijgt een langere tekst meer tijd. Op Doggerland komt de camera dichterbij. Bij het normale tempo zie je de mammoeten en rendieren samen ruim twintig seconden. De oudere desktopdownloads hieronder bevatten deze aanpassingen nog niet.
+**Testversie 07C-04 · De hele reis** · Kies **Hele reis** voor het uitgebreide verhaal van de ijstijden tot nu, inclusief de bezoeken uit Keulen en Amsterdam, de aanleg van de polder en de visserij op de Noordzee. Reken op ongeveer 68 minuten bij normaal tempo. **Afspelen** geeft vanaf het begin een overzicht van ongeveer 26 minuten. Je kunt ook via **Ga naar periode** naar één gebeurtenis springen. De oudere desktopdownloads hieronder bevatten deze wijzigingen nog niet.
+
+[Verhaal en bediening](docs/poc-07c/verhaal.md) · [Reliëf, begroeiing en dieren](docs/poc-07c/landschap.md) · [Dijken, gemaal, brug en gemeentegrenzen](docs/poc-07c/water.md)
 
 **iPhone en iPad · POC-07B** · Deze branch bevat de native Godot-app voor iOS en iPadOS. [Open de handleiding voor Xcode en de aanraakbediening](IOS.md).
 

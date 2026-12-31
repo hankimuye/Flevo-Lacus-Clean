@@ -112,9 +112,9 @@ func configure()->void:
 	extension.name="ProposedSeawardContinuation"
 	extension.material_override=material(Color("#e7c37d"))
 	add_child(extension)
-	church=building(false,"Oude kerk?",Color("#d3c5ac"))
+	church=building(false,"Oude kerk (geschat)",Color("#d3c5ac"))
 	church_label=church.get_node("Label")
-	fort=building(true,"Sterkte?",Color("#896d50"))
+	fort=building(true,"Sterkte (plek geschat)",Color("#896d50"))
 	fort.get_node("Label").position=Vector3(.34,.58,.18)
 	replacement=building(false,"Nieuwe kerk",Color("#d3c5ac"))
 	replacement.get_node("Label").position=Vector3(.06,.38,.48)
@@ -128,7 +128,7 @@ func configure()->void:
 		farm_nodes.append(farm)
 	street_label=label3d("Oude Straat")
 	add_child(street_label)
-	extension_label=label3d("Verlenging?")
+	extension_label=label3d("Mogelijk vervolg")
 	add_child(extension_label)
 	coast_label=label3d("Keileemklif")
 	add_child(coast_label)
@@ -488,7 +488,7 @@ func set_year(value:float)->void:
 	pose(fort,fort_center,current_values)
 	pose(replacement,replacement_center,current_values)
 	church.visible=year<1600 and score(church_center,current_values)>0
-	church_label.text="Oude kerk?"
+	church_label.text="Oude kerk (geschat)"
 	fort.visible=year>=1381 and year<1450
 	replacement.visible=year>=1600
 	for i in range(farm_nodes.size()):

@@ -4,9 +4,19 @@ extends RefCounted
 ## daymark are separate to avoid backdating the later round lighthouse.
 const Bakens=preload("res://scripts/bakens_06O.gd")
 
-static func church()->ArrayMesh:
+# The old building came down in spring. The first service was on
+# 17 December. Intermediate steps illustrate a building sequence only.
+const FIRST:=1786.30
+const FINISHED:=1786.94
+const LAST_STEP:=14
+
+static func church_step(year:float)->int:
+	if year<FIRST:return -1
+	return mini(LAST_STEP,floori((year-FIRST)*LAST_STEP/(FINISHED-FIRST)+.00001))
+
+static func church(step:int=LAST_STEP)->ArrayMesh:
 	var s:=Builder.new()
-	s.kerk()
+	s.kerk(step)
 	return s.symbol()
 
 static func early()->ArrayMesh:
@@ -48,13 +58,45 @@ class Builder:
 		panel(p+n*2.+U*h*.5,n,w,2.,LIMESTONE)
 		panel(p-U*4.,n,w+5.,4.,PALE)
 
-	func kerk()->void:
+	# A fixed footprint throughout. The open nave and trusses are visible
+	# while the roof is being covered. All sizes use the final church grid.
+	func kerk(step:int)->void:
 		var hall:=E*36.
+		var t:=-E*155.
 		block(hall,161.,103.,-65.,15.,FOOT)
 		block(hall,160.,101.,15.,21.,LIMESTONE)
-		block(hall,158.,99.,21.,135.,WARM)
-		block(hall,160.,102.,135.,145.,PALE)
-		gable(hall,158.,99.,145.,228.,WARM,SLATE,10.)
+		block(t,51.,51.,-64.,17.,FOOT)
+		if step==0:return
+		var wall_top:=minf(135.,21.+step*28.5)
+		if step<9:
+			for side:float in [-1.,1.]:
+				block(hall+S*side*92.,158.,7.,21.,wall_top,WARM)
+				block(hall+E*side*151.,7.,85.,21.,wall_top,WARM)
+				for k in 6:
+					var centre:=hall+S*side*101.+E*(k-2.5)*61.
+					block(centre,5.,6.,15.,minf(wall_top,128.),BRICK)
+			if step<4:return
+			# Tie beams, then paired rafters. The roof advances from the
+			# east gable to the end where the tower will stand.
+			for i in 6:
+				var tie:=hall+E*(i-2.5)*58.
+				block(tie,4.,98.,135.,144.,OAK)
+				if step<6:continue
+				for signum:float in [-1.,1.]:
+					pole(tie+U*143.+S*signum*98.,tie+U*223.,4.,BEAM)
+			if step>=7:
+				var run:float=158.*(step-6)/3.
+				gable(hall+E*(158.-run),run,99.,145.,228.,WARM,SLATE,10.)
+			if step==4:return
+		else:
+			block(hall,158.,99.,21.,135.,WARM)
+			block(hall,160.,102.,135.,145.,PALE)
+			gable(hall,158.,99.,145.,228.,WARM,SLATE,10.)
+		# The cornice surrounds the open nave before the slate goes on.
+		if step<9:
+			for side:float in [-1.,1.]:
+				block(hall+S*side*95.,160.,7.,135.,145.,PALE)
+				block(hall+E*side*153.,7.,88.,135.,145.,PALE)
 		for signum:float in [-1.,1.]:
 			var n:=S*signum
 			for j in 5:
@@ -62,7 +104,7 @@ class Builder:
 				light(hall+E*(j-2)*61.+n*100.+U*41.,n,15.,65.,SEA)
 			for j in 6:
 				var pier:=hall+E*(j-2.5)*61.+n*101.
-				block(pier,5.,6.,15.,128.,BRICK)
+				if step>=9:block(pier,5.,6.,15.,128.,BRICK)
 				block(pier,6.,7.,128.,133.,LIMESTONE)
 			light(E*195.+S*signum*49.+U*41.,E,15.,65.,SEA)
 		# North door with a sandstone frame and a small heraldic panel.
@@ -74,22 +116,25 @@ class Builder:
 		for i in 4:panel(door+E*(i-1.5)*8.-S*6.+U*103.,-S,3.,13.,BRICK if i%2==0 else SEA)
 		# The earlier cap was rounded with ball and vane. The taller
 		# pointed roof of 1896 and open lantern of 1955 are absent.
-		var t:=-E*155.
-		block(t,51.,51.,-64.,17.,FOOT)
-		block(t,48.,48.,17.,285.,BRICK)
+		if step<10:return
+		var tower_top:=minf(285.,17.+(step-9)*67.)
+		block(t,48.,48.,17.,tower_top,BRICK)
 		for i:float in [-1.,1.]:
 			for j:float in [-1.,1.]:
 				var pilaster:=t+E*i*42.+S*j*42.
-				block(pilaster,9.,9.,17.,283.,WARM)
-				for k in 9:block(pilaster,10.,10.,28.+29.*k,32.+29.*k,Color("c68a64"))
+				block(pilaster,9.,9.,17.,minf(tower_top,283.),WARM)
+				for k in 9:
+					if 32.+29.*k<=tower_top:block(pilaster,10.,10.,28.+29.*k,32.+29.*k,Color("c68a64"))
+		if tower_top>=198.:block(t,51.,51.,192.,198.,LIMESTONE)
+		if step<13:return
 		for n:Vector3 in [S,-S,E,-E]:
 			var p:=t+n*49.+U*218.
 			light(p,n,15.,39.,SHADE)
 			for i in 5:panel(p+n*3.+U*(5.+i*8.),n,15.,3.,OAK)
 			if n!=E:panel(t+n*49.+U*103.,n,5.,32.,SHADE)
-		block(t,51.,51.,192.,198.,LIMESTONE)
 		block(t,53.,53.,282.,289.,BEAM)
 		block(t,56.,56.,289.,298.,PALE)
+		if step<14:return
 		var cap:Array[Vector4]=[]
 		for i in 7:
 			var r:float=1.-i/6.

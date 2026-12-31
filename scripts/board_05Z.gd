@@ -1,6 +1,7 @@
 extends "res://scripts/board_05Y.gd"
 
 const DISTRICTS:={"wijken":Vector3(2460.,1540.,-193.),"hele_urk":Vector3(1690.,2700.,175.)}
+var grenzen:=preload("res://scripts/grenzen_07C.gd").new()
 var buurten:=preload("res://scripts/oost_06X2.gd").new()
 var _dem:Texture2D
 var _regional_grid:=false
@@ -21,6 +22,7 @@ func _shore_grid(on:bool)->void:
 	surface.set_shader_parameter("local_dem",reference_fields.forms_b if on else _dem)
 
 func past(t:float)->void:
+	grenzen.actief=false
 	amstel.hide()
 	amstel.patrol=false
 	fish.lesson=false
@@ -195,6 +197,9 @@ var mobile_credits := false
 
 func _captions()->void:
 	if in_works and not mobile_credits:buurten.credit(self)
+	if grenzen.actief and in_works and not muted:
+		grenzen.draw(self)
+		return
 	if mode in DISTRICTS and in_works and not muted:
 		tag_rects.clear()
 		if camera.get_cull_mask_value(19):

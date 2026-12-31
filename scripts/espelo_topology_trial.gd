@@ -29,7 +29,7 @@ class MapSymbols extends Control:
 		if trial.year < 1600:
 			var p: Vector2 = trial.model.remnant_center * size
 			_symbol(p, trial.year >= 1570, Color("#f7e4b6"))
-			var label := "Oude kerk?" if trial.year >= 1570 else "Oude kerk"
+			var label := "Oude kerk (geschat)" if trial.year >= 1570 else "Oude kerk"
 			_label(font, p+Vector2(-40, -26), label)
 		else:
 			var p: Vector2 = trial.model.replacement_symbol * size

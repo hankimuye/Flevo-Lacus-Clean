@@ -236,11 +236,11 @@ func captions(b)->void:
 		b._tag("Gereformeerde kerk" if t>=1892. else "Kerk van de afgescheidenen",Vector3(SITE.x,32.,SITE.y),Vector2(0.,-17.),false,false,16)
 
 func story(t:float)->Array:
-	if t<1819.:return ["URK","Waar liggen de schuiten?","De vissers leggen hun schuiten voor anker op de rede. Storm en drijvend ijs kunnen de touwen breken. De vissers willen een veilige haven."]
+	if t<1819.:return ["URK","Voor anker op de rede","De rede is een ankerplaats voor de kust. De schuiten liggen er aan de oostkant van Urk. Bij storm of drijvend ijs kunnen de ankertouwen breken."]
 	if t<1830.:return ["URK","Twee ingangen","In 1819 krijgt Urk een haven voor zo’n vijftig schuiten. De buitenste dam ligt los van de wal. Aan beide kanten kunnen schippers naar binnen."]
 	if t<1834.:return ["URK","De haven slibt dicht","In 1826 kunnen 24 schuiten de haven niet in. Het ijs snijdt hun touwen door. In 1830 maken de bouwers de haven langer en dieper."]
 	if t<1836.:return ["URK","Ook voor andere schippers","In 1834 komt er meer ruimte in de haven. In datzelfde jaar verlaten dominee Hendrik de Cock en zijn gemeente in Ulrum de Hervormde Kerk. De Afscheiding begint."]
-	if t<1837.:return ["URK","13 juli 1836 · De Afscheiding","De Cock preekt in een woonhuis. Er komen veel mensen luisteren. 31 Urkers tekenen de akte van afscheiding. De hervormden blijven naar het Kerkje aan de Zee gaan. Beide groepen zijn protestants."]
+	if t<1837.:return ["URK","13 juli 1836 · De Afscheiding","Na een preek van Hendrik de Cock scheiden 31 Urkers zich af. Andere protestanten blijven naar het hervormde Kerkje aan de Zee gaan."]
 	if t<1840.:return ["URK","Een eigen plek","In 1837 wordt het westelijke havenhoofd langer en krijgt de vuurbaak een draailicht. In 1839 kopen de afgescheidenen een vroegere herberg om er kerkdiensten te houden."]
 	if t<1844.38:return ["URK","Bliksem op de vuurbaak","In 1840 slaat de bliksem in de vierkante vuurbaak. De toren wordt gerepareerd. Toch komt er een nieuwe toren naast de woning van de lichtwachter."]
 	if t<1845.87:return ["URK","Van vierkant naar rond","Op 18 mei 1844 leggen de bouwers de eerste steen van de ronde vuurtoren. Ze verplaatsen de lantaarn en het lichttoestel van de oude vuurbaak naar de nieuwe toren."]
@@ -251,5 +251,5 @@ func story(t:float)->Array:
 	if t<1876.:return ["URK","Een scheepsbel op het dak","In 1870 komt er een klein torentje op de kerk. Er hangt een scheepsbel in."]
 	if t<1885.:return ["URK","Onderhoud op het eiland","In 1876 krijgt de vuurtoren nieuwe lenzen. In 1877 wordt de Westhaven uitgediept en in 1878 de Oosthaven."]
 	if t<1899.:return ["URK","Een grotere kerkzaal","In 1885 breken de bouwers de zaal uit 1851 af. De uitbouw en het torentje blijven staan. De nieuwe zaal krijgt drie deuren en een hoog dak. Dat dak zit sommige schippers in de weg."]
-	if t<1901.:return ["ZUIDERZEE","Waar is het licht?","Wie ten noordoosten van Urk vaart, kan het licht achter het nieuwe kerkdak zien verdwijnen. In 1899 komt er een plan om de vuurtoren te verhogen."]
+	if t<1901.:return ["ZUIDERZEE","Het kerkdak voor het licht","Wie ten noordoosten van Urk vaart, kan het licht achter het nieuwe kerkdak zien verdwijnen. In 1899 komt er een plan om de vuurtoren te verhogen."]
 	return ["URK","Weer zichtbaar op zee","In 1901 wordt de vuurtoren ruim vijf meter hoger. Het licht komt boven het kerkdak uit. In oktober kan het tijdelijke hulplicht weg."]

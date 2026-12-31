@@ -41,30 +41,37 @@ func _switch_modes()->void:
 
 func _guided()->void:
 	click(app.journey_button)
-	app.counter=app.Polar.FINAL
-	app._process(.25)
-	# Advance the linked clock to a few years before the charter.
-	app.valley_clock=app._between(app.chapter_times,925.,1)
+	for shot in app.reis.shots:
+		if shot.start==900.:app._render_tour(shot.at)
 	var seen:Array[String]=[]
 	var charter_year:=-1
 	var prompts:=false
-	for tick in 2600:
-		app._process(.0625 if app.selected_date<975. else .125)
+	for tick in 4600:
+		if tick%60==0:await flush(1)
+		app._process(.125 if app.selected_date<975. else .25)
 		if app.selected_date>=1663.:break
 		if app.selected_date<930.:continue
 		var title:String=app.topic.text
 		if title=="Urch in de oorkonde" and charter_year<0:charter_year=int(app.selected_date)
-		prompts=prompts or "Schuif terug" in app.intro.text
+		prompts=prompts or "Schuif terug" in app.intro.text or "?" in title+app.intro.text
 		if seen.is_empty() or seen[-1]!=title:seen.append(title)
 	check(charter_year==966,"The charter first appears in 966")
-	check(seen.slice(0,4)==["Het Almere","Urch in de oorkonde","Het veen zakt","Van Almere naar Zuiderzee"],
-		"The longer journey explains the landscape in sequence")
-	check(app.selected_date>=1663. and seen.count("De hoge westkant")==1 and not seen.has("De klok van de oude kerk"),
-		"The bell bookmark does not interrupt the west coast")
+	check(seen.slice(0,4)==["Een erf aan het water","Urch in de oorkonde","Het veen zakt","Zilver in Stavoren"],
+		"The longer journey explains the landscape and the first rent in sequence")
+	var ordered:=["Bezoek uit Keulen","Zeven paar schoenen","Een kogge bij Urk","De Sterkte","De hoge westkant","De klok van de oude kerk","Fuiken op het oude land","Stenen in het water","Bezoek uit Amsterdam"]
+	var prev:=-1
+	var correct:=true
+	for title in ordered:
+		correct=correct and seen.count(title)==1 and seen.find(title)>prev
+		prev=seen.find(title)
+	check(app.selected_date>=1663. and correct,"The complete journey includes overlapping chapters exactly once, in chronological order")
 	check(seen.has("Fuiken op het oude land") and not prompts,"The journey never asks the reader to rewind to 1559")
 	if app.journey!=app.Leg.OFF:click(app.journey_button)
 
 func _works_captions()->void:
+	# The preceding test now ends on the local Amsterdam camera. Start
+	# the independent regional examples on the regional map.
+	app._atlas_home()
 	for point in [[1949.6,"Ramspolbrug"],[1951.,"De Knardijk"],[1971.,"Over de Ketelbrug"],
 			[1974.,"De Houtribdijk"],[board.dates[16],"Twee meren"],[1968.5,"Zuidelijk Flevoland"]]:
 		app.pick_year(point[0])
@@ -144,7 +151,7 @@ func _run()->void:
 	await flush()
 	await _overview()
 	_switch_modes()
-	_guided()
+	await _guided()
 	_works_captions()
 	_construction_stages()
 	await _bookmarks()

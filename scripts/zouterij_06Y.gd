@@ -179,4 +179,4 @@ func refresh(b)->void:
 func story(t:float)->Array:
 	if t<1911.:return ["WESTHAVEN","Vis te koop","Naast de werf van Roos ligt de zouterij van Jacob ten Napel. In januari 1905 begint de gemeente hier met het veilen van vis. Handelaren bieden op haring en ansjovis."]
 	if t<1948.:return ["WESTHAVEN","De afslagbel","Boven de gevel hangt een bel. Binnen kunnen kopers vanaf 1911 met een elektrisch toestel bieden. De prijs zakt. Wie het eerst drukt, koopt de vis voor die prijs."]
-	return ["URK","Meer ruimte voor de vis","Aan de Westhaven is te weinig ruimte voor de vangst. Op 18 oktober 1948 opent de grotere afslag aan de Oosthavenkade. Hoeveel verder kun je daar langs de kade lopen?"]
+	return ["URK","Meer ruimte voor de vis","Aan de Westhaven is te weinig ruimte voor de vangst. Op 18 oktober 1948 opent een grotere visafslag aan de Oosthavenkade. De langere kade biedt meer ruimte om vis te lossen."]

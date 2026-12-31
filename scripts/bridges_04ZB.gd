@@ -143,12 +143,15 @@ func _ketel()->void:
 			parts.box(0.,1.,edge,23.6,1.25,1.,LEAF)
 		var leaf:=parts.commit(ketel,"Brugval",Vector3(abutment+56.4,78.,z))
 		valves.append(leaf)
-	# The cabin and lamps are symbols. Heights are exaggerated at map scale.
-	parts.box(-4.,0.,-22.,8.,42.,8.,CEMENT)
-	parts.box(-8.,38.,-22.,16.,3.,14.,EDGE)
-	parts.box(-7.,41.,-22.,14.,10.,12.,GLASS)
-	parts.box(-8.,51.,-22.,16.,2.,15.,IRON)
-	_schedule(parts.commit(ketel,"Brugwachter",Vector3(abutment+50.,70.,0.)),1970.22,1970.38,"y")
+	# From Kamperhoek towards the Noordoostpolder local +Z faces the
+	# Ketelmeer. The console joins the tower to the bascule cellar here.
+	# Heights are exaggerated at map scale.
+	parts.box(-4.,0.,0.,8.,38.,8.,CEMENT)
+	parts.box(-4.,0.,-4.,8.,7.,12.,BASE)
+	parts.box(-7.,37.,0.,14.,3.,16.,EDGE)
+	parts.box(-6.,40.,0.,12.,10.,14.,GLASS)
+	parts.box(-7.,50.,0.,14.,2.,17.,CEMENT)
+	_schedule(parts.commit(ketel,"Brugwachter",Vector3(abutment+50.,70.,22.)),1970.22,1970.38,"y")
 	for x in range(90,770,40):
 		parts.box(x,0.,-15.,1.1,14.,1.1,EDGE)
 		parts.box(x,13.,-15.,1.2,1.,4.,EDGE)

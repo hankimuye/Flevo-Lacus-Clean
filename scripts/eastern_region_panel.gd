@@ -149,10 +149,10 @@ func _update_caption()->void:
 			_topic.text="De kust bij het latere Kuinre"
 			caption.text="Het veen steekt ver het water in. De huizen verschijnen pas later in dit model. Dat bewijst niet dat dit land toen leeg was."
 		elif year<1300:
-			_topic.text="Fenehuysen I?"
+			_topic.text="Mogelijk Fenehuysen I"
 			caption.text="Ten zuidwesten van Kuinre was een bewoond veengebied. Of de mensen hun dorp Fenehuysen noemden, is onzeker."
 		elif year<1375:
-			_topic.text="Een dorp verhuist?"
+			_topic.text="Sporen van een tweede woonplek"
 			caption.text="Verder naar het noorden zijn ook sporen van bewoning gevonden. We weten niet of dezelfde mensen daarheen trokken."
 		else:
 			_topic.text="Fenehuysen II"
@@ -168,13 +168,13 @@ func _update_caption()->void:
 			_topic.text="Samen op hogere terpen"
 			caption.text="Bewoners gingen dichter bij elkaar wonen. In het noorden lag Emmeloord, in het zuiden Ens. De huizen zijn symbolen."
 	elif year<1050:
-		_topic.text="Eén stuk land?"
+		_topic.text="Veen tussen Urk en Schokland"
 		caption.text="Urk en Schokland lagen mogelijk aan elkaar vast. Wanneer het water ze scheidde, is onzeker."
 	elif year<1300:
 		_topic.text="Wonen op het veen"
 		caption.text="Op Schokland woonden mensen in verspreide groepjes. De kaart toont een mogelijke plek voor Fenehuysen I."
 	elif year<1375:
-		_topic.text="Een dorp verhuist?"
+		_topic.text="Sporen van een tweede woonplek"
 		caption.text="Mogelijk trokken de bewoners van Fenehuysen naar een andere plek. Of en wanneer dat gebeurde, is onzeker."
 	else:
 		_topic.text="Van Schokland tot Kuinre"

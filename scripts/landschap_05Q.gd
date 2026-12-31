@@ -34,13 +34,13 @@ func _early_caption(t:int)->void:
 	var p:float=episode.progress
 	interface.date_label.text="Saalien  ·  terugtocht"
 	if p<.895:
-		_show_story(["SAALIEN","Buren van Urk","Ook bij Tollebeek en in het noordwesten van Schokland ligt keileem. Zie je de twee kleinere hoogten ten oosten van Urk?"])
+		_show_story(["SAALIEN","Buren van Urk","Ten oosten van Urk liggen twee kleinere hoogten van keileem. De ene ligt bij Tollebeek, de andere in het noordwesten van Schokland."])
 	elif p<.927:
-		_show_story(["SAALIEN","Ruggen in het land","Het ijs duwde zand en grind opzij en voor zich uit. Zo ontstonden de stuwwallen van de Veluwe en het Gooi."])
+		_show_story(["SAALIEN","Ruggen in het land","In Midden-Nederland duwde het ijs de bodem voor zich uit en opzij. Zo ontstonden hoge ruggen van zand en grind, de stuwwallen van de Veluwe en het Gooi."])
 	elif p<.962:
 		_show_story(["SAALIEN","Van Texel tot Steenwijk","Volg de lagere ruggen van Texel via Wieringen en Gaasterland naar Steenwijk. Op veel plekken schoof het ijs later over de ruggen heen en liet er keileem achter."])
 	else:
-		_show_story(["SAALIEN","Na het landijs","Het ijs smelt. In het landschap blijven hoge en lage ruggen achter. Wat gebeurt er met de zee als het landijs smelt?"])
+		_show_story(["SAALIEN","Na het landijs","Als het landijs smelt, stroomt er meer water naar zee en stijgt de zeespiegel. Op het land blijven de ruggen achter die het ijs heeft opgestuwd."])
 
 func _feedback()->void:
 	super._feedback()

@@ -37,9 +37,20 @@ vec2 ice_shore(vec2 uv) {
 	float k=min(13.,floor(ice_stop));
 	return mix(age_field(uv,k),age_field(uv,k+1.),ice_stop-k);
 }
+// Generalized continental uplands. Height is illustrative. The existing
+// palaeocoast and the ice margin completely determine exposure.
+uniform float upland_weight=0.;
+float exposed_uplands(vec2 q) {
+	return upland_weight*smoothstep(6000.,22000.,q.y)*smoothstep(3000.,16000.,-q.x);
+}
+vec2 uplands(vec2 uv) {
+	vec2 cell=clamp(uv*400.,vec2(.5),vec2(399.5))+vec2(0.,100.);
+	return textureLod(present_line,cell/2048.,0.).ba;
+}
 float ice_surface_height(vec2 q,vec2 p) {
 	float broad=72.+16000.*smoothstep(0.,120000.,q.x);
 	float added=inherited_height(p,q);
+	if(upland_weight>0.) added+=10500.*exposed_uplands(q)*uplands(north_uv(p)).x;
 	if(saale.z<=0.)return broad+added;
 	float close_h=72.+2250.*smoothstep(0.,16200.,q.x);
 	return mix(broad,close_h,saale.z)+540.*urk_form(p)*(1.-ridge_mix.y)+added;

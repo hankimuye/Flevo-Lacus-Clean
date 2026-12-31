@@ -3,6 +3,9 @@ extends Node3D
 ## are enlarged map symbols, never historical measurements.
 const Profile=preload("res://scripts/dike_04Y.gdshader")
 const OUTLINE:="res://data_regional_base/camera_fixture.json"
+# Use the crest by the old island on the registered 8 m survey (05J).
+# The coarse engineering polygon otherwise bends 90 m into the village.
+const URK_HEAD:=Vector3(0.,0.,-160.)
 var gates:Dictionary={}
 const FILE:="res://data_works_04Y/sections.json"
 var paths:Dictionary={}
@@ -45,6 +48,9 @@ func setup(model,file_path:String=FILE,version:String="flevo-works-04Y-v2",secti
 			chain.append(length)
 		if length<=0.:return false
 		for i in chain.size():chain[i]/=length
+		# Keep the original chainage so that the two construction tips,
+		# the crane and the 1939 closure still meet at the same station.
+		if spec.id=="urk_lemmer":pts[0]=URK_HEAD
 		paths[spec.id]={"pts":pts,"chain":chain,"length":length}
 		var last:float=spec.closed if spec.has("closed") else model.stage_by_id[spec.activation].t
 		for idx in meta.fronts[spec.id].size():
@@ -124,6 +130,7 @@ func _make_section(id:String,a:float,b:float,start:float,end:float)->void:
 	var mat:=ShaderMaterial.new()
 	mat.shader=Profile
 	mat.set_shader_parameter("western_work",id=="urk_lemmer")
+	mat.set_shader_parameter("ring_edge",id in ["urk_lemmer","nop_south","of_north","of_east"])
 	mat.set_shader_parameter("crest",Color("#ffde94") if id=="randkanaal" else Color("#ffcc72"))
 	mat.set_shader_parameter("berm",Color("#583e2a"))
 	mat.set_shader_parameter("flank",profile_color)

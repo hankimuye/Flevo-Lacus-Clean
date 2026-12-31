@@ -110,7 +110,7 @@ func _create_map()->void:
 		dot.size=Vector2(11,11) if i<3 else Vector2(13,2)
 		if i==3:dot.position.y+=5
 		dot.color=Color(["#e9f5f6","#b7be84","#477e99","#91b4be"][i])
-		var txt:=_text(ice_key,["Landijs","IJsvrij land","Water","Kust van nu"][i],20,i*19,13,LIGHT)
+		var txt:=_text(ice_key,["Landijs","Land zonder landijs","Water","Kust van nu"][i],20,i*19,13,LIGHT)
 		txt.size=Vector2(207.,19.)
 	for y in ICE_KEYS:
 		if y!= -8999:
@@ -174,18 +174,18 @@ func _early_caption(t:int)->void:
 	interface.date_label.text="ca. "+stamp+" v.Chr."
 	evidence.text="LAATSTE IJSTIJD" if t< -9700 else "BEGIN VAN HET HOLOCEEN"
 	if t< -19050:
-		topic.text="Waar lag het ijs?"
-		intro.text="Zoek Urk en volg de witte ijsrand. De lijn geeft de kust van nu aan. Hoe kon je toen over land naar Engeland?"
-		if not field.regional.coast_on:intro.text="Hier zie je de witte ijsrand. Zet Kust van nu aan. Hoe kon je toen over land naar Engeland?"
+		topic.text="De rand van het landijs"
+		intro.text="De witte rand markeert het landijs. De lijn van de huidige kust loopt over land dat toen droog lag. Zo kon je te voet naar Engeland."
+		if not field.regional.coast_on:intro.text="Tussen het landijs en de zee lag een uitgestrekte vlakte. Over dat land kon je naar Engeland lopen."
 	elif t< -16050:
 		topic.text="Een koude vlakte"
-		intro.text="Veel water zat vast in het landijs. Daardoor stond de zee lager. Grote delen van de Noordzee lagen droog. Bij Urk kon de wind zand verplaatsen."
+		intro.text="Op de drooggevallen Noordzeebodem is het koud en droog. Veel grond blijft kaal. Op beschutte plekken kunnen grassen en kruiden groeien. De wind verplaatst het losse zand."
 	elif t< -11900:
 		topic.text="Het ijs trekt weg"
-		intro.text="Kijk naar de Britse eilanden en Scandinavië. Waar blijft het ijs het langst liggen? Als landijs smelt, stroomt er meer water naar zee."
+		intro.text="Als het warmer wordt, groeit er meer gras en verschijnen struiken. Rendieren vinden voedsel op de open vlakten. Later breiden berken en dennen zich uit."
 	elif t< -9700:
 		topic.text="De zee stijgt"
-		intro.text="Kijk naar het water tussen Engeland en Nederland. Hoeveel van de Noordzee van nu lag toen nog droog?"
+		intro.text="Een groot deel van de zuidelijke Noordzee lag droog. Toen het water steeg, werd de landverbinding met Engeland steeds smaller."
 	elif t<= -9050:
 		topic.text="Een nieuw tijdvak"
 		intro.text="Het Holoceen is begonnen. In Nederland breiden bossen zich uit. In het noorden van Europa ligt nog altijd landijs."

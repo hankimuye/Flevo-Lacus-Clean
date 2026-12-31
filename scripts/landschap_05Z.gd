@@ -318,7 +318,7 @@ func _add_prehistory()->void:
 	book.add_item("1200 · Twee veeneilanden",BOTH_ISLANDS)
 	book.add_item("1250 · Water aan de rand van het erf",RETREAT)
 	book.add_item("1315 · Terug op dezelfde plek",OPEN_WATER)
-	book.add_item("Landbouw · Waarom groeven boeren sloten?",STRIPS)
+	book.add_item("Landbouw · Sloten voeren water af",STRIPS)
 	book.add_item("Marcnesse · Wonen op een terp",MOUNDS)
 	book.add_item("Speel de reis langs dijken en terpen af",PLAY_COAST)
 	book.add_item("1200 · Verspreide erven op Schokland",BEFORE_TERPS)
@@ -599,7 +599,7 @@ func _narration()->Narration:
 const DOGGERLAND_TIMES:=[
 	[0.,-53050.],[8.,-48050.],[14.,-44990.],[18.,-42690.],
 	[20.5,-42000.],[26.5,-41050.],[42.5,-40900.],[45.,-40360.],
-	[47.,-40200.],[54.,-35050.],[59.,-28050.]]
+	[47.,-40200.],[56.,-35050.],[66.,-32050.],[75.,-28050.]]
 
 func _watching_plain()->bool:
 	return field.regional.fauna.follow_plain and field.regional.ecology.wildlife
@@ -629,6 +629,7 @@ func _reading_span()->float:
 	if t< -126050.:return 3.
 	if t>= -53050. and t< -28050. and _watching_plain():return 0.
 	if t< -23050.:return 11.
+	if t>= -11900. and t< -9050.:return 4.7
 	if t< -9050.:return 5.3
 	if t< -8999.:return 9.
 	if t< -7899. and journey==Leg.OFF:return 3.
@@ -658,13 +659,13 @@ func _early_caption(t:int)->void:
 		_show_story(["DOGGERLAND","Mammoeten en rendieren","Waar nu de Noordzee ligt, groeiden grassen en kruiden. Mammoeten en rendieren vonden er voedsel. De dieren op de kaart zijn uitvergroot."])
 		return
 	if t>= -40360 and t< -28050 and _watching_plain():
-		_show_story(["DOGGERLAND","Een vlakte tussen twee kusten","Veel water zat vast in het landijs. Daardoor lag de zeespiegel lager. Volg de vlakte van Nederland naar Engeland."])
+		_show_story(["DOGGERLAND","Kuddes komen en gaan","Duizenden jaren lang leven hier in verschillende perioden kuddes. Hun leefgebied verschuift met het klimaat en het voedselaanbod. De dieren op de kaart laten enkele momenten zien."])
 		return
 	if _narration()!=Narration.DETAIL:
 		if t> -9050 and t< -8999:
 			_show_story(["BEGIN VAN HET HOLOCEEN","Dichter bij Urk","We kijken nu van dichterbij naar de plek waar later Urk ligt. Zoek de paarse markering."])
 		elif t>= -11900 and t<= -9050:
-			_show_story([evidence.text,"De zee stijgt","Het landijs smelt. Hoeveel land ligt er nog tussen Nederland en Engeland?"])
+			_show_story([evidence.text,"De zee stijgt","De zee stijgt. In een laatste koude periode groeit er minder bos. Rendieren keren terug naar de open vlakte. Daarna wordt het weer warmer."])
 		return
 	if t>= -3399 and t<= -2999:
 		_show_story(["CA. 3.400–3.000 V.CHR.","Hunebedden in Drenthe","Boeren van de trechterbekercultuur bouwden grafkamers van zwerfkeien. In diezelfde tijd vingen mensen bij het huidige Emmeloord vis met fuiken."])
@@ -838,9 +839,9 @@ func _feedback()->void:
 	if not unified or not canvas.visible or board.visible or field.shown_source!="model":return
 	if field.area!="region" or _study_weight()>=.5 or _narration()!=Narration.DETAIL:return
 	if selected_date>=1311. and selected_date<1325.:
-		_show_story(["KUINDERBOS","Een sloot boven het land","In oude sloten bleef klei achter. Toen de polder droogviel, zakte het veen ernaast verder weg. Hoe herken je die sloten nu op een hoogtekaart?"])
+		_show_story(["KUINDERBOS","Een sloot boven het land","In oude sloten bleef klei achter. Na de drooglegging zakte het veen ernaast verder weg dan de klei. De sloten tekenen zich op de hoogtekaart af als smalle ruggen."])
 	elif selected_date>=1405. and selected_date<1420.:
-		_show_story(["SCHOKLAND","Samen op een terp","Eerst had elk erf een eigen heuveltje. In de veertiende eeuw gingen gezinnen bij elkaar wonen op vier grote terpen. Wat konden ze nu samen doen?"])
+		_show_story(["SCHOKLAND","Samen op een terp","Eerst had elk erf een eigen heuveltje. In de veertiende eeuw gingen gezinnen op vier grote terpen bij elkaar wonen. Samen konden ze de terpen verder ophogen."])
 
 func _line_changed(on:bool)->void:
 	shore_key.set_pressed_no_signal(on)
@@ -1235,19 +1236,19 @@ func _island_story(t:float)->Array:
 	if board.pilot.lesson:
 		if t<1628.:return ["URK","Een vuur voor de schippers","Op 1 september 1617 brandt het eerste kolenvuur. De vuurstoker houdt het vuur ’s nachts aan. Passerende schippers betalen mee via het vuurgeld."]
 		if t<1660.:return ["URK","Een kleine gemeente","Petrus Salebien wordt in 1628 de eerste gereformeerde predikant. De meeste Urkers blijven katholiek. Amsterdam koopt de rechten over het eiland pas in 1660."]
-		if t<1661.78:return ["URK","Wie komt er naar de preek?","Ook katholieke Urkers komen soms luisteren. De Amsterdamse bezoekers horen in 1661 de preek en overwegen de verkiezing van de grotendeels katholieke bestuurders te veranderen."]
+		if t<1661.78:return ["URK","Katholieken bij de preek","Ook katholieke Urkers komen soms luisteren. De Amsterdamse bezoekers horen in 1661 de preek en overwegen de verkiezing van de grotendeels katholieke bestuurders te veranderen."]
 		if t<1662.:return ["URK","De Commissie van de Pilotage","Amsterdam, Hoorn, Enkhuizen en Medemblik houden samen toezicht op loodsen, tonnen en bakens. Bij de inspectie krijgt Witsen het verzoek om de kolen droog te laten bewaren."]
-		if t<1677.:return ["URK","Sinaasappelen en witte port","De Samuel loopt vast. Wie krijgt de lading? Dominee Landswerven bemiddelt in 1662 tussen de Urker vissers en de Amsterdamse koopman."]
+		if t<1677.:return ["URK","Sinaasappelen en witte port","Als de Samuel vastloopt, ontstaat er onenigheid over de lading. In 1662 bemiddelt dominee Landswerven tussen de Urker vissers en een Amsterdamse koopman."]
 		if t<1680.:return ["URK","Invloed van Amsterdam","Burgemeester Valckenier probeert katholieke gebruiken terug te dringen. In 1677 stuurt de bisschop nog een priester naar Urk. Op zee wijst de vuurbaak de weg."]
-		if t<1680.29:return ["ZUIDERZEE","Een omweg door dieper water","Tussen het Enkhuizerzand en de stenige Vormt ligt het diepere Val van Urk. Druk op Z om de diepte wel of niet te zien. Waaraan herken je de vaarweg nog?"]
+		if t<1680.29:return ["ZUIDERZEE","Een omweg door dieper water","Tussen het Enkhuizerzand en de stenige Vormt ligt een diepe vaargeul, het Val van Urk. Drijvende tonnen wijzen de weg. Met Z kun je de diepte tonen of verbergen."]
 		if t<1680.61:return ["ZUIDERZEE","Op weg naar Texel","De VOC heeft eigen loodsen. Een schip uit Amsterdam kan met weinig lading door de Zuiderzee varen en bij Texel verder worden beladen. Let op de bocht bij Urk."]
-		if t<1681.:return ["ZUIDERZEE","Hoe vind je de geul?","Vanaf het dek zie je de diepte moeilijk. Schippers letten op de tonnen en het vuur. Een lijn met een stuk lood eraan helpt om de diepte te peilen."]
-		return ["URK","Dezelfde kerk, andere tijden","Rond 1700 zijn steeds meer Urkers gereformeerd. Amsterdam heeft druk uitgeoefend. Ook het werk van predikanten op het eiland speelt mee. Waarom zegt een kerkgebouw alleen zo weinig over het geloof van de inwoners?"]
+		if t<1681.:return ["ZUIDERZEE","Bakens en een peillood","Vanaf het dek zie je de diepte moeilijk. Schippers letten op de tonnen en het vuur. Een lijn met een stuk lood eraan helpt om de diepte te peilen."]
+		return ["URK","Dezelfde kerk, andere tijden","Rond 1700 zijn steeds meer Urkers gereformeerd. De druk uit Amsterdam en het werk van predikanten spelen mee. Eerder luisterden ook katholieken naar de preek."]
 	if not board.amstel.patrol:return super._island_story(t)
-	if t<1661.58:return ["URK","Bezoek uit Amsterdam","Op 21 augustus 1661 varen de Urker bestuurders hun gasten tegemoet. Waarom kunnen de bezoekers hun schip nog niet aan een kade leggen?"]
-	if t<1662.:return ["URK","Aan de rand van de klif","De Amsterdammers meten nog maar dertig voet tussen de vuurbaak en de zee. Waar moeten de schippers op letten als het vuur verdwijnt?"]
-	if t>=1710. and t<1711.:return ["URK","Witsen bekijkt de schade","Een storm heeft de kust beschadigd. De Amsterdamse burgemeester Nicolaas Witsen komt zelf kijken. Welk deel van de kust zou jij als eerste beschermen?"]
-	if t>=1755. and t<1780.:return ["URK","Voor anker op de Reede","De vloot groeit. Ook buiten de Zuiderzee zoeken de vissers naar vis. Kijk waar ze hun schuiten voor anker leggen en waar hun huizen staan."]
+	if t<1661.58:return ["URK","Bezoek uit Amsterdam","Op 21 augustus 1661 varen de Urker bestuurders hun Amsterdamse gasten tegemoet. Urk heeft nog geen haven. De bezoekers moeten voor de kust voor anker gaan."]
+	if t<1662.:return ["URK","Aan de rand van de klif","De Amsterdammers meten nog maar dertig voet tussen de vuurbaak en de zee. Als de klif verder afbrokkelt, dreigen schippers hun lichtpunt in het donker te verliezen."]
+	if t>=1710. and t<1711.:return ["URK","Witsen bekijkt de schade","Na de storm van 1710 komt de Amsterdamse burgemeester Nicolaas Witsen zelf kijken. Hij zet zich in voor een sterkere zeewering aan de zuidwestkant van Urk."]
+	if t>=1755. and t<1780.:return ["URK","Voor anker op de Reede","Urk heeft nog geen haven. Aan de oostkant van het eiland liggen de schuiten voor anker op de rede, een ankerplaats voor de kust."]
 	if t>=1780. and t<1782.:return ["URK","Het Topshoofd","Een dam van palen en zeegras geeft de schuiten meer beschutting. Vanaf de dam roeien vissers naar hun schip."]
-	if t>=1785. and t<1787.:return ["URK","Ook de toren wijst de weg","Tijdens de bouw helpt een houten kaap bij de vuurbaak de schippers. Op 17 december 1786 komen de Urkers voor het eerst in de nieuwe kerk bijeen."]
+	if t>=1785. and t<1787.:return ["URK","Ook de toren wijst de weg","Tijdens de bouw van het Kerkje aan de Zee wijst een houten baken schippers de weg. Op 17 december 1786 komen de Urkers in de nieuwe kerk bijeen."]
 	return super._island_story(t)

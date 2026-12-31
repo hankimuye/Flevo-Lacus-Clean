@@ -18,6 +18,8 @@ var ship:MeshInstance3D
 var landing:MeshInstance3D
 var old:MeshInstance3D
 var church:MeshInstance3D
+var _church_steps:Dictionary={}
+var _church_step:=-1
 var fire:MeshInstance3D
 var oil:MeshInstance3D
 var mark:MeshInstance3D
@@ -65,6 +67,7 @@ func install()->void:
 	shuttle=_item(landing.mesh)
 	old=_item(Old.successor())
 	church=_item(Marks.church())
+	_church_steps[Marks.LAST_STEP]=church.mesh
 	fire=_item(Marks.early())
 	oil=_item(Marks.late())
 	mark=_item(Marks.kaap())
@@ -158,11 +161,17 @@ func update(b)->void:
 	banks.update_bank(t,amount)
 	_inspection(t)
 	_fisheries(t)
-	var lost:=smoothstep(1785.82,1786.15,t)
-	var service:=smoothstep(1786.21,1786.94,t)
+	var step:=Marks.church_step(t)
+	# Swap a single mesh so the site stays on the same ground, follows
+	# Bewoning and can be scrubbed backwards without a running animation.
+	if step!=_church_step:
+		_church_step=step
+		if step>=0:
+			if not _church_steps.has(step):_church_steps[step]=Marks.church(step)
+			church.mesh=_church_steps[step]
+	_on_land(old,CHURCH,88.*amount if step<0 else 0.,.22)
+	_on_land(church,CHURCH,88.*amount if step>=0 else 0.,.22)
 	var lamp:=smoothstep(1808.7,1809.,t)
-	_on_land(old,CHURCH,88.*(1.-lost)*amount,.22)
-	_on_land(church,CHURCH,88.*service*amount,.22)
 	var anchor:=LIGHT.lerp(Vector2(-86.,119.),1.-smoothstep(1770.,1818.,t))
 	_on_land(fire,anchor,102.*(1.-lamp)*amount,0.)
 	_on_land(oil,anchor,102.*lamp*amount if t<=1832. else 0.,0.)
@@ -179,7 +188,15 @@ func captions(b)->void:
 		b._tag("Nicolaas Witsen" if guests[5].visible else "Bestuurders uit Amsterdam",person.position+Vector3.UP*18.,Vector2(46.,-20.),false,false,16)
 	if not hidden and b.current.y<840.:
 		if church.visible or old.visible:
-			b._tag("Kerkje aan de Zee" if t>=1786. else "Kerk",Vector3(1.7,77.,-.9),Vector2(0.,-20.-b.top*42.),false,false,16)
+			var caption:="Kerk"
+			if church.visible:
+				caption="Kerkje aan de Zee"
+				if _church_step<Marks.LAST_STEP:
+					if _church_step==0:caption="Fundering"
+					elif _church_step<6:caption="Muren"
+					elif _church_step<10:caption="Dak"
+					else:caption="Kerktoren"
+			b._tag(caption,Vector3(1.7,77.,-.9),Vector2(0.,-20.-b.top*42.),false,false,16)
 		var item:=fire if fire.visible else oil
 		b._tag("Vuurbaak",item.position+Vector3.UP*33.,Vector2(-20.,-19.-b.top*22.),false,false,15)
 		if mark.visible and t<1787.:b._tag("Kaap",mark.position+Vector3.UP*11.75,Vector2(8.,-17.),false,false,14)

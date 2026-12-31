@@ -144,8 +144,8 @@ func _feedback()->void:
 	if not board.visible or not board.view_ready or selected_date<=board.dates[8]:
 		super._feedback()
 		if not board.visible and selected_date==800. and field.area=="region" and field.shown_source=="model":
-			topic.text="Waar lag Urk?"
-			intro.text="Urk en Schokland lagen mogelijk aan elkaar vast. Kies Afspelen en volg het veen tussen beide plekken. Waar breekt het water door?"
+			topic.text="Urk in het veenland"
+			intro.text="Urk en Schokland lagen mogelijk aan elkaar vast. Het water tastte de strook veen tussen beide plekken aan. Wanneer die verdween, is onzeker."
 			fine.text="De kaart laat één mogelijk verloop zien. We weten niet precies wanneer het water Urk en Schokland scheidde."
 			_fit_caption()
 		return

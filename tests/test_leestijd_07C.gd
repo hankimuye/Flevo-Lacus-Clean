@@ -49,7 +49,7 @@ func _route(guided:bool)->void:
 	var elapsed_step:=STEP/speed
 	var forward:=true
 	var previous:float=app.selected_date
-	for i in 35*60*4:
+	for i in 85*60*4:
 		if not (app.moving_time or app.work_playing or app._wait_for_region):break
 		if title=="Mammoeten en rendieren" and _herds_visible():animals+=STEP
 		app._process(elapsed_step)

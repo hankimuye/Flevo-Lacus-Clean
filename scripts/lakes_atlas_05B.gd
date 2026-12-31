@@ -67,7 +67,7 @@ func _early_caption(t:int)->void:
 	if t< -820:
 		evidence.text="BRONSTIJD    /    VEENLAND"
 		topic.text="Twee meren"
-		intro.text="Zoek Urk en kijk naar het westen. Een strook veen scheidt het noordelijke en het zuidelijke meer. Wat gebeurt er met die strook als je de tijd laat lopen?"
+		intro.text="Ten westen van Urk liggen twee meren. Golven slaan veen van de oevers los. Daardoor wordt de strook land tussen de meren smaller."
 	elif t< -499:
 		evidence.text="VAN BRONSTIJD NAAR IJZERTIJD"
 		topic.text="Een nat landschap"
@@ -75,7 +75,7 @@ func _early_caption(t:int)->void:
 	elif t< -249:
 		evidence.text="IJZERTIJD    /    DE VEENSTROOK"
 		topic.text="De doorgang"
-		intro.text="Ten westen van Urk scheidt een strook veen twee meren. Rond 400 v.Chr. ontstaat er een doorgang. Waar kan het water nu naartoe?"
+		intro.text="Rond 400 v.Chr. ontstaat in het veen ten westen van Urk een doorgang. Water uit het zuidelijke meer kan nu naar het noordelijke meer stromen."
 	else:
 		evidence.text="HET MERENGEBIED    /    AFVOER"
 		topic.text="Een weg naar het noorden"
@@ -88,7 +88,7 @@ func _early_caption(t:int)->void:
 		intro.text="De plek van Schokland lag midden in het veen. Kies Regio en volg het land tussen Schokland en Urk."
 	elif field.area=="kuin":
 		topic.text="Bij het latere Kuinre"
-		intro.text="Vergelijk deze kant van het veengebied met de meren ten westen van Urk. Waar zie je grote watervlakken?"
+		intro.text="Rond het latere Kuinre ligt veel veen. De grote meren liggen verder naar het westen, voorbij Urk."
 	key_box.show()
 	for i in [2,3]:key_box.get_child(i).hide()
 	_fit_caption()

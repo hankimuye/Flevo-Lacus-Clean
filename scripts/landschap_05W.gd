@@ -197,9 +197,9 @@ func _feedback()->void:
 	elif _on_dike_visit():
 		interface.date_label.text=str(floori(selected_date))
 		if selected_date<1927.:
-			_show_story(["ZUIDERZEE","Van Urk naar de kust","Volg het water naar het noorden. Waar ligt de doorgang tussen Noord-Holland en Friesland?"])
+			_show_story(["ZUIDERZEE","Van Urk naar de kust","Tussen Noord-Holland en Friesland staat de Zuiderzee in open verbinding met de Waddenzee. Bij storm kan het water ver naar het zuiden worden opgestuwd."])
 		elif selected_date<board.dates[4]:
-			_show_story(["ZUIDERZEE","De Afsluitdijk","Kijk hoe de dijk vanaf verschillende plekken het water in groeit. Waar blijft de laatste opening over?"])
+			_show_story(["ZUIDERZEE","De Afsluitdijk","De dijkbouwers werken vanaf verschillende plekken naar elkaar toe. In de geul De Vlieter blijft het laatste gat in de Afsluitdijk over."])
 		else:
 			_show_story(["IJSSELMEER","De dijk is dicht","De Afsluitdijk sluit de Zuiderzee af van de Waddenzee. Ten zuiden van de dijk ligt nu het IJsselmeer. Zoek het eiland Urk weer op."])
 

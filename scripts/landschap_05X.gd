@@ -144,6 +144,11 @@ func _paced_seconds(step:float)->float:
 	var weight:=smoothstep(_read_duration,_read_duration+1.,elapsed)
 	return step*lerpf(_read_rate,1.,weight)
 
+# A continuous itinerary can hold a year while an action runs.
+func _tour_step(_seconds:float)->bool:return false
+func _tour_position()->float:return -1.
+func _tour_restore(_seconds:float,_above:bool)->void:pass
+
 func _process(delta:float)->void:
 	if not unified or not canvas.visible or not (moving_time or work_playing) or has_pending:
 		super._process(delta)
@@ -154,8 +159,11 @@ func _process(delta:float)->void:
 	var count:=2 if dt>.25 else 1
 	for i in count:
 		var tracking:=journey!=Leg.OFF and (moving_time or work_playing)
-		_frame_seconds=_paced_seconds(dt/count)
-		super._process(delta/count)
+		if not tracking or not _tour_step(dt/count):
+			_frame_seconds=_paced_seconds(dt/count)
+			super._process(delta/count)
+		else:
+			_advance_orbit(delta/count)
 		_frame_seconds=-1.
 		if tracking and journey!=Leg.OFF:
 			travel_seconds+=dt/count
@@ -171,6 +179,7 @@ class Moment:
 	var clock:float
 	var phase:=-1.
 	var reading:float
+	var itinerary:=-1.
 
 var travel_seconds:=0.
 var _trail:Array[Moment]=[]
@@ -195,6 +204,7 @@ func _record_moment()->void:
 	var m:=Moment.new()
 	m.seconds=travel_seconds
 	m.reading=_read_elapsed if _same_passage() else 0.
+	m.itinerary=_tour_position()
 	m.leg=journey
 	match journey:
 		Leg.ICE:
@@ -219,7 +229,8 @@ func _rewind()->void:
 	# Internal date selection restores a position on this journey. It
 	# must not run the manual seek handler and discard the earlier trail.
 	journey=Leg.OFF
-	if m.leg<=Leg.VILLAGE:_restore_landscape(m,above)
+	if m.itinerary>=0.:_tour_restore(m.itinerary,above)
+	elif m.leg<=Leg.VILLAGE:_restore_landscape(m,above)
 	else:_restore_works(m,above)
 	journey=m.leg
 	_journey_caption()
@@ -233,8 +244,9 @@ func _rewind()->void:
 	# already measured in journey seconds, irrespective of today's rate.
 	while remainder>.0000001:
 		var step:=minf(.25,remainder)
-		_frame_seconds=_paced_seconds(step)
-		super._process(0.)
+		if not _tour_step(step):
+			_frame_seconds=_paced_seconds(step)
+			super._process(0.)
 		remainder-=step
 	_frame_seconds=-1.
 	if not playing:_pause()

@@ -95,6 +95,7 @@ var towline:MeshInstance3D
 var vapour:Array[MeshInstance3D]=[]
 var gap:=Vector2.ZERO
 var station_on:=false
+var pompseconden:=-1.
 var planes:Array[MeshInstance3D]=[]
 var dusk:=0.
 
@@ -294,9 +295,11 @@ func _station(b,t:float,k:float,s:float)->void:
 	var rise:=_ramp(1941.45,1942.72,t)
 	a._move(hall,Pump.SITE,Pump.LEVEL+Pump.FLOOR*(1.-rise)*k,rise*k,Pump.YAW)
 	if hall.visible:hall.scale=Vector3(1.,rise,1.)*k
+	var elapsed:=pompseconden if pompseconden>=0. else s-82.
+	var strength:=_ramp(STEAM,STEAM+.014,t)*(1.-_ramp(1943.05,1943.9,t))
+	if t>=STEAM and pompseconden>=0.:strength=1.
 	for i in vapour.size():
-		var phase:=fposmod((s-82.)*.76+i*.33,1.)
-		var strength:=_ramp(STEAM,STEAM+.014,t)*(1.-_ramp(1943.05,1943.9,t))
+		var phase:=fposmod(elapsed*.76+i*.33,1.)
 		var dx:=1.5+7.*(i-1.)
 		var p:=Pump.SITE+Vector2(dx,18.5+6.5*phase).rotated(-Pump.YAW)
 		a._move(vapour[i],p,.99,k*strength*sin(PI*phase),Pump.YAW)
@@ -305,6 +308,7 @@ func clear()->void:
 	dusk=0.
 	lesson=false
 	station_on=false
+	pompseconden=-1.
 	hide()
 
 func refresh(b)->void:
@@ -324,6 +328,9 @@ func captions(b)->void:
 	b.tag_rects.clear()
 	var t:float=b.year
 	var span:float=b.current.y
+	if station_on and t<1942.95895 and span<220. and b.camera.get_cull_mask_value(19):
+		b.tag_rects.append(Pump.doorsnede(b.names,pompseconden if pompseconden>=0. else (clock(t)-82.)*3.))
+		return
 	if span>2300.:
 		b._tag("Urk",Vector3(108.,38.,0.),Vector2(-19.,-21.),true,false,17)
 		if span>9800.:
@@ -339,27 +346,27 @@ func captions(b)->void:
 		b._tag("Noordoostpolder",Vector3(1390.,0.,-940.),Vector2.ZERO,false,false,16)
 
 func story(t:float)->Array:
-	if t<1934.30:return ["URK","Waar blijft de haring?","De Afsluitdijk houdt het zoute zeewater tegen. Het IJsselmeer wordt langzaam zoet. De haring en ansjovis verdwijnen. Een deel van de Urker vissers vist al langer op de Noordzee."]
+	if t<1934.30:return ["URK","De haring verdwijnt","De Afsluitdijk houdt het zoute zeewater tegen. Het IJsselmeer wordt langzaam zoet. De haring en ansjovis verdwijnen. Een deel van de Urker vissers vist al langer op de Noordzee."]
 	if t<1935.25:return ["URK","De helling van Roos","Tegenover de havenmond ligt de werf van de familie Roos. Al in 1840 legde Jelle Roos hier drie hellingbanen aan. De timmerlieden trekken botters op het droge om de naden tussen de planken te dichten."]
 	if t<1936.2:return ["URK","Een kotter aan de kade","Tussen de botters ligt een kotter. Zo’n vissersschip heeft een stuurhuis en vaart op de motor. Veel Urkers gebruiken nog een botter met een motor én zeilen."]
-	if t<1937.:return ["URK","De Werkhaven","In 1936 beginnen de arbeiders ten oosten van de vissershaven aan een nieuwe haven. Hier kunnen de schepen voor de dijkbouw schuilen en ligt het bouwmateriaal binnen handbereik."]
+	if t<1937.:return ["URK","De Werkhaven","Ten oosten van de vissershaven begint in 1936 de aanleg van de Werkhaven. Hier kunnen de schepen van de dijkbouwers schuilen en materiaal ophalen."]
 	if t<1938.16:return ["WERKHAVEN","Emmers boven het water","Een baggermolen haalt met een ketting vol emmers grond van de bodem. Via een goot komt de grond in een bak. Een sleepboot trekt zo’n volle bak naar het werk."]
-	if t<1939.71:return ["IJSSELMEER","Van twee kanten","Vanaf Lemmer en vanaf Urk bouwen arbeiders aan dezelfde dijk. Ook Urker vissers vinden hier werk. Kijk naar het water tussen de uiteinden. Hoeveel ruimte blijft er nog over?"]
+	if t<1939.71:return ["IJSSELMEER","Van twee kanten","Vanaf Lemmer en Urk leggen arbeiders de dijk aan. Ook Urker vissers werken mee. De opening tussen de twee uiteinden wordt steeds smaller."]
 	if t<NORTH:return ["WESTERMEERDIJK","De laatste meters","Een drijvende kraan laat met een grijper keileem in het gat vallen. De taaie grond helpt het water tegen te houden. Tussen Urk en Schokland ligt nog open water."]
 	if t<1939.756:return ["WESTERMEERDIJK","3 oktober 1939","De dijk is dicht. Op een plank boven de laatste kuil geven de burgemeesters van Urk en Lemsterland elkaar een hand. Nu kun je van Urk naar Friesland lopen."]
 	if t<1940.35:return ["URK","3 oktober 1939","De dijk naar Lemmer is dicht. Voor het eerst kunnen de Urkers over de dijk naar de vaste wal. Urk is een schiereiland. Aan de oostkant liggen nog kilometers open water."]
-	if t<1940.365:return ["URK","De vloot moet weg","Op 10 mei 1940 valt Duitsland Nederland binnen. Twee dagen later stuurt de Nederlandse overheid de botters naar Amsterdam. Zo kan het Duitse leger ze niet gebruiken om het IJsselmeer over te steken."]
+	if t<1940.365:return ["URK","De vloot moet weg","Na de Duitse inval stuurt de overheid op 12 mei 1940 de botters naar Amsterdam. Zo kan het Duitse leger ze niet gebruiken om het IJsselmeer over te steken."]
 	if t<1940.8:return ["URK","Over de nieuwe dijk","Op 13 mei fietsen de eerste drie Duitse militairen over de pas aangelegde dijk naar Urk. Twee dagen later blijft er een groep militairen op Urk. De bezetting begint."]
-	if t<RING:return ["ZUIDERMEERDIJK","Het tweede gat","Ten zuiden van Schokland werken de dijkbouwers verder. Ze moeten ook de laatste opening tussen Urk en Ramspol sluiten. Aan welke kant van de dijk komt straks land?"]
+	if t<RING:return ["ZUIDERMEERDIJK","Het tweede gat","Ten zuiden van Schokland werken de dijkbouwers aan het laatste stuk tussen Urk en Ramspol. Ten noorden van de dijk komt de polder. Aan de zuidkant blijft water."]
 	if t<START:return ["NOORDOOSTPOLDER","13 december 1940","Nu is de ring om de Noordoostpolder dicht. Binnen én buiten de ring staat nog water. Kijk naar Schokland en naar de oostkant van Urk."]
 	if t<1942.34:return ["NOORDOOSTPOLDER","Het peil zakt","Op 7 januari 1941 begint het gemaal bij Lemmer te pompen. Op 22 april helpt een tweede gemaal in het oosten mee. De hoge delen van de bodem komen het eerst boven water. Bij Urk is het gemaal nog in aanbouw."]
 	if t<1942.51:return ["URK","Het gezin Kropveld","In mei 1942 dwingt de Duitse bezetter het Joodse gezin Kropveld van Urk naar Amsterdam te verhuizen. Op 9 april 1943 vermoorden de nazi’s Israël Samuël, Hendrika en hun dochter Lea in Sobibor."]
 	if t<DRY:return ["NOORDOOSTPOLDER","Het laatste water","Kijk waar het land van de polder de oude kust van Urk raakt. De bodem is nog nat en modderig. Arbeiders moeten straks greppels graven om het water af te voeren."]
 	if t<STEAM:return ["NOORDOOSTPOLDER","9 september 1942","De Noordoostpolder geldt nu als droog. De zeebodem aan de oostkant van Urk is land geworden. Het gemaal bij Urk heeft nog geen water uit de polder gepompt."]
-	if t>=1942.958 and t<1943.4:return ["LUCHTOORLOG","Boven het verduisterde Urk","In het donker herkennen geallieerde vliegers de oever van het IJsselmeer. Op 17 december 1942 schiet een Duitse nachtjager boven Urk de Lancaster ED333 neer. Alle zeven bemanningsleden komen om in de polder."]
+	if t>=1942.958 and t<1943.4:return ["LUCHTOORLOG","Boven het verduisterde Urk","Op 17 december 1942 schiet een Duitse nachtjager bij Urk de Lancaster ED333 neer. Alle zeven bemanningsleden komen om in de polder."]
 	if t<1943.78:return ["URK","De eerste stoommachine","Op 2 november 1942 gaat ook het gemaal bij Urk aan. De dieselmotoren zijn nog niet klaar. Eerst levert stoom de kracht. Ook na de drooglegging moeten de gemalen regenwater blijven afvoeren."]
 	if t<1944.84:return ["IJSSELMEER","Weer onder zeil","De bezetter neemt tientallen Urker schepen in beslag. Brandstof is schaars. Vanaf juni 1944 mogen de vissers de Noordzee niet meer op. Op het IJsselmeer vissen sommigen weer onder zeil."]
 	if t<RAID-.001:return ["NOORDOOSTPOLDER","Werk in de polder","Wie in de polder werkt, hoeft lange tijd niet in Duitsland te werken. Ook onderduikers vinden hier een plek. Op 17 november 1944 doorzoeken Duitse militairen de hele polder op zoek naar mannen."]
-	if t<1945.2:return ["WILHELMINASCHOOL","18 november 1944","Ook op Urk houden de Duitsers een razzia. Mannen van 18 tot 45 jaar moeten zich bij de school melden. De bezetter voert ongeveer tachtig mannen via Vollenhove weg voor dwangarbeid in Duitsland."]
+	if t<1945.2:return ["WILHELMINASCHOOL","18 november 1944","Mannen van 18 tot 45 jaar moeten zich bij de school melden. De Duitse bezetter voert ongeveer tachtig Urkers via Vollenhove weg voor dwangarbeid."]
 	if t<APRIL:return ["URK","De laatste bezettingsdagen","De laatste Duitse militairen vertrekken op 16 april 1945. Op 19 april vallen op het plein voor het raadhuis twee doden door een schot van een politieagent."]
-	return ["URK","De eerste Canadezen","Op 20 april 1945 verwelkomen de Urkers de eerste Canadese militairen. Kijk nog eens naar de kust. Kun je aan het landschap zien waar het eiland vroeger ophield?"]
+	return ["URK","De eerste Canadezen","Op 20 april 1945 verwelkomen de Urkers de eerste Canadese militairen. De vroegere oostkust ligt nu op het droge. De Bult steekt boven de polder uit."]
