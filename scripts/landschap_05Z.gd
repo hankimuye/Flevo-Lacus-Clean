@@ -584,9 +584,22 @@ func _book_date(index:int)->void:
 		valley_clock=0.
 		_play()
 
+# Pause keeps the current story. A manual date selection or named chapter
+# returns to the detailed captions, even if it opens at the same year.
+var _ordinary_story:=false
+
+func _narration()->Narration:
+	if journey!=Leg.OFF:return Narration.JOURNEY
+	if _ordinary_story and valley_clock<0. and journey==Leg.OFF:return Narration.PLAY
+	return Narration.DETAIL
+
 func _early_caption(t:int)->void:
 	super._early_caption(t)
 	if _study_weight()>=.5:return
+	if _narration()!=Narration.DETAIL:
+		if t>= -11900 and t<= -9050:
+			_show_story([evidence.text,"De zee stijgt","Het landijs smelt. Hoeveel land ligt er nog tussen Nederland en Engeland?"])
+		return
 	if t>= -3399 and t<= -2999:
 		_show_story(["CA. 3.400–3.000 V.CHR.","Hunebedden in Drenthe","Boeren van de trechterbekercultuur bouwden grafkamers van zwerfkeien. In diezelfde tijd vingen mensen bij het huidige Emmeloord vis met fuiken."])
 	elif t>= -3699 and t< -3449 and field.area in ["region","sch"]:
@@ -680,8 +693,49 @@ func _future_toggle()->void:
 		_today()
 	else:_amsterdam(PLAY_TOEKOMST)
 
+const KETEL_CLEARANCE:=["KETELMEER","Ruimte voor schepen","De brugkleppen kunnen omhoog voor hoge schepen."]
+const KETEL_BALANCE:=["KETELMEER","In evenwicht","Aan beide kanten van een pijler komt tegelijk een stuk wegdek. Zo blijft de brug in evenwicht."]
+
+# The map and its date label still show every event. At normal speed,
+# group the short construction stages under one continuous explanation.
+func _regional_overview(t:float)->Array:
+	if not _ordinary_story or board.mode!="follow" or on_bult or journey!=Leg.OFF:return []
+	if t>=board.dates[9] and t<board.dates[11]:
+		return ["WIERINGERMEER","Weer onder water","De Duitse bezetter blaast in april 1945 de dijk op. Pas na het herstel kunnen de gemalen de polder weer leegpompen."]
+	if t>=S.RAM1 and t<S.R_OPEN:
+		return ["RAMSPOL","Een brug in drie delen","Het middelste deel kan straks omhoog. Zo kunnen hoge schepen onder de brug door."]
+	if t>=board.dates[12] and t<1958.:
+		return ["OOSTELIJK FLEVOLAND","De polder valt droog","Binnen de ringdijk pompen gemalen het water weg. De hoogste delen van de bodem komen het eerst boven water."]
+	if t>=1968.83 and t<S.FROST:
+		return KETEL_BALANCE
+	if t>=S.THAW and t<1970.88 and (t<S.K_OPEN or not board.bridges.open_for_traffic):
+		return KETEL_CLEARANCE
+	if t>=board.dates[16] and t<1985.:
+		return ["IJSSELMEER","Twee meren","De Houtribdijk is dicht. Aan de ene kant ligt het IJsselmeer, aan de andere het Markermeer."]
+	return []
+
+func _bridge_visit(t:float)->Array:
+	if journey==Leg.MODERN:
+		if t>=1968.9 and t<S.THAW:
+			return KETEL_BALANCE
+		if t>=S.THAW and (t<S.K_OPEN or not board.bridges.open_for_traffic):
+			return KETEL_CLEARANCE
+	return super._bridge_visit(t)
+
+var _grouped_caption:=false
+
 func _feedback()->void:
+	var copy:Array=[]
+	if unified and canvas.visible and board.visible and board.view_ready:
+		copy=_regional_overview(selected_date)
+	if _grouped_caption and copy.is_empty():
+		# A bookmark can select the same stage as the last automatic frame.
+		# The two inherited caption caches must then refresh their details.
+		_section=-1
+		story=""
+	_grouped_caption=not copy.is_empty()
 	super._feedback()
+	if _grouped_caption:_show_story(copy)
 	if is_instance_valid(future_button):
 		future_button.visible=board.visible and (board.morgen.lesson or (selected_date==MODERN_DATE and not on_bult and journey==Leg.OFF))
 		if is_instance_valid(entire):
@@ -710,7 +764,7 @@ func _feedback()->void:
 	shore_key.visible=not board.visible and field.shown_source=="model" and not ice_row and field.regional.stroke_weight>.01
 	shore_key.set_pressed_no_signal(field.regional.coast_on)
 	if not unified or not canvas.visible or board.visible or field.shown_source!="model":return
-	if field.area!="region" or _study_weight()>=.5:return
+	if field.area!="region" or _study_weight()>=.5 or _narration()!=Narration.DETAIL:return
 	if selected_date>=1311. and selected_date<1325.:
 		_show_story(["KUINDERBOS","Een sloot boven het land","In oude sloten bleef klei achter. Toen de polder droogviel, zakte het veen ernaast verder weg. Hoe herken je die sloten nu op een hoogtekaart?"])
 	elif selected_date>=1405. and selected_date<1420.:
@@ -858,6 +912,7 @@ func _next_counter(delta:float)->float:
 
 func _present_date()->void:
 	if not self_driven and unified:
+		_ordinary_story=false
 		field.islet.active=false
 		board.amstel.patrol=false
 		board.pilot.lesson=false
@@ -865,6 +920,7 @@ func _present_date()->void:
 		board.dorp.lesson=false
 		board.eiland.lesson=false
 		board.polder.lesson=false
+		board.leven.lesson=false
 		board.morgen.reset(board)
 		board.zee.reset()
 		board.groei.lesson=false
@@ -1013,6 +1069,10 @@ func _play()->void:
 		work_clock=LEAD-DURATION_V
 		_drive_works()
 	super._play()
+	if not unified or journey!=Leg.OFF or _ordinary_story:return
+	if (moving_time and valley_clock<0.) or (work_playing and board.mode=="follow" and not on_bult):
+		_ordinary_story=true
+		_feedback()
 
 func _sync_island_seek()->void:
 	super._sync_island_seek()
@@ -1103,6 +1163,7 @@ func _island_story(t:float)->Array:
 		if t<1680.61:return ["ZUIDERZEE","Op weg naar Texel","De VOC heeft eigen loodsen. Een schip uit Amsterdam kan met weinig lading door de Zuiderzee varen en bij Texel verder worden beladen. Let op de bocht bij Urk."]
 		if t<1681.:return ["ZUIDERZEE","Hoe vind je de geul?","Vanaf het dek zie je de diepte moeilijk. Schippers letten op de tonnen en het vuur. Een lijn met een stuk lood eraan helpt om de diepte te peilen."]
 		return ["URK","Dezelfde kerk, andere tijden","Rond 1700 zijn steeds meer Urkers gereformeerd. Amsterdam heeft druk uitgeoefend. Ook het werk van predikanten op het eiland speelt mee. Waarom zegt een kerkgebouw alleen zo weinig over het geloof van de inwoners?"]
+	if not board.amstel.patrol:return super._island_story(t)
 	if t<1661.58:return ["URK","Bezoek uit Amsterdam","Op 21 augustus 1661 varen de Urker bestuurders hun gasten tegemoet. Waarom kunnen de bezoekers hun schip nog niet aan een kade leggen?"]
 	if t<1662.:return ["URK","Aan de rand van de klif","De Amsterdammers meten nog maar dertig voet tussen de vuurbaak en de zee. Waar moeten de schippers op letten als het vuur verdwijnt?"]
 	if t>=1710. and t<1711.:return ["URK","Witsen bekijkt de schade","Een storm heeft de kust beschadigd. De Amsterdamse burgemeester Nicolaas Witsen komt zelf kijken. Welk deel van de kust zou jij als eerste beschermen?"]

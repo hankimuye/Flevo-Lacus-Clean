@@ -144,7 +144,8 @@ func _feedback()->void:
 		return
 	var t:=selected_date
 	var auto:bool=board.mode=="follow"
-	var ram:bool=(board.mode=="ram" or auto) and t>=1946.88 and t<1949.48
+	# Keep the crossing in view in the story until work starts on the Knardijk.
+	var ram:bool=(board.mode=="ram" or auto) and t>=1946.88 and t<(1950.83 if auto else 1949.48)
 	var ketel:bool=(board.mode=="ketel" and t>=1964.5 and t<1970.67) or (auto and t>=1968.83 and t<1970.88)
 	_update_guide(ram or ketel)
 	if not ram and not ketel:

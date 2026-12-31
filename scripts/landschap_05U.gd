@@ -72,8 +72,20 @@ func _feedback()->void:
 		if field.guided or field.joining:
 			for button in route.values():button.set_pressed_no_signal(false)
 	if field.new_period or selected_date<1350. or selected_date>1667.:return
+	var mode:=_narration()
+	if mode==Narration.PLAY:
+		if selected_date<1500.:
+			_show_story(["ZUIDERZEE","Urk en Schokland","Waar eerst veen lag, ligt nu open water. Onder Urk bleef een stevige hoogte van keileem liggen. Vergelijk de twee eilanden."])
+		elif selected_date<1570.:
+			_show_story(["URK","De hoge westkant","De zee slaat grond weg aan de westkant van Urk. Daar staat mogelijk de oude kerk."])
+		elif selected_date<1600.:
+			_show_story(["URK","Een kerk op een eilandje","Rond de stormvloed van 1570 raakte de kerk mogelijk van Urk gescheiden. Hoe kwamen de mensen er nog?"])
+		else:
+			_show_story(["URK","Een kerk op de bult","Rond 1600 kreeg Urk een nieuwe kerk op de bult. Kijk wat er van het oude kerkeilandje overblijft."])
+		return
 	if field.depth<=Approach.JOIN_START:
-		if field.church_trip and field.guided:
+		# The first 1350 frame arrives just before the village camera starts.
+		if mode==Narration.JOURNEY or (field.church_trip and field.guided):
 			_show_story(["MIDDELEEUWEN","Van de Zuiderzee naar Urk","Zoek Urk ten westen van Schokland. Op de hoge kant van Urk loopt een weg langs de boerderijen."])
 		return
 	var t:=int(selected_date)
@@ -81,19 +93,21 @@ func _feedback()->void:
 		_show_story(["URK","De Oude Straat","Volg de rij boerderijen op de flank van de bult. Waar kom je uit als je de weg doortrekt naar het westen?"])
 	elif t<1450:
 		_show_story(["URK","De Sterkte","Bij het begin van de Oude Straat stond een versterkt huis, het Huze tot Orck. Volg vanaf de Sterkte de weg langs de boerderijen."])
-	elif t>=1461 and t<1500:
+	elif mode==Narration.DETAIL and t>=1461 and t<1500:
 		_show_story(["URK","De klok van de oude kerk","In 1461 krijgt de oude kerk een luidklok. Als de klok eeuwen later scheurt, wordt ze in 1936 opnieuw gegoten. Die klok hangt nu in het Kerkje aan de Zee."])
 	elif t<1559:
 		_show_story(["URK","De hoge westkant","Het water sloeg grond weg aan de westkant van Urk. Daar ontstond een steile rand van keileem. Aan de andere kant loopt het land langzaam af."])
 	elif t<1570:
 		_show_story(["URK","De weg naar de kerk","De oude kerk kan in het verlengde van de Oude Straat hebben gestaan. Zoek het hooi en het vee naast het pad. Wat gebeurt er met die weide?"])
+	elif mode==Narration.JOURNEY and t>=1585 and t<1598:
+		_show_story(["URK","Fuiken op het oude land","Waar eerst koeien graasden, staan nu fuiken. Vissers vangen hier vis in lange netten met hoepels."])
 	elif t>=1585 and t<1598:
 		_show_story(["URK","Fuiken op het oude land","Waar de koe graasde, staat nu een fuik. De netten leiden de vis naar een lange zak met hoepels. Schuif terug naar 1559. Waar kon een boer nog vee houden?"])
 	elif t<1598:
 		_show_story(["URK","Een kerk op een eilandje","Rond de stormvloed van 1570 raakte de kerk mogelijk los van Urk. Tussen de kerk en het dorp lag nu water. Hoe kwamen de mensen er nog?"])
 	elif t<1600:
 		_show_story(["URK","Een baken verdwijnt","In 1598 vroeg Urk om hulp bij de herbouw van de omgevallen kerktoren. De toren diende als baken. Schippers konden er hun koers op richten."])
-	elif t<1663:
+	elif t<1663 or mode==Narration.JOURNEY:
 		_show_story(["URK","Een kerk op de bult","Rond 1600 kreeg Urk een nieuwe kerk op de bult. Zoek de plek van de oude kerk. Wat gebeurt er met het eilandje?"])
 	else:
 		_show_story(["URK","Een ondiepte","Waar het kerkeilandje lag, bleef een ondiepte over. In 1663 lagen daar nog stenen van de oude kerk. Zoek het lichtblauwe water voor de kust."])

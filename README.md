@@ -4,6 +4,8 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
+**Testversie 07C-02 · Chronologie** · In de broncode op deze branch volgen **Afspelen** en **Hele reis** de veranderingen in het landschap. Korte verhalen zoals *Zeven paar schoenen* en het bezoek van Nicolaas Witsen in 1710 vind je onder **Ga naar periode…**. De kaart en de jaartallen lopen in hetzelfde tempo door. De oudere desktopdownloads hieronder bevatten deze aanpassing nog niet.
+
 **iPhone en iPad · POC-07B** · Deze branch bevat de native Godot-app voor iOS en iPadOS. [Open de handleiding voor Xcode en de aanraakbediening](IOS.md).
 
 **Webproef POC-07A** · De eerdere browserproef staat apart. [Bekijk de metingen, schermafbeeldingen en bouwinstructies](docs/poc-07a/).
@@ -25,7 +27,7 @@ Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-L
 ## Zelf starten in Godot
 
 1. Installeer de standaardversie van [Godot 4.8 stable](https://godotengine.org/download/archive/).
-2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/poc-07b-ios.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
+2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/poc-07c-chronology.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
 3. Kies **Import** in Godot, open [project.godot](project.godot) en wacht tot het inlezen klaar is.
 4. Druk op **F5** om de atlas te starten.
 

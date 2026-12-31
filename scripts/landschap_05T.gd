@@ -19,13 +19,23 @@ func _book_date(i:int)->void:
 	else:
 		super._book_date(i)
 
+# The main viewer distinguishes a continuous overview from individual
+# bookmarks and chapters. The standalone chapter keeps its own detail.
+enum Narration {DETAIL, PLAY, JOURNEY}
+
+func _narration()->Narration:
+	return Narration.DETAIL
+
 func _feedback()->void:
 	super._feedback()
 	if not unified or not canvas.visible or board.visible or field.shown_source!="model":return
-	if field.area!="region" or selected_date<= -1499. or selected_date>1400.:return
+	if field.area!="region" or selected_date< -1499. or selected_date>1400.:return
 	if _study_weight()>=.5:return
+	var mode:=_narration()
+	var detail:=mode==Narration.DETAIL
+	if detail and selected_date== -1499.:return
 	var year_here:=int(selected_date)
-	if year_here< -820:
+	if year_here< -820 or (not detail and year_here< -499):
 		_show_story(["BRONSTIJD","De oevers van de meren","Kijk ten westen van Urk. Tussen de twee meren ligt een brede strook veen. Welk meer komt het dichtst bij Urk?"])
 	elif year_here>= -749 and year_here< -539:
 		_show_story(["IJZERTIJD","Een boot uit één boom","In het Kadoelerveld, ten oosten van Urk, vonden archeologen een deel van een eiken boomstamboot. Waar kon je met zo’n boot komen?"])
@@ -33,20 +43,29 @@ func _feedback()->void:
 		_show_story(["VAN BRONSTIJD NAAR IJZERTIJD","Een smalle strook veen","Volg de zuidoever van het noordelijke meer. Waar is de strook veen tussen de twee meren het smalst?"])
 	elif year_here< -249:
 		_show_story(["IJZERTIJD","De doorgang","Volg de strook veen ten westen van Urk. Rond 400 v.Chr. ontstaat daar geleidelijk een verbinding tussen de twee meren."])
-	elif year_here>= -11 and year_here<30:
+	elif detail and year_here>= -11 and year_here<30:
 		_show_story(["ROMEINSE TIJD","Zilver in het Urkerbos","Volgens een vondstmelding uit 1978 vond iemand in het Urkerbos elf Romeinse zilveren munten. Hoe zou dat zilver bij Urk terecht zijn gekomen?"])
-	elif year_here>=30 and year_here<180:
+	elif detail and year_here>=30 and year_here<180:
 		_show_story(["ROMEINSE TIJD","Schepen op het meer","De Romeinse schrijver Tacitus vertelt over schepen op de grote meren. Kijk waar je vanaf het zuidelijke meer naar het noorden kon varen."])
-	elif year_here< -11:
+	elif year_here<30:
 		_show_story(["HET MERENGEBIED","Water naar het noorden","Door de opening kon ook water uit het zuidelijke meer via het noordelijke meer naar de Waddenzee stromen."])
 	elif year_here<420:
 		_show_story(["ROMEINSE TIJD","Waar lag Flevo?","De Romeinse schrijver Pomponius Mela noemt een groot meer Flevo. Zoek de verbinding tussen de twee delen van het meer. Waar zie je nog veen?"])
 	elif year_here<735:
 		_show_story(["VROEGE MIDDELEEUWEN","Een eiland in wording","Op een groot meer kan de wind flinke golven opwekken. Die slaan stukken veen van de oevers los. Kijk waar het water het land omsluit."])
-	elif year_here<780:
+	elif detail and year_here<780:
 		_show_story(["VROEGE MIDDELEEUWEN","Over het Almere","Willibald beschrijft hoe Bonifatius op weg naar de Friezen een groot water overstak. Hij noemt dat water Aelmere. Waar zie je het meer op de kaart?"])
-	elif year_here<930:
+	elif year_here<966:
 		_show_story(["VROEGE MIDDELEEUWEN","Het Almere","Urk en Schokland lagen mogelijk op één groot veeneiland in het Almere. Volg de strook land tussen beide plekken."])
+	elif not detail:
+		if mode==Narration.PLAY:
+			_show_story(["MIDDELEEUWEN","Van Almere naar Zuiderzee","Een oorkonde uit 966 noemt Urk ‘Urch’. Kijk hoe het water steeds meer veen rond het eiland wegslaat."])
+		elif year_here<1100:
+			_show_story(["TIENDE EEUW","Urch in de oorkonde","In 966 schenkt keizer Otto I de helft van een eiland aan een klooster. In de oorkonde heet het eiland Urch."])
+		elif year_here<1220:
+			_show_story(["MIDDELEEUWEN","Het veen zakt","Boeren graven sloten om hun land droger te maken. Het veen zakt. Wat gebeurt er nu bij hoog water?"])
+		else:
+			_show_story(["MIDDELEEUWEN","Van Almere naar Zuiderzee","De verbinding met de Waddenzee wordt breder. Bij storm slaan golven stukken veen weg. Vergelijk Urk en Schokland."])
 	elif year_here<985:
 		_show_story(["TIENDE EEUW","Urch in de oorkonde","Keizer Otto I schonk een klooster de helft van een eiland in het Almere. In de oorkonde heet het eiland Urch. Aan welke plaats doet die naam je denken?"])
 	elif year_here<1020:

@@ -112,7 +112,7 @@ func _road_story(t:float)->Array:
 	if t<1970.+195./365.:return ["KETELMEER","Van oever naar oever","Aan weerszijden van het Ketelmeer komen wegen naar de nieuwe brug. Zoek de plek waar de weg vanaf de noordelijke oever de Domineesweg bereikt."]
 	if t<1972.+335./366.:return ["KETELMEER","Over de Ketelbrug","Vanaf 15 juli 1970 kun je over de Ketelbrug naar Urk. Bij de Domineesweg moet het verkeer nog van de snelweg af."]
 	if t<1980.:return ["NOORDOOSTPOLDER","Verder naar het noorden","In december 1972 gaat het wegvak naar Emmeloord open. Later loopt de weg ook langs de oostkant van de stad naar de Muntweg."]
-	if t>=1987. and board.present_position<.32:return ["URK","Het bos groeit mee","De bomen zijn nu een stuk hoger. Volg de Vormtweg door het bos naar de Staartweg. Aan welke kant van die weg bouwen de mensen huizen?"]
+	if t>=1986. and board.present_position<.48:return ["URK","Het bos groeit mee","De bomen zijn nu een stuk hoger. Volg de Vormtweg door het bos naar de Staartweg. Aan welke kant van die weg bouwen de mensen huizen?"]
 	return ["URK","Tussen bos en water","De huizen van Urk komen steeds dichter bij het bos te staan. Kun je de oude dorpskern bij de haven nog herkennen?"]
 
 func _feedback()->void:

@@ -146,7 +146,8 @@ func _subject()->String:
 	if board.mode=="follow":
 		if t>=1850. and t<1927.:return "port"
 		if t>=1958. and t<1965.:return "roads"
-		if t>=1971.6 and t<=1973.65:return "roads"
+		if t>=1970.88 and t<1973.65:return "roads"
+		if t>=1973.65 and t<board.dates[16]-.0000001:return "houtrib"
 	if not board.touring:return ""
 	if t<1937.:return "village"
 	if board.port_only:return ""
@@ -160,6 +161,8 @@ func _subject()->String:
 
 func _update_guide(enabled:bool)->void:
 	var section:=_subject() if board.visible else ""
+	# The dike uses the regional legend.
+	if section=="houtrib":section=""
 	if section==_tour_legend and section!="":return
 	if section=="":
 		if _tour_legend!="":
@@ -217,13 +220,15 @@ func _feedback()->void:
 	var copy:Array
 	match section:
 		"village":
-			if t<1835.:copy=["URK","Dorp op de bult","De meeste huizen staan bij elkaar op de hoge grond. Tussen het dorp en de haven is nog veel ruimte. Waar zie je de eerste havendammen?"]
-			elif t>=1934.5:copy=["URK","De Werkhaven","Aan de oostkant van de haven komt een nieuw bekken. Hier meren straks schepen aan met materiaal voor de polderdijken."]
+			if t>=1934.5:copy=["URK","De Werkhaven","Aan de oostkant van de haven komt een nieuw bekken. Hier meren straks schepen aan met materiaal voor de polderdijken."]
 			else:copy=_island_story(t)
 		"port":
 			if t<1854.:copy=["ZUIDERZEE","Naar het eiland","Urk en Schokland liggen nog in open water. Op Urk staan de huizen dicht bij elkaar op de bult. Aan de zuidkant van het dorp ligt de haven."]
 			elif t<1910.:copy=_island_story(t)
 			else:copy=["ZUIDERZEE","Van eiland naar zee","Vanaf de haven van Urk kijk je uit over de Zuiderzee. Volg het water naar het noorden. Daar gaan arbeiders straks de Afsluitdijk bouwen."]
+		"houtrib":
+			stamp+="   ·   aanleg Houtribdijk"
+			copy=["IJSSELMEER","De Houtribdijk","Volg de dijk tussen Enkhuizen en Lelystad. Waar is hij nog open?"]
 		"bridge":
 			if absf(t-S.K_OPEN)<.000001:stamp="15 juli 1970"
 			elif t>=S.FROST and t<S.THAW:stamp="Winter 1969–1970"
