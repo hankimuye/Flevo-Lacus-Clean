@@ -2,7 +2,7 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en loopt via het Urk van nu door naar een mogelijk toekomstbeeld voor 2040.
 
-**Godot-testversie 07C-19** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Godot-testversie 07C-20** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
 Na **F5** zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht**. Zodra de atlas begint met laden, verschijnt onder de ondertitel een rode laadbalk. De balk schuift op zodra een laadstap klaar is. Bij de gebouwen en de grote kaartlagen kan hij even stilstaan. Zodra de kaart verschijnt, kun je de reis starten. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
 
@@ -14,13 +14,15 @@ Na **F5** zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk 
 
 **Het boek van Van Diepen** · Kijk vanaf **33:59** of kies in **Ga naar periode** het boek uit **1711**. Hier zie je hoe de predikant huwelijken en dopen in één boek bijhield.
 
-**De bouw van de Ketelbrug** · Vanaf **66:35** volg je de aanleg van de opritten tot de opening in 1970. Bij **68:15** verschijnt **Intussen · 1967**. Terwijl de brug werd gebouwd, ontstond ook Zuidelijk Flevoland. De teller loopt door. [Bekijk de andere kijkmomenten](docs/poc-07c/verhaal.md#van-de-werkhaven-naar-de-toekomst).
+**De bouw van de Ketelbrug** · Vanaf **67:01** volg je de aanleg van de opritten tot de opening in 1970. Bij **68:41** verschijnt **Intussen · 1967**. Terwijl de brug werd gebouwd, ontstond ook Zuidelijk Flevoland. De teller loopt door. [Bekijk de andere kijkmomenten](docs/poc-07c/verhaal.md#van-de-werkhaven-naar-de-toekomst).
 
-**De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **41:48**. Bij **68:45** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
+**De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **41:48**. Bij **69:11** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
 
-**Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dertienjarige dochter met de boot en de trein naar Amsterdam. Je leest waarom veel meisjes buiten Urk gingen dienen en wat hun loon thuis betekende. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **50:21**.
+**De ijsvlet** · Kies **Ga naar periode → Rond 1900 · Met de ijsvlet naar Kampen** of kijk vanaf **46:08** in **Hele reis**. De Zuiderzee vriest dicht. Volg tien mannen vanaf de Nieuwe Haven van Urk. Ze trekken de vlet over het ijs en roeien een wak over. Na Schokland laten ze de vlet bij Ramspol achter en lopen ze naar Kampen.
 
-**De baggermolen** · Kies **Ga naar periode → 1937 · De baggermolen in werking** of kijk rond **54:11** in **Hele reis**. Volg de emmer met de gele rand. Onder water schept hij keileem op. Bovenaan kantelt hij en glijdt de keileem via een goot in de transportbak.
+**Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dertienjarige dochter met de boot en de trein naar Amsterdam. Je leest waarom veel meisjes buiten Urk gingen dienen en wat hun loon thuis betekende. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **50:47**.
+
+**De baggermolen** · Kies **Ga naar periode → 1937 · De baggermolen in werking** of kijk rond **54:37** in **Hele reis**. Volg de emmer met de gele rand. Onder water schept hij keileem op. Bovenaan kantelt hij en glijdt de keileem via een goot in de transportbak.
 
 [Verhaal en bediening](docs/poc-07c/verhaal.md) · [Gewesten, heren en vrouwen van Urk](docs/poc-07c/gewesten.md) · [Reliëf, begroeiing en dieren](docs/poc-07c/landschap.md) · [Dijken, gemaal, brug en gemeentegrenzen](docs/poc-07c/water.md)
 
@@ -78,7 +80,7 @@ Op je telefoon zit er ook een grote knop **Afspelen** onder de kaart. Als je je 
 
 Tijdens **Hele reis** volgt de grote tijdschuif de speeltijd. Ook als het jaar stilstaat kun je zo binnen een animatie teruggaan. Tijdens het slepen staat de tijd stil. Laat je los, dan gaat de reis verder, tenzij je al had gepauzeerd. Met **10 s terug** herhaal je een kort stukje. Kies **Stop reis** om terug te keren naar de gewone tijdlijn.
 
-Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. De kaart **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Vanaf **78:57** volgt automatisch een toekomstbeeld. In het slotbeeld zie je waar de kust van 1924 door het dorp van de toekomst zou lopen.
+Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. De kaart **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Vanaf **79:24** volgt automatisch een toekomstbeeld. In het slotbeeld zie je waar de kust van 1924 door het dorp van de toekomst zou lopen.
 
 ## Bouwen en aanpassen
 

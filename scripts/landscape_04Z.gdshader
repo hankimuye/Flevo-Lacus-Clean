@@ -208,6 +208,7 @@ uniform vec4 strip_f1=vec4(0.);
 uniform vec4 strip_f2=vec4(0.);
 #include "res://scripts/glacial_05E.gdshaderinc"
 #include "res://scripts/late_05I.gdshaderinc"
+#include "res://scripts/winterijs_07C.gdshaderinc"
 #include "res://scripts/kustinkt_05Z.gdshaderinc"
 #include "res://scripts/heden_05J.gdshaderinc"
 #include "res://scripts/haven_05N.gdshaderinc"
@@ -671,6 +672,13 @@ void fragment(){
     }
     if(vaarwater>0. && h<0.)blue=mix(blue,zuiderzee_ink(world_point,blue),vaarwater*smoothstep(.02,.8,-h));
 	if(fishing_wake.w>1. && h<0.)blue=wake_ink(world_point,blue,fishing_wake,pigment(world_point/(fishing_wake.w*.07)));
+	if(ijswinter>0.){
+		float pixel=max(length(dFdx(world_point)),length(dFdy(world_point)));
+		float wash=pigment(world_point/678.);
+		blue=winter_water(world_point,blue,pixel,wash);
+		// A light dusting on the land keeps the islands and roads legible.
+		field=mix(field,vec3(.868,.881,.814),ijswinter*(.415+.24*wash));
+	}
 	float antialias=clamp(.65*fwidth(h),.015,1.25);
 	// Dampen stair steps in the overview without shifting the zero contour.
 	if(map_style>0. && type_amount>0.)antialias=max(antialias,(.93+.55*wide_paint)*type_amount*(1.-w_now));

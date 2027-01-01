@@ -57,6 +57,7 @@ func install(app)->void:
 	_register(board.polder)
 	_register(board.groei)
 	_register(board.zee.kotter)
+	_register(board.ijstocht)
 	_register(board.jachthaven)
 	_register(board.koelvervoer)
 	_register(board.precinct.town)

@@ -42,6 +42,8 @@ var ramp_start:=0.
 var ramp_eind:=0.
 var monument_start:=0.
 var monument_eind:=0.
+var vlet_start:=0.
+var vlet_eind:=0.
 var dienen_start:=0.
 var dienen_eind:=0.
 const BAGGER_DUUR:=17.
@@ -291,7 +293,13 @@ func _eiland()->void:
 	local(1901.,"dorp",1900.9)
 	local(1902.,"dorp",1901.89)
 	local(1903.1,"eiland",1903.)
-	local(1905.,"leven",1904.)
+	# A single winter reconstruction between the new harbour and the town hall.
+	# Hold the calendar while the men cross the ice, then resume at the village.
+	vlet_start=duration
+	add(1903.1,"ijsvlet",["ROND 1900 · RECONSTRUCTIE","Een eiland in het ijs","De Zuiderzee vriest dicht. De postboot kan Urk niet meer bereiken. Tien mannen trekken de houten ijsvlet op glij-ijzers voort."],Vector2(0.,14.))
+	add(1903.1,"ijsvlet",["ZUIDERZEE","Een slee die kan varen","Bij een wak stappen de mannen in en roeien ze naar de overkant. Urkers noemen deze zware tochten ‘bloedreizen’."],Vector2(14.,28.))
+	add(1905.,"ijsvlet",["VIA SCHOKLAND EN RAMSPOL","Met de ijsvlet naar Kampen","Meestal nemen de Urkers op Schokland de post over. Soms trekken ze door naar Ramspol en lopen ze verder naar Kampen voor proviand."],Vector2(28.,44.),16.)
+	vlet_eind=duration
 	local(1908.,"eiland",1905.63)
 	local(1911.,"eiland",1910.5)
 	_intussen(1905.)

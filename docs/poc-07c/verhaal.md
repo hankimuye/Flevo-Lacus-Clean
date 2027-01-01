@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-19
+# Urk door de tijd · de reis van 07C-20
 
 ## De reis bekijken
 
@@ -45,25 +45,37 @@ In **Hele reis** duurt deze reis **1 minuut en 23 seconden**. De heenreis en ter
 
 Voor de uitgebreide reis kies je **Ga naar periode → 1225** en de route via **Deventer** of **Zutphen**. Je krijgt per halte uitleg. **Terugreis van Urk naar Keulen** volgt de variant via Deventer en duurt 2 minuten en 8 seconden. De losse reis heeft een eigen tijdschuif en stopt bij de abdij. Met **Afspelen** kun je haar opnieuw bekijken. Via **Stop reis** ga je terug naar de atlas.
 
+## Met de ijsvlet naar Kampen
+
+De tocht begint in **Hele reis** bij **46:08**, na de aanleg van de Nieuwe Haven. Als het ijs de postboot tegenhoudt, trekken tien mannen de vlet over de bevroren Zuiderzee. De camera komt zo dichtbij dat je de mannen kunt zien instappen en roeien. Na het wak zie je de route langs Schokland. Bij Ramspol verandert het spoor van kleur. De mannen laten de vlet achter en gaan te voet verder naar Kampen.
+
+Bij **46:52** zijn we terug op Urk voor het verhaal van het raadhuis. Kies **Ga naar periode → Rond 1900 · Met de ijsvlet naar Kampen** om de tocht van 44 seconden apart te bekijken. Dan blijft de hele route aan het einde in beeld. Je kunt de kaart draaien, pauzeren en terugspoelen.
+
+### Een winter rond 1900
+
+Meestal haalden de Urkers de post op Schokland op. Soms trokken ze verder om in Kampen ook voorraden in te slaan. [Flevoland Erfgoed](https://www.flevolanderfgoed.nl/home/kunst/noordoostpolder/urk/hulp-en-steen.html) beschrijft deze ‘bloedreizen’ en de eikenhouten vlet met glij-ijzers. Het [verhaal bij de ijsvlet op Urk](https://www.openmonumentendag.nl/monument/de-ijsvlet/) beschrijft hoe de mannen open water overstaken.
+
+De scène is een reconstructie. In de [*Kronieken van het Nieuwe Land*](https://hethistorischportaal.nl/wp-content/uploads/Kronieken-van-het-Nieuwe-Land.pdf#page=110) staat dat Schokkers hun vlet bij Ramspol achterlieten en soms samen met Urkers op pad gingen. [Harm Smit](https://smitschokland.nl/wp-content/uploads/2017/09/De-kroniek-van-Harm-Smit.pdf#page=16) beschrijft de wandeling naar Kampen. De precieze vertrekplek, het wak en het spoor op de kaart zijn gekozen om te laten zien hoe zo’n tocht kon verlopen. Bij het uitzoomen worden de vlet en de mannen uitvergroot zodat je ze kunt blijven volgen.
+
 ## Van de Werkhaven naar de toekomst
 
 In de twintigste eeuw lopen veel verhalen tegelijk. De camera blijft bij de bouwers van de Ketelbrug tot de eerste auto's over de brug rijden. Daarna gaat de kaart een paar jaar terug voor het verhaal van Zuidelijk Flevoland. **Intussen** kondigt zo’n terugstap aan. Aan de jaarteller zie je wanneer dit deel van het verhaal begint. De speeltijd loopt gewoon door.
 
 | Teller | Waar je op kunt letten |
 | --- | --- |
-| 53:56 | De werkvloot ligt bij de nieuwe Werkhaven van Urk. |
-| 54:11 | Volg de emmer met de gele rand in de [doorsnede van de baggermolen](water.md#de-baggermolen). Daarna volgen we de keileem naar de dijk. Op 3 oktober 1939 geven de twee burgemeesters elkaar de hand. |
-| 55:33 | De hele Noordoostpolder blijft in beeld tot het land droogvalt. Dan zie je de pomp van gemaal Vissering. |
-| 57:45 | Terug naar 1939. Bij de aanleg van de sluis vallen de drinkwaterputten op Urk droog. Daarna zien we hoe de oorlog het leven op het eiland verandert. |
-| 61:29 | Van de bus naar de twee bruggen bij Ramspol. |
-| 66:35 | De Ketelbrug, van de eerste opritten tot de opening op 15 juli 1970. |
-| 68:15 | Intussen ontstaat Zuidelijk Flevoland. Na het droogmalen volgt de herdenking op Urk. |
-| 70:07 | Een kotter vaart naar de Noordzee. Na de uitleg over de netten keert de camera terug naar de haven. |
-| 72:33 en 74:49 | Eerst groeit de visafslag aan de Schipperkade. Later verhuist de zeevis naar de polder. |
-| 78:57 | De kaart gaat vanaf de woonwijken naar de plannen voor de haven. De jaartallen tot 2040 horen bij één mogelijk verloop. |
-| 81:46 | De gouden lijn laat de kust van 1924 zien. Dit beeld blijft na afloop staan. |
+| 54:22 | De werkvloot ligt bij de nieuwe Werkhaven van Urk. |
+| 54:37 | Volg de emmer met de gele rand in de [doorsnede van de baggermolen](water.md#de-baggermolen). Daarna volgen we de keileem naar de dijk. Op 3 oktober 1939 geven de twee burgemeesters elkaar de hand. |
+| 55:59 | De hele Noordoostpolder blijft in beeld tot het land droogvalt. Dan zie je de pomp van gemaal Vissering. |
+| 58:11 | Terug naar 1939. Bij de aanleg van de sluis vallen de drinkwaterputten op Urk droog. Daarna zien we hoe de oorlog het leven op het eiland verandert. |
+| 61:55 | Van de bus naar de twee bruggen bij Ramspol. |
+| 67:01 | De Ketelbrug, van de eerste opritten tot de opening op 15 juli 1970. |
+| 68:41 | Intussen ontstaat Zuidelijk Flevoland. Na het droogmalen volgt de herdenking op Urk. |
+| 70:34 | Een kotter vaart naar de Noordzee. Na de uitleg over de netten keert de camera terug naar de haven. |
+| 72:59 en 75:16 | Eerst groeit de visafslag aan de Schipperkade. Later verhuist de zeevis naar de polder. |
+| 79:24 | De kaart gaat vanaf de woonwijken naar de plannen voor de haven. De jaartallen tot 2040 horen bij één mogelijk verloop. |
+| 82:12 | De gouden lijn laat de kust van 1924 zien. Dit beeld blijft na afloop staan. |
 
-Na ongeveer 82 minuten en 2 seconden stopt de reis. Gebruik **Terug naar heden** om de plannen weer te verbergen.
+Na ongeveer 82 minuten en 28 seconden stopt de reis. Gebruik **Terug naar heden** om de plannen weer te verbergen.
 
 ### De storm van 1883 en het Vissersmonument
 
@@ -72,13 +84,13 @@ In de nacht van 5 op 6 maart 1883 vergaan acht Urker schuiten. Na de storm kijkt
 | Ga naar periode | Hele reis | Duur bij 1× |
 | --- | ---: | ---: |
 | 1883 · De storm op de Noordzee | 41:48 | 38 seconden |
-| 1968 · Het Vissersmonument | 68:45 | 40 seconden |
+| 1968 · Het Vissersmonument | 69:11 | 40 seconden |
 
 De teller geeft minuten en seconden aan. De twee verhalen zijn ook los te bekijken. In de volledige reis volgen we na de storm eerst de geschiedenis van het dorp. We volgen de drooglegging van Zuidelijk Flevoland tot de [droogverklaring op 29 mei 1968](https://www.flevolanderfgoed.nl/home/erfgoed/zuidelijk-flevoland-2/gemalen-3.html). Dan gaan we terug naar de onthulling van het Vissersmonument op 11 mei van datzelfde jaar.
 
 ### Een dienstmeisje naar Amsterdam
 
-Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **50:21** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
+Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **50:47** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
 
 Veel jongens konden met de vissers mee. Ook [aan de wal was er werk](https://www.urkeruitgaven.nl/canon/vaarwel-mijn-zuiderzee/), bijvoorbeeld in de rokerijen. Meisjes konden ansjovis koppen of garnalen pellen. Dat werk was seizoensgebonden en betaalde weinig. Het gezinsinkomen schommelde met de visvangst. Een dienstmeisje vertelde dat haar vader bij thuiskomst meteen de helft van haar verdiensten vroeg. Zijn botter moest de helling op. Zie [*1001 dienstmeisjes*](https://www.urkeruitgaven.nl/essay/1001-dienstmeisjes/), p. 3 en 11, en [de lesbrief over Urker dienstmeisjes](https://urkerdienstmeisjes.nl/wp-content/uploads/2023/02/Lesbrief-Dienstmeisjes.pdf).
 
@@ -201,6 +213,7 @@ godot --headless --path . --script tests/test_chronology_07C.gd
 godot --headless --path . --script tests/test_gewesten_07C.gd
 godot --headless --path . --script tests/test_keulen_07C.gd
 godot --headless --path . --script tests/test_trouwboek_07C.gd
+godot --headless --path . --script tests/test_ijsvlet_07C.gd
 godot --headless --path . --script tests/test_dienen_07C.gd
 godot --headless --path . --script tests/test_baggermolen_07C.gd
 godot --headless --path . --script tests/test_vissersleed_07C.gd

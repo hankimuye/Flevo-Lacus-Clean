@@ -15,6 +15,8 @@ uniform float drainage;
 uniform float mix_survey;
 uniform float strength;
 uniform float draw_type;
+uniform float ijswinter=0.;
+varying float roof_height;
 varying vec2 map_point;
 varying vec3 colour;
 varying float shown;
@@ -80,6 +82,7 @@ void vertex(){
     float above=VERTEX.y;
     if(draw_type<.5 && above<0.)above=-15.;
     VERTEX.y=height_at(foot)+mix(-4.8,above,size);
+    roof_height=VERTEX.y;
     colour=COLOR.rgb;
 }
 void fragment(){
@@ -88,5 +91,16 @@ void fragment(){
         float building=new_section(map_point,growth,phase_start);
         if((draw_type<1.5 && building>=.5) || (draw_type>1.5 && building<.5))discard;
     }
-    ALBEDO=colour;
+    vec3 ink=colour;
+    if(ijswinter>0. && draw_type<.5){
+        // The batched houses carry face colours, not normals. Recover the
+        // actual roof slope to keep the gables and vertical walls bare.
+        vec3 local=vec3(map_point,roof_height);
+        vec3 face=cross(dFdx(local),dFdy(local));
+        face/=max(length(face),.0000001);
+        float pitch=smoothstep(.21,.69,abs(face.z));
+        vec3 snow=vec3(.82,.872,.899)-.134*face.y*sign(face.z);
+        ink=mix(ink,snow,ijswinter*pitch*.73);
+    }
+    ALBEDO=ink;
 }

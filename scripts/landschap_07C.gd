@@ -16,6 +16,7 @@ const KEULEN_ZUTPHEN:=280261
 const KEULEN_TERUG:=280262
 const KEULEN_MENU:=[KEULEN_REIS,KEULEN_ZUTPHEN,KEULEN_TERUG]
 var keulen:=preload("res://scripts/keulen_kaart_07C.gd").new()
+const IJSVLET:=280275
 const DIENEN:=280263
 const RAMPJAAR:=280264
 const MONUMENT:=280265
@@ -75,6 +76,8 @@ func _ready()->void:
 	_deelreizen={
 		RAMPJAAR:{"date":Reis.STORM,"start":reis.ramp_start,"end":reis.ramp_eind,
 			"title":"1883 · De storm op de Noordzee","left":"Storm","right":"Op Urk"},
+		IJSVLET:{"date":1903.1,"start":reis.vlet_start,"end":reis.vlet_eind,
+			"title":"Rond 1900 · Met de ijsvlet naar Kampen","left":"Urk","right":"Kampen"},
 		DIENEN:{"date":1920.,"start":reis.dienen_start,"end":reis.dienen_eind,
 			"title":"1920 · Een dienstmeisje naar Amsterdam","left":"Urk","right":"Amsterdam"},
 		MONUMENT:{"date":Reis.ONTHULLING,"start":reis.monument_start,"end":reis.monument_eind,
@@ -459,6 +462,10 @@ func _tour_restore(seconds:float,above:bool)->void:
 func _shot_year(shot:Reis.Shot,u:float)->float:
 	var path:Array=[]
 	match shot.lens:
+		"ijsvlet":
+			# The route is a reconstruction, not a two-year voyage.
+			if _deel_id==IJSVLET:return shot.start
+			return lerpf(shot.start,shot.finish,smoothstep(39.6,44.,lerpf(shot.action.x,shot.action.y,u)))
 		"bagger":
 			# Stay at the vessel during the cutaway. Recover the tow and
 			# the original end of the harbour shot before the dike scene.
@@ -539,6 +546,7 @@ func _clear_lenses()->void:
 	_voorbeeld("",0.)
 
 func _clear_chapters()->void:
+	board.ijstocht.clear(board)
 	board.amstel.patrol=false
 	board.groei.harbour=false
 	for node in [board.pilot,board.fish,board.dorp,board.eiland,board.polder,board.groei,board.leven,board.zee]:
@@ -559,8 +567,13 @@ func _release_journey()->void:
 		reis_tijd=-1.
 		beeld=-1
 		_clear_lenses()
+		var winter:bool=board.ijstocht.lesson
 		_clear_chapters()
 		if board.visible:
+			# Stopping in a close view of the lead would leave only water.
+			if winter:
+				board.held_view=Vector3.ZERO
+				board.current=board.target()
 			board.touring=false
 			board.held_view=Vector3.ZERO if board.morgen.lesson else board.current
 			board.set_projection()
@@ -711,6 +724,11 @@ func _chapter_view(lens:String,t:float,phase:float,elapsed:float)->void:
 	board.polder.baggerseconden=elapsed if lens=="bagger" else -1.
 	board.polder.pompseconden=elapsed if lens=="pomp" else -1.
 	board.leven.lesson=lens=="leven"
+	board.ijstocht.lesson=lens=="ijsvlet"
+	board.ijstocht.seconds=phase if board.ijstocht.lesson else 0.
+	# In the standalone version the clock ends on the completed route.
+	if lens=="ijsvlet" and _deel_id==IJSVLET:
+		board.ijstocht.seconds=minf(phase,board.ijstocht.TERUG)
 	board.groei.lesson=lens in ["groei","kade"]
 	board.groei.harbour=lens=="kade"
 	board.zee.lesson=lens=="zee"
@@ -767,6 +785,8 @@ func _feedback()->void:
 	if beeld<0 or journey==Leg.OFF or not canvas.visible:return
 	if board.visible and not board.morgen.lesson:
 		interface.date_label.text=str(floori(selected_date)) if selected_date<MODERN_DATE else "Heden"
+		if board.ijstocht.lesson and board.ijstocht.seconds<=board.ijstocht.TERUG:
+			interface.date_label.text="Rond 1900"
 	_show_shot(reis.shots[beeld])
 
 # Sort by the destination, never by the numerical command ID. The

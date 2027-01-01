@@ -33,6 +33,7 @@ func past(t:float)->void:
 	if attached:
 		groei.clear()
 		leven.clear()
+		ijstocht.clear(self)
 		morgen.reset(self)
 		surface.set_shader_parameter("future_survey",false)
 		zee.reset()
@@ -65,6 +66,7 @@ func display(t:float,first:Vector2,last:Vector2)->void:
 	_shore_grid(false)
 	super.display(t,first,last)
 
+var ijstocht:=preload("res://scripts/ijstocht_07C.gd").new()
 var leven:=preload("res://scripts/leven_06Y.gd").new()
 var morgen:=preload("res://scripts/toekomst_06X1.gd").new()
 var zee:=preload("res://scripts/visreis_06X.gd").new()
@@ -108,6 +110,8 @@ func attach(field)->void:
 	koelvervoer.install(self)
 	region.add_child(leven)
 	leven.install(self)
+	region.add_child(ijstocht)
+	ijstocht.install()
 
 func animate_traffic(delta:float)->void:
 	if not morgen.lesson and not zee.lesson and visible and in_works and koelvervoer.visible:
@@ -136,6 +140,9 @@ func target()->Vector3:
 	if mode in DISTRICTS and present_position>=.999:return DISTRICTS[mode]
 	if _keep_survey() and held_view.y<=0.:
 		var f:=morgen.framing()
+		return Vector3(f.x,f.y,f.z)
+	if ijstocht.active(self):
+		var f:=ijstocht.framing(self)
 		return Vector3(f.x,f.y,f.z)
 	if leven.lesson and mode=="urk" and not port_only and held_view.y<=0.:
 		var f:=leven.framing(year)
@@ -187,6 +194,7 @@ func set_projection()->void:
 	koelvervoer.move(self,morgen.seconds if morgen.lesson else clock)
 	morgen.refresh(self)
 	leven.refresh(self)
+	ijstocht.refresh(self)
 	if not morgen.lesson:surface.set_shader_parameter("future_survey",mode in DISTRICTS and urban.amount>.001)
 	buurten.present(urban.amount,morgen.year if morgen.lesson else 0.,forest_enabled)
 	picture.self_modulate=Color.WHITE.lerp(Color(.49,.62,.82),polder.dusk)
@@ -194,6 +202,11 @@ func set_projection()->void:
 # The touch layout draws the same source lines in points, outside the
 # downsampled labels. Leave the original attribution on other platforms.
 var mobile_credits := false
+
+func _label_offset(text:String,offset:Vector2)->Vector2:
+	# Leave the walking route southeast of Ramspol clear.
+	if text=="Ramspol" and ijstocht.active(self):return offset
+	return super._label_offset(text,offset)
 
 func _captions()->void:
 	if in_works and not mobile_credits:buurten.credit(self)
@@ -208,6 +221,9 @@ func _captions()->void:
 		return
 	if _keep_survey() and not muted and in_works:
 		morgen.captions(self)
+		return
+	if ijstocht.active(self) and in_works and not muted:
+		ijstocht.captions(self)
 		return
 	if leven.lesson and not muted and in_works and not port_only and mode=="urk":
 		leven.captions(self)
@@ -281,7 +297,10 @@ func _position_camera(pitch:float)->void:
 	if future:pitch=lerpf(deg_to_rad(morgen.inclination()),PI*.5,top)
 	var life:=leven.lesson and mode=="urk" and not port_only and held_view.y<=0.
 	if life:pitch=lerpf(deg_to_rad(lerpf(32.,51.,smoothstep(52.,315.,current.y))),PI*.5,top)
+	var winter:=ijstocht.active(self)
+	if winter:pitch=lerpf(deg_to_rad(ijstocht.inclination(self)),PI*.5,top)
 	super._position_camera(pitch)
+	if winter:camera.position.y+=ijstocht.framing(self).w*(1.-top)
 	if life:camera.position.y+=leven.framing(year).w*(1.-top)
 	if future:camera.position.y+=morgen.framing().w*(1.-top)
 	if offshore:camera.position.y+=zee.framing().w*(1.-top)
