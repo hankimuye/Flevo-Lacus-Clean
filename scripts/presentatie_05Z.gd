@@ -118,6 +118,9 @@ func _look(above:bool)->void:
 
 func _fit()->void:
 	if not active:return
+	if is_instance_valid(app.get("mac_viewer")):
+		app.mac_viewer.layout()
+		return
 	var room:Vector2=app.interface.root.size
 	var k:=minf(room.x/hud.size.x,room.y/hud.size.y)
 	hud.scale=Vector2.ONE*k

@@ -191,6 +191,12 @@ func _gate(where:Vector3,closed:bool)->void:
 	names.draw_arc(p,9.,0.,TAU,32,DARK,4.,true)
 	names.draw_arc(p,9.,0.,TAU,32,GOLD if closed else WHITE,2.,true)
 
+# Map labels follow the lens. The distance ruler and attribution stay
+# in logical screen points, pinned to the lower corners of the visible map.
+func fixed_overlay()->Transform2D:
+	if scale==Vector2.ONE:return Transform2D.IDENTITY
+	return names.get_transform().scaled(scale).affine_inverse()
+
 func _captions()->void:
 	if not view_ready:return
 	tag_rects.clear()
@@ -236,12 +242,18 @@ func _captions()->void:
 	var unit:=1 if current.y<5000 else 2 if current.y<14000 else (5 if current.y<39000 else 10)
 	var meters:=100 if current.y<650. else (200 if current.y<2000. else unit*1000)
 	# The scale must fit before the scrubber during a continuous zoom.
-	while float(meters)*size.y/camera.size>174.:
-		meters=1000 if meters==2000 else (500 if meters==1000 else meters/2)
-	var x:=float(meters)*size.y/camera.size
+	var pixels:=size.y/camera.size
 	var y:=size.y-24.
+	if scale!=Vector2.ONE:
+		names.draw_set_transform_matrix(fixed_overlay())
+		pixels=size.y*scale.y/screen.get_camera_3d().size
+		y=size.y*scale.y-70. # Leave Haven and Wegen free.
+	while float(meters)*pixels>174.:
+		meters=1000 if meters==2000 else (500 if meters==1000 else meters/2)
+	var x:=float(meters)*pixels
 	names.draw_line(Vector2(24,y),Vector2(24+x,y),WHITE,2.,true)
 	for left in [24.,24.+x]:names.draw_line(Vector2(left,y-5),Vector2(left,y+2),WHITE,2.,true)
 	var lab:="%d m"%meters if meters<1000 else "%d km"%int(meters/1000)
 	names.draw_string_outline(ThemeDB.fallback_font,Vector2(23,y-9),lab,HORIZONTAL_ALIGNMENT_LEFT,-1,14,3,DARK)
 	names.draw_string(ThemeDB.fallback_font,Vector2(23,y-9),lab,HORIZONTAL_ALIGNMENT_LEFT,-1,14,WHITE)
+	if scale!=Vector2.ONE:names.draw_set_transform_matrix(Transform2D.IDENTITY)

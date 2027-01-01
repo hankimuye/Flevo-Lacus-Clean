@@ -36,8 +36,11 @@ func _ready() -> void:
 	_title.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	paper.add_child(_title)
 	_title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	if OS.has_feature("ios") or "--ios-preview" in OS.get_cmdline_user_args():
-		_mobile_background(paper)
+	var args := OS.get_cmdline_user_args()
+	if OS.has_feature("ios") or "--ios-preview" in args:
+		_striped_background(paper, "ios")
+	elif OS.has_feature("macos") or "--mac-preview" in args:
+		_striped_background(paper, "macos")
 	_track.name = "Laadbalk"
 	_track.color = Color("#d5d5d5")
 	_title.add_child(_track)
@@ -49,8 +52,8 @@ func _ready() -> void:
 	_place_bar()
 	_advance(&"artwork")
 
-func _mobile_background(paper: ColorRect) -> void:
-	paper.color = ProjectSettings.get_setting("application/boot_splash/bg_color.ios")
+func _striped_background(paper: ColorRect, platform: String) -> void:
+	paper.color = ProjectSettings.get_setting("application/boot_splash/bg_color." + platform)
 	var stripe := AtlasTexture.new()
 	stripe.atlas = _title.texture
 	stripe.region = Rect2(STRIP)

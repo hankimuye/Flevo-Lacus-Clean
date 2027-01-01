@@ -328,7 +328,9 @@ func present(amount:float,year:float,plants:bool)->void:
 func credit(b)->void:
 	if not is_visible_in_tree() or not b.camera.get_cull_mask_value(19):return
 	# In the ordinary view the local time slider and compass use the last 57 px.
-	var pos:=Vector2(b.names.size.x-438.,b.names.size.y-(67. if b.show_distance_scale else 9.))
+	var pane:Vector2=b.names.size*b.scale
+	b.names.draw_set_transform_matrix(b.fixed_overlay())
+	var pos:=Vector2(pane.x-438.,pane.y-(67. if b.show_distance_scale else 9.))
 	if detail:
 		var caption:="© 3DBAG by tudelft3d and 3DGI"
 		var above:=pos-Vector2(0.,18.)
@@ -336,3 +338,4 @@ func credit(b)->void:
 		b.names.draw_string(ThemeDB.fallback_font,above,caption,HORIZONTAL_ALIGNMENT_RIGHT,428.,13,Color("fff9e8"))
 	b.names.draw_string_outline(ThemeDB.fallback_font,pos,CREDIT,HORIZONTAL_ALIGNMENT_RIGHT,428.,13,3,Color("163240da"))
 	b.names.draw_string(ThemeDB.fallback_font,pos,CREDIT,HORIZONTAL_ALIGNMENT_RIGHT,428.,13,Color("fff9e8"))
+	b.names.draw_set_transform_matrix(Transform2D.IDENTITY)

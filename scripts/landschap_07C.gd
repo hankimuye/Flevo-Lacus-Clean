@@ -56,6 +56,18 @@ var beeld:=-1
 var _kaartje:=""
 var _illustratie:=Control.new()
 var _illustratie_tijd:=0.
+var mac_viewer
+
+func _ruler_pixels_per_metre()->float:
+	if not is_instance_valid(mac_viewer):return super._ruler_pixels_per_metre()
+	# A bookmark can change the camera before the next render tick.
+	return mac_viewer.pane.y/mac_viewer.surface._wide_span(field.regional.camera)
+
+func _fit()->void:
+	if is_instance_valid(mac_viewer):
+		if not presentation.active:mac_viewer.layout()
+	else:
+		super._fit()
 
 func _ready()->void:
 	# Only the application launch owns the window. An atlas instantiated
@@ -119,6 +131,10 @@ func _ready()->void:
 	board.add_child(trouwboek)
 	layers.areas.toggled.connect(_kies_gewesten)
 	presentation.hud.visibility_changed.connect(_gewesten_formaat)
+	if not is_instance_valid(ios_viewer) and (OS.has_feature("macos") or "--mac-preview" in OS.get_cmdline_user_args()):
+		mac_viewer=preload("res://scripts/mac_viewer.gd").new()
+		add_child(mac_viewer)
+		mac_viewer.install(self)
 	_feedback()
 	if title:
 		move_child(title,-1)
@@ -987,6 +1003,7 @@ func _voorbeeld_kader()->Rect2:
 	# Keep desktop controls free below the map. On iOS the transport
 	# lives outside the map, and the wide-view date is at top left.
 	var bottom:=safe.end.y-(8. if mobile else 62.)
+	if is_instance_valid(mac_viewer) and presentation.active:bottom=safe.end.y-108.
 	if _kaartje=="mela":
 		var width:=minf(336.,pane.x-24.)
 		var left:=safe.position.x+floorf((pane.x-width)*.5) if mobile else 12.

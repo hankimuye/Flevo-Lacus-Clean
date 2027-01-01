@@ -18,7 +18,7 @@ func formaat()->void:
 	if not is_visible_in_tree():return
 	# Het kaartvlak wordt op een telefoon soms in één richting uitgerekt.
 	var kaart:=get_parent_control()
-	var vlak:Vector2=mobiel.map.size if mobiel else kaart.size
+	var vlak:Vector2=mobiel.map.size if mobiel else kaart.size*kaart.scale
 	if vlak.x<=0. or vlak.y<=0.:return
 	var vrij:Rect2=mobiel.safe_map if mobiel else Rect2(Vector2.ZERO,vlak)
 	var factor:=minf(vrij.size.x*.37/size.x,vrij.size.y*(.36 if mobiel else .33)/size.y)

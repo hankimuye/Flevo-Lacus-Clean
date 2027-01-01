@@ -32,7 +32,14 @@ func text_fits()->bool:
 	var head:Rect2=app.topic.get_rect()
 	var body:Rect2=app.intro.get_rect()
 	var note:Rect2=app.fine.get_rect()
-	var ok:=head.end.y<=body.position.y+.1 and body.end.y<=note.position.y+.1 and note.end.y<=(394. if app.key_box.visible else 457.)
+	var limit:=394. if app.key_box.visible else 457.
+	if is_instance_valid(app.get("mac_viewer")):
+		# Measure the real lower controls, which follow the window bottom.
+		limit=app.rail.size.y-88.
+		for item in [app.key_box,app.year_group,app.guide]:
+			if item.visible:limit=minf(limit,item.position.y)
+		if not app.fine.visible or app.fine.text.is_empty():note.size.y=0.
+	var ok:=head.end.y<=body.position.y+.1 and body.end.y<=note.position.y+.1 and note.end.y<=limit
 	if not ok:print("TEXT ",app.selected_date," ",app.topic.text," ",head," ",body," ",note)
 	return ok
 

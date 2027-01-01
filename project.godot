@@ -8,6 +8,7 @@ config/icon="res://assets/flevo_lacus_icon.png"
 boot_splash/image="res://assets/flevo_lacus_splash.png"
 boot_splash/bg_color=Color(1, 1, 1, 1)
 boot_splash/bg_color.ios=Color(0.898, 0.361, 0.435, 1)
+boot_splash/bg_color.macos=Color(0.898, 0.361, 0.435, 1)
 boot_splash/stretch_mode=1
 config/version="1.0"
 run/max_fps.ios=60

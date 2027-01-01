@@ -11,6 +11,16 @@ Voor verkoop via de App Store gebruik je [de afzonderlijke instructies voor de w
 
 De kaarten staan in de projectmap. Laat de zipbestanden in `maps/` ingepakt. Voor het afspelen in de editor zijn geen inloggegevens, exporttemplates of aparte GIS-programma’s nodig.
 
+## Kaart en verhaal
+
+Op de Mac past de kaart zich aan de vorm van het venster aan. Links staat het verhaal en onderaan de tijdlijn. Maak het venster breder of hoger om meer ruimte aan de kaart te geven. Met **M** of **Kaartvullend** gebruik je het hele venster voor de kaart. **Esc** brengt je terug bij het verhaal op hetzelfde punt in de reis.
+
+Je kunt de vensterindeling ook op een ander platform met Godot 4.8 controleren. Deze test gebruikt vijf vensterformaten en schakelt tussen de kaart met tekst en de kaartvullende weergave.
+
+```sh
+godot --headless --path . --script res://tests/test_mac_viewer.gd -- --mac-preview
+```
+
 ## Een zelfstandige app maken
 
 1. Kies **Editor → Manage Export Templates** in Godot en installeer de macOS-templates die bij deze editorversie horen.

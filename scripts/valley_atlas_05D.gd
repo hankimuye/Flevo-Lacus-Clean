@@ -52,7 +52,7 @@ func _feedback()->void:
 		first_row=pre
 		panel_mode=-1
 	var display_forms:bool=not board.visible and field.shown_source=="model" and selected_date< -2749.
-	key_box.position.y=376. if display_forms else 393.
+	key_box.position.y=rail.size.y-(168. if display_forms else 151.)
 	super._feedback()
 	if not is_instance_valid(valley_key):return
 	valley_key.visible=display_forms

@@ -66,6 +66,7 @@ func _progress(stage: StringName, fraction: float, cover, app) -> void:
 
 func _run() -> void:
 	var mobile := OS.has_feature("ios") or "--ios-preview" in OS.get_cmdline_user_args()
+	var striped := mobile or OS.has_feature("macos") or "--mac-preview" in OS.get_cmdline_user_args()
 	if mobile: root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	if current_scene == null:
 		var result := change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
@@ -84,10 +85,10 @@ func _run() -> void:
 	var title: TextureRect = paper.get_child(0)
 	_check(title.texture.resource_path == ProjectSettings.get_setting("application/boot_splash/image") and title.texture.get_size() == Vector2(1920,1080), "Same 1920 × 1080 artwork as the native splash")
 	_check(title.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and title.expand_mode == TextureRect.EXPAND_IGNORE_SIZE, "Full title and subtitle retain their proportions")
-	if mobile:
-		_check(paper.color != Color.WHITE and _stripes_cover(paper, title), "Mobile background already covers the first frame")
+	if striped:
+		_check(paper.color != Color.WHITE and paper.color == ProjectSettings.get_setting("application/boot_splash/bg_color.ios") and _stripes_cover(paper, title), "Mac and iOS share a striped background from the first frame")
 	else:
-		_check(paper.color == Color.WHITE and not paper.has_node("Strepen"), "Desktop keeps its white background")
+		_check(paper.color == Color.WHITE and not paper.has_node("Strepen"), "Other platforms keep their white background")
 	_check(title.is_visible_in_tree() and title.get_global_rect() == root.get_visible_rect(), "Entire window covered before the map loads")
 	_check(cover.progress > 0.0 and cover.progress < 0.1, "The first frame shows the start of the bar")
 	previous = cover.progress
@@ -98,7 +99,7 @@ func _run() -> void:
 			Vector2i(1024,768), Vector2i(390,844), Vector2i(1206,2622), Vector2i(2622,1206)]:
 		root.size = dim
 		fits = fits and _in_band(cover, previous)
-		if mobile: _check(_stripes_cover(paper, title), "Stripes cover all edges behind the title at " + str(dim))
+		if striped: _check(_stripes_cover(paper, title), "Stripes cover all edges behind the title at " + str(dim))
 	root.size = initial_size
 	_check(fits, "Bar stays between subtitle and stripes in wide, tall and portrait windows")
 	_click(root.get_visible_rect().get_center())
