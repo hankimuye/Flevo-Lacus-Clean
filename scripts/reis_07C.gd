@@ -32,6 +32,13 @@ var duration:=0.
 var keulen_start:=0.
 var keulen_terug:=0.
 var keulen_eind:=0.
+# The storm and the commemoration have their own place in the chronology.
+const STORM:=1883.+64./365. # 6 March, end of the storm night
+const ONTHULLING:=1968.+131./366. # 11 May, a leap year
+var ramp_start:=0.
+var ramp_eind:=0.
+var monument_start:=0.
+var monument_eind:=0.
 var dienen_start:=0.
 var dienen_eind:=0.
 var _year:=-9050.
@@ -226,9 +233,14 @@ func _eiland()->void:
 	local(1870.,"dorp",1867.95)
 	local(1875.46,"dorp",1870.95)
 	local(1875.77,"leven",1875.55)
-	local(1885.,"dorp",1878.)
+	local(1882.,"dorp",1878.)
+	add(STORM,"fish",["1882","UK en een nummer","Op Urk worden 179 grote vissersschepen ingeschreven. Elk schip krijgt de letters UK en een eigen nummer. Zo is op zee te zien waar het thuishoort."])
+	ramp_start=duration
+	add(STORM,"storm",["5 OP 6 MAART 1883","De storm van 1883","In de nacht van 5 op 6 maart overvalt een noordwesterstorm de vissers op de Noordzee. Acht Urker schuiten vergaan. Meer dan 25 Urker vissers komen om."],Vector2.ZERO,19.)
+	add(STORM,"thuis",["URK","De kinderen die achterblijven","Op Urk verliezen meer dan vijftig kinderen hun vader. Vier van hen verliezen diezelfde nacht ook hun opa. De jongste is nog maar een halfjaar oud."],Vector2.ZERO,19.)
+	ramp_eind=duration
 	local(1886.,"dorp",1885.97)
-	local(1889.,"fish",1886.96)
+	add(1889.,"fish",["URK","Ook de kleine boten","Nu krijgen ook kleine boten, zoals jollen en roeiboten, een nummer. Eind 1886 staan er ruim 260 vaartuigen op de lijst van Urk."])
 	local(1890.,"fish",1889.)
 	local(1890.26,"fish",1890.19)
 	local(1890.349,"fish",1890.33)
@@ -326,7 +338,12 @@ func _polder()->void:
 	local(1966.3,"kade",1965.9)
 	local(1967.58,"groei",1966.8)
 	add(1967.774,"ketel",["AUGUSTUS 1967","Pijlers in het Ketelmeer","Op stevige voeten in het meer komen pijlers. Daarop rust straks het wegdek. De volgorde waarin je de pijlers ziet verschijnen is een reconstructie."])
-	add(1968.6,"follow",["ZUIDELIJK FLEVOLAND","De laatste grote polder","Na de sluiting van de dijk in 1967 malen de pompen het water weg. In 1968 valt Zuidelijk Flevoland droog. De Knardijk scheidt nu twee polders."])
+	add(ONTHULLING,"follow",["ZUIDELIJK FLEVOLAND","De eerste stroken land","In oktober 1967 gaat de dijk rond Zuidelijk Flevoland dicht. De gemalen pompen het water weg. In februari 1968 steken de eerste stroken land boven water uit."])
+	monument_start=duration
+	add(ONTHULLING,"namen",["URK","De namen op de muur","In de loop van de tijd zijn honderden Urker vissers op zee omgekomen. Vaak is er geen graf. Urkers zamelen geld in voor een monument. Op de muur staan ook namen uit 1883."],Vector2.ZERO,21.)
+	add(ONTHULLING,"monument",["11 MEI 1968","Het Vissersmonument","Op 11 mei 1968 onthult koningin Juliana het Vissersmonument op Urk. De bronzen vissersvrouw kijkt over haar schouder naar zee. Zij staat voor de mensen die achterbleven."],Vector2.ZERO,19.)
+	monument_eind=duration
+	add(1968.6,"follow",["ZUIDELIJK FLEVOLAND","De laatste grote polder","Op 29 mei 1968 wordt Zuidelijk Flevoland droog verklaard. De Knardijk ligt nu tussen twee polders."])
 	add(1969.08,"ketel",["KETELMEER","Een brug vanaf beide oevers","De opritten verkleinen de afstand die de brug moet overspannen. Boven het water werken de bouwers vanaf de pijlers verder."])
 	add(1969.75,"ketel",["KETELBRUG","In evenwicht","Aan beide kanten van een pijler komt tegelijk een betonnen stuk wegdek. Zo blijft het geheel in evenwicht. De delen groeien naar elkaar toe."])
 	local(1970.,"groei",1969.93)

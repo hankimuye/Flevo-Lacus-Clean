@@ -65,6 +65,29 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	shell._home()
 	await settle()
 	check(not trip.visible and home(), "Leave Amsterdam " + str(points))
+	var panel = app.vissersleed
+	for episode in [app.RAMPJAAR,app.MONUMENT]:
+		app._book_date(app.book.get_item_index(episode))
+		app._pause()
+		await settle()
+		var fits := true
+		for seconds in [1.,29.]:
+			app._seek_trip(seconds)
+			await settle()
+			var art = panel.ramp if episode == app.RAMPJAAR else panel.gedenkteken
+			var rect: Rect2 = panel.get_global_rect()
+			var image_size: Vector2 = rect.size / shell.content.scale
+			fits = fits and art.is_visible_in_tree() and shell.map_rect.encloses(rect)
+			fits = fits and absf(image_size.aspect() - panel.size.aspect()) < .0001
+			fits = fits and art.get_global_rect().grow(.1).encloses(panel.prent.get_global_rect())
+		check(fits, "Maritime history fits " + str(points) + " " + str(episode))
+		if points.x>points.y:
+			shell._toggle_wide()
+			await settle()
+			check(panel._date_above and panel._lines.size()<=3 and not panel.get_global_rect().intersects(shell.mini_date.get_global_rect()), "Large panorama with caption " + str(points))
+		shell._home()
+		await settle()
+		check(not panel.visible and home(), "Leave panorama " + str(points))
 	print("Layout ",points," map ",shell.map_rect, " controls ", shell.controls.size, " info ",shell.info.size)
 	await click(shell.menu)
 	check(shell.drawer.visible and limits.encloses(shell.panel_close.get_global_rect()), "Drawer fits " + str(points))

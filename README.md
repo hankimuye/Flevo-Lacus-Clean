@@ -4,11 +4,13 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-**Testversie 07C-09 · Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dochter met de boot en de trein naar Amsterdam. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **51:42**.
+**Testversie 07C-10 · De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **44:04**. Bij **69:28** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
+
+**Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dochter met de boot en de trein naar Amsterdam. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **52:35**.
 
 **Van Keulen naar Urk en terug** · Kies bij **Ga naar periode** de reis van **1225** via Deventer of Zutphen. De heenreis is een reconstructie. Volg de wagen en het schip op de kaart, bekijk het bezoek aan de hof in 3D en reis met de kameraar terug naar de abdij. De losse reis duurt ruim vijf minuten, bij het tijdelijke testtempo **4×** ongeveer 76 seconden.
 
-**Hele reis** vertelt de geschiedenis van de ijstijden tot nu in ongeveer 79 minuten en volgt de variant via Deventer. De teller toont steeds de tijd bij 1×. **Afspelen** geeft vanaf het begin een overzicht van ongeveer 27 minuten. De oudere desktopdownloads hieronder bevatten deze wijzigingen nog niet.
+**Hele reis** vertelt de geschiedenis van de ijstijden tot nu in ongeveer 81 minuten en volgt de variant via Deventer. De teller toont steeds de tijd bij 1×. **Afspelen** geeft vanaf het begin een overzicht van ongeveer 27 minuten. De oudere desktopdownloads hieronder bevatten deze wijzigingen nog niet.
 
 [Verhaal en bediening](docs/poc-07c/verhaal.md) · [Gewesten, heren en vrouwen van Urk](docs/poc-07c/gewesten.md) · [Reliëf, begroeiing en dieren](docs/poc-07c/landschap.md) · [Dijken, gemaal, brug en gemeentegrenzen](docs/poc-07c/water.md)
 

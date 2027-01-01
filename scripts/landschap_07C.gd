@@ -14,6 +14,11 @@ const KEULEN_TERUG:=280262
 const KEULEN_MENU:=[KEULEN_REIS,KEULEN_ZUTPHEN,KEULEN_TERUG]
 var keulen:=preload("res://scripts/keulen_kaart_07C.gd").new()
 const DIENEN:=280263
+const RAMPJAAR:=280264
+const MONUMENT:=280265
+var vissersleed:=preload("res://scripts/vissersleed_07C.gd").new()
+var _deelreizen:={}
+var _deel_id:=-1
 var dienen:=preload("res://scripts/dienen_kaart_07C.gd").new()
 var _kort_begin:=-1.
 var _kort_eind:=-1.
@@ -46,6 +51,14 @@ func _ready()->void:
 	super._ready()
 	if not unified or not board.view_ready:return
 	reis.build(board)
+	_deelreizen={
+		RAMPJAAR:{"date":Reis.STORM,"start":reis.ramp_start,"end":reis.ramp_eind,
+			"title":"1883 · De storm op de Noordzee","left":"Storm","right":"Op Urk"},
+		DIENEN:{"date":1920.,"start":reis.dienen_start,"end":reis.dienen_eind,
+			"title":"1920 · Een dienstmeisje naar Amsterdam","left":"Urk","right":"Amsterdam"},
+		MONUMENT:{"date":Reis.ONTHULLING,"start":reis.monument_start,"end":reis.monument_eind,
+			"title":"1968 · Het Vissersmonument","left":"Namen","right":"Beeld"}
+	}
 	for shot in reis.shots:
 		if shot.start==OLD_TIMES[0][1]:
 			_kaart_start=shot.at
@@ -65,11 +78,12 @@ func _ready()->void:
 	field.add_child(gewesten)
 	field.add_child(keulen)
 	board.add_child(dienen)
+	board.add_child(vissersleed)
 	layers.areas.toggled.connect(_kies_gewesten)
 	presentation.hud.visibility_changed.connect(_gewesten_formaat)
 
 func _gewesten_formaat()->void:
-	for kaart in [keulen,dienen]:
+	for kaart in [keulen,dienen,vissersleed]:
 		kaart.expanded=presentation.active
 		kaart.formaat()
 	gewesten.expanded=presentation.active
@@ -117,10 +131,11 @@ func _sync_island_seek()->void:
 	seek.set_block_signals(true)
 	seek.min_value=0.
 	seek.set_block_signals(false)
-	if _kort_begin>=0.:
-		seek.get_parent().get_child(0).text="Urk"
-		seek.get_parent().get_child(1).text="Amsterdam"
-		seek.tooltip_text="Volg de reis van Urk naar Amsterdam."
+	if _deelreizen.has(_deel_id):
+		var clip:Dictionary=_deelreizen[_deel_id]
+		seek.get_parent().get_child(0).text=clip.left
+		seek.get_parent().get_child(1).text=clip.right
+		seek.tooltip_text=clip.title
 		seek.set_value_no_signal(inverse_lerp(_kort_begin,_kort_eind,reis_tijd)*seek.max_value)
 		return
 	seek.get_parent().get_child(0).text="1617"
@@ -182,10 +197,12 @@ func _open_deelreis(id:int)->void:
 	field.regional.lock_amount=0.
 	steady_view.set_pressed_no_signal(false)
 	book.select(0)
-	if id==DIENEN:
-		_open_urk(1920.,false)
-		_kort_begin=reis.dienen_start
-		_kort_eind=reis.dienen_eind
+	if _deelreizen.has(id):
+		var clip:Dictionary=_deelreizen[id]
+		_open_urk(clip.date,false)
+		_deel_id=id
+		_kort_begin=clip.start
+		_kort_eind=clip.end
 	else:
 		var above:bool=board.overhead if board.visible else field.angle=="top"
 		pick_year(1225.)
@@ -401,6 +418,8 @@ func _render_tour(seconds:float)->void:
 		keulen.toon(terug,int(shot.action.x),elapsed,shot.copy[2],_via_zutphen,leg_time)
 	elif shot.lens=="dienen":
 		dienen.toon(seconds-reis.dienen_start,shot.copy[2])
+	elif shot.lens in vissersleed.SCENES:
+		vissersleed.toon(shot.lens,elapsed,shot.seconds,shot.copy[2],seconds-reis.monument_start)
 	_show_story(shot.copy)
 	_kaartwaarde=interface.slider.value
 	_sync_reis()
@@ -433,6 +452,7 @@ func _clear_chapters()->void:
 
 func _release_journey()->void:
 	if journey!=Leg.OFF:
+		_deel_id=-1
 		_kort_begin=-1.
 		_kort_eind=-1.
 		_via_zutphen=false
@@ -630,7 +650,7 @@ func _period_key(id:int)->float:
 		14:2000.,15:2027.,HEEL_URK:2027.,OOST_URK:2027.,PLAY_ROADS:1946.,280001:1946.,280002:1964.5,
 		19401114:1940.869,19401129:1940.91,19450805:1945.592,19450809:1945.603,
 		19671011:1967.775,1967:board.dates[14],1968:board.dates[15],1956:board.dates[12],1957:board.dates[13]}
-	if id==DIENEN:return 1920.
+	if _deelreizen.has(id):return _deelreizen[id].date
 	if id in KEULEN_MENU or id==PLAY_VISIT:return 1225.
 	if HEREN.has(id):return HEREN[id]
 	if fixed.has(id):return fixed[id]
@@ -664,7 +684,7 @@ func _perioden()->void:
 	book.add_item("1225 · Keulen – Urk en terug via Deventer",KEULEN_REIS)
 	book.add_item("1225 · Keulen – Urk en terug via Zutphen",KEULEN_ZUTPHEN)
 	book.add_item("1225 · Terugreis van Urk naar Keulen",KEULEN_TERUG)
-	book.add_item("1920 · Een dienstmeisje naar Amsterdam",DIENEN)
+	for id:int in _deelreizen:book.add_item(_deelreizen[id].title,id)
 	var items:=[]
 	for i in range(1,book.item_count):
 		var id:int=book.get_item_id(i)
@@ -698,7 +718,7 @@ func _book_date(index:int)->void:
 	if not _detail_copy.is_empty():
 		_detail_copy=[]
 		_voorbeeld("",0.)
-	if id==DIENEN or id in KEULEN_MENU:
+	if _deelreizen.has(id) or id in KEULEN_MENU:
 		_open_deelreis(id)
 		return
 	if not HEREN.has(id) and id not in [JAGERS,BEKER,MELA,LOTERIJ,ELTEN,CHARTER] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
@@ -758,6 +778,7 @@ func _voorbeeld(lens:String,elapsed:float)->void:
 	if not is_instance_valid(_illustratie):return
 	if lens not in ["keulen_heen","keulen_terug"]:keulen.hide()
 	if lens!="dienen":dienen.hide()
+	if lens not in vissersleed.SCENES:vissersleed.hide()
 	var show_map:=Gewesten.PAGES.has(lens)
 	if journey==Leg.OFF and show_map:_vrije_kaart=true
 	gewesten.select(lens if show_map else (Gewesten.at(selected_date) if _vrije_kaart else ""))

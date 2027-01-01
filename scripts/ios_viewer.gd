@@ -336,6 +336,8 @@ func _fit_surface() -> void:
 		app.keulen.fit_mobile(map.size, mini_date.visible)
 	if is_instance_valid(app.get("dienen")):
 		app.dienen.fit_mobile(map.size, mini_date.visible)
+	if is_instance_valid(app.get("vissersleed")):
+		app.vissersleed.fit_mobile(map.size, mini_date.visible)
 
 func _process(_delta: float) -> void:
 	if OS.has_feature("ios"): _resize_if_needed()

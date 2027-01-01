@@ -1,5 +1,5 @@
 extends Control
-## Shared layout for the two north-up journey maps. The drawing surface
+## Shared layout for the journey maps and panoramas. The drawing surface
 ## fills the same safe area on both the landscape and the island board.
 var prent:Control
 var _small_picture:=Vector2(6,-62)
@@ -56,13 +56,16 @@ func formaat()->void:
 	var room:=pane-Vector2(12.,top+bottom)
 	if room.x<=0. or room.y<=0.:return
 	compact=mobile and (room.x<670. or room.y<335.)
-	size=Vector2(380.,clampf(380.*room.y/room.x,272.,461.)) if compact else FRAME
+	_layout_content(room)
 	var factor:=minf(room.x/size.x,room.y/size.y)
 	scale=field/pane*factor
 	position=(Vector2(6.,top)+(room-size*factor)*.5)*field/pane
+	queue_redraw()
+
+func _layout_content(room:Vector2)->void:
+	size=Vector2(380.,clampf(380.*room.y/room.x,272.,461.)) if compact else FRAME
 	prent.scale=Vector2.ONE*(.335 if compact else 1.)
 	prent.position=Vector2(0,size.y)+_small_picture if compact else Vector2(380,87)
-	queue_redraw()
 
 func _along(path:PackedVector2Array,u:float)->Vector2:
 	var length:=0.

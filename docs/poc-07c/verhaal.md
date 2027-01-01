@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-09
+# Urk door de tijd · de reis van 07C-10
 
 ## De reis bekijken
 
@@ -31,11 +31,22 @@ In **Hele reis** zie je op vijf momenten een kaart met de streken rond Urk. De k
 
 Tijdens het vrij verkennen kun je vanaf 968 tot en met 1499 via **Lagen → Gewesten** dezelfde kaart aanzetten. Op iPhone en iPad staat die keuze in het menu onder **Kaartlagen**. Sleep de tijdschuif om verschillende perioden te vergelijken. Bij het starten van de rondleiding verschijnen de kaarten automatisch op de bijbehorende momenten.
 
-De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 298 passages en duurt op normaal tempo 78 minuten en 55 seconden.
+De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 304 passages en duurt op normaal tempo 80 minuten en 42 seconden.
+
+### De storm van 1883 en het Vissersmonument
+
+In de nacht van 5 op 6 maart 1883 vergaan acht Urker schuiten. Na de storm kijkt een vrouw vanuit een huis op Urk uit over het water. Naast haar staat een wieg. In 1968 zien we opnieuw een vrouw die uitkijkt over zee, ditmaal in brons. De namen op de muur verbinden de ramp van 1883 met de verliezen van andere generaties.
+
+| Ga naar periode | Hele reis | Duur bij 1× |
+| --- | ---: | ---: |
+| 1883 · De storm op de Noordzee | 44:04 | 38 seconden |
+| 1968 · Het Vissersmonument | 69:28 | 40 seconden |
+
+De teller geeft minuten en seconden aan. De twee verhalen zijn ook los te bekijken. In de volledige reis volgen we na de storm eerst de geschiedenis van het dorp. De onthulling valt op 11 mei 1968, tussen het zichtbaar worden van de eerste stroken land in Zuidelijk Flevoland en de [droogverklaring van 29 mei](https://www.flevolanderfgoed.nl/home/erfgoed/zuidelijk-flevoland-2/gemalen-3.html).
 
 ### Een dienstmeisje naar Amsterdam
 
-Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **51:42** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
+Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **52:35** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
 
 De reis rond 1920 is een anonieme reconstructie. De kaart toont de route schematisch. Het project *Urker dienstmeisjes* beschrijft [de overtocht en de treinverbinding](https://urkerdienstmeisjes.nl/vertelpunten/plek-van-vreugde-en-verdriet/) en [het werk bij Joodse gezinnen in Amsterdam](https://urkerdienstmeisjes.nl/vertelpunten/dienen-in-joods-amsterdam/).
 
@@ -43,7 +54,7 @@ De reis rond 1920 is een anonieme reconstructie. De kaart toont de route schemat
 
 Kies **4×** bij **Tempo** op de Mac of in het menu onder **Afspeeltempo** op iPhone of iPad. Het afspelen gaat dan vier keer zo snel. Bij de start van de app staat het tempo op **1×**. Wissel op elk moment terug naar **1×** om de tekst en de bewegingen te beoordelen.
 
-De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Door de reis naar Amsterdam verschuiven de latere passages vanaf 1920 met 32 seconden. Op 4× duurt de volledige reis ongeveer 19 minuten en 44 seconden.
+De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Op 4× duurt de volledige reis ongeveer 20 minuten en 11 seconden.
 
 ### Een animatie opnieuw bekijken
 
@@ -109,6 +120,18 @@ De [Canon van Urk over de Eerste Wereldoorlog](https://www.urkeruitgaven.nl/cano
 
 Zie [Urk, de ringdijk en de gemeentegrens](water.md) voor de aansluiting van de dijk, het droogvallen, de pomp, de toren bij de Ketelbrug en de zes uitbreidingen van het grondgebied.
 
+### De slachtoffers van de storm en de herdenking
+
+De [Canon van Urk](https://www.urkeruitgaven.nl/canon/de-groei-van-de-vloot/) beschrijft de registratie van de vloot. Daarom verschijnen de eerste UK-nummers in 1882. De uitbreiding van het register met kleinere vaartuigen komt bij 1886 aan bod.
+
+Voor de stormnacht lopen de tellingen uiteen. [A.J. Baarssen](https://ajbaarssen.com/2024/05/08/age-ras-kwam-om-bij-de-ramp-van-1883-maar-mist-bij-het-urker-vissersmonument/) volgt het *Algemeen Handelsblad* van 4 april 1883 en noemt 26 omgekomen Urkers en 56 kinderen die hun vader verloren. [Visserijnieuws](https://www.visserijnieuws.nl/nieuws/algemeen/16143/stormramp-1883) noemt 26 slachtoffers op acht schepen. Een [historisch overzicht uit 2014, blz. 9](https://hk-kortenhoef.nl/wp-content/uploads/2022/09/2014-2.pdf#page=9) noemt acht vergane schuiten, 28 doden en 52 kinderen. [Flevoland Erfgoed](https://www.flevolanderfgoed.nl/home/herinneringsmonumenten/noordoostpolder-4/urk-2/vissersmonument.html) noemt 29 omgekomen Urkers. De atlas houdt het daarom op meer dan 25 vissers en meer dan vijftig kinderen. Het gaat hier om de stormnacht. Een telling over het hele jaar kan anders uitvallen.
+
+Het voorbeeld van de vier kinderen die hun vader én opa verloren komt uit het onderzoek van Baarssen. De jongste was een halfjaar oud. De journalist beschreef bij een bezoek in april hoe de grootmoeder de wieg in beweging hield. De atlas gebruikt de wieg en een lege stoel om het gemis te laten zien. De kamer, het uitzicht en de vrouw bij het raam zijn een vrije verbeelding van de dagen na de storm.
+
+In 1958 verscheen in *Het Urkerland* een oproep om een monument op te richten voor de Urkers die door de jaren heen op zee waren omgekomen. De muur met naamplaten stond er in 1967. Op 11 mei 1968 onthulde koningin Juliana het Vissersmonument. Zie [Flevoland Erfgoed over het monument](https://www.flevolanderfgoed.nl/home/herinneringsmonumenten/noordoostpolder-4/urk-2/vissersmonument.html) en [Stichting Urker Uitgaven over de betekenis voor nabestaanden](https://www.urkeruitgaven.nl/essay/het-urker-vissersmonument/).
+
+De sokkel en de krans zijn getekend met de [foto van de onthulling, Nationaal Archief, Anefo 921-3425](https://commons.wikimedia.org/wiki/File:Koningin_Juliana_bezoekt_Urk._Koningin_Juliana_heeft_zojuist_een_krans_gelegd_bi,_Bestanddeelnr_921-3425.jpg) als referentie. De lichtval is een artistieke keuze. De streepjes op de platen geven de plaats van de inscripties aan. Er zijn geen namen verzonnen.
+
 ## Controle in Godot 4.8
 
 De tests volgen beide routes, controleren de tekst en datum per stap en kijken bij belangrijke scènes of het bedoelde voorwerp binnen het camerabeeld valt. De controles van de polder, de kerk en de vroege landschappen gebruiken ook de modellen zelf.
@@ -118,6 +141,7 @@ godot --headless --path . --script tests/test_chronology_07C.gd
 godot --headless --path . --script tests/test_gewesten_07C.gd
 godot --headless --path . --script tests/test_keulen_07C.gd
 godot --headless --path . --script tests/test_dienen_07C.gd
+godot --headless --path . --script tests/test_vissersleed_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_reis_07C.gd
 godot --headless --path . --script tests/test_tijdschuif_07C.gd
