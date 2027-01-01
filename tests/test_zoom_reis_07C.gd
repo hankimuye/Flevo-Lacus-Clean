@@ -46,7 +46,7 @@ func _run()->void:
 	_step(.5)
 	check(app.journey!=app.Leg.OFF and app.travel_seconds>time and absf(f.depth-.32)<.03,"Resume preserves zoom within this scene")
 	for i in 50:app._process(.25)
-	check(app.topic.text=="Langs de Rijn naar Neuss" and app.selected_date==1225. and f.goal_depth==0. and app.moving_time,"Next scene restores the itinerary view")
+	check(app.topic.text=="Bezoek uit Keulen" and app.selected_date==1225. and f.goal_depth==0. and app.moving_time and not app.keulen.visible and f.regional.voyage.inspect,"Arrival restores the itinerary view")
 	click(app.journey_button)
 	check(app.journey==app.Leg.OFF and not app.moving_time,"Explicit Stop still exits")
 	await work_book(app.KORT_OVERZICHT)

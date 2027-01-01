@@ -43,7 +43,7 @@ func _switch_modes()->void:
 func _guided()->void:
 	click(app.journey_button)
 	for shot in app.reis.shots:
-		if shot.start==900.:app._render_tour(shot.at)
+		if shot.start==850.:app._render_tour(shot.at)
 	var seen:Array[String]=[]
 	var charter_year:=-1
 	var elten_year:=-1
@@ -52,7 +52,7 @@ func _guided()->void:
 		if tick%60==0:await flush(1)
 		app._process(.125 if app.selected_date<975. else .25)
 		if app.selected_date>=1663.:break
-		if app.selected_date<930.:continue
+		if app.selected_date<850.:continue
 		var title:String=app.topic.text
 		if title=="Urch in de oorkonde" and charter_year<0:charter_year=int(app.selected_date)
 		if title=="Wichman en het klooster in Elten" and elten_year<0:
@@ -62,12 +62,15 @@ func _guided()->void:
 		if seen.is_empty() or seen[-1]!=title:seen.append(title)
 	check(elten_year==968,"The second donation first appears in 968")
 	check(charter_year==966,"The charter first appears in 966")
-	check(seen.slice(0,7)==["Een erf aan het water","Urch in de oorkonde","Wichman en het klooster in Elten","Naerdinkland en Urk","Het veen zakt","De drie Friese gouwen","Zilver in Stavoren"],
-		"The longer journey explains the landscape and the first rent in sequence")
-	var ordered:=["Bezoek uit Keulen","Zeven paar schoenen","De graaf van Holland","Van Sudergo naar Westergo",
-		"Kapers bij Kuinre","De heren van Kuinre","Een kogge bij Urk","De bisschop van Utrecht","De familie Van Voorst",
-		"Dirk van Zwieten","De Sterkte","Herman van Kuinre","Een eed met vijf helpers","De hoge westkant","Alijt van Kuinre",
-		"De klok van de oude kerk","Evert Zoudenbalch","De familie Zoudenbalch","Gerrit Zoudenbalch","Fuiken op het oude land",
+	check(seen.slice(0,9)==["Vikingen in de streek","Een erf aan het water","Urch in de oorkonde","Wichman en het klooster in Elten",
+		"Onvrije mensen","Naerdinkland en Urk","De drie Friese gouwen","Zilver in Stavoren","Het veen zakt"],
+		"Two separate charters, then the regional maps before the farming sequence")
+	var ordered:=["Het veen zakt","Akkers in lange stroken","Wonen op een huisterp","De zee wint terrein","De pacht op Urk",
+		"Vertrek uit Keulen","Bezoek uit Keulen","Aan land bij de hof","Zeven paar schoenen","Terug naar Keulen",
+		"Een dorp dat opschuift","De graaf van Holland","Van Sudergo naar Westergo","De bisschop van Utrecht",
+		"Kapers bij Kuinre","De heren van Kuinre","Van Urc in Kampen","Een kogge bij Urk","De familie Van Voorst",
+		"Dirk van Zwieten","De Sterkte","Een zware pijlpunt","Herman van Kuinre","Een eed met vijf helpers","De hoge westkant","Alijt van Kuinre",
+		"De klok van de oude kerk","Evert Zoudenbalch","De familie Zoudenbalch","Arent toe Boecop op Urk","Gerrit Zoudenbalch","Fuiken op het oude land",
 		"Vrouwe Barbara van Essesteyn","Een kerk op de bult","Johan van de Werve","Stenen in het water","De regels van Johan",
 		"Amsterdam wordt heer","Bezoek uit Amsterdam"]
 	var prev:=-1

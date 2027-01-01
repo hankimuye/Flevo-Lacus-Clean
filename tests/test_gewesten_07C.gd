@@ -84,6 +84,13 @@ func _free_map()->void:
 	check(not app.gewesten.visible and not app.layers.areas.visible and app._kaartje=="otto","The chart gives way to Otto")
 
 func _travel()->void:
+	var groups:Array[String]=[]
+	for shot in app.reis.shots:
+		if shot.start<1000. or shot.start>=1380.:continue
+		var view:String="kaart" if app.Gewesten.PAGES.has(shot.lens) else shot.lens
+		if groups.is_empty() or groups[-1]!=view:groups.append(view)
+	check(groups==["kaart","vaart","erven","keulen_heen","vaart","keulen_terug","kust","kaart","kust","vaart","kust"],
+		"One continuous farm visit, maps grouped on either side of the Cologne visit")
 	click(app.journey_button)
 	for key in ["westergo","sticht","gouwen","holland","gooi"]:
 		var shot=pages[key]

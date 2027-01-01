@@ -26,7 +26,7 @@ class Shot:
 	var seconds:float
 	var at:float
 
-const KEULEN:=["966","Urch in de oorkonde","Keizer Otto I, ook wel Otto de Grote genoemd, schenkt de helft van Urk aan het Sint-Pantaleonklooster in Keulen. In de oorkonde heet het eiland Urch."]
+const KEULEN:=["966","Urch in de oorkonde","Keizer Otto de Grote schenkt de helft van Urk aan het Sint-Pantaleonklooster in Keulen. De oorkonde noemt het eiland Urch en vermeldt ook weiden en visrechten."]
 const ELTEN:=["968","Wichman en het klooster in Elten","Graaf Wichman geeft grond aan het vrouwenklooster dat hij in Elten sticht. Zijn deel van Urk heeft hij in leen van Otto. Daarom draagt de keizer dat deel over."]
 
 var shots:Array[Shot]=[]
@@ -90,9 +90,25 @@ func build(b)->void:
 	_toekomst()
 	_board=null
 
-# The map and the 3D landing share the same shot clock. The register
-# prescribes the return journey. Only the reconstruction reverses it.
+# One uninterrupted map per direction in the main tour. The local visit
+# uses the same captions and motion in the short and detailed versions.
 func _keulen()->void:
+	keulen_start=duration
+	add(1225.,"keulen_heen",["RECONSTRUCTIE","Vertrek uit Keulen","De kameraar beheert de inkomsten van de abdij in Keulen. Hoe hij naar Urk reist, weten we niet. De heenreis via Deventer is een reconstructie."],Vector2.ZERO,17.)
+	_bezoek_keulen()
+	keulen_terug=duration
+	add(1225.,"keulen_terug",["KLOOSTERREGISTER","Terug naar Keulen","Volgens het register moet een wagen de reizigers in Deventer of Zutphen ophalen. De afspraken lopen tot Neuss. Het laatste stuk naar Keulen is een reconstructie."],Vector2.ZERO,17.)
+	keulen_eind=duration
+
+func _bezoek_keulen()->void:
+	add(1225.,"vaart",["RECONSTRUCTIE","Bezoek uit Keulen","In het register heet Urk Hurch. De bewoners moeten zorgen dat er voor de kameraar en zijn gezelschap voor vier dagen eten is."],Vector2(31,45))
+	add(1225.,"vaart",["RECONSTRUCTIE","Aan land bij de hof","De bezoeker komt in een kleine boot aan. Via een loopplank gaat hij aan land. De hof is de boerderij waar de inkomsten uit het grondbezit bijeenkomen."],Vector2(45,62),17.)
+	add(1225.,"vaart",["PACHT","Zeven paar schoenen","Op 12 juni ontvangt de kameraar tweeënhalf pond in Deventer geld. Ook krijgt hij boter. Zelf brengt hij volgens oud gebruik zeven paar schoenen mee als geschenk."],Vector2(62,80),18.)
+
+# The separate itinerary has its own clock and one explanation per stop.
+# The register prescribes the return journey. Only the reconstruction reverses it.
+func bouw_keulen()->void:
+	_year=1225.
 	keulen_start=duration
 	var heen:=[
 		["Vertrek uit Keulen","De kameraar beheert de inkomsten van de abdij van Sint-Pantaleon. Hij reist naar Urk. De heenreis is een reconstructie. We volgen de terugweg in omgekeerde volgorde."],
@@ -106,9 +122,7 @@ func _keulen()->void:
 	]
 	for i in heen.size():
 		add(1225.,"keulen_heen",["RECONSTRUCTIE",heen[i][0],heen[i][1]],Vector2(i,i),16.)
-	add(1225.,"vaart",["RECONSTRUCTIE","Bezoek uit Keulen","In het register heet Urk Hurch. De bewoners moeten zorgen dat er voor de kameraar en zijn gezelschap voor vier dagen eten is."],Vector2(31,45))
-	add(1225.,"vaart",["RECONSTRUCTIE","Aan land bij de hof","De bezoeker komt in een kleine boot aan. Via een loopplank gaat hij aan land. De hof is de boerderij waar de inkomsten uit het grondbezit bijeenkomen."],Vector2(45,62),17.)
-	add(1225.,"vaart",["PACHT","Zeven paar schoenen","Op 12 juni ontvangt de kameraar tweeënhalf pond in Deventer geld. Ook krijgt hij boter. Zelf brengt hij volgens oud gebruik zeven paar schoenen mee als geschenk."],Vector2(62,80),18.)
+	_bezoek_keulen()
 	keulen_terug=duration
 	var terug:=[
 		["Terug naar Keulen","Het kloosterregister beschrijft wie de reizigers op de terugweg moet helpen. Het gezelschap verlaat Urk. Hoe het precies naar de IJssel voer, weten we niet."],
@@ -154,34 +168,39 @@ func _vroeg()->void:
 	add(145.,"mela",["ROND 44 NA CHR.","De verbinding die Mela beschrijft","Volgens de Romeinse schrijver Mela stroomt een tak van de Rijn via het meer Flevo naar zee. Het schip volgt een mogelijke route."])
 	add(350.,"flevo",["ROMEINSE TIJD","Het meer Flevo","De oevers veranderen voortdurend. De beschrijving van Mela helpt ons het gebied te begrijpen, maar is geen nauwkeurige kaart."])
 	add(754.,"almere",["VROEGE MIDDELEEUWEN","Van Flevo naar het Almere","In de middeleeuwen heet het water hier het Almere. Dit is de naam van een meer. De huidige stad Almere is pas veel later op drooggelegde grond gebouwd."])
-	add(900.,"almere",["HET ALMERE","Langs de veenoever","Tussen de hoge gronden van Urk en Schokland ligt nog veen. Water stroomt door de geulen naar het meer. Wind en golven tasten de oevers aan."])
+	add(850.,"almere",["HET ALMERE","Langs de veenoever","Tussen de hoge gronden van Urk en Schokland ligt nog veen. Water stroomt door de geulen naar het meer. Wind en golven tasten de oevers aan."])
+	add(900.,"almere",["NEGENDE EEUW","Vikingen in de streek","Op Wieringen is een zilverschat uit de Vikingtijd gevonden. Misschien voeren er ook Vikingen langs Urk. Of ze hier bleven wonen, weten we niet."])
 	add(966.,"almere",["URK","Een erf aan het water","Op de hogere grond bij Urk is ruimte voor een boerderij. Vanaf het erf kunnen bewoners zowel het weiland als het water bereiken. De gebouwen zijn een reconstructie."])
 	add(968.,"otto",KEULEN,Vector2.ZERO,20.)
-	add(1000.,"almere",ELTEN,Vector2.ZERO,20.)
-	add(1010.,"gooi",["ROND 1000","Naerdinkland en Urk","Aan de zuidkant van het Almere ligt Naerdinkland, het huidige Gooi. Het klooster in Elten heeft daar rechten, net als op een deel van Urk."],Vector2.ZERO,24.)
-	add(1080.,"erven",["VEENDORPEN","Het veen zakt","Boeren graven sloten om hun grond droger te maken. Het veen klinkt in en zakt. Daardoor komt het land steeds lager te liggen ten opzichte van het water."])
+	add(970.,"almere",ELTEN,Vector2.ZERO,20.)
+	add(1000.,"almere",["ELTEN","Onvrije mensen","De akte van Elten rekent ook mensen tot de bezittingen van het klooster. Zij waren onvrij. Of er Urkers bij waren, staat er niet bij."])
+	# Read both regional maps before following the rent collector. Then
+	# hold the same farm camera from the first drainage ditch to the rent.
+	add(1080.,"gooi",["ROND 1000","Naerdinkland en Urk","Aan de zuidkant van het Almere ligt Naerdinkland, het huidige Gooi. Het klooster in Elten heeft daar rechten, net als op een deel van Urk."],Vector2.ZERO,24.)
 	add(1100.,"gouwen",["FRIESLAND","De drie Friese gouwen","Een gouw is een streek met een eigen bestuur. De Middelzee scheidt Westergo van Oostergo. Verder naar het zuiden ligt Sudergo, met de haven van Stavoren."],Vector2.ZERO,26.)
-	add(1120.,"vaart",["ROND 1100","Zilver in Stavoren","Adelhardus beheert een hof op Urk. Bij Nagele haalt hij de geldbeheerder van de abdij op. In Stavoren moet hij de pacht in zilver betalen."],Vector2(0,10))
-	add(1155.,"erven",["NAGELE","Akkers in lange stroken","De sloten verdelen de grond in smalle akkers. In de polder vonden onderzoekers sporen van een verdwenen dorp. Mogelijk lag hier het middeleeuwse Nagele."])
-	add(1200.,"erven",["MARCNESSE","Wonen op een huisterp","Een boer hoogt de plek onder zijn huis op. Zo blijft het erf bij hoogwater langer droog. Rondom de terp zakt het veen verder."])
+	add(1102.,"vaart",["ROND 1100","Zilver in Stavoren","Adelhardus beheert een hof op Urk. Bij Nagele haalt hij de geldbeheerder van de abdij op. In Stavoren moet hij de pacht in zilver betalen."],Vector2(0,10))
+	add(1112.,"erven",["VEENDORPEN","Het veen zakt","Boeren graven sloten om hun grond droger te maken. Het veen klinkt in en zakt. Daardoor komt het land steeds lager te liggen ten opzichte van het water."])
+	add(1150.,"erven",["NAGELE","Akkers in lange stroken","De sloten verdelen de grond in smalle akkers. In de polder vonden onderzoekers sporen van een verdwenen dorp. Mogelijk lag hier het middeleeuwse Nagele."])
+	add(1180.,"erven",["MARCNESSE","Wonen op een huisterp","Een boer hoogt de plek onder zijn huis op. Zo blijft het erf bij hoogwater langer droog. Rondom de terp zakt het veen verder."])
+	add(1200.,"erven",["ZUIDERZEE","De zee wint terrein","Bij storm verdwijnt land aan de rand van het erf. Waar eerst akkers lagen, staat nu water. Sommige boeren moeten hun boerderij verplaatsen."])
 	add(1225.,"erven",["ROND 1225","De pacht op Urk","Boeren betalen pacht voor het gebruik van kloostergrond. Het klooster in Keulen legt vast wat de bezoekers op Urk krijgen en wie hen op de terugweg helpt."])
 	_keulen()
-	add(1250.,"erven",["ZUIDERZEE","Water aan de rand van het erf","Bij storm verdwijnt land langs de randen van de veeneilanden. De bewoners moeten hun erven verplaatsen of opgeven."])
 	add(1280.,"kust",["KUINRE","Een dorp dat opschuift","Een latere kaart toont de naam Fenehuysen op twee plaatsen bij Kuinre. Mogelijk verhuisden bewoners naar het noordwesten toen het water hun oude woonplaats bedreigde."])
 	add(1300.,"holland",["1280","De graaf van Holland","De abdis van Elten verpacht haar rechten in Naerdinkland aan Floris V. De graaf van Holland krijgt er zeggenschap en betaalt het klooster daar jaarlijks voor."],Vector2.ZERO,24.)
-	add(1307.,"westergo",["FRIESLAND","Van Sudergo naar Westergo","Bij overstromingen in de twaalfde eeuw verloor Sudergo veel land. Het ging grotendeels op in Westergo. De havenstad Stavoren bleef apart staan."],Vector2.ZERO,24.)
-	add(1315.,"erven",["VEENDORPEN","De zee wint terrein","Waar eerst akkers en boerderijen lagen, staat nu water. De hoge grond van Urk en Schokland steekt er nog bovenuit."])
+	add(1315.,"westergo",["FRIESLAND","Van Sudergo naar Westergo","Bij overstromingen in de twaalfde eeuw verloor Sudergo veel land. Het ging grotendeels op in Westergo. De havenstad Stavoren bleef apart staan."],Vector2.ZERO,24.)
+	add(1320.,"sticht",["DE GEWESTEN","De bisschop van Utrecht","De bisschop bestuurt het Nedersticht rond Utrecht en het Oversticht aan de andere kant van de IJssel. Daartussen ligt de Veluwe, die bij Gelre hoort."],Vector2.ZERO,26.)
 	add(1328.,"kust",["KUINDERBOS","Een sloot boven het land","In oude sloten bleef klei achter. Na de drooglegging van de polder zakte het veen ernaast verder weg. De vroegere sloten liggen daardoor nu hoger."])
 	add(1331.,"kust",["ZUIDERZEE","Kapers bij Kuinre","Sommige heren van Kuinre vallen handelsschepen aan. In 1328 mag Jan van Kuinre van de graaf van Holland goederen van zijn Friese tegenstanders buitmaken."],Vector2.ZERO,17.)
 	add(1336.,"kust",["1331","De heren van Kuinre","De graaf van Holland geeft Jan van Kuinre het recht om op Urk over zware misdrijven te oordelen. Ook de familie Van Voorst heeft er gezag."])
-	add(1340.,"vaart",["ZUIDERZEE","Een vaarweg naar Kampen","Over de Zuiderzee vervoeren kooplieden hun goederen. Kampen aan de IJssel groeit uit tot een belangrijke handelsstad."],Vector2(116,120))
+	add(1339.,"vaart",["ZUIDERZEE","Een vaarweg naar Kampen","Kampen aan de IJssel groeit uit tot een belangrijke handelsstad. Ook enkele welgestelde Urkers verhuizen erheen. Misschien speelt het verlies van landbouwgrond daarbij een rol."],Vector2(116,119))
+	add(1340.,"vaart",["1339","Van Urc in Kampen","In 1339 sterft de rijke Mathias van Urc in Kampen. Zijn naam verwijst naar het eiland. In Kamper archieven staat ook de spelling Van Urck."],Vector2(119,120))
 	add(1340.,"vaart",["HANZE","Een kogge bij Urk","Een kogge is een breed vrachtschip met een groot vierkant zeil. Zo’n schip kon op weg naar Kampen langs Urk varen."],Vector2(120,136),16.)
-	add(1350.,"kust",["KUINRE","Een burcht bij de dijk","Bij Kuinre konden de heren van Kuinre vanaf hun burcht het verkeer over het water in de gaten houden. De dijk beschermde het achterland."])
-	add(1364.,"sticht",["DE GEWESTEN","De bisschop van Utrecht","De bisschop bestuurt het Nedersticht rond Utrecht en het Oversticht aan de andere kant van de IJssel. Daartussen ligt de Veluwe, die bij Gelre hoort."],Vector2.ZERO,26.)
+	add(1364.,"kust",["KUINRE","Een burcht bij de dijk","Bij Kuinre konden de heren van Kuinre vanaf hun burcht het verkeer over het water in de gaten houden. De dijk beschermde het achterland."])
 	add(1380.,"kust",["1364","De familie Van Voorst","Roderik van Voorst volgt zijn vader op. De graaf van Holland geeft hem rechten op Urk en op Emmeloord, in het noorden van Schokland."])
 	add(1381.,"west",["URK","De Oude Straat","Langs de flank van de keileembult ligt een rij boerderijen. De weg erlangs loopt naar de hoge westkant van het eiland."])
 	add(1385.,"west",["1381","Dirk van Zwieten","Albrecht van Beieren geeft Dirk van Zwieten het gezag over Urk en Emmeloord. Op Urk laat Albrecht een versterkt huis bouwen om de zeeroof te bestrijden."],Vector2.ZERO,19.)
-	add(1388.,"west",["ROND 1385","De Sterkte","In het Huze tot Orck houdt een kasteelheer met zijn soldaten de wacht. Hier zie je hoe de Sterkte er aan de Oude Straat kan hebben uitgezien."],Vector2.ZERO,19.)
+	add(1386.,"west",["ROND 1385","De Sterkte","In het Huze tot Orck houdt een kasteelheer met zijn soldaten de wacht. Hier zie je hoe de Sterkte er aan de Oude Straat kan hebben uitgezien."],Vector2.ZERO,19.)
+	add(1388.,"west",["WIJK 6-6","Een zware pijlpunt","Bij Wijk 6-6 zijn een spanhaak en pijlpunten gevonden. Eén pijlpunt is zo zwaar dat de onderzoekers denken aan een kruisboog op een vast onderstel."],Vector2.ZERO,19.)
 	add(1400.,"kust",["KUINRE","Een tweede burcht","De oude burcht bij Kuinre verdwijnt. Verder landinwaarts komt een nieuwe versterking. Ook hier dwingt het water de bewoners om te verhuizen."])
 	add(1412.,"kust",["SCHOKLAND","Vier buurten op terpen","Gezinnen gaan dichter bij elkaar wonen op vier grote terpen. Bij Ens staat op de hoge grond ook een kapel."])
 	add(1415.,"west",["1412","Herman van Kuinre","Dirk verkoopt de Sterkte aan Herman van Kuinre. Ook Johanna van Voorst draagt haar rechten over. Nu heeft één heer het gezag over beide delen van Urk."])
@@ -191,8 +210,9 @@ func _vroeg()->void:
 	add(1476.,"west",["1461","De klok van de oude kerk","In 1461 krijgt de oude kerk een luidklok. Als die eeuwen later scheurt, wordt ze in 1936 opnieuw gegoten. De klok hangt nu in het Kerkje aan de Zee."])
 	add(1479.,"west",["1476","Evert Zoudenbalch","Evert Zoudenbalch uit Utrecht wordt heer van Urk en Emmeloord. Veel Urkers zien Gerrit Entszoon nog als hun heer. Ze weigeren Evert pacht te betalen."])
 	add(1500.,"west",["1479","De familie Zoudenbalch","Gerrit Entszoon geeft zijn aanspraken op. Ruim een eeuw lang blijft het gezag over Urk en Emmeloord in handen van de Utrechtse familie Zoudenbalch."])
-	add(1559.,"west",["VEE OP URK","Melk en kalveren","Een koe geeft melk nadat ze een kalf heeft gekregen. Op het eiland is weinig grasland. Boeren houden maar een deel van de kalveren om later oude koeien te vervangen."])
-	add(1567.,"west",["DE OUDE STRAAT","Botten vertellen een verhaal","Boeren konden kalveren verkopen of jong slachten. Botten en tanden verraden de leeftijd. Veel kalfsbotten kunnen wijzen op melkveehouderij."])
+	add(1540.,"west",["VEE OP URK","Melk en kalveren","Een koe geeft melk nadat ze een kalf heeft gekregen. Op het eiland is weinig grasland. Boeren houden maar een deel van de kalveren om later oude koeien te vervangen."])
+	add(1559.,"west",["DE OUDE STRAAT","Botten vertellen een verhaal","Boeren konden kalveren verkopen of jong slachten. Botten en tanden verraden de leeftijd. Veel kalfsbotten kunnen wijzen op melkveehouderij."])
+	add(1567.,"west",["1559","Arent toe Boecop op Urk","De Kamper kroniekschrijver Arent toe Boecop is getrouwd met Lubbe van Urck. Op het kerkhof van Urk ziet hij vijf stenen grafkisten, verbonden met een ijzeren ketting."],Vector2.ZERO,18.)
 	add(1568.,"west",["1567","Gerrit Zoudenbalch","Gerrit volgt zijn broer op als heer van Urk. Hij woont in Utrecht. Samen met zijn vrouw Barbara zet hij zich in voor de katholieke kerk op Urk."])
 	add(1570.,"west",["DE OUDE KERK","Een weg verdwijnt","De oude kerk stond mogelijk in het verlengde van de Oude Straat. De zee slaat aarde weg langs het pad. Uiteindelijk stroomt water over de lage strook."])
 	add(1585.,"west",["ROND 1570","Roeien naar de kerk","De kerk kan bij de stormvloed van 1570 op een eilandje zijn komen te staan. In deze reconstructie moeten kerkgangers het laatste stuk roeien."])
@@ -220,7 +240,9 @@ func _eiland()->void:
 	add(1681.,"pilot",["SCHEEPVAART","Tussen de tonnen","Schippers houden de tonnen en het vuur op Urk in het oog. Met een stuk lood aan een lijn meten ze hoeveel water er onder hun schip staat."])
 	add(1710.,"pilot",["URK","Dezelfde kerk, andere tijden","Rond 1700 zijn steeds meer Urkers gereformeerd. Zowel de invloed van Amsterdam als het werk van predikanten op het eiland speelt daarbij een rol."])
 	add(1711.,"amstel",["1710","Witsen bekijkt de schade","Na een zware storm komt de Amsterdamse burgemeester Nicolaas Witsen zelf kijken. De zuidwestkant van het eiland heeft dringend een betere zeewering nodig."])
-	add(1720.,"amstel",["1711","Een loterij voor de zeewering","Amsterdam organiseert een loterij. Met de opbrengst betaalt het stadsbestuur mee aan de bescherming van Urk en van Emmeloord op Schokland."])
+	add(1711.5,"amstel",["1711","Een loterij voor de zeewering","Amsterdam organiseert een loterij. Met de opbrengst betaalt het stadsbestuur mee aan de bescherming van Urk en van Emmeloord op Schokland."])
+	add(1712.,"amstel",["1711","Het boek van Van Diepen","Dominee Wernerus van Diepen begint aan de ene kant van zijn boek met huwelijken en aan de andere met dopen. Zo kun je nu je Urker voorouders terugvinden."],Vector2.ZERO,18.)
+	_verder(1720.)
 	add(1751.,"amstel",["URK","Palen tegen de golven","Een scherm van ingeheide palen breekt de kracht van de golven. Zo proberen de bouwers het dorp en de vuurbaak tegen verdere afslag te beschermen."])
 	add(1780.,"amstel",["VÓÓR DE HAVEN","Voor anker op de Reede","Aan de oostkant van Urk liggen de visschuiten voor anker op de Reede. Het eiland geeft beschutting tegen westenwind. Bij storm en ijsgang kunnen de touwen breken."])
 	add(1781.,"amstel",["1780","Het Topshoofd","Een dam van palen en zeegras geeft de schuiten meer beschutting. Vissers roeien vanaf de dam naar hun schip."])
@@ -289,8 +311,8 @@ func _oorlog()->void:
 	local(1918.95,"eiland",1918.5)
 	local(1920.,"eiland",1919.35)
 	dienen_start=duration
-	add(1920.,"dienen",["ROND 1920","Een dienstmeisje naar Amsterdam","Een moeder brengt haar dochter naar Amsterdam om er te gaan dienen. In Enkhuizen stappen ze van de boot op de trein."],Vector2.ZERO,18.)
-	add(1920.,"dienen",["AMSTERDAM","In dienst bij een gezin","Het meisje helpt bij een Joods gezin in het huishouden. Een deel van haar loon gaat naar haar familie op Urk."])
+	add(1920.,"dienen",["ROND 1920","Een dienstmeisje naar Amsterdam","Ze is pas dertien. Haar moeder brengt haar naar Amsterdam om er te gaan dienen. In Enkhuizen stappen ze van de boot op de trein."],Vector2.ZERO,18.)
+	add(1920.,"dienen",["AMSTERDAM","In dienst bij een gezin","Bij een Joods gezin staat ze op een stoof om bij het aanrecht te kunnen. Haar loon stuurt ze naar Urk."])
 	dienen_eind=duration
 	local(1924.,"leven",1923.85)
 	local(1924.66,"leven",1924.5)

@@ -19,6 +19,7 @@ func _fits()->bool:
 
 func _standalone(zutphen:bool)->void:
 	await work_book(app.KEULEN_ZUTPHEN if zutphen else app.KEULEN_REIS)
+	check(is_equal_approx(app._reisduur(),305.4) and not kaart.overzicht,"Full separate route retains its original running time")
 	check(app.moving_time and app.travel_seconds==0. and app.selected_date==1225. and kaart.is_visible_in_tree() and kaart.plaats=="Keulen","Trip starts at the abbey with a local clock")
 	var outbound:=[]
 	var home:=[]
@@ -56,12 +57,27 @@ func _standalone(zutphen:bool)->void:
 	check(not app.moving_time and kaart.terug and kaart.plaats=="Keulen" and app.interface.slider.ratio>.9999,"Clip ends at the abbey")
 	click(app.play)
 	check(app.moving_time and app.travel_seconds==0. and not kaart.terug,"Replay starts in Cologne")
+	if not zutphen:
+		for big in [false,true]:
+			if app.presentation.active!=big:app.presentation.toggle()
+			await flush()
+			var fits:=true
+			var found:=0
+			for shot in app.reis.shots:
+				if shot.lens not in ["keulen_heen","keulen_terug"]:continue
+				for time in [8.,15.]:
+					app._seek_trip(shot.at+time)
+					await flush(2)
+					fits=fits and _fits()
+				found+=1
+			check(fits and found==16,"Every detailed stop, caption and label fits, presentation "+str(big))
+		if app.presentation.active:app.presentation.toggle()
 	click(app.journey_button)
 	check(app.journey==app.Leg.OFF and not kaart.visible,"Stop releases the map")
 
 func _controls()->void:
 	await work_book(app.KEULEN_TERUG)
-	check(kaart.terug and kaart.plaats=="Urk" and app.travel_seconds==0.,"Direct journey home starts on Urk")
+	check(kaart.terug and kaart.plaats=="Urk" and app.travel_seconds==0. and is_equal_approx(app._reisduur(),128.),"Direct journey home starts on Urk and keeps the detailed route")
 	await _drag_to(app.interface.slider,.35)
 	var t:float=app.travel_seconds
 	check(app.moving_time and absf(t-.35*app._reisduur()-1.)<.1,"Scrubbing uses the short journey, then resumes at 4×")
@@ -83,8 +99,9 @@ func _controls()->void:
 	app._choose_speed(1.)
 	click(app.journey_button)
 	var start:float=app._ijsduur+app.reis.keulen_start
-	await _master(start+21.)
-	check(kaart.is_visible_in_tree() and kaart.halte==1 and not kaart.terug and kaart.zutphen==false,"Hele reis defaults to Deventer")
+	check(is_equal_approx(app.reis.keulen_eind-app.reis.keulen_start,83.2),"The main trip takes 83.2 seconds including the whole visit")
+	await _master(start+5.)
+	check(kaart.is_visible_in_tree() and kaart.overzicht and not kaart.terug and not kaart.zutphen,"Hele reis defaults to the short route via Deventer")
 	click(app.play)
 	var t0:float=app.travel_seconds
 	var mark:Vector2=kaart.stip
@@ -104,17 +121,24 @@ func _controls()->void:
 		var found:=0
 		for shot in app.reis.shots:
 			if shot.lens not in ["keulen_heen","keulen_terug"]:continue
-			for time in [8.,15.]:
-				app._seek_trip(app._ijsduur+shot.at+time)
-				await flush(2)
-				if not _fits():
-					print("Layout ",kaart.plaats," ",kaart.labels," ",kaart._lines.size()," ",kaart.get_global_rect())
-					fits=false
+			var names:=[]
+			for i in 35:
+				app._seek_trip(app._ijsduur+shot.at+clampf(i*.5,.01,shot.seconds-.01))
+				await flush(2 if i==0 else 1)
+				if names.is_empty() or names[-1]!=kaart.plaats:names.append(kaart.plaats)
+				fits=fits and _fits() and kaart.overzicht and kaart.tekst==app.intro.text
+			var order:=OUT.duplicate()
+			if shot.lens=="keulen_terug":
+				order.reverse()
+				check("register" in kaart.tekst and "Neuss" in kaart.tekst and "reconstructie" in kaart.tekst,"Return distinguishes the arrangements and the final reconstruction")
+			else:
+				check("reconstructie" in kaart.tekst and "RECONSTRUCTIE" in kaart.kop,"Outbound is explicitly reconstructed")
+			check(names==order,"All eight stops remain visible in order "+str(names))
 			found+=1
-		check(fits and found==16,"Every stop, caption and label fits, presentation "+str(big))
+		check(fits and found==2,"One readable caption per leg, presentation "+str(big))
 	if app.presentation.active:app.presentation.toggle()
 	app._seek_trip(app._ijsduur+app.reis.keulen_eind+1.)
-	check(not kaart.visible and not f.regional.voyage.inspect and app.topic.text=="Water aan de rand van het erf","The main journey continues after the return")
+	check(not kaart.visible and not f.regional.voyage.inspect and app.topic.text=="Een dorp dat opschuift","The main journey continues after the return")
 	click(app.journey_button)
 
 func _run()->void:

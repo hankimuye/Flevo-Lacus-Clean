@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-12
+# Urk door de tijd · de reis van 07C-15
 
 ## De reis bekijken
 
@@ -10,49 +10,59 @@ Voor de korte versie kies je **Ga naar periode → Kort overzicht · 27 min**. A
 
 In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie in het menu een periode kiest, verlaat de rondleiding. Je kunt de toekomstbeelden ook apart bekijken.
 
+## Van het Almere naar de Zuiderzee
+
+In **Hele reis** zie je de gewesten in twee groepen. De eerste twee kaarten brengen je van Naerdinkland naar de drie Friese gouwen. Via de haven van Stavoren kom je bij de pacht. De camera blijft vervolgens bij de boeren terwijl ze sloten graven, hun erf ophogen en grond verliezen aan het water. Na de reis van de kameraar en de verplaatsing van een dorp bij Kuinre volgen de kaarten van Holland, Westergo en het Sticht.
+
+| Teller | Onderwerp |
+| --- | --- |
+| 14:26 | Een zilverschat op Wieringen en een mogelijke passage van Vikingen langs Urk. |
+| 14:57 | Wat Otto aan Keulen schenkt. Daarna volgen Wichman, Elten en de vermelding van onvrije mensen. |
+| 15:52 | Naerdinkland, Westergo, Oostergo en Sudergo. |
+| 16:57 | Van de eerste sloten tot de pacht op Urk. |
+| 19:50 | Holland, de veranderingen in Friesland en de gebieden van de bisschop van Utrecht. |
+| 21:52 | De vaarweg naar Kampen en de naam Van Urc. |
+| 23:40 | De Sterkte. Vanaf 23:59 gaat het over de vondsten bij Wijk 6-6. |
+| 27:05 | Arent toe Boecop ziet vijf stenen grafkisten op het kerkhof. |
+| 33:59 | Het doop- en trouwboek van dominee Van Diepen uit 1711. |
+
+Je vindt de vijf kaarten in **Ga naar periode** bij **1000**, **1080**, **1280**, **1300** en **1315**. De kaart staat met het noorden boven. Vergelijk bij 1080 en 1300 het gebied van Sudergo. De gele markering wijst op beide kaarten Westergo aan. West-Friesland ligt aan de andere kant van het water.
+
+Tijdens het vrij verkennen kun je vanaf 968 tot en met 1499 via **Lagen → Gewesten** dezelfde kaart aanzetten. Op iPhone en iPad staat die keuze in het menu onder **Kaartlagen**. Sleep de tijdschuif om verschillende perioden te vergelijken. De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord.
+
+### Van Keulen naar Urk en terug
+
+In **Hele reis** duurt deze reis **1 minuut en 23 seconden**. De heenreis en terugreis krijgen elk één kaart met alle haltes en één doorlopende tekst. Het bezoek op Urk duurt in beide versies even lang. De reis gaat na terugkomst in Keulen verder bij Kuinre.
+
+| Moment | Hele reis | Uitgebreide reis |
+| --- | ---: | ---: |
+| Vertrek uit Keulen | 18:12 | 00:00 |
+| Aankomst bij Urk | 18:29 | 02:08 |
+| Aan land bij de hof | 18:43 | 02:22 |
+| Zeven paar schoenen | 19:00 | 02:39 |
+| Vertrek van Urk | 19:18 | 02:57 |
+| Einde van de terugreis | 19:35 | 05:05 |
+
+Voor de uitgebreide reis kies je **Ga naar periode → 1225** en de route via **Deventer** of **Zutphen**. Je krijgt per halte uitleg. **Terugreis van Urk naar Keulen** volgt de variant via Deventer en duurt 2 minuten en 8 seconden. De losse reis heeft een eigen tijdschuif en stopt bij de abdij. Met **Afspelen** kun je haar opnieuw bekijken. Via **Stop reis** ga je terug naar de atlas.
+
 ## Van de Werkhaven naar de toekomst
 
 In de twintigste eeuw lopen veel verhalen tegelijk. De camera blijft bij de bouwers van de Ketelbrug tot de eerste auto's over de brug rijden. Daarna gaat de kaart een paar jaar terug voor het verhaal van Zuidelijk Flevoland. **Intussen** kondigt zo’n terugstap aan. Aan de jaarteller zie je wanneer dit deel van het verhaal begint. De speeltijd loopt gewoon door.
 
 | Teller | Waar je op kunt letten |
 | --- | --- |
-| 56:12 | Vanuit de Werkhaven volgen we de dijkbouwers. Op 3 oktober 1939 geven de twee burgemeesters elkaar de hand. |
-| 57:48 | De hele Noordoostpolder blijft in beeld tot het land droogvalt. Dan zie je de pomp van gemaal Vissering. |
-| 60:00 | Terug naar 1939. Bij de aanleg van de sluis vallen de drinkwaterputten op Urk droog. Daarna zien we hoe de oorlog het leven op het eiland verandert. |
-| 63:44 | Van de bus naar de twee bruggen bij Ramspol. |
-| 68:50 | De Ketelbrug, van de eerste opritten tot de opening op 15 juli 1970. |
-| 70:30 | Intussen ontstaat Zuidelijk Flevoland. Na het droogmalen volgt de herdenking op Urk. |
-| 72:23 | Een kotter vaart naar de Noordzee. Na de uitleg over de netten keert de camera terug naar de haven. |
-| 74:48 en 77:05 | Eerst groeit de visafslag aan de Schipperkade. Later verhuist de zeevis naar de polder. |
-| 81:13 | De kaart gaat vanaf de woonwijken naar de plannen voor de haven. De jaartallen tot 2040 horen bij één mogelijk verloop. |
-| 84:02 | De gouden lijn laat de kust van 1924 zien. Dit beeld blijft na afloop staan. |
+| 53:56 | Vanuit de Werkhaven volgen we de dijkbouwers. Op 3 oktober 1939 geven de twee burgemeesters elkaar de hand. |
+| 55:33 | De hele Noordoostpolder blijft in beeld tot het land droogvalt. Dan zie je de pomp van gemaal Vissering. |
+| 57:45 | Terug naar 1939. Bij de aanleg van de sluis vallen de drinkwaterputten op Urk droog. Daarna zien we hoe de oorlog het leven op het eiland verandert. |
+| 61:29 | Van de bus naar de twee bruggen bij Ramspol. |
+| 66:35 | De Ketelbrug, van de eerste opritten tot de opening op 15 juli 1970. |
+| 68:15 | Intussen ontstaat Zuidelijk Flevoland. Na het droogmalen volgt de herdenking op Urk. |
+| 70:07 | Een kotter vaart naar de Noordzee. Na de uitleg over de netten keert de camera terug naar de haven. |
+| 72:33 en 74:49 | Eerst groeit de visafslag aan de Schipperkade. Later verhuist de zeevis naar de polder. |
+| 78:57 | De kaart gaat vanaf de woonwijken naar de plannen voor de haven. De jaartallen tot 2040 horen bij één mogelijk verloop. |
+| 81:46 | De gouden lijn laat de kust van 1924 zien. Dit beeld blijft na afloop staan. |
 
-Na ongeveer 84 minuten en 17 seconden stopt de reis. Gebruik **Terug naar heden** om de plannen weer te verbergen.
-
-### Van Keulen naar Urk en terug
-
-In **Ga naar periode** staan bij 1225 drie keuzes. **Keulen – Urk en terug via Deventer** volgt dezelfde route als **Hele reis**. Met **Keulen – Urk en terug via Zutphen** zie je de andere mogelijkheid aan de IJssel. **Terugreis van Urk naar Keulen** begint na het bezoek aan de hof en volgt de variant via Deventer.
-
-De losse reis heeft een eigen tijdschuif, begint bij 00:00 en stopt bij de abdij. Met **Afspelen** kun je haar dan opnieuw bekijken. Via **Stop reis** ga je terug naar de atlas. Bij **Hele reis** gaat de rondleiding na de terugkomst in Keulen vanzelf verder met de afslag van het veen rond Urk.
-
-| Moment | Hele reis | Losse reis |
-| --- | ---: | ---: |
-| Vertrek uit Keulen | 17:28 | 00:00 |
-| Aan boord op de IJssel | 19:04 | 01:36 |
-| Overgang naar het 3D-landschap bij Urk | 19:36 | 02:08 |
-| Overhandiging van de pacht | 20:07 | 02:39 |
-| Vertrek van Urk | 20:25 | 02:57 |
-| Terug bij de abdij | 22:17 | 04:49 |
-
-Dit zijn richtpunten op de teller. De kaart laat de haltes in volgorde zien. De afspeelduur per halte geeft tijd om te lezen en zegt niets over de werkelijke reisduur.
-
-### De gewesten en de heren van Urk
-
-In **Hele reis** zie je op vijf momenten een kaart met de streken rond Urk. De kaart staat steeds met het noorden boven. In **Ga naar periode** vind je die kaarten bij **1000**, **1080**, **1280**, **1300** en **1350**. De kaart bij 1080 laat de drie Friese gouwen zien. Vergelijk die met de kaart bij 1300 om te zien wat er met Sudergo gebeurde. De gele markering wijst op beide kaarten Westergo aan. West-Friesland ligt aan de andere kant van het water.
-
-Tijdens het vrij verkennen kun je vanaf 968 tot en met 1499 via **Lagen → Gewesten** dezelfde kaart aanzetten. Op iPhone en iPad staat die keuze in het menu onder **Kaartlagen**. Sleep de tijdschuif om verschillende perioden te vergelijken. Bij het starten van de rondleiding verschijnen de kaarten automatisch op de bijbehorende momenten.
-
-De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 304 passages en duurt op normaal tempo 80 minuten en 42 seconden.
+Na ongeveer 82 minuten en 2 seconden stopt de reis. Gebruik **Terug naar heden** om de plannen weer te verbergen.
 
 ### De storm van 1883 en het Vissersmonument
 
@@ -60,22 +70,24 @@ In de nacht van 5 op 6 maart 1883 vergaan acht Urker schuiten. Na de storm kijkt
 
 | Ga naar periode | Hele reis | Duur bij 1× |
 | --- | ---: | ---: |
-| 1883 · De storm op de Noordzee | 44:04 | 38 seconden |
-| 1968 · Het Vissersmonument | 71:01 | 40 seconden |
+| 1883 · De storm op de Noordzee | 41:48 | 38 seconden |
+| 1968 · Het Vissersmonument | 68:45 | 40 seconden |
 
 De teller geeft minuten en seconden aan. De twee verhalen zijn ook los te bekijken. In de volledige reis volgen we na de storm eerst de geschiedenis van het dorp. We volgen de drooglegging van Zuidelijk Flevoland tot de [droogverklaring op 29 mei 1968](https://www.flevolanderfgoed.nl/home/erfgoed/zuidelijk-flevoland-2/gemalen-3.html). Dan gaan we terug naar de onthulling van het Vissersmonument op 11 mei van datzelfde jaar.
 
 ### Een dienstmeisje naar Amsterdam
 
-Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **52:37** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
+Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **50:21** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
 
-De reis rond 1920 is een anonieme reconstructie. De kaart toont de route schematisch. Het project *Urker dienstmeisjes* beschrijft [de overtocht en de treinverbinding](https://urkerdienstmeisjes.nl/vertelpunten/plek-van-vreugde-en-verdriet/) en [het werk bij Joodse gezinnen in Amsterdam](https://urkerdienstmeisjes.nl/vertelpunten/dienen-in-joods-amsterdam/).
+De reis rond 1920 is een anonieme reconstructie. In *1001 dienstmeisjes* van Lucia de Vries en Arjan Baarssen (*Urcker Kronieken*, 2020, nr. 5, p. 30 en 33) vertelt een van de meisjes hoe haar moeder haar op haar dertiende naar Amsterdam bracht. Ze moest op een stoof staan om bij het aanrecht te kunnen. Haar loon ging per postwissel naar huis. De herinnering aan werk bij Joodse gezinnen in Amsterdam is één verhaal uit een veel bredere geschiedenis. Urker meisjes werkten ook in andere plaatsen en bij andere gezinnen.
+
+De kaart toont de route schematisch. Het project *Urker dienstmeisjes* beschrijft [de overtocht en de treinverbinding](https://urkerdienstmeisjes.nl/vertelpunten/plek-van-vreugde-en-verdriet/) en [het werk bij Joodse gezinnen in Amsterdam](https://urkerdienstmeisjes.nl/vertelpunten/dienen-in-joods-amsterdam/).
 
 ### Tijdelijk versnellen bij het testen
 
 Kies **4×** bij **Tempo** op de Mac of in het menu onder **Afspeeltempo** op iPhone of iPad. Het afspelen gaat dan vier keer zo snel. Bij de start van de app staat het tempo op **1×**. Wissel op elk moment terug naar **1×** om de tekst en de bewegingen te beoordelen.
 
-De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Op 4× duurt de volledige reis ongeveer 21 minuten en 4 seconden.
+De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Op 4× duurt de volledige reis ongeveer 20 minuten en 30 seconden.
 
 ### Een animatie opnieuw bekijken
 
@@ -111,11 +123,19 @@ De [Canon van Urk over de Romeinse tijd](https://www.urkeruitgaven.nl/canon/urk-
 
 De [Canon van Almere](https://www.canonvanalmere.nl/aelmere) behandelt de tocht van Germanicus en de latere naam van het meer. Het Almere is hier het middeleeuwse water waaraan de moderne stad haar naam ontleent. De reis laat open of Romeinse schepen precies langs Urk voeren.
 
-### De schenkingen van 966 en 968
+### Vikingen en de akten van Keulen en Elten
+
+Op Wieringen is de [zilverschat van Westerklief](https://www.rmo.nl/collectie/topstukken/vikingschat-van-westerklief/) gevonden. Dat maakt het mogelijk om over Vikingen in de streek te vertellen. De [Urker canon](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-966/) brengt het gevolg van de Deense leider Godfried in verband met latere bewoners. De auteur erkent dat de afstamming onzeker is. We kennen geen bron die een route langs Urk vastlegt of die deze mensen verbindt met een familie op Urk. De kaart tekent daarom geen Vikingroute of nederzetting.
+
+De [Latijnse tekst van de Keulse oorkonde](https://werkstatt.formulae.uni-hamburg.de/texts/urn:cts:formulae:rheinisch.wisplinghoff0299.lat001/passage/1) noemt weiden, visserij en water. De passage over de mensen die het klooster op reis stuurt, regelt vrijstelling van tol. Ze zegt niets over het schenken van de bewoners van Urk. De atlas volgt de gebruikelijke lokale datering van 966. De aangehaalde editie houdt een ruimere datering aan.
+
+### De twee schenkingen
 
 In 966 schenkt keizer Otto I de helft van Urk aan het Sint-Pantaleonklooster in Keulen. De [illustratie van Otto en een monnik](../../assets/otto_966.webp) is voor deze atlas gegenereerd. Het is een verbeelding van de schenking in de stijl van een miniatuur. We weten niet of Otto de oorkonde zo overhandigde.
 
 Graaf Wichman stichtte in Elten een vrouwenklooster en schonk daar bezittingen aan. Het deel van Urk dat hij in leen had, kon hij niet als eigen grond overdragen. De oorkonde van 968 noemt Otto als degene die dit deel aan het klooster in Elten schonk. De kaart tekent geen grens tussen de twee delen. Zie de [Canon van Urk over Elten](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-968/) en [V. Vreugdenhil, *Het verdronken land van Urk* (1999)](https://journal-archive.aup.nl/tijdschrift-voor-historische-geografie/1999/Vreugdenhil_V._-_Het_verdronken_land_van_Urk_-_jaargang_1999-1.pdf#page=3).
+
+In de Eltense stukken komen wel onvrije mensen voor. [Anton Kos](https://www.urkeruitgaven.nl/nieuws/dag-van-de-urker-geschiedenis-2022-het-slavernijverleden-van-urk/) legt een verband met Urker boeren. De reis gebruikt de [algemene opsomming uit 970](https://www.aup-online.com/upload/Pro%20Memorie/PM%20Archief%20nummers%201999-2018/15667146.pinn.LR_pm20111.pdf#page=72), waarin het woord *mancipiis* voorkomt. Het klooster kreeg bezittingen in verschillende streken. Uit deze opsomming blijkt niet welke personen op Urk woonden, waar zij vandaan kwamen of wie van hen afstammen.
 
 ### De reis van de Keulse kameraar
 
@@ -132,6 +152,10 @@ De ligging van plaatsen en water is schematisch. De wagen, de overstap bij de IJ
 De [oorkonde van 966](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-966/) en de latere pacht worden afzonderlijk verteld. De aankomst van de vertegenwoordiger van de Keulse abdij is een reconstructie. Voor de afspraken over de pacht is gebruikgemaakt van [Dirk Jan Henstra, *Fon jelde*](https://www.academia.edu/1311683/Popkema_A_T_red_Fon_jelde_Opstellen_van_Dirk_Jan_Henstra_over_middeleeuws_Frisia). Ook de plaats van een verdronken dorp kan onzeker zijn, zoals blijkt uit het [onderzoek van Van Popta e.a.](https://doi.org/10.1017/eaa.2019.36).
 
 De [Canon van Urk](https://www.urkeruitgaven.nl/canon/het-huys-te-urck/) beschrijft de Sterkte en de wacht op het eiland. In het model heeft het gebouw een stenen voet, een buitentrap en een houten weergang met luiken. De vorm van het gebouw en zijn plek in het dorp zijn een mogelijke reconstructie.
+
+De [toelichting bij de gewesten](gewesten.md) bespreekt de namen in de Kamper bronnen, de kruisboogvondsten bij de Sterkte en het bezoek van Arent toe Boecop aan het kerkhof in 1559.
+
+Van Diepen beschreef [in zijn inleiding](https://www.urkeruitgaven.nl/kort-historisch/urks-oudste-familienamen/) hoe hij huwelijken aan de ene kant van zijn boek en dopen aan de andere kant ging bijhouden. Volgens de [archiefbeschrijving](https://opendata.archieven.nl/nl/datasets/dataset?guid=CE77E32007CC41CD8E20E76843D0D7DE) loopt het register van 11 februari 1711 tot 17 december 1780. De tekening in de reis stelt het begin van het trouwboek voor. Het origineel bevat namen waarmee je ouders, kinderen en echtparen kunt verbinden.
 
 De Bethelkerk verandert in zes stappen. De [beschrijving in het Rijksmonumentenregister](https://monumentenregister.cultureelerfgoed.nl/monumenten/515906) helpt de zaal uit 1885 te onderscheiden van de oudere aanbouw met het torentje. In 1951 vervangt een [rond raam met glas in lood](https://www.flevolanderfgoed.nl/home/kunst/noordoostpolder/urk/de-wonderbare-visvangst.html) de drie boogramen in de voorgevel. De kleuren van het glas zijn vereenvoudigd.
 
@@ -167,6 +191,7 @@ De tests volgen beide routes, controleren de tekst en datum per stap en kijken b
 godot --headless --path . --script tests/test_chronology_07C.gd
 godot --headless --path . --script tests/test_gewesten_07C.gd
 godot --headless --path . --script tests/test_keulen_07C.gd
+godot --headless --path . --script tests/test_trouwboek_07C.gd
 godot --headless --path . --script tests/test_dienen_07C.gd
 godot --headless --path . --script tests/test_vissersleed_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd

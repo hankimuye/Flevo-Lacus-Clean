@@ -6,9 +6,10 @@ const Gewesten=preload("res://scripts/gewesten_07C.gd")
 # Map and story bookmarks share a shot with the tour, including its text,
 # lens and reading time. These dates each identify a single shot start.
 const HEREN:={280240:1000,280241:1080,280242:1280,280243:1300,280244:1328,
-	280245:1331,280246:1350,280247:1364,280248:1381,280249:1412,280250:1415,
+	280245:1331,280246:1315,280247:1364,280248:1381,280249:1412,280250:1415,
 	280251:1439,280252:1476,280253:1479,280254:1567,280255:1599,280256:1600,
-	280257:1616,280258:1644,280259:1660}
+	280257:1616,280258:1644,280259:1660,
+	280270:850,280271:970,280272:1339,280273:1386,280274:1559}
 const KEULEN_REIS:=280260
 const KEULEN_ZUTPHEN:=280261
 const KEULEN_TERUG:=280262
@@ -32,12 +33,16 @@ const JAGERS:=280224
 const BEKER:=280225
 const MELA:=280226
 const LOTERIJ:=280227
+const BOEK:=280269
+const BOEK_BEGIN:=1711.5
+var trouwboek:=preload("res://scripts/trouwboek_07C.gd").new()
 const ELTEN:=280228
 const OTTO_BEELD=preload("res://assets/otto_966.webp")
 const GRENS:=280230
 const GRENSJAREN:=[1950.25,1963.42,1978.34,1992.,2001.,2019.]
 const OLD_TIMES:=[[0.,1617.68],[10.,1668.],[DURATION_V,1832.]]
-var reis:=Reis.new()
+var _hoofdroute:=Reis.new()
+var reis:=_hoofdroute
 var reis_tijd:=-1.
 var _kaart_start:=0.
 var _sleep_actief:=false
@@ -93,6 +98,8 @@ func _ready()->void:
 	field.add_child(keulen)
 	board.add_child(dienen)
 	board.add_child(vissersleed)
+	if is_instance_valid(ios_viewer):trouwboek.mobiel=ios_viewer.map
+	board.add_child(trouwboek)
 	layers.areas.toggled.connect(_kies_gewesten)
 	presentation.hud.visibility_changed.connect(_gewesten_formaat)
 	_feedback()
@@ -205,8 +212,8 @@ func _toggle_journey()->void:
 		_voorbeeld("",0.)
 	super._toggle_journey()
 
-# A standalone visit uses the same shots and replay history, but gives
-# its slider and clock a local origin. In Hele reis the clock is global.
+# A standalone visit has its own slider and clock origin. The longer
+# Cologne route also uses its own set of shots, one for each stop.
 func _reisduur()->float:
 	return _kort_eind-_kort_begin if _kort_begin>=0. else _ijsduur+reis.duration
 
@@ -230,6 +237,8 @@ func _open_deelreis(id:int)->void:
 		var above:bool=board.overhead if board.visible else field.angle=="top"
 		pick_year(1225.)
 		field.move_to("region","top" if above else "tilt",0.)
+		reis=Reis.new()
+		reis.bouw_keulen()
 		_kort_begin=reis.keulen_terug if id==KEULEN_TERUG else reis.keulen_start
 		_kort_eind=reis.keulen_eind
 		_via_zutphen=id==KEULEN_ZUTPHEN
@@ -464,11 +473,11 @@ func _render_tour(seconds:float)->void:
 		_landscape_shot(t,shot.lens,phase,beeld!=previous)
 	else:
 		_board_shot(t,shot.lens,phase,elapsed)
-	_voorbeeld(shot.lens,elapsed)
+	_voorbeeld(shot.lens,elapsed,shot.start)
 	if shot.lens in ["keulen_heen","keulen_terug"]:
 		var terug:=shot.lens=="keulen_terug"
 		var leg_time:=seconds-(reis.keulen_terug if terug else reis.keulen_start)
-		keulen.toon(terug,int(shot.action.x),elapsed,shot.copy[2],_via_zutphen,leg_time)
+		keulen.toon(terug,int(shot.action.x),elapsed,shot.copy[2],_via_zutphen,leg_time,fraction if _kort_begin<0. else -1.)
 	elif shot.lens=="dienen":
 		dienen.toon(seconds-reis.dienen_start,shot.copy[2])
 	elif shot.lens in vissersleed.SCENES:
@@ -516,6 +525,7 @@ func _release_journey()->void:
 		_kort_begin=-1.
 		_kort_eind=-1.
 		_via_zutphen=false
+		reis=_hoofdroute
 		interface.slider.set_value_no_signal(_kaartwaarde)
 	if journey!=Leg.OFF and reis_tijd>=0.:
 		reis_tijd=-1.
@@ -732,7 +742,7 @@ func _period_key(id:int)->float:
 		PLAY_FARM:-4260.,FARM_EXAMPLE:-4210.,LEVEE_EXAMPLE:-4150.,HUNEBED:-3300.,BEKER:-2400.,
 		PLAY_PEAT:-1500.,6:-250.,SILVER:1.,MELA:44.,7:100.,PEAT_EXAMPLE:800.,CHARTER:966.,ELTEN:968.,8:1100.,
 		AT_NAGELE:1120.,STRIPS:1140.,MOUNDS:1180.,URBAR:1225.,INVERSION:1315.,HANSE:1340.,NEIGHBOURS:1410.,
-		PLAY_CHURCH:1350.,16:1385.,9:1570.,PLAY_BULT:1668.,LOTERIJ:1711.,
+		PLAY_CHURCH:1350.,16:1385.,9:1570.,PLAY_BULT:1668.,LOTERIJ:1711.,BOEK:BOEK_BEGIN,
 		10:1850.,PLAY_TOUR:1832.,280003:1832.,11:board.dates[4],12:board.dates[8],13:board.dates[16],
 		14:2000.,15:2027.,HEEL_URK:2027.,OOST_URK:2027.,PLAY_ROADS:1946.,280001:1946.,280002:1964.5,
 		19401114:1940.869,19401129:1940.91,19450805:1945.592,19450809:1945.603,
@@ -760,6 +770,7 @@ func _perioden()->void:
 	book.add_item("44 n.Chr. · Mela en het meer Flevo",MELA)
 	book.add_item("968 · Wichman en het klooster in Elten",ELTEN)
 	book.add_item("1711 · De loterij voor de zeewering",LOTERIJ)
+	book.add_item("1711 · Het boek van Van Diepen",BOEK)
 	for i in GRENSJAREN.size():book.add_item(str(int(GRENSJAREN[i]))+" · De grens van Urk",GRENS+i)
 	for id:int in HEREN:
 		for shot in reis.shots:
@@ -791,6 +802,13 @@ func _perioden()->void:
 
 var _detail_copy:Array=[]
 
+func _on_regional_resize()->void:
+	# Een nieuw vensterformaat is geen keuze voor een ander jaar.
+	if regional_active and (journey!=Leg.OFF or not _detail_copy.is_empty()):
+		_apply_regional_camera()
+		return
+	super._on_regional_resize()
+
 func _present_date()->void:
 	if not self_driven and not _detail_copy.is_empty():
 		_detail_copy=[]
@@ -816,7 +834,7 @@ func _book_date(index:int)->void:
 	if _deelreizen.has(id) or id in KEULEN_MENU:
 		_open_deelreis(id)
 		return
-	if not HEREN.has(id) and id not in [JAGERS,BEKER,MELA,LOTERIJ,ELTEN,CHARTER] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
+	if not HEREN.has(id) and id not in [JAGERS,BEKER,MELA,LOTERIJ,BOEK,ELTEN,CHARTER] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
 		super._book_date(index)
 		return
 	_pause()
@@ -825,10 +843,10 @@ func _book_date(index:int)->void:
 	if presentation.active:presentation.toggle()
 	var t:=_period_key(id)
 	if t<0.:t+=1.
-	if id==LOTERIJ:
+	if id in [LOTERIJ,BOEK]:
 		_amsterdam(PILES)
 		if presentation.active:presentation.toggle()
-		_visit_lottery(t)
+		_visit_1711(t)
 	elif HEREN.has(id) and t>=OLD_TIMES[0][1]:
 		_amsterdam(FIREKEEPER)
 		if presentation.active:presentation.toggle()
@@ -858,19 +876,25 @@ func _book_date(index:int)->void:
 					field.islet.moment=t
 					field.islet.active=true
 					field.show_tick(t)
+				elif shot.lens=="almere":
+					field.regional.early.inspect=true
+				elif shot.lens=="vaart":
+					field.regional.voyage.inspect=true
+					field.regional.voyage.seconds=shot.action.x
 				elif shot.lens=="kust":
 					field.regional.coast.inspect=true
 				field.draw_frame()
-			_voorbeeld(shot.lens,3.)
+			_voorbeeld(shot.lens,3.,shot.start)
 			_show_story(_detail_copy)
 			break
 
-func _visit_lottery(t:float)->void:
+func _visit_1711(t:float)->void:
 	work_clock=LEAD-DURATION_V+_between(bult_timing,t,1)
 	_drive_works()
 
-func _voorbeeld(lens:String,elapsed:float)->void:
+func _voorbeeld(lens:String,elapsed:float,begin:=0.)->void:
 	if not is_instance_valid(_illustratie):return
+	trouwboek.visible=lens=="amstel" and begin==BOEK_BEGIN
 	if lens not in ["keulen_heen","keulen_terug"]:keulen.hide()
 	if lens!="dienen":dienen.hide()
 	if lens not in vissersleed.SCENES:vissersleed.hide()

@@ -2,21 +2,23 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en loopt via het Urk van nu door naar een mogelijk toekomstbeeld voor 2040.
 
-**Godot-testversie 07C-14** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Godot-testversie 07C-15** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
 Na **F5** blijft het titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht** zichtbaar terwijl de atlas de kaart opbouwt. Zodra de kaart verschijnt, kun je de reis starten. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
 
-**De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 84 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
+**De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 82 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
 
-**De bouw van de Ketelbrug** · Vanaf **68:50** volg je de aanleg van de opritten tot de opening in 1970. Bij **70:30** verschijnt **Intussen · 1967**. Terwijl de brug werd gebouwd, ontstond ook Zuidelijk Flevoland. De teller loopt door. [Bekijk de andere kijkmomenten](docs/poc-07c/verhaal.md#van-de-werkhaven-naar-de-toekomst).
+**De middeleeuwen** · Vanaf **14:26** gaat het over Vikingen in de streek en de schenkingen aan Keulen en Elten. Eerst zie je de kaarten van Naerdinkland en de Friese gouwen. Daarna volgen de akkers, de huisterpen en de pacht in één reeks. Verderop komen de Urkers in Kampen, de zware pijlpunt bij de Sterkte en het bezoek van Arent toe Boecop aan bod.
 
-**De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **44:04**. Bij **71:01** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
+**Van Keulen naar Urk en terug** · Van **18:12 tot 19:35** volg je de korte route via Deventer. De heenreis is een reconstructie. Voor uitleg bij iedere halte kies je **Ga naar periode → 1225** en de route via Deventer of Zutphen. Beide duren **5:05**. De losse terugreis duurt **2:08**. De teller toont bij elk tempo de tijd bij 1×.
 
-**Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dochter met de boot en de trein naar Amsterdam. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **52:37**.
+**Het boek van Van Diepen** · Kijk vanaf **33:59** of kies in **Ga naar periode** het boek uit **1711**. Hier zie je hoe de predikant huwelijken en dopen in één boek bijhield.
 
-**Van Keulen naar Urk en terug** · Kies bij **Ga naar periode** de reis van **1225** via Deventer of Zutphen. De heenreis is een reconstructie. Volg de wagen en het schip op de kaart, bekijk het bezoek aan de hof in 3D en reis met de kameraar terug naar de abdij. De losse reis duurt ruim vijf minuten, bij het tijdelijke testtempo **4×** ongeveer 76 seconden.
+**De bouw van de Ketelbrug** · Vanaf **66:35** volg je de aanleg van de opritten tot de opening in 1970. Bij **68:15** verschijnt **Intussen · 1967**. Terwijl de brug werd gebouwd, ontstond ook Zuidelijk Flevoland. De teller loopt door. [Bekijk de andere kijkmomenten](docs/poc-07c/verhaal.md#van-de-werkhaven-naar-de-toekomst).
 
-De volledige reis volgt de route via Deventer. De teller toont steeds de tijd bij 1×.
+**De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **41:48**. Bij **68:45** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
+
+**Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dochter met de boot en de trein naar Amsterdam. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **50:21**.
 
 [Verhaal en bediening](docs/poc-07c/verhaal.md) · [Gewesten, heren en vrouwen van Urk](docs/poc-07c/gewesten.md) · [Reliëf, begroeiing en dieren](docs/poc-07c/landschap.md) · [Dijken, gemaal, brug en gemeentegrenzen](docs/poc-07c/water.md)
 
@@ -74,7 +76,7 @@ Op je telefoon zit er ook een grote knop **Afspelen** onder de kaart. Als je je 
 
 Tijdens **Hele reis** volgt de grote tijdschuif de speeltijd. Ook als het jaar stilstaat kun je zo binnen een animatie teruggaan. Tijdens het slepen staat de tijd stil. Laat je los, dan gaat de reis verder, tenzij je al had gepauzeerd. Met **10 s terug** herhaal je een kort stukje. Kies **Stop reis** om terug te keren naar de gewone tijdlijn.
 
-Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. De kaart **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Vanaf **81:13** volgt automatisch een toekomstbeeld. In het slotbeeld zie je waar de kust van 1924 door het dorp van de toekomst zou lopen.
+Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. De kaart **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Vanaf **78:57** volgt automatisch een toekomstbeeld. In het slotbeeld zie je waar de kust van 1924 door het dorp van de toekomst zou lopen.
 
 ## Bouwen en aanpassen
 

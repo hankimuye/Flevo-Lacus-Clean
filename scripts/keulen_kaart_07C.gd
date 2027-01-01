@@ -14,6 +14,7 @@ const COAST:=[[-10,-10],[85,-10],[101,-2],[112,-5],[121,9],[116,19],[122,26],[11
 const IJSSEL_STOPS:=[6,8]
 var terug:=false
 var zutphen:=false
+var overzicht:=false
 var halte:=-1
 var plek:=-1
 var plaats:=""
@@ -36,25 +37,54 @@ func _segment(i:int)->PackedVector2Array:
 	if i==(1 if terug else 7):return _waterway()
 	return PackedVector2Array([POINTS[_stop(i-1)],POINTS[_stop(i)]])
 
-func toon(is_return:bool,step:int,seconds:float,body:String,via_zutphen:bool,leg_time:=0.)->void:
+# Keep the endpoints in sight for a moment. The longer waterway takes
+# two shares of the moving time. Recalculate from the clock on every seek.
+func _doorreis(u:float)->void:
+	var afstand:=8.*clampf(inverse_lerp(.06,.94,u),0.,1.)
+	halte=0
+	voortgang=0.
+	if afstand<=0.:return
+	for i in range(1,8):
+		var deel:=2. if i==(1 if terug else 7) else 1.
+		if afstand<=deel:
+			halte=i
+			voortgang=afstand/deel
+			return
+		afstand-=deel
+
+func _actief()->int:
+	return halte-1 if overzicht and halte>0 and voortgang<.5 else halte
+
+func toon(is_return:bool,step:int,seconds:float,body:String,via_zutphen:bool,leg_time:=0.,route_progress:=-1.)->void:
 	if not visible:formaat()
 	show()
 	terug=is_return
 	zutphen=via_zutphen
-	halte=step
-	plek=_stop(halte)
-	plaats=NAMES[plek]
 	tijd=seconds
-	voortgang=smoothstep(0.,7. if halte==(1 if terug else 7) else 5.5,tijd)
-	stip=POINTS[plek] if halte==0 else _along(_segment(halte),voortgang)
+	overzicht=route_progress>=0.
+	if overzicht:
+		_doorreis(route_progress)
+	else:
+		halte=step
+		voortgang=smoothstep(0.,7. if halte==(1 if terug else 7) else 5.5,tijd)
+	stip=POINTS[_stop(0)] if halte==0 else _along(_segment(halte),voortgang)
+	plek=_stop(_actief())
+	plaats=NAMES[plek]
 	kop="HEENREIS  ·  RECONSTRUCTIE"
 	if terug:
 		kop="TERUGREIS  ·  KLOOSTERREGISTER"
-		if halte==2:kop="TERUGREIS  ·  MOGELIJKE HALTE"
-		if halte==7:kop="TERUGREIS  ·  RECONSTRUCTIE"
+		if overzicht:kop="TERUGREIS  ·  VIA DEVENTER"
+		elif halte==2:kop="TERUGREIS  ·  MOGELIJKE HALTE"
+		elif halte==7:kop="TERUGREIS  ·  RECONSTRUCTIE"
 	if tekst!=body:
 		tekst=body
 		_lines=_wrap(body,396.,16)
+	if overzicht:
+		# Change the vignette only at the transfer from cart to ship.
+		var water:=halte<=1 if terug else halte==7
+		prent.toon("schip" if water else "wagen",tijd,terug)
+		queue_redraw()
+		return
 	var scene:="wagen"
 	var scene_time:=leg_time
 	if plek==0:
@@ -77,8 +107,9 @@ func _camera()->void:
 	# The first and last stops pull out to the whole route. Elsewhere,
 	# translate and zoom the terrain underneath labels of constant size.
 	var k:=1.
-	if halte==0:k=smoothstep(3.,11.,tijd)
-	if halte==7:k=1.-smoothstep(5.,13.,tijd)
+	if overzicht:k=0.
+	elif halte==0:k=smoothstep(3.,11.,tijd)
+	elif halte==7:k=1.-smoothstep(5.,13.,tijd)
 	var top:=39. if compact else 0.
 	var room:=Vector2(380,size.y-top)
 	var initial:=maxf(1.,room.y/412.)
@@ -165,30 +196,34 @@ func _route()->void:
 func _key()->void:
 	var x:=351.
 	var y:=65. if compact else 26.
+	var accent:=MINT if terug and (overzicht or halte!=7) else GOLD
+	var index:=_actief()
 	_word(Vector2(x-5,y),"N",14,INK,true)
 	draw_colored_polygon(PackedVector2Array([Vector2(x,y+5),Vector2(x-6,y+25),Vector2(x,y+21),Vector2(x+6,y+25)]),INK)
 	if compact:
 		draw_rect(Rect2(0,0,380,39),INK)
-		_word(Vector2(10,25),kop,15,MINT if terug and halte!=7 else GOLD)
-		_word(Vector2(331,25),str(halte+1)+" / 8",15,PAPER)
+		_word(Vector2(10,25),kop,15,accent)
+		_word(Vector2(331,25),str(index+1)+" / 8",15,PAPER)
 		draw_rect(Rect2(prent.position,prent.size*prent.scale).grow(2.),INK)
 		return
 	draw_rect(Rect2(380,0,440,412),INK)
-	var accent:=MINT if terug and halte!=7 else GOLD
 	_word(Vector2(401,29),kop,15,accent)
-	_word(Vector2(743,29),"0%d / 08"%[halte+1],15,PAPER)
-	_word(Vector2(400,68),plaats,28,PAPER)
+	_word(Vector2(743,29),"0%d / 08"%[index+1],15,PAPER)
+	var heading:=plaats
+	if overzicht:heading="Van Urk naar Keulen" if terug else "Van Keulen naar Urk"
+	_word(Vector2(400,68),heading,28,PAPER)
 	for i in 8:
 		var x0:=402.+i*56.
-		if i>0:draw_line(Vector2(x0-56.,272),Vector2(x0,272),accent if i<=halte else Color("587276"),1.8)
-		if i==halte:draw_circle(Vector2(x0,272),8.,accent,false,1.4,true)
-		draw_circle(Vector2(x0,272),4.,accent if i<=halte else Color("587276"),true,-1.,true)
+		if i>0:draw_line(Vector2(x0-56.,272),Vector2(x0,272),accent if i<=index else Color("587276"),1.8)
+		if i==index:draw_circle(Vector2(x0,272),8.,accent,false,1.4,true)
+		draw_circle(Vector2(x0,272),4.,accent if i<=index else Color("587276"),true,-1.,true)
 	# Presentation mode hides the normal reading column. Keep the
 	# explanation on screen there without duplicating it in the atlas.
 	if expanded and (_pane==Vector2.ZERO or _date_above):
 		for i in _lines.size():_word(Vector2(402,306+i*21),_lines[i],16,PAPER)
 	else:
 		var next:String="Hierna  ·  "+NAMES[_stop(halte+1)] if halte<7 else ("Terug bij Sint-Pantaleon" if terug else "Hierna  ·  Aan land op Urk")
+		if overzicht:next="Van het schip in de wagen" if terug else "Van de wagen op het schip"
 		_word(Vector2(402,311),next,19,accent)
 		draw_rect(Rect2(401,335,42,14),LAND)
 		draw_dashed_line(Vector2(404,342),Vector2(440,342),RED,2.6,4.5)

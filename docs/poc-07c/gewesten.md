@@ -12,7 +12,7 @@ De namen geven aan waar een streek ongeveer lag. De kust veranderde en soms maak
 | Rond 1100 | De Middelzee, een zeearm, scheidde **Westergo** en **Oostergo**. In het zuiden lag [Sudergo of Zuidergo](https://www.ensie.nl/nieuwe-encyclopedie-van-fryslan/zuidergo-suthergo-of-sudergo). Stavoren was de belangrijkste haven van die gouw. |
 | 1280 | De abdis van Elten verpachtte haar rechten in [het Gooi](https://www.geopark-heuvelrug.nl/onderbouwing-naarden-vesting/) aan Floris V, graaf van **Holland**. Die overeenkomst ging over het Gooi. Op Urk verliep de overdracht van rechten anders. |
 | Rond 1300 | In de tweede helft van de twaalfde eeuw verloor Sudergo door overstromingen veel land. Het ging grotendeels op in **Westergo**. Stavoren behield volgens [historicus J.A. Mol](https://pure.knaw.nl/ws/files/466632/Slag_bij_Staveren_PvH.pdf#page=5) een aparte positie. Westergo lag in Friesland. West-Friesland ligt aan de overkant van het water, in het huidige Noord-Holland. |
-| Rond 1350 | De bisschop van **Utrecht** bestuurde het **Nedersticht** en het **Oversticht**. De Veluwe hoorde bij **Gelre** en lag ertussen. Om zijn verblijf in Vollenhove te bereiken kon de bisschop [via de Eem en de Zuiderzee varen](https://geo.provincie-utrecht.nl/publiek/documenten/monumenten/TT/site/provincie%20Utrecht%20WEB.pdf#page=4). |
+| Rond 1315 | De bisschop van **Utrecht** bestuurde het **Nedersticht** en het **Oversticht**. De Veluwe hoorde bij **Gelre** en lag ertussen. Om zijn verblijf in Vollenhove te bereiken kon de bisschop [via de Eem en de Zuiderzee varen](https://geo.provincie-utrecht.nl/publiek/documenten/monumenten/TT/site/provincie%20Utrecht%20WEB.pdf#page=4). |
 
 ### Hoe je de kaarten leest
 
@@ -25,6 +25,14 @@ De namen en stippen dienen als oriëntatie. De namen kunnen slaan op een streek,
 Een [opdracht van 11 december 1328](https://www.mpaginae.nl/Chbk/RegvLeeuwen.htm) maakt duidelijk hoe de graaf van Holland Jan van Kuinre hielp. Zijn ambtenaren moesten Jan ongemoeid laten als hij goederen van Friese tegenstanders buitmaakte. In het register staat dit onder *Kuineren*, deel I, bladzijde 184. De [Urker canon](https://www.urkeruitgaven.nl/canon/urk-als-steunpunt-van-zeeroof/) noemt ook een kaperbrief uit 1327.
 
 In 1331 kreeg Jan op Urk het recht om over zware misdrijven te oordelen. Ook de familie Van Voorst had er rechten. In 1381 gaf Albrecht van Beieren [Dirk van Zwieten gezag over Urk en Emmeloord](https://www.nationaalarchief.nl/onderzoeken/archief/3.19.55/beschrijving/context). Soldaten konden vanuit de [Sterkte](https://www.urkeruitgaven.nl/canon/het-huys-te-urck/) de zeeroof bestrijden. De plek en het uiterlijk van het gebouw zijn een reconstructie. In 1385 zien we het huis in gebruik.
+
+Klaas Post en Bas van Geel beschrijven in *Middeleeuws Urk onder Wijk 6-6* (*Urcker Kronieken*, 2024, nr. 1, p. 17–18, 22 en 28) een rekening uit 1381 waarin het huis al ter sprake komt. Bij Wijk 6-6 vonden onderzoekers onder meer een spanhaak en korte en lange kruisboogpijlpunten. De zware punt S 26 op afbeelding 14 kan volgens hen wijzen op een vaste opstelling. De opstelling zelf is niet teruggevonden. Het jaar op de kaart laat de tijd van de Sterkte zien. De vondsten zijn niet op één jaar te dateren.
+
+## Van Urk naar Kampen en terug
+
+[Van Popta, *When the Shore Becomes the Sea*, p. 114](https://www.vliz.be/imisdocs/publications/395668.pdf#page=127) vermeldt de naam Van Urc(k) in veertiende-eeuwse Kamper bronnen. Er gingen mensen van Urk naar Kampen. Omgekeerd kochten welgestelde Kampenaren landbouwgrond op Urk. De [Canon van Urk](https://www.urkeruitgaven.nl/canon/urk-als-steunpunt-van-zeeroof/) noemt de rijke Mathias van Urc, die in 1339 in Kampen overleed. [Verlies van land](https://www.urkeruitgaven.nl/canon/de-vaste-wal-biedt-uitkomst/) kan het vertrek van sommige families verklaren. We kennen de reden van hun vertrek niet per gezin.
+
+In 1559 bezocht de Kamper kroniekschrijver Arent toe Boecop Urk. Hij was getrouwd met [Lubbe van Urck](https://www.urkeruitgaven.nl/kort-historisch/keuls-baggerwerk-bij-urk/). We kennen geen bewezen familielijn van Mathias naar Lubbe. Arent beschrijft [vijf stenen grafkisten](https://www.urkeruitgaven.nl/kort-historisch/het-mysterie-van-de-urker-sarcofagen/) die hij op het kerkhof zag, met een ijzeren ketting aan elkaar vastgemaakt. De reis gebruikt deze waarneming vlak voordat het water de weg naar de oude kerk bedreigt. Waarom de kisten aan elkaar vastzaten blijft open.
 
 ## Heren, pachters en een eed
 

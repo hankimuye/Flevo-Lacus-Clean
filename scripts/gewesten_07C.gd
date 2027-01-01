@@ -57,7 +57,7 @@ static func at(t:float)->String:
 	if t<1050.:return "gooi"
 	if t<1200.:return "gouwen"
 	if t>=1280. and t<1300.:return "holland"
-	return "westergo" if t<1350. else "sticht"
+	return "westergo" if t<1315. else "sticht"
 
 func _point(x:float,z:float)->Vector2:
 	return Vector2(236.,201.)+Vector2(x,z)*2.55
