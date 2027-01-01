@@ -49,7 +49,7 @@ func _complete_trip(above:bool)->void:
 			print("Layout at ",date," ",app.topic.text," ends at ",app.fine.get_rect().end.y)
 		if app.episode_active and f.regional.focus>.67:years.ice=true
 		if date>=-399. and date< -209. and f.regional.travel.inspect:years.gap=true
-		if date>=1200. and date<1225. and f.regional.voyage.landing.is_visible_in_tree():years.cologne=true
+		if date==1225. and f.regional.voyage.landing.is_visible_in_tree():years.cologne=true
 		if f.local_part==1. and f.guided and f.church_trip:
 			if date==1385. and f.village.keep.is_visible_in_tree():years.fort=true
 			if date>=1570. and date<1585. and f.village.boat.is_visible_in_tree():years.islet=true

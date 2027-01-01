@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-07
+# Urk door de tijd · de reis van 07C-08
 
 ## De reis bekijken
 
@@ -8,19 +8,36 @@ Met **Afspelen** kun je in de gewone atlas vanaf het gekozen jaar verder kijken.
 
 In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie in het menu een periode kiest, verlaat de rondleiding. De toekomstbeelden na **Heden** zijn apart te bekijken.
 
+### Van Keulen naar Urk en terug
+
+In **Ga naar periode** staan bij 1225 drie nieuwe keuzes. **Keulen – Urk en terug via Deventer** volgt dezelfde route als **Hele reis**. Met **Keulen – Urk en terug via Zutphen** zie je de andere mogelijkheid aan de IJssel. **Terugreis van Urk naar Keulen** begint na het bezoek aan de hof en volgt de variant via Deventer.
+
+De losse reis heeft een eigen tijdschuif, begint bij 00:00 en stopt bij de abdij. Met **Afspelen** kun je haar dan opnieuw bekijken. Via **Stop reis** ga je terug naar de atlas. Bij **Hele reis** gaat de rondleiding na de terugkomst in Keulen vanzelf verder met de afslag van het veen rond Urk.
+
+| Moment | Hele reis | Losse reis |
+| --- | ---: | ---: |
+| Vertrek uit Keulen | 17:28 | 00:00 |
+| Aan boord op de IJssel | 19:04 | 01:36 |
+| Overgang naar het 3D-landschap bij Urk | 19:36 | 02:08 |
+| Overhandiging van de pacht | 20:07 | 02:39 |
+| Vertrek van Urk | 20:25 | 02:57 |
+| Terug bij de abdij | 22:17 | 04:49 |
+
+Dit zijn richtpunten op de teller. De kaart laat de haltes in volgorde zien. De afspeelduur per halte geeft tijd om te lezen en zegt niets over de werkelijke reisduur.
+
 ### De gewesten en de heren van Urk
 
 In **Hele reis** zie je op vijf momenten een kaart met de streken rond Urk. De kaart staat steeds met het noorden boven. In **Ga naar periode** vind je die kaarten bij **1000**, **1080**, **1280**, **1300** en **1350**. De kaart bij 1080 laat de drie Friese gouwen zien. Vergelijk die met de kaart bij 1300 om te zien wat er met Sudergo gebeurde. De gele markering wijst op beide kaarten Westergo aan. West-Friesland ligt aan de andere kant van het water.
 
 Tijdens het vrij verkennen kun je vanaf 968 tot en met 1499 via **Lagen → Gewesten** dezelfde kaart aanzetten. Op iPhone en iPad staat die keuze in het menu onder **Kaartlagen**. Sleep de tijdschuif om verschillende perioden te vergelijken. Bij het starten van de rondleiding verschijnen de kaarten automatisch op de bijbehorende momenten.
 
-De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 279 passages en duurt op normaal tempo ongeveer 74 minuten.
+De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 296 passages en duurt op normaal tempo ongeveer 78 minuten.
 
 ### Tijdelijk versnellen bij het testen
 
 Kies **4×** bij **Tempo** op de Mac of in het menu onder **Afspeeltempo** op iPhone of iPad. Het afspelen gaat dan vier keer zo snel. Bij de start van de app staat het tempo op **1×**. Wissel op elk moment terug naar **1×** om de tekst en de bewegingen te beoordelen.
 
-De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. De tijdstippen van 07C-06 blijven geldig. Op 4× duurt de volledige reis ongeveer 18 minuten en 28 seconden.
+De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Door de reis uit Keulen verschuiven de tijdstippen vanaf het jaar 1200. Op 4× duurt de volledige reis ongeveer 19 minuten en 36 seconden.
 
 ### Een animatie opnieuw bekijken
 
@@ -68,7 +85,9 @@ De kameraar beheerde de inkomsten van het klooster. Een regeling van rond 1225 v
 
 Onderweg naar huis kon de kameraar in **Deventer of Zutphen** de beheerder van **Hengelo in Gelderland** laten weten dat hij een wagen nodig had. De tekst noemt vervolgens de hoven van **Warbeyen**, **Lüttingen** en **Binsheim**, en als laatste **Neuss**. Voor de identificatie van Binsheim bespreekt Hilliger deze reis ook in zijn inleiding op blz. XLVII. [Henstra, *Fon jelde*, blz. 141–142, noot 23](https://www.academia.edu/1311683/Popkema_A_T_red_Fon_jelde_Opstellen_van_Dirk_Jan_Henstra_over_middeleeuws_Frisia) geeft de Latijnse tekst en een Nederlandse vertaling tot Werbede.
 
-De afspraken vertellen ons welke hulp de reizigers mochten verwachten. Ze bewijzen niet welke weg één gezelschap precies nam. De tussenstops op de heenweg vanuit Keulen en het laatste stuk van Neuss naar Keulen blijven een reconstructie. Nagele en Stavoren horen bij een eerdere afspraak over de pacht. De proefkaart van de hele reis staat los van de bestaande aankomst in de atlas.
+De afspraken vertellen ons welke hulp de reizigers mochten verwachten. Ze bewijzen niet welke weg één gezelschap precies nam. De tussenstops op de heenweg vanuit Keulen en het laatste stuk van Neuss naar Keulen blijven een reconstructie. Nagele en Stavoren horen bij een eerdere afspraak over de pacht. De reiskaart sluit in de atlas aan op de bestaande driedimensionale aankomst bij Urk. De kaart gebruikt een stippellijn en de aanduiding **Reconstructie** voor de heenweg en het laatste deel vanaf Neuss. Op de terugweg geeft een doorgetrokken lijn de volgorde van de afspraken aan. De beheerder van Hengelo staat in de tekst. Zijn hof als overnachtingsplaats blijft een mogelijkheid.
+
+De ligging van plaatsen en water is schematisch. De wagen, de overstap bij de IJssel, de zeilboot en de gebouwen zijn illustraties. De precieze wegen, aanlegplaatsen en vaarroutes zijn onbekend. De kaart toont tijdens elke variant één van de twee mogelijke overstapplaatsen als halte. De andere stad heeft een open cirkel.
 
 ### Het eiland
 
@@ -91,6 +110,7 @@ De tests volgen beide routes, controleren de tekst en datum per stap en kijken b
 ```sh
 godot --headless --path . --script tests/test_chronology_07C.gd
 godot --headless --path . --script tests/test_gewesten_07C.gd
+godot --headless --path . --script tests/test_keulen_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_reis_07C.gd
 godot --headless --path . --script tests/test_tijdschuif_07C.gd

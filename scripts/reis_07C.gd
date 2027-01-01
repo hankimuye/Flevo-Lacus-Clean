@@ -29,6 +29,9 @@ const ELTEN:=["968","Wichman en het klooster in Elten","Graaf Wichman geeft gron
 
 var shots:Array[Shot]=[]
 var duration:=0.
+var keulen_start:=0.
+var keulen_terug:=0.
+var keulen_eind:=0.
 var _year:=-9050.
 var _board
 
@@ -62,6 +65,41 @@ func build(b)->void:
 	_oorlog()
 	_polder()
 	_board=null
+
+# The map and the 3D landing share the same shot clock. The register
+# prescribes the return journey. Only the reconstruction reverses it.
+func _keulen()->void:
+	keulen_start=duration
+	var heen:=[
+		["Vertrek uit Keulen","De kameraar beheert de inkomsten van de abdij van Sint-Pantaleon. Hij reist naar Urk. De heenreis is een reconstructie. We volgen de terugweg in omgekeerde volgorde."],
+		["Langs de Rijn naar Neuss","We volgen de Rijn naar het noorden. Neuss is de eerste halte op onze kaart en de laatste plaats die de monniken voor de terugweg noemen."],
+		["Een hof in Binsheim","Het klooster bezit ook grond in Binsheim. Vanuit een grote boerderij, de hof, beheert iemand de grond van de abdij in de omgeving."],
+		["Lüttingen bij Xanten","Ook in Lüttingen heeft het klooster een hof. De beheerders van zulke boerderijen moeten onderweg voor de reizigers zorgen."],
+		["Bij Kleef","In de buurt van Kleef ligt Warbeyen. Hier buigt onze route af van de Rijn naar de Achterhoek. Waar het gezelschap de rivier overstak, weten we niet."],
+		["Hengelo in de Achterhoek","In het Gelderse Hengelo ligt een hof van de abdij. Op de terugreis zal de beheerder van deze hof met een wagen naar de IJssel komen."],
+		["Aan boord op de IJssel","We laten het gezelschap hier aan boord gaan. Het register noemt voor de terugweg twee mogelijke plaatsen aan de IJssel. De reizigers konden naar Deventer of naar Zutphen."],
+		["Over de Zuiderzee naar Urk","De IJssel stroomt uit in de Zuiderzee. Aan de overkant ligt Urk. Het register noemt 8 juni, de feestdag van de heilige Medardus, voor het bezoek."]
+	]
+	for i in heen.size():
+		add(1225.,"keulen_heen",["RECONSTRUCTIE",heen[i][0],heen[i][1]],Vector2(i,i),16.)
+	add(1225.,"vaart",["RECONSTRUCTIE","Bezoek uit Keulen","In het register heet Urk Hurch. De bewoners moeten zorgen dat er voor de kameraar en zijn gezelschap voor vier dagen eten is."],Vector2(31,45))
+	add(1225.,"vaart",["RECONSTRUCTIE","Aan land bij de hof","De bezoeker komt in een kleine boot aan. Via een loopplank gaat hij aan land. De hof is de boerderij waar de inkomsten uit het grondbezit bijeenkomen."],Vector2(45,62),17.)
+	add(1225.,"vaart",["PACHT","Zeven paar schoenen","Op 12 juni ontvangt de kameraar tweeënhalf pond in Deventer geld. Ook krijgt hij boter. Zelf brengt hij volgens oud gebruik zeven paar schoenen mee als geschenk."],Vector2(62,80),18.)
+	keulen_terug=duration
+	var terug:=[
+		["Terug naar Keulen","Het kloosterregister beschrijft wie de reizigers op de terugweg moet helpen. Het gezelschap verlaat Urk. Hoe het precies naar de IJssel voer, weten we niet."],
+		["Deventer óf Zutphen","Vanuit een van deze twee steden moet de kameraar de beheerder van de hof in Hengelo laten komen. Die moet de reizigers met zijn wagen ophalen."],
+		["Een avond en een ochtend","De beheerder moet het gezelschap ’s avonds en de volgende ochtend te eten geven. Mogelijk overnachten de reizigers bij hem op de hof in Hengelo."],
+		["De wagen naar Warbeyen","De beheerder uit Hengelo moet de reizigers helemaal naar Warbeyen brengen. In het register staat de oude naam van die plaats, Werbede."],
+		["Verder naar Lüttingen","Vanuit Warbeyen gaat het gezelschap door naar Lüttingen. Hier neemt de volgende beheerder het vervoer over. Zo verdelen de hoven het werk."],
+		["Een nacht in Binsheim","In Binsheim kunnen de reizigers overnachten. Voor het volgende deel van de reis moet de beheerder van deze hof paarden leveren."],
+		["Met paarden naar Neuss","De afspraak over de paarden geldt tot Neuss. Hier eindigt de beschrijving van de terugweg in het kloosterregister."],
+		["Weer bij de abdij","Het laatste stuk van Neuss naar Keulen is een reconstructie. Zo komt de pacht van de boeren op Urk uiteindelijk bij de abdij van Sint-Pantaleon terecht."]
+	]
+	for i in terug.size():
+		var bron:="RECONSTRUCTIE" if i==7 else ("MOGELIJKE HALTE" if i==2 else "KLOOSTERREGISTER")
+		add(1225.,"keulen_terug",[bron,terug[i][0],terug[i][1]],Vector2(i,i),16.)
+	keulen_eind=duration
 
 func _vroeg()->void:
 	add(-8999.,"dal",["HOLOCEEN","Dichter bij Urk","De paarse stip wijst de plek van Urk aan. Ten zuiden ervan stroomt de voorloper van de Vecht door een breed dal."])
@@ -102,9 +140,8 @@ func _vroeg()->void:
 	add(1120.,"vaart",["ROND 1100","Zilver in Stavoren","Adelhardus beheert een hof op Urk. Bij Nagele haalt hij de geldbeheerder van de abdij op. In Stavoren moet hij de pacht in zilver betalen."],Vector2(0,10))
 	add(1155.,"erven",["NAGELE","Akkers in lange stroken","De sloten verdelen de grond in smalle akkers. In de polder vonden onderzoekers sporen van een verdwenen dorp. Mogelijk lag hier het middeleeuwse Nagele."])
 	add(1200.,"erven",["MARCNESSE","Wonen op een huisterp","Een boer hoogt de plek onder zijn huis op. Zo blijft het erf bij hoogwater langer droog. Rondom de terp zakt het veen verder."])
-	add(1225.,"vaart",["URK EN KEULEN","Bezoek uit Keulen","Boeren betalen pacht voor het gebruik van kloostergrond. Je ziet hoe een vertegenwoordiger uit Keulen op Urk kan zijn aangekomen."],Vector2(31,45))
-	add(1225.,"vaart",["RECONSTRUCTIE","Aan land bij de hof","De bezoeker komt in een kleine boot aan. Via een loopplank gaat hij aan land. De hof is de boerderij waar de inkomsten uit het grondbezit bijeenkomen."],Vector2(45,62),17.)
-	add(1225.,"vaart",["PACHT","Zeven paar schoenen","De geldbeheerder van de abdij komt geld en boter ophalen. Zelf brengt hij zeven paar schoenen mee als geschenk voor de mensen die recht hebben op een deel van de opbrengst."],Vector2(62,80),18.)
+	add(1225.,"erven",["ROND 1225","De pacht op Urk","Boeren betalen pacht voor het gebruik van kloostergrond. Het klooster in Keulen legt vast wat de bezoekers op Urk krijgen en wie hen op de terugweg helpt."])
+	_keulen()
 	add(1250.,"erven",["ZUIDERZEE","Water aan de rand van het erf","Bij storm verdwijnt land langs de randen van de veeneilanden. De bewoners moeten hun erven verplaatsen of opgeven."])
 	add(1280.,"kust",["KUINRE","Een dorp dat opschuift","Een latere kaart toont de naam Fenehuysen op twee plaatsen bij Kuinre. Mogelijk verhuisden bewoners naar het noordwesten toen het water hun oude woonplaats bedreigde."])
 	add(1300.,"holland",["1280","De graaf van Holland","De abdis van Elten verpacht haar rechten in Naerdinkland aan Floris V. De graaf van Holland krijgt er zeggenschap en betaalt het klooster daar jaarlijks voor."],Vector2.ZERO,24.)

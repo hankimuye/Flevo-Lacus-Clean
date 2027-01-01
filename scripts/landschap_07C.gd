@@ -8,6 +8,13 @@ const HEREN:={280240:1000,280241:1080,280242:1280,280243:1300,280244:1328,
 	280245:1331,280246:1350,280247:1364,280248:1381,280249:1412,280250:1415,
 	280251:1439,280252:1476,280253:1479,280254:1567,280255:1599,280256:1600,
 	280257:1616,280258:1644,280259:1660}
+const KEULEN_REIS:=280260
+const KEULEN_ZUTPHEN:=280261
+const KEULEN_TERUG:=280262
+const KEULEN_MENU:=[KEULEN_REIS,KEULEN_ZUTPHEN,KEULEN_TERUG]
+var keulen:=preload("res://scripts/keulen_kaart_07C.gd").new()
+var _kort_begin:=-1.
+var _via_zutphen:=false
 var gewesten:=Gewesten.new()
 var _vrije_kaart:=false
 
@@ -53,12 +60,24 @@ func _ready()->void:
 	_illustratie.draw.connect(_teken_voorbeeld)
 	_illustratie.resized.connect(_illustratie.queue_redraw)
 	field.add_child(gewesten)
+	field.add_child(keulen)
 	layers.areas.toggled.connect(_kies_gewesten)
 	presentation.hud.visibility_changed.connect(_gewesten_formaat)
 
 func _gewesten_formaat()->void:
+	keulen.expanded=presentation.active
+	keulen.formaat()
 	gewesten.expanded=presentation.active
 	gewesten.queue_redraw()
+
+func _map_style(on:bool)->void:
+	super._map_style(on)
+	# Leaving presentation mode normally clears temporary camera views.
+	# During a pause no playback tick would restore the landing at Urk.
+	if not on and journey!=Leg.OFF and beeld>=0 and reis.shots[beeld].lens=="vaart":
+		field.regional.full_map=true
+		field.regional.voyage.inspect=true
+		field.draw_frame()
 
 func _kies_gewesten(on:bool)->void:
 	_vrije_kaart=on
@@ -118,6 +137,7 @@ func _resume_seek()->void:
 	_hervat=false
 	if moving_time or work_playing or not canvas.visible:return
 	if journey==Leg.OFF and selected_date>=MODERN_DATE and not on_bult:return
+	if _kort_begin>=0. and travel_seconds>=_reisduur():return
 	_play()
 
 func _process(delta:float)->void:
@@ -136,7 +156,32 @@ func _toggle_journey()->void:
 		_voorbeeld("",0.)
 	super._toggle_journey()
 
+# A standalone visit uses the same shots and replay history, but gives
+# its slider and clock a local origin. In Hele reis the clock is global.
+func _reisduur()->float:
+	return reis.keulen_eind-_kort_begin if _kort_begin>=0. else _ijsduur+reis.duration
+
+func _open_keulen(id:int)->void:
+	_pause()
+	_release_journey()
+	_hide_references()
+	_cancel_orbit()
+	overview_requested=false
+	lock_target=0.
+	field.regional.lock_amount=0.
+	steady_view.set_pressed_no_signal(false)
+	book.select(0)
+	var above:bool=board.overhead if board.visible else field.angle=="top"
+	pick_year(1225.)
+	field.move_to("region","top" if above else "tilt",0.)
+	_kaartwaarde=interface.slider.value
+	_kort_begin=reis.keulen_terug if id==KEULEN_TERUG else reis.keulen_start
+	_via_zutphen=id==KEULEN_ZUTPHEN
+	_seek_trip(0.)
+	_play()
+
 func _refresh_transport()->void:
+	if _kort_begin>=0.:travel_seconds=minf(travel_seconds,_reisduur())
 	super._refresh_transport()
 	if journey!=Leg.OFF and reis.duration>0.:
 		_sync_reis()
@@ -145,14 +190,15 @@ func _sync_reis()->void:
 	# Several animations share a date. Only elapsed time gives each one
 	# its own place on the slider, including the holds at 1225 and 1975.
 	var seconds:=travel_seconds if reis_tijd<0. else _ijsduur+reis_tijd
-	interface.slider.set_value_no_signal(interface.slider.max_value*seconds/(_ijsduur+reis.duration))
+	if _kort_begin>=0.:seconds=reis_tijd-_kort_begin
+	interface.slider.set_value_no_signal(interface.slider.max_value*seconds/_reisduur())
 
 func _request_slider(p:float)->void:
 	_hold_seek()
 	if journey==Leg.OFF:
 		super._request_slider(p)
 		return
-	_seek_trip((p/interface.slider.max_value)*(_ijsduur+reis.duration))
+	_seek_trip((p/interface.slider.max_value)*_reisduur())
 
 func _keyboard_date(key:int,control:bool)->void:
 	if journey==Leg.OFF:
@@ -162,7 +208,7 @@ func _keyboard_date(key:int,control:bool)->void:
 	if key in [KEY_LEFT,KEY_DOWN,KEY_PAGEDOWN]:delta*= -1.
 	var target:=travel_seconds+delta
 	if key==KEY_HOME:target=0.
-	if key==KEY_END:target=_ijsduur+reis.duration
+	if key==KEY_END:target=_reisduur()
 	_hold_seek()
 	_seek_trip(target)
 
@@ -198,8 +244,10 @@ func _seek_trip(seconds:float)->void:
 	_end_crossing()
 	has_pending=false
 	_trail.clear()
-	travel_seconds=clampf(seconds,0.,_ijsduur+reis.duration)
-	if travel_seconds>=_ijsduur:
+	travel_seconds=clampf(seconds,0.,_reisduur())
+	if _kort_begin>=0.:
+		_tour_restore(minf(_kort_begin+travel_seconds,reis.keulen_eind-.001),above)
+	elif travel_seconds>=_ijsduur:
 		# A direct jump bypasses the normal end of the ice demonstration.
 		if episode_active:
 			episode_active=false
@@ -250,6 +298,7 @@ func _toggle_port()->void:
 	super._toggle_port()
 
 func _play()->void:
+	if _kort_begin>=0. and not moving_time and travel_seconds>=_reisduur():_seek_trip(0.)
 	if journey==Leg.OFF and _vrije_kaart:_kies_gewesten(false)
 	if not _detail_copy.is_empty():
 		_detail_copy=[]
@@ -273,6 +322,10 @@ func _tour_step(seconds:float)->bool:
 		if journey!=Leg.ICE or counter<Polar.FINAL:return false
 		_ijsduur=travel_seconds
 		reis_tijd=0.
+	if _kort_begin>=0. and reis_tijd+seconds>=reis.keulen_eind:
+		_render_tour(reis.keulen_eind-.001)
+		_pause()
+		return true
 	if reis_tijd+seconds>=reis.duration:
 		_pause()
 		_release_journey()
@@ -325,6 +378,10 @@ func _render_tour(seconds:float)->void:
 	else:
 		_board_shot(t,shot.lens,phase,elapsed)
 	_voorbeeld(shot.lens,elapsed)
+	if shot.lens in ["keulen_heen","keulen_terug"]:
+		var terug:=shot.lens=="keulen_terug"
+		var leg_time:=seconds-(reis.keulen_terug if terug else reis.keulen_start)
+		keulen.toon(terug,int(shot.action.x),elapsed,shot.copy[2],_via_zutphen,leg_time)
 	_show_story(shot.copy)
 	_kaartwaarde=interface.slider.value
 	_sync_reis()
@@ -357,6 +414,8 @@ func _clear_chapters()->void:
 
 func _release_journey()->void:
 	if journey!=Leg.OFF:
+		_kort_begin=-1.
+		_via_zutphen=false
 		interface.slider.set_value_no_signal(_kaartwaarde)
 	if journey!=Leg.OFF and reis_tijd>=0.:
 		reis_tijd=-1.
@@ -551,6 +610,7 @@ func _period_key(id:int)->float:
 		14:2000.,15:2027.,HEEL_URK:2027.,OOST_URK:2027.,PLAY_ROADS:1946.,280001:1946.,280002:1964.5,
 		19401114:1940.869,19401129:1940.91,19450805:1945.592,19450809:1945.603,
 		19671011:1967.775,1967:board.dates[14],1968:board.dates[15],1956:board.dates[12],1957:board.dates[13]}
+	if id in KEULEN_MENU or id==PLAY_VISIT:return 1225.
 	if HEREN.has(id):return HEREN[id]
 	if fixed.has(id):return fixed[id]
 	if id>=GRENS and id<GRENS+GRENSJAREN.size():return GRENSJAREN[id-GRENS]
@@ -579,11 +639,17 @@ func _perioden()->void:
 			var prefix:="Gewesten · " if Gewesten.PAGES.has(shot.lens) else ""
 			book.add_item(str(HEREN[id])+" · "+prefix+shot.copy[1],id)
 			break
+	book.set_item_text(book.get_item_index(PLAY_VISIT),"Rond 1225 · Speel de aankomst op Urk af")
+	book.add_item("1225 · Keulen – Urk en terug via Deventer",KEULEN_REIS)
+	book.add_item("1225 · Keulen – Urk en terug via Zutphen",KEULEN_ZUTPHEN)
+	book.add_item("1225 · Terugreis van Urk naar Keulen",KEULEN_TERUG)
 	var items:=[]
 	for i in range(1,book.item_count):
 		var id:int=book.get_item_id(i)
 		if id<0:continue
-		items.append([_period_key(id),i,id,book.get_item_text(i)])
+		# Group the two starts before the arrival, the return after it.
+		var rank:=KEULEN_MENU.find(id)-2 if id in [KEULEN_REIS,KEULEN_ZUTPHEN] else i
+		items.append([_period_key(id),rank,id,book.get_item_text(i)])
 	items.sort_custom(func(a,b):return a[0]<b[0] or (a[0]==b[0] and a[1]<b[1]))
 	var prompt:String=book.get_item_text(0)
 	book.clear()
@@ -610,6 +676,9 @@ func _book_date(index:int)->void:
 	if not _detail_copy.is_empty():
 		_detail_copy=[]
 		_voorbeeld("",0.)
+	if id in KEULEN_MENU:
+		_open_keulen(id)
+		return
 	if not HEREN.has(id) and id not in [JAGERS,BEKER,MELA,LOTERIJ,ELTEN,CHARTER] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
 		super._book_date(index)
 		return
@@ -665,6 +734,7 @@ func _visit_lottery(t:float)->void:
 
 func _voorbeeld(lens:String,elapsed:float)->void:
 	if not is_instance_valid(_illustratie):return
+	if lens not in ["keulen_heen","keulen_terug"]:keulen.hide()
 	var show_map:=Gewesten.PAGES.has(lens)
 	if journey==Leg.OFF and show_map:_vrije_kaart=true
 	gewesten.select(lens if show_map else (Gewesten.at(selected_date) if _vrije_kaart else ""))

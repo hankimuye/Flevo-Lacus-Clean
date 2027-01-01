@@ -332,6 +332,8 @@ func _fit_surface() -> void:
 	app.ui.position = map_rect.position - app.field.position * zoom
 	if is_instance_valid(app.get("gewesten")):
 		app.gewesten.fit_mobile(map.size, mini_date.visible)
+	if is_instance_valid(app.get("keulen")):
+		app.keulen.fit_mobile(map.size, mini_date.visible)
 
 func _process(_delta: float) -> void:
 	if OS.has_feature("ios"): _resize_if_needed()
