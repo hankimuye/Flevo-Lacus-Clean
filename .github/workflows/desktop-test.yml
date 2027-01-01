@@ -3,7 +3,7 @@ name: Flevo Lacus desktop test
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: ['release/desktop-0.99.50']
     paths:
       - .github/workflows/desktop-test.yml
 
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'hankimuye/Flevo-Lacus-Clean' && github.ref == 'refs/heads/main'
+    if: github.repository == 'hankimuye/Flevo-Lacus-Clean' && github.ref == 'refs/heads/release/desktop-0.99.50'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -40,6 +40,16 @@ jobs:
           mv templates "$HOME/.local/share/godot/export_templates/4.8.stable"
       - name: Export the viewer and check every data package
         run: python3 tools/desktop_release.py build "$RUNNER_TEMP/desktop"
+      - name: Check Atlas navigation, playback and full-map controls
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          for test in test_atlas_return_07A test_atlas_chapters_07A test_play_07A test_presentatie_05Z; do
+            timeout --kill-after=10s 150s godot --headless --path . --script "res://tests/$test.gd"
+          done
+      - name: Check the storm of 1883 and the 1968 memorial in the guided timeline
+        timeout-minutes: 5
+        run: timeout --kill-after=10s 270s godot --headless --path . --script res://tests/test_vissersleed_07C.gd
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop

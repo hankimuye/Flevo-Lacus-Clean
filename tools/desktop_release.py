@@ -67,6 +67,21 @@ Bewaar de bestanden bij elkaar. De Windows- en Linux-versies hebben het bestand 
 
 Dit is een openbare testversie. De Mac-app is lokaal ondertekend zonder Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Het systeem kan daarom bij de eerste start een waarschuwing geven. Controleer de herkomst en de SHA-256-controlesom voordat je de app vertrouwt. Zie ook [Apple Support](https://support.apple.com/102445).
 
+## Nieuw in de desktopversie 0.99.50
+
+- **Hele reis** vertelt de geschiedenis van Urk in 304 passages, van de ijstijden tot vandaag. De rondleiding duurt ongeveer 81 minuten. Je kunt pauzeren, tien seconden teruggaan en de tijdschuif in beide richtingen slepen.
+- Via **Ga naar periode** kun je ook losse verhalen bekijken. Volg de reis vanuit Keulen in 1225, de storm van 1883, een Urker dienstmeisje op weg naar Amsterdam rond 1920 en de herdenking bij het Vissersmonument in 1968.
+- Kies **1×** om rustig te lezen. Met **4×** kun je tijdens het testen sneller door de tijdlijn gaan.
+
+## Bediening
+
+- **Atlas** brengt je terug naar de openingskaart rond 200.000 v.Chr. De tijd staat stil. Met **Hele reis** start je de rondleiding.
+- Kies **Kaarten** om historische kaarten te vergelijken. Met **Terug naar 3D** linksboven ga je terug naar het 3D-landschap bij het gekozen jaar. Met **Esc** sluit je eerst een eventuele vergelijking.
+- De gouden knop **Afspelen** staat links van het jaartal. Vanuit **Kaarten** start je hiermee meteen het bewegende 3D-landschap. Klik op **Pauze** om de tijd stil te zetten.
+- In de kaartvullende weergave blijven de knoppen zichtbaar als de tijd stilstaat. Beweeg tijdens het afspelen de muis om ze weer te zien.
+
+## Probeer dit eens
+
 Sleep de tijdschuif, draai de camera en zoom in op Urk. Vergelijk 1570, 1832, 1942 en het heden. Druk bij het huidige Urk op **B** voor de andere weergave van de gebouwen. Meld fouten [op GitHub]({REPO}/issues) met je besturingssysteem, kaartjaar en de stappen om de fout te herhalen.
 
 [Volledige bijbehorende broncode en kaartgegevens]({REPO}/archive/{commit}.zip) · [Gebruiksvoorwaarden]({REPO}/blob/{commit}/NOTICE.md) · [Bronnen]({REPO}/blob/{commit}/DATA.md)
