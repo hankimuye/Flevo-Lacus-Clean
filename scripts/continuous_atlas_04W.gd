@@ -57,10 +57,13 @@ func _map_camera()->Camera3D:return field.close.camera
 func _ready()->void:
 	super._ready()
 	if not classroom_ready:return
+	_layer_ready(&"region")
 	_create_map()
+	_layer_ready(&"works")
 	if not field.setup(espelo_inset):
 		push_error("The wide terrain for POC-04W could not be validated.")
 		return
+	_layer_ready(&"landscape")
 	unified=true
 	# Start the demonstration in its actual year. No simulated time during the approach.
 	apply_date(_opening_year())

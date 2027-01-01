@@ -2,6 +2,10 @@ extends SceneTree
 ## Launch the real project root so the order of the splash and the atlas
 ## is tested, including the first frame and the handover of keyboard input.
 var failed := 0
+var stages: Array[StringName] = []
+var previous := 0.0
+var geometry_ok := true
+var finished_early := false
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -26,6 +30,29 @@ func _click(at: Vector2) -> void:
 		event.pressed = down
 		root.push_input(event, true)
 
+# Use the actual fitted artwork, including any margins added around it.
+func _in_band(cover, fraction: float) -> bool:
+	var title: TextureRect = cover.get_child(0).get_child(0)
+	var area := title.get_global_rect()
+	var factor := minf(area.size.x / 1920.0, area.size.y / 1080.0)
+	var corner := area.get_center() - Vector2(960, 540) * factor
+	var bar: ColorRect = title.get_node("Laadbalk")
+	var fill: ColorRect = bar.get_node("Voortgang")
+	var track := bar.get_global_rect()
+	var red := fill.get_global_rect()
+	var band := Rect2(corner + Vector2(0, 810) * factor, Vector2(1920, 32) * factor)
+	return band.encloses(track) and absf(track.get_center().x - area.get_center().x) <= 1.0 \
+		and track.size.x > 1300 * factor and red.position == track.position \
+		and red.size.y == track.size.y and is_equal_approx(red.size.x, track.size.x * fraction) \
+		and fill.is_visible_in_tree() and fill.color.r > fill.color.g and fill.color != bar.color
+
+func _progress(stage: StringName, fraction: float, cover, app) -> void:
+	stages.append(stage)
+	geometry_ok = geometry_ok and previous < fraction and fraction <= 1.0 and _in_band(cover, fraction)
+	previous = fraction
+	if fraction == 1.0:
+		finished_early = not (app.unified and app.board.view_ready and app.reis.duration > 0.0 and app.canvas.visible)
+
 func _run() -> void:
 	if current_scene == null:
 		var result := change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
@@ -45,6 +72,16 @@ func _run() -> void:
 	_check(title.texture.resource_path == ProjectSettings.get_setting("application/boot_splash/image") and title.texture.get_size() == Vector2(1920,1080), "Same 1920 × 1080 artwork as the native splash")
 	_check(paper.color == Color.WHITE and title.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and title.expand_mode == TextureRect.EXPAND_IGNORE_SIZE, "Full title and subtitle on a white background")
 	_check(title.is_visible_in_tree() and title.get_global_rect() == root.get_visible_rect(), "Entire window covered before the map loads")
+	_check(cover.progress > 0.0 and cover.progress < 0.1, "The first frame shows the start of the bar")
+	previous = cover.progress
+	cover.advanced.connect(_progress.bind(cover, app))
+	var initial_size := root.size
+	var fits := _in_band(cover, previous)
+	for dim in [Vector2i(1280,720), Vector2i(1440,900), Vector2i(1920,800), Vector2i(768,1024), Vector2i(390,844)]:
+		root.size = dim
+		fits = fits and _in_band(cover, previous)
+	root.size = initial_size
+	_check(fits, "Bar stays between subtitle and stripes in wide, tall and portrait windows")
 	_click(root.get_visible_rect().get_center())
 	_space()
 	var overlap := false
@@ -67,6 +104,11 @@ func _run() -> void:
 	for i in 600:
 		await process_frame
 		if not is_instance_valid(cover): break
+	_check(stages == [&"sources", &"terrain", &"buildings", &"holocene", &"ice", &"region", &"works",
+		&"ecology", &"valleys", &"glaciers", &"north", &"climate", &"relief", &"landscape", &"journey", &"ready"],
+		"Every startup checkpoint occurs once in build order")
+	_check(geometry_ok and previous == 1.0 and not finished_early, "Bar grows with the work and fills only after the atlas is ready")
+	_check(not has_group(&"atlas_loading"), "No progress listener remains after launch")
 	_check(not is_instance_valid(cover) and app.can_process() and app.canvas.is_visible_in_tree(), "Title removed and map accessible")
 	_check(Time.get_ticks_msec() - started >= 1950, "Loading counts towards the two-second minimum")
 	_check(not app.moving_time and app.journey == app.Leg.OFF and app.selected_date == app._opening_year(), "Loading input did not start or skip the journey")

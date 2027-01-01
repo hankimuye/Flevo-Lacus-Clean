@@ -12,6 +12,7 @@ var full_ready:=false
 func _ready()->void:
 	super._ready()
 	if not integrated_ready:return
+	_layer_ready(&"holocene")
 	ice_age=EarlierIce.new() if enable_earlier_motion else (DatedIce.new() if enable_dated_motion else Ice.new())
 	ice_age.name="IceAgeGeography"
 	add_child(ice_age)
@@ -20,6 +21,7 @@ func _ready()->void:
 		push_error("Regional ice-age source data could not be configured")
 		get_tree().quit(1)
 		return
+	_layer_ready(&"ice")
 	var labels:Array[String]=["200,000 BCE","2027 CE"]
 	interface.configure_timeline_range(ICE_OFFSET+EARLY_OFFSET+timeline_stages.size()-1,labels)
 	interface.feedback.text="Drag to rotate • variable date scale"

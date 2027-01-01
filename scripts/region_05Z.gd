@@ -25,11 +25,16 @@ var fauna:=preload("res://scripts/fauna_06F.gd").new()
 var ecology:=preload("res://scripts/ecology_06C.gd").new()
 var north_cover:=preload("res://scripts/noord_06D.gd").new()
 
+func _layer_ready(stage:StringName)->void:
+	if is_inside_tree():get_tree().call_group(&"atlas_loading", &"layer_ready", stage)
+
 func _ridge_texture(bytes:PackedByteArray)->ImageTexture:
+	_layer_ready(&"climate")
 	return north_cover.pack_maps(bytes,ecology.chronology)
 
 func _retain_field(epoch:int,bytes:PackedByteArray,form:bool)->void:
 	ecology.retain(epoch,bytes,form)
+	if form and ecology.relief.size()==ANCHORS.size():_layer_ready(&"valleys")
 
 func configure()->bool:
 	add_child(ecology)
@@ -52,7 +57,9 @@ func configure()->bool:
 	add_child(north_cover.grasses)
 	north_cover.grasses.hide()
 	if not ecology.configure():return false
+	_layer_ready(&"ecology")
 	if not super.configure():return false
+	_layer_ready(&"relief")
 	add_child(peat_farms)
 	peat_farms.configure(self)
 	add_child(coast)
@@ -77,6 +84,7 @@ func _north_texture(img:Image,columns:int)->ImageTexture:
 	if columns==4:_younger_plain=samples
 	else:_older_plain=samples
 	fauna.retain(img,columns)
+	_layer_ready(&"glaciers" if columns==4 else &"north")
 	return super._north_texture(img,columns)
 
 # Use the same limited slopes and eased source handover as ice_shore().

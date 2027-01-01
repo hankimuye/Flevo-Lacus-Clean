@@ -42,6 +42,10 @@ var has_pending := false
 var dragging := false
 var ready_ok := false
 
+# Only a full application launch has a loading screen listening.
+func _layer_ready(stage: StringName) -> void:
+	get_tree().call_group(&"atlas_loading", &"layer_ready", stage)
+
 func _ready() -> void:
 	var manifest := "res://data_historical/manifest.json" if historical_preview else "res://data/manifest.json"
 	if not historical_data.load_data(manifest):
@@ -52,6 +56,7 @@ func _ready() -> void:
 		push_error("Data mode does not match the scene")
 		get_tree().quit(1)
 		return
+	_layer_ready(&"sources")
 	_setup_lighting()
 	landscape = Landscape.new()
 	landscape.name = "Landscape"
@@ -99,6 +104,7 @@ func _ready() -> void:
 		modern_radius = float(modern_surface.manifest.display.coverage_radius_m)
 		# Terrain meshes alone have 4× y scaling. The unscaled modern parent
 		# owns the exact 1× building batch, so hiding the stop also hides shadows.
+		_layer_ready(&"terrain")
 		modern_buildings = Buildings.new()
 		modern_buildings.name = "ModernBuildings2027"
 		modern_surface.add_child(modern_buildings)
@@ -106,6 +112,7 @@ func _ready() -> void:
 			push_error(modern_buildings.error_message)
 			get_tree().quit(1)
 			return
+		_layer_ready(&"buildings")
 		timeline_stages=engineering.stages.duplicate(true)
 		timeline_stages.append({"date":MODERN_DATE,"label":"2027 CE — modern Urk","kind":"modern_relief"})
 	orbit_camera = OrbitCamera.new()
