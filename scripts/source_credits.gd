@@ -1,11 +1,14 @@
 extends RefCounted
 ## De kaart en de atlas delen dit paneel. Zie DATA.md voor de volledige bronvermelding.
 const CREDIT_TEXT := """[b]Flevo Lacus · Urk door de tijd[/b]
-[url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/main/DATA.md]Bronnen, kaartbestanden en hergebruik[/url] · Kaartlagen bewerkt voor de animatie.
+[url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/apple-1.0/PRIVACY.md]Privacyverklaring[/url] · [url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/apple-1.0/SUPPORT.md]Hulp en contact[/url] · klaas@barends.eu
+De atlas werkt offline. De app volgt je niet. Een link opent een externe website.
+
+[url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/apple-1.0/DATA.md]Bronnen, kaartbestanden en hergebruik[/url] · Kaartlagen bewerkt voor de animatie.
 
 [b]Urk van nu[/b]
 [url=https://www.openstreetmap.org/copyright]© OpenStreetMap contributors[/url] · [url=https://opendatacommons.org/licenses/odbl/1-0/]ODbL 1.0[/url]
-Oude Straat, wegen, groen, gebouwen in het oosten en geplande wegdelen · [url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/main/DATA.md#openstreetmap]Kaartgegevens[/url]
+Oude Straat, wegen, groen, gebouwen in het oosten en geplande wegdelen · [url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/apple-1.0/DATA.md#openstreetmap]Kaartgegevens[/url]
 [url=https://docs.3dbag.nl/en/copyright/]© 3DBAG by tudelft3d and 3DGI[/url] · Hoogten en daken · [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url]
 [url=https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1?f=html]TOP10NL[/url] · CC-BY Kadaster 2026 · [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url]
 [url=https://api.pdok.nl/kadaster/bag/ogc/v2]BAG, Kadaster en PDOK[/url] · [url=https://creativecommons.org/publicdomain/mark/1.0/]Public Domain Mark 1.0[/url]
@@ -38,7 +41,7 @@ Rijkswaterstaat · [url=https://open.rijkswaterstaat.nl/publish/pages/172514/193
 Kadaster via Esri Nederland · [url=https://www.arcgis.com/home/item.html?id=94cd3bb2b3bf45d4b0141563acf9daee]Eilandkust (1924)[/url] · [url=https://www.arcgis.com/home/item.html?id=5e4171bff227457a8e14203eb3004d6f]Ramspol (1955)[/url] · [url=https://tiles.arcgis.com/tiles/nSZVuSZjHpEZZbRo/arcgis/rest/services/Historische_tijdreis_1989/MapServer]Houtribdijk (1989)[/url]
 
 [b]Software[/b]
-[url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/main/LICENSE]Broncode · GPL versie 3[/url] · [url=https://godotengine.org/license/]Godot Engine · MIT[/url]"""
+[url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/apple-1.0/LICENSE]Broncode · GPL versie 3[/url] · [url=https://godotengine.org/license/]Godot Engine · MIT[/url]"""
 
 ## Alleen bekende bronlinks uit de tekst hierboven openen.
 static func is_credit_link(target:String)->bool:

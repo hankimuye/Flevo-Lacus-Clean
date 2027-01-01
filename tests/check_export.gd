@@ -33,6 +33,14 @@ func _check() -> void:
         push_error("The exported viewer could not load its data")
         quit(1)
         return
+    var credits = load("res://scripts/source_credits.gd")
+    for page in ["PRIVACY.md", "SUPPORT.md"]:
+        var url = "https://github.com/hankimuye/Flevo-Lacus-Clean/blob/apple-1.0/" + page
+        if not credits.is_credit_link(url) or not viewer.refs_text.text.contains("[url=" + url + "]"):
+            push_error("Missing or blocked link in the exported viewer: " + page)
+            quit(1)
+            return
+    print("PASS: privacy and support links are present and allowed")
     viewer.pick_year(viewer.MODERN_DATE)
     await process_frame
     if not viewer.board.visible or viewer.selected_date != viewer.MODERN_DATE:

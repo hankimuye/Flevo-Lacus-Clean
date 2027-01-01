@@ -540,7 +540,7 @@ func _show_menu() -> void:
 	if app.shore_key.visible or app.coast_button.visible:
 		_item("Kust van nu wisselen", app._line_changed.bind(not app.field.regional.coast_on))
 	_section("Over de atlas")
-	_item("Bronnen en licenties", _sources)
+	_item("Bronnen en privacy", _sources)
 
 func _building_detail() -> void:
 	app.board.buurten.set_detail(not app.board.buurten.detail)
@@ -553,7 +553,7 @@ func _switch(key: String) -> void:
 	scroll.set_deferred("scroll_vertical", offset)
 
 func _sources() -> void:
-	_open("Bronnen en licenties")
+	_open("Bronnen en privacy")
 	var refs := RichTextLabel.new()
 	refs.bbcode_enabled = true
 	refs.fit_content = true

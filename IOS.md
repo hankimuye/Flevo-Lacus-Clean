@@ -1,8 +1,8 @@
 # Flevo Lacus op iPhone en iPad
 
-POC-07B gebruikt de bestaande Godot-scène met dezelfde tijdlijn en alle 48 kaartpakketten. De atlas werkt na installatie zonder internet. Deze branch bevat een ontwikkelversie voor iOS en iPadOS. Het doel is één arm64-app voor beide apparaten, vanaf systeemversie 15.0.
+Flevo Lacus 1.0 gebruikt de bestaande Godot-scène met dezelfde tijdlijn en alle 48 kaartpakketten. De atlas werkt na installatie zonder internet. Deze branch bevat een ontwikkelversie voor iOS en iPadOS. Het doel is één arm64-app voor beide apparaten, vanaf systeemversie 15.0.
 
-## Beelden uit Godot
+## Eerdere voorbeelden uit Godot 07B
 
 De [telefoon in staande stand](docs/poc-07b/telefoon.png) toont het begin van de reis. [In liggende stand](docs/poc-07b/liggend.png) zie je de Zuiderzee in 1570. Vergelijk ook het huidige Urk op de [tablet met uitleg](docs/poc-07b/tablet.png) en de [grotere kaart](docs/poc-07b/grote-kaart.png).
 
@@ -14,26 +14,24 @@ Deze voorbeelden komen uit de Godot-scène op Linux, met een gesimuleerde scherm
 
 ## Uitproberen op een toestel
 
-1. Open op een Mac de [GitHub Actions-builds van deze branch](https://github.com/hankimuye/Flevo-Lacus-Clean/actions?query=branch%3Apoc-07b-ios). Kies een geslaagde run van **Flevo Lacus · native iPhone and iPad**. Meld je aan bij GitHub, download onder **Artifacts** het pakket **Flevo-Lacus-Xcode** en pak ook de binnenste ZIP uit. GitHub bewaart dit pakket 14 dagen. Daarna kun je het zelf maken met de opdracht hieronder.
-2. Open **FlevoLacus.xcodeproj** in Xcode. Laat de naastgelegen bestanden en mappen bij elkaar. De bijgeleverde release-export bevat de Godot-engine en de kaartgegevens. De bijbehorende Git-versie staat in `revision.txt`.
-3. Selecteer het app-target **FlevoLacus** en ga naar **Signing & Capabilities**. Kies je eigen ontwikkelteam, automatische ondertekening en een unieke bundle identifier. De meegeleverde naam `io.github.hankimuye.flevolacus` is een voorbeeld. Houd certificaten en profielen lokaal.
+1. Maak het Xcode-project met de opdrachten hieronder. Gebruik de broncode van de branch `apple-1.0`. Zie ook [de handleiding voor de App Store](APPSTORE.md).
+2. Open **FlevoLacus.xcodeproj** in Xcode. Laat de naastgelegen bestanden en mappen bij elkaar.
+3. Selecteer het app-target **FlevoLacus** en ga naar **Signing & Capabilities**. Kies het ontwikkelteam dat de Bundle ID `io.github.hankimuye.flevolacus` heeft geregistreerd en automatische ondertekening. Gebruik voor een eigen afgeleide app een eigen ID. Houd certificaten en profielen lokaal.
 4. Sluit een iPhone of iPad aan, selecteer dat toestel als bestemming en kies **Product → Run**. Volg zo nodig de instructies van Xcode om het toestel klaar te maken voor ontwikkeling.
-
-De controle op GitHub bouwt zonder handtekening. Installeren op een toestel vraagt ondertekening in Xcode. Voor een openbare test via TestFlight is nog een afzonderlijke distributiestap nodig.
 
 ## Zelf bouwen vanuit de broncode
 
 Gebruik een Mac met Xcode, de iOS SDK, Python 3.10 of hoger, de standaardeditie van [Godot 4.8 stable](https://godotengine.org/download/archive/) en de bijpassende iOS-exporttemplates. Installeer de templates via **Editor → Manage Export Templates**. Gebruik voor elke export een nieuwe of lege map buiten de broncode.
 
 ```sh
-git clone --branch poc-07b-ios --single-branch https://github.com/hankimuye/Flevo-Lacus-Clean.git
-cd Flevo-Lacus-Clean
-python3 tools/map_packs.py check
+git clone --branch apple-1.0 --single-branch https://github.com/hankimuye/Flevo-Lacus-Clean.git Flevo-Lacus-Apple
+cd Flevo-Lacus-Apple
+python3 tools/apple_check.py --project-only
 python3 tools/export_ios.py ../FlevoLacusXcode --check device
 open ../FlevoLacusXcode/FlevoLacus.xcodeproj
 ```
 
-Staat Godot ergens anders, stel dan vooraf `GODOT` in op het uitvoerbare bestand binnen de Mac-app. Het exportscript haalt de tijdelijke Team ID en de lege vermeldingen voor camera, microfoon en fotobibliotheek uit het Xcode-project. De atlas gebruikt die drie functies niet. Het controleert de processorarchitectuur, de twee apparaatfamilies, de schermstanden en of het kaartpakket ongewijzigd in de app terechtkomt.
+Staat Godot ergens anders, stel dan vooraf `GODOT` in op het uitvoerbare bestand binnen de Mac-app. Het exportscript haalt de tijdelijke Team ID en de lege vermeldingen voor camera, microfoon en fotobibliotheek uit het Xcode-project. De atlas gebruikt die drie functies niet. Het controleert de Bundle ID, het versienummer, het buildnummer, de processorarchitectuur, de twee apparaatfamilies, de schermstanden en of het kaartpakket ongewijzigd in de app terechtkomt.
 
 De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon-simulator](https://github.com/godotengine/godot/issues/126450). Het script controleert de architectuur van de bibliotheek zelf. Met een compatibele simulatorbibliotheek kan `--check both` beide builds maken. De workflow start alleen dan een tijdelijke iPhone en iPad in Simulator. De apparaatbuild is onafhankelijk van die controle.
 

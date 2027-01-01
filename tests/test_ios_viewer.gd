@@ -111,6 +111,14 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 				if child is Button and child.text == "4×": test_speed = child
 	var clip: Rect2 = shell.scroll.get_global_rect()
 	check(is_instance_valid(test_speed) and test_speed.size.x >= 44. and test_speed.get_global_rect().end.x <= clip.end.x + .01, "4× fits in the speed selector " + str(points))
+	var sources = shell.rows.get_child(-1)
+	check(sources is Button and sources.text == "Bronnen en privacy", "Find sources in menu " + str(points))
+	if sources is Button and sources.text == "Bronnen en privacy":
+		shell.scroll.ensure_control_visible(sources)
+		await settle()
+		await click(sources)
+		var refs = shell.rows.get_child(0)
+		check(refs is RichTextLabel and refs.text == app.refs_text.text and "Privacyverklaring" in refs.text and "Hulp en contact" in refs.text and refs.meta_clicked.is_connected(app._open_credit_link), "Privacy and help links in drawer " + str(points))
 	await click(shell.panel_close)
 	if points.x == 568: await exercise_touch_scroll()
 	if points.x == 844 or points == Vector2i(1024,768):

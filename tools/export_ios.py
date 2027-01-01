@@ -8,9 +8,11 @@ import shutil
 import subprocess
 import sys
 
+from apple_check import MOBILE, check_bundle
+
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "FlevoLacus"
-PRESET = "iOS Native"
+PRESET = MOBILE
 SDKS = {"device": ("iphoneos", "iOS"), "simulator": ("iphonesimulator", "iOS Simulator")}
 
 
@@ -74,6 +76,7 @@ def check_build(project, target):
         "CODE_SIGN_IDENTITY=", "DEVELOPMENT_TEAM=", "build")
     app = derived / "Build" / "Products" / f"Release-{sdk}" / f"{NAME}.app"
     plist = plistlib.loads((app / "Info.plist").read_bytes())
+    check_bundle(plist, PRESET)
     if set(plist.get("UIDeviceFamily", ())) != {1, 2}:
         raise SystemExit(f"{sdk} did not build for both iPhone and iPad.")
     required = {"UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft",

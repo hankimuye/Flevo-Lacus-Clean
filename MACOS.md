@@ -1,5 +1,7 @@
 # Flevo Lacus op de Mac
 
+Voor verkoop via de App Store gebruik je [de afzonderlijke instructies voor de winkelversie](APPSTORE.md). De stappen hieronder zijn bedoeld voor je eigen Mac.
+
 ## Vrij starten en aanpassen
 
 1. Installeer [Godot 4.8 stable](https://godotengine.org/download/archive/) voor macOS. Kies de standaardversie.

@@ -695,6 +695,7 @@ func _ready()->void:
 	atlas_button.tooltip_text="Terug naar het begin van de reis · ca. 200.000 v.Chr."
 	atlas_button.custom_minimum_size.x=54
 	refs_button.custom_minimum_size.x=113
+	refs_button.tooltip_text="Bronnen, licenties, privacyverklaring en hulp"
 	var actions:=atlas_button.get_parent()
 	map_archive=_button(actions,"Kaarten",66)
 	map_archive.tooltip_text="Bekijk en vergelijk kaarten bij het gekozen jaar."

@@ -2,7 +2,9 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en loopt via het Urk van nu door naar een mogelijk toekomstbeeld voor 2040.
 
-**Godot-testversie 07C-21** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Voorbereiding App Store 1.0 · build 1** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+
+Deze winkelversie bouwt voort op 07C-21. [Hulp en contact](SUPPORT.md) · [Privacyverklaring](PRIVACY.md) · [Bouwen en publiceren voor Apple](APPSTORE.md)
 
 Na **F5** zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht**. Zodra de atlas begint met laden, verschijnt onder de ondertitel een rode laadbalk. De balk schuift op zodra een laadstap klaar is. Bij de gebouwen en de grote kaartlagen kan hij even stilstaan. Zodra de kaart verschijnt, kun je de reis starten. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
 
@@ -28,7 +30,7 @@ Na **F5** zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk 
 
 [Verhaal en bediening](docs/poc-07c/verhaal.md) · [Gewesten, heren en vrouwen van Urk](docs/poc-07c/gewesten.md) · [Reliëf, begroeiing en dieren](docs/poc-07c/landschap.md) · [Dijken, gemaal, brug en gemeentegrenzen](docs/poc-07c/water.md)
 
-**iPhone en iPad · POC-07B** · Deze branch bevat de native Godot-app voor iOS en iPadOS. [Open de handleiding voor Xcode en de aanraakbediening](IOS.md).
+**iPhone en iPad** · Deze branch bevat de native Godot-app voor iOS en iPadOS. [Open de handleiding voor Xcode en de aanraakbediening](IOS.md).
 
 **Webproef POC-07A** · De eerdere browserproef staat apart. [Bekijk de metingen, schermafbeeldingen en bouwinstructies](docs/poc-07a/).
 
@@ -49,7 +51,7 @@ Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-L
 ## Zelf starten in Godot
 
 1. Installeer de standaardversie van [Godot 4.8 stable](https://godotengine.org/download/archive/).
-2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/poc-07c-chronology.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
+2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/apple-1.0.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
 3. Kies **Import** in Godot, open [project.godot](project.godot) en wacht tot het inlezen klaar is.
 4. Druk op **F5** om de atlas te starten.
 
