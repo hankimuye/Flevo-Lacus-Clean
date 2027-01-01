@@ -30,6 +30,17 @@ func _click(at: Vector2) -> void:
 		event.pressed = down
 		root.push_input(event, true)
 
+func _stripes_cover(paper: ColorRect, title: TextureRect) -> bool:
+	var stripes := paper.get_node_or_null("Strepen") as TextureRect
+	if not is_instance_valid(stripes) or not stripes.is_visible_in_tree(): return false
+	var strip := stripes.texture as AtlasTexture
+	# Only the top edge may repeat. The first letters begin at y=312.
+	return is_instance_valid(strip) and strip.atlas == title.texture \
+		and strip.region == Rect2(0, 0, 1920, 12) and stripes.z_index < title.z_index \
+		and stripes.expand_mode == TextureRect.EXPAND_IGNORE_SIZE and stripes.stretch_mode == TextureRect.STRETCH_SCALE \
+		and stripes.get_global_rect().is_equal_approx(root.get_visible_rect()) \
+		and title.get_global_rect().is_equal_approx(root.get_visible_rect())
+
 # Use the actual fitted artwork, including any margins added around it.
 func _in_band(cover, fraction: float) -> bool:
 	var title: TextureRect = cover.get_child(0).get_child(0)
@@ -54,6 +65,8 @@ func _progress(stage: StringName, fraction: float, cover, app) -> void:
 		finished_early = not (app.unified and app.board.view_ready and app.reis.duration > 0.0 and app.canvas.visible)
 
 func _run() -> void:
+	var mobile := OS.has_feature("ios") or "--ios-preview" in OS.get_cmdline_user_args()
+	if mobile: root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	if current_scene == null:
 		var result := change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 		if result != OK:
@@ -70,16 +83,22 @@ func _run() -> void:
 	var paper: ColorRect = cover.get_child(0)
 	var title: TextureRect = paper.get_child(0)
 	_check(title.texture.resource_path == ProjectSettings.get_setting("application/boot_splash/image") and title.texture.get_size() == Vector2(1920,1080), "Same 1920 × 1080 artwork as the native splash")
-	_check(paper.color == Color.WHITE and title.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and title.expand_mode == TextureRect.EXPAND_IGNORE_SIZE, "Full title and subtitle on a white background")
+	_check(title.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and title.expand_mode == TextureRect.EXPAND_IGNORE_SIZE, "Full title and subtitle retain their proportions")
+	if mobile:
+		_check(paper.color != Color.WHITE and _stripes_cover(paper, title), "Mobile background already covers the first frame")
+	else:
+		_check(paper.color == Color.WHITE and not paper.has_node("Strepen"), "Desktop keeps its white background")
 	_check(title.is_visible_in_tree() and title.get_global_rect() == root.get_visible_rect(), "Entire window covered before the map loads")
 	_check(cover.progress > 0.0 and cover.progress < 0.1, "The first frame shows the start of the bar")
 	previous = cover.progress
 	cover.advanced.connect(_progress.bind(cover, app))
 	var initial_size := root.size
 	var fits := _in_band(cover, previous)
-	for dim in [Vector2i(1280,720), Vector2i(1440,900), Vector2i(1920,800), Vector2i(768,1024), Vector2i(390,844)]:
+	for dim in [Vector2i(1280,720), Vector2i(1440,900), Vector2i(1920,800), Vector2i(768,1024),
+			Vector2i(1024,768), Vector2i(390,844), Vector2i(1206,2622), Vector2i(2622,1206)]:
 		root.size = dim
 		fits = fits and _in_band(cover, previous)
+		if mobile: _check(_stripes_cover(paper, title), "Stripes cover all edges behind the title at " + str(dim))
 	root.size = initial_size
 	_check(fits, "Bar stays between subtitle and stripes in wide, tall and portrait windows")
 	_click(root.get_visible_rect().get_center())
@@ -93,7 +112,8 @@ func _run() -> void:
 			break
 		if app.unified and app.board.view_ready and cover.visible:
 			overlap = true
-			_click(app.play.get_global_rect().get_center())
+			var play: Button = app.ios_viewer.play if mobile else app.play
+			_click(play.get_global_rect().get_center())
 			_check(not app.moving_time and app.journey == app.Leg.OFF, "A click cannot reach Play behind the title")
 			_space()
 			break

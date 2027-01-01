@@ -12,6 +12,9 @@ const STAGES := {
 }
 # Artwork coordinates. The subtitle ends at y=810, the white band at y=842.
 const BAR := Rect2(290, 821, 1340, 10)
+# The top edge contains only the vertical stripes. Share these coordinates
+# with the iOS launch storyboard exporter. Never stretch the lettering.
+const STRIP := Rect2i(0, 0, 1920, 12)
 var _shown_at: int
 var _title := TextureRect.new()
 var _track := ColorRect.new()
@@ -33,6 +36,8 @@ func _ready() -> void:
 	_title.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	paper.add_child(_title)
 	_title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if OS.has_feature("ios") or "--ios-preview" in OS.get_cmdline_user_args():
+		_mobile_background(paper)
 	_track.name = "Laadbalk"
 	_track.color = Color("#d5d5d5")
 	_title.add_child(_track)
@@ -43,6 +48,23 @@ func _ready() -> void:
 	_title.resized.connect(_place_bar)
 	_place_bar()
 	_advance(&"artwork")
+
+func _mobile_background(paper: ColorRect) -> void:
+	paper.color = ProjectSettings.get_setting("application/boot_splash/bg_color.ios")
+	var stripe := AtlasTexture.new()
+	stripe.atlas = _title.texture
+	stripe.region = Rect2(STRIP)
+	stripe.filter_clip = true
+	var background := TextureRect.new()
+	background.name = "Strepen"
+	background.texture = stripe
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_SCALE
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.add_child(background)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_title.z_index = 1
 
 func _place_bar() -> void:
 	var image := _title.texture.get_size()

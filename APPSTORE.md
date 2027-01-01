@@ -94,7 +94,7 @@ Bij wijzigingen aan de kaart, scripts, afbeeldingen of teksten kun je het bestaa
 python3 tools/export_ios.py ../FlevoLacusXcode-1 --refresh-pack
 ```
 
-Het script test het nieuwe pakket voordat het `FlevoLacus.pck` vervangt. Het bewaart de vorige versie in `../FlevoLacusXcode-1-build/previous/`. Het Xcode-project, de ondertekening en het buildnummer blijven gelijk. Kies opnieuw **Product → Run**. Maak bij een andere engine, native bibliotheek, app-icoon of gewijzigde Apple-exportinstellingen een volledige export.
+Het script test het nieuwe pakket voordat het `FlevoLacus.pck` vervangt. Het werkt ook het iOS-opstartscherm en de strepen in de beeldcatalogus bij. Van de bestanden die het vervangt, bewaart het de vorige versie in `../FlevoLacusXcode-1-build/previous/`. De projectinstellingen, de ondertekening en het buildnummer blijven gelijk. Kies opnieuw **Product → Run**. Maak bij een andere engine, native bibliotheek, app-icoon of gewijzigde Apple-exportinstellingen een volledige export.
 
 #### Naar App Store Connect
 
