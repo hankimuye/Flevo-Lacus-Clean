@@ -47,6 +47,32 @@ De controle leest de exportprofielen, het icoon, verwijzingen en kaartlagen. Daa
 
 Houd certificaten, profielen, sleutels en lokale ondertekeningsinstellingen buiten Git. Godot kan teamnaam en certificaatnamen in `export_presets.cfg` opslaan. Maak daarom vanuit deze losse werkmap geen publieke commit met lokale instellingen.
 
+### Winkelbeelden automatisch maken
+
+Voer deze opdracht uit in de Apple-werkmap op de Mac met Godot 4.8 stable. Het script gebruikt dezelfde instelling `GODOT` als de controle hierboven.
+
+```sh
+python3 tools/appstore_screenshots.py
+```
+
+Godot opent per schermformaat een voorbeeldvenster en doorloopt de zes gekozen momenten. De beelden komen rechtstreeks uit de draaiende atlas. De afmetingen van het venster op je Mac hebben geen invloed op de PNG’s. Je hoeft geen knoppen te bedienen. Na afloop opent op de Mac een lokaal overzicht. Klik op een afbeelding om de oorspronkelijke PNG te bekijken.
+
+Elke uitvoering krijgt een nieuwe map met datum en tijd in `../Flevo-Lacus-Screenshots/`, naast de werkmap. Deze bevat `index.html`, een map met logbestanden en per schermformaat zes genummerde PNG’s. De volgorde is Urk in 1832, de mammoeten op Doggerland, de Sterkte, de ijsvlet, de drooglegging van de Noordoostpolder en het huidige Urk.
+
+| Map | Liggend formaat | Weergave |
+| --- | --- | --- |
+| `Mac` | 2880 × 1800 | Desktop met uitleg of kaartvullend |
+| `iPhone` | 2868 × 1320 | Groot scherm |
+| `iPad` | 2752 × 2064 | 13 inch |
+| `iPhone-medium` | 2622 × 1206 | Middelgroot scherm |
+
+De mobiele opnamen gebruiken de aanraakbediening van de app met gesimuleerde schermranden. Als een tekst alleen met scrollen te lezen is, schakelt het script voor die scène over op **Grotere kaart**. Controleer het resultaat naast de uiteindelijke winkelbuilds op de apparaten. Let op de zichtbaarheid van de dieren, de ijsvlet, de volledige polder, de plaatsnamen en de bronvermeldingen. Gebruik alleen beelden die overeenkomen met de app. Vergelijk bij het uploaden de gevraagde formaten in [App Store Connect](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/). Het script uploadt niets.
+
+- Gebruik `python3 tools/appstore_screenshots.py --profile iPad` om één reeks opnieuw te maken. De vier mapnamen zijn de geldige profielnamen.
+- Gebruik `--no-open` om het overzicht na afloop gesloten te laten.
+- Gebruik `--check` om de scènes, camerastanden en indelingen te controleren zonder afbeeldingen op te slaan. De PNG-controle draait alleen bij echte opnamen.
+- Bij een fout blijven eerdere opnamen staan. Kijk in de afgedrukte uitvoermap onder `logs` bij het betreffende schermformaat.
+
 ## 4. Bouwen en testen
 
 ### iPhone en iPad
@@ -101,7 +127,7 @@ Alle kaarten en verhalen staan na installatie op je apparaat. Je kunt de atlas z
 
 - [ ] Start op Mac, iPhone en iPad zonder internet. Controleer de hele reis, de korte route, terugspoelen, het toekomstbeeld en de knop **Atlas**. Controleer op een telefoon en tablet ook draaien, zoomen, pauzeren en terugkeren uit de achtergrond.
 - [ ] Open met internet de privacyverklaring en hulp vanuit de app. Controleer of het contactadres werkt.
-- [ ] Maak [schermafbeeldingen op de gevraagde formaten](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) van de echte versies voor Mac, iPhone en iPad. Toon bijvoorbeeld Doggerland, Urk in 1832, de ijsvlet en het dorp na de inpoldering.
+- [ ] Vergelijk de [winkelbeelden](#winkelbeelden-automatisch-maken) met de echte versies. Controleer de [gevraagde formaten](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) en plaats de gekozen PNG’s bij het bijbehorende apparaat in App Store Connect.
 - [ ] Controleer [App Privacy](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/) aan de hand van de uiteindelijke software inclusief Godot en eventuele bibliotheken. De huidige atlas verstuurt zelf geen gebruiksgegevens. Kies alleen **Data Not Collected** als dat na controle van de winkelbuilds nog klopt. Controleer ook de privacymanifesten en de vereiste redenen voor gebruikte systeemfuncties.
 - [ ] Vul de leeftijdsvragen naar waarheid in, inclusief de historische context bij scheepsrampen en oorlog. Controleer de inhoudsrechten, de bronvermeldingen, de vragen over versleuteling en de contactgegevens voor de beoordelaar.
 - [ ] Selecteer voor beide platforms de geteste build en vul de eigen platformgegevens in. Kies voor beide versies **handmatige vrijgave**. Dien beide in voor beoordeling. Wacht tot beide zijn goedgekeurd voordat je ze vrijgeeft voor verkoop.
