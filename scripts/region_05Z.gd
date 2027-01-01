@@ -15,6 +15,7 @@ const Ridge=preload("res://scripts/zandrug_06I.gd")
 var coast:=preload("res://scripts/kust_06N.gd").new()
 var peat_farms:=preload("res://scripts/ontginning_06M.gd").new()
 var voyage:=preload("res://scripts/vaart_06L.gd").new()
+var viking:=preload("res://scripts/vikingvaart_07C.gd").new()
 var early:=preload("res://scripts/erf_06K.gd").new()
 var travel:=preload("res://scripts/vaarwater_06J.gd").new()
 var p14:=preload("res://scripts/schokland_06I.gd").new()
@@ -44,6 +45,8 @@ func configure()->bool:
 	farming.configure()
 	add_child(voyage)
 	voyage.configure()
+	add_child(viking)
+	viking.configure()
 	add_child(early)
 	early.configure()
 	add_child(travel)
@@ -162,7 +165,13 @@ func _regional_view(frame:Vector3)->Vector3:
 	if full_map and coast.inspect:return coast.view(self,frame)
 	if full_map and peat_farms.inspect:return peat_farms.view(self,frame)
 	if full_map and voyage.inspect:return voyage.view(self,frame)
-	if full_map and early.inspect:return early.view(self,frame)
+	if full_map and early.inspect:
+		if viking.guided:
+			# The grid transition must fit the actual frame at 900. Fitting the
+			# whole atlas here would crop the mast when the map is rotated.
+			_at_900=viking.LAKE
+			return viking.view(self,frame)
+		return early.view(self,frame)
 	return frame
 
 # The calendar continues while the caption changes. First retreat far
@@ -227,6 +236,9 @@ func project_frame(frame:Vector3,angle:float,depth:float)->void:
 	if full_map and early.inspect:
 		early.top=smoothstep(deg_to_rad(50.4),PI*.5,angle)
 		angle=lerpf(angle,lerpf(deg_to_rad(30.),PI*.5,early.top),early.Bank.lens(year))
+		if viking.inspect:
+			viking.top=early.top
+			angle=lerpf(angle,lerpf(deg_to_rad(30.),PI*.5,viking.top),viking.focus())
 	if full_map and peat_farms.inspect:
 		peat_farms.top=smoothstep(deg_to_rad(50.4),PI*.5,angle)
 		var pitch:=lerpf(deg_to_rad(32.),PI*.5,peat_farms.top)
@@ -254,6 +266,7 @@ func project_frame(frame:Vector3,angle:float,depth:float)->void:
 		sch.outline_modulate.a*=strength
 		if strength<=0.:sch.hide()
 	_plain_name()
+	viking.sync(self)
 	if paint.shader!=GROUND_SHADER:
 		ecology.sync(self)
 		north_cover.sync(self)

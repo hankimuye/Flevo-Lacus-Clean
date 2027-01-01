@@ -88,9 +88,12 @@ func _wake(half:float,beam:float)->ArrayMesh:
 				last=p
 	return s.finish(true)
 
+func _extent(boat:Node3D)->Vector2:
+	return Vector2(5.24,2.74) if boat==vessel else Vector2(1.8,.92)
+
 func clearance(r,boat:Node3D)->float:
 	var limit:=INF
-	var extent:=Vector2(5.24,2.74) if boat==vessel else Vector2(1.8,.92)
+	var extent:=_extent(boat)
 	for i in range(-1,2):
 		for j in range(-1,2):
 			var p:=boat.transform*Vector3(i*extent.x,0.,j*extent.y)

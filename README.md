@@ -2,13 +2,13 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en loopt via het Urk van nu door naar een mogelijk toekomstbeeld voor 2040.
 
-**Godot-testversie 07C-16** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Godot-testversie 07C-17** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
 Na **F5** zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht**. Zodra de atlas begint met laden, verschijnt onder de ondertitel een rode laadbalk. De balk schuift op zodra een laadstap klaar is. Bij de gebouwen en de grote kaartlagen kan hij even stilstaan. Zodra de kaart verschijnt, kun je de reis starten. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
 
 **De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 82 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
 
-**De middeleeuwen** · Vanaf **14:26** gaat het over Vikingen in de streek en de schenkingen aan Keulen en Elten. Eerst zie je de kaarten van Naerdinkland en de Friese gouwen. Daarna volgen de akkers, de huisterpen en de pacht in één reeks. Verderop komen de Urkers in Kampen, de zware pijlpunt bij de Sterkte en het bezoek van Arent toe Boecop aan bod.
+**De middeleeuwen** · Rond **14:26** vaart een Vikingschip over het Almere. Dit is een mogelijke doorvaart. Of er Vikingen op Urk bleven wonen, weten we niet. Je kunt het fragment ook los afspelen via **Ga naar periode → 9e eeuw · Een Vikingschip op het Almere**. Na de schenkingen aan Keulen en Elten zie je de kaarten van Naerdinkland en de Friese gouwen. Daarna volgen de akkers, de huisterpen en de pacht in één reeks. Verderop komen de Urkers in Kampen, de zware pijlpunt bij de Sterkte en het bezoek van Arent toe Boecop aan bod.
 
 **Van Keulen naar Urk en terug** · Van **18:12 tot 19:35** volg je de korte route via Deventer. De heenreis is een reconstructie. Voor uitleg bij iedere halte kies je **Ga naar periode → 1225** en de route via Deventer of Zutphen. Beide duren **5:05**. De losse terugreis duurt **2:08**. De teller toont bij elk tempo de tijd bij 1×.
 

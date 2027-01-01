@@ -169,7 +169,7 @@ func _vroeg()->void:
 	add(350.,"flevo",["ROMEINSE TIJD","Het meer Flevo","De oevers veranderen voortdurend. De beschrijving van Mela helpt ons het gebied te begrijpen, maar is geen nauwkeurige kaart."])
 	add(754.,"almere",["VROEGE MIDDELEEUWEN","Van Flevo naar het Almere","In de middeleeuwen heet het water hier het Almere. Dit is de naam van een meer. De huidige stad Almere is pas veel later op drooggelegde grond gebouwd."])
 	add(850.,"almere",["HET ALMERE","Langs de veenoever","Tussen de hoge gronden van Urk en Schokland ligt nog veen. Water stroomt door de geulen naar het meer. Wind en golven tasten de oevers aan."])
-	add(900.,"almere",["NEGENDE EEUW","Vikingen in de streek","Op Wieringen is een zilverschat uit de Vikingtijd gevonden. Misschien voeren er ook Vikingen langs Urk. Of ze hier bleven wonen, weten we niet."])
+	add(900.,"vikingen",["ALMERE · RECONSTRUCTIE","Vikingen in de streek","Op Wieringen is een Vikingschat gevonden. Misschien voeren Vikingen ook langs Urk. Sommigen vermoeden dat er Vikingen op Urk bleven wonen. Bewijs daarvoor ontbreekt."],Vector2(0,1),14.6)
 	add(966.,"almere",["URK","Een erf aan het water","Op de hogere grond bij Urk is ruimte voor een boerderij. Vanaf het erf kunnen bewoners zowel het weiland als het water bereiken. De gebouwen zijn een reconstructie."])
 	add(968.,"otto",KEULEN,Vector2.ZERO,20.)
 	add(970.,"almere",ELTEN,Vector2.ZERO,20.)

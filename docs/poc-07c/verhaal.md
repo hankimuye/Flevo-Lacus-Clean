@@ -16,7 +16,7 @@ In **Hele reis** zie je de gewesten in twee groepen. De eerste twee kaarten bren
 
 | Teller | Onderwerp |
 | --- | --- |
-| 14:26 | Een zilverschat op Wieringen en een mogelijke passage van Vikingen langs Urk. |
+| 14:26 | Een Vikingschip vaart over het Almere. De doorvaart is een reconstructie. |
 | 14:57 | Wat Otto aan Keulen schenkt. Daarna volgen Wichman, Elten en de vermelding van onvrije mensen. |
 | 15:52 | Naerdinkland, Westergo, Oostergo en Sudergo. |
 | 16:57 | Van de eerste sloten tot de pacht op Urk. |
@@ -125,7 +125,11 @@ De [Canon van Almere](https://www.canonvanalmere.nl/aelmere) behandelt de tocht 
 
 ### Vikingen en de akten van Keulen en Elten
 
-Op Wieringen is de [zilverschat van Westerklief](https://www.rmo.nl/collectie/topstukken/vikingschat-van-westerklief/) gevonden. Dat maakt het mogelijk om over Vikingen in de streek te vertellen. De [Urker canon](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-966/) brengt het gevolg van de Deense leider Godfried in verband met latere bewoners. De auteur erkent dat de afstamming onzeker is. We kennen geen bron die een route langs Urk vastlegt of die deze mensen verbindt met een familie op Urk. De kaart tekent daarom geen Vikingroute of nederzetting.
+Op Wieringen is de [zilverschat van Westerklief](https://www.rmo.nl/collectie/topstukken/vikingschat-van-westerklief/) gevonden. Dat maakt het mogelijk om over Vikingen in de streek te vertellen. De [Urker canon](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-966/) brengt het gevolg van de Deense leider Godfried in verband met latere bewoners. De auteur erkent dat de afstamming onzeker is. We kennen geen bron die een route langs Urk vastlegt of die deze mensen verbindt met een familie op Urk. Het is dus een vermoeden dat er Vikingen op Urk bleven wonen.
+
+In de reis vaart een schip ten noorden van Urk over het Almere. Het vaart voorbij zonder aan te leggen. Het opschrift **Almere · reconstructie** geeft aan dat de getoonde tocht is bedacht. De jaren 850 tot 900 plaatsen het voorbeeld in de negende eeuw. We weten niet of en wanneer hier zo’n schip voer.
+
+De vorm van de romp en het enkele vierkante zeil zijn geïnspireerd op het [Gokstadschip](https://www.vikingtidsmuseet.no/english/viking-age/viking-ships/the-gokstad-ship.html), dat rond 890 in Noorwegen werd gebouwd. Het [scheepsregister van de Rijksdienst voor het Cultureel Erfgoed](https://mass.cultureelerfgoed.nl/gokstad-ship) beschrijft ook het stuurboordroer. Het schip is op de kaart uitvergroot. De zeilkleuren en de bemanning zijn vrij ingevuld.
 
 De [Latijnse tekst van de Keulse oorkonde](https://werkstatt.formulae.uni-hamburg.de/texts/urn:cts:formulae:rheinisch.wisplinghoff0299.lat001/passage/1) noemt weiden, visserij en water. De passage over de mensen die het klooster op reis stuurt, regelt vrijstelling van tol. Ze zegt niets over het schenken van de bewoners van Urk. De atlas volgt de gebruikelijke lokale datering van 966. De aangehaalde editie houdt een ruimere datering aan.
 

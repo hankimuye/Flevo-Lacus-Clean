@@ -9,7 +9,8 @@ const HEREN:={280240:1000,280241:1080,280242:1280,280243:1300,280244:1328,
 	280245:1331,280246:1315,280247:1364,280248:1381,280249:1412,280250:1415,
 	280251:1439,280252:1476,280253:1479,280254:1567,280255:1599,280256:1600,
 	280257:1616,280258:1644,280259:1660,
-	280270:850,280271:970,280272:1339,280273:1386,280274:1559}
+	280271:970,280272:1339,280273:1386,280274:1559}
+const VIKINGEN:=280270
 const KEULEN_REIS:=280260
 const KEULEN_ZUTPHEN:=280261
 const KEULEN_TERUG:=280262
@@ -79,6 +80,9 @@ func _ready()->void:
 			"title":"1968 · Het Vissersmonument","left":"Namen","right":"Beeld"}
 	}
 	for shot in reis.shots:
+		if shot.lens=="vikingen":
+			_deelreizen[VIKINGEN]={"date":shot.start,"start":shot.at,"end":shot.at+shot.seconds,
+				"title":"9e eeuw · Een Vikingschip op het Almere","left":"Begin","right":"Einde"}
 		if shot.start==OLD_TIMES[0][1]:
 			_kaart_start=shot.at
 			break
@@ -117,10 +121,14 @@ func _gewesten_formaat()->void:
 func _map_style(on:bool)->void:
 	super._map_style(on)
 	# Leaving presentation mode normally clears temporary camera views.
-	# During a pause no playback tick would restore the landing at Urk.
-	if not on and journey!=Leg.OFF and beeld>=0 and reis.shots[beeld].lens=="vaart":
-		field.regional.full_map=true
-		field.regional.voyage.inspect=true
+	# During a pause no playback tick would restore the camera.
+	if not on and journey!=Leg.OFF and beeld>=0:
+		var r=field.regional
+		match reis.shots[beeld].lens:
+			"vaart":r.voyage.inspect=true
+			"vikingen","almere","otto":r.early.inspect=true
+			_:return
+		r.full_map=true
 		field.draw_frame()
 
 func _kies_gewesten(on:bool)->void:
@@ -229,7 +237,12 @@ func _open_deelreis(id:int)->void:
 	book.select(0)
 	if _deelreizen.has(id):
 		var clip:Dictionary=_deelreizen[id]
-		_open_urk(clip.date,false)
+		if id==VIKINGEN:
+			var above:bool=board.overhead if board.visible else field.angle=="top"
+			pick_year(clip.date)
+			field.move_to("region","top" if above else "tilt",0.)
+		else:
+			_open_urk(clip.date,false)
 		_deel_id=id
 		_kort_begin=clip.start
 		_kort_eind=clip.end
@@ -502,6 +515,8 @@ func _clear_lenses()->void:
 	r.p14.inspect=false
 	r.travel.inspect=false
 	r.early.inspect=false
+	r.viking.inspect=false
+	r.viking.guided=false
 	r.peat_farms.inspect=false
 	r.coast.inspect=false
 	r.voyage.inspect=false
@@ -559,7 +574,10 @@ func _landscape_shot(t:float,lens:String,phase:float,new_shot:bool)->void:
 	r.fauna.select_view(false,lens=="bevers")
 	r.p14.inspect=lens in ["rug","beker"]
 	r.travel.inspect=lens in ["flevo","mela"]
-	r.early.inspect=lens in ["almere","otto"]
+	r.early.inspect=lens in ["almere","otto","vikingen"]
+	r.viking.inspect=lens=="vikingen"
+	r.viking.guided=r.early.inspect and t>=800. and t<960.
+	r.viking.progress=phase
 	r.peat_farms.inspect=lens=="erven"
 	r.coast.inspect=lens=="kust"
 	r.voyage.inspect=lens=="vaart"

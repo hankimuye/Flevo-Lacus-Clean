@@ -30,6 +30,7 @@ func install(app)->void:
 	_register(app.field.village.village)
 	_register(region.camps)
 	_register(region.travel)
+	_register(region.viking)
 	for bank in region.coast.dikes:_register(bank)
 	for item in region.peat_farms.homes+region.coast.homes:
 		_register(item.renderer)

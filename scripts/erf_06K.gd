@@ -11,12 +11,12 @@ var top:=0.
 var home:Array[Piece]=[]
 var herd:Array[Piece]=[]
 
-func view(r,frame:Vector3)->Vector3:
+func view(r,frame:Vector3,overview:=Bank.OVERVIEW)->Vector3:
 	# Two rests at the same regional scale, before and after the farm.
 	var t:float=r.year
 	var regional:=smoothstep(350.,724.,t)*(1.-smoothstep(1070.,1100.,t))
 	if regional<=0.:return frame
-	var medium:Vector3=r._interpolate(frame,Bank.OVERVIEW,regional)
+	var medium:Vector3=r._interpolate(frame,overview,regional)
 	# Compensate for relief in the oblique view. Keep the shoreline in
 	# the background without moving the farm as the camera turns.
 	var at:=Bank.CENTER-Vector2(sin(r.bearing),cos(r.bearing))*260.*(1.-top)
