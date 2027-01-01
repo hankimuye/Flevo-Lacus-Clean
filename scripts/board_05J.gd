@@ -76,12 +76,15 @@ func target()->Vector3:
 
 func _keep_survey()->bool:return false
 
+func _survey_frame()->bool:
+	return _keep_survey() or mode in ["wijken","hele_urk"]
+
 func set_projection()->void:
 	super.set_projection()
 	if not attached or not in_works:return
 	# Prevent the edges of the local survey from appearing at a wider scale.
 	# Camera overrides keep the c.2000 regional context.
-	if _keep_survey() or mode in ["wijken","hele_urk"]:
+	if _survey_frame():
 		_recent_layers(present_phase,reveal)
 		return
 	var local:=1.-smoothstep(1850.,6000.,current.y)

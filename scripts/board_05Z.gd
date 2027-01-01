@@ -1,6 +1,9 @@
 extends "res://scripts/board_05Y.gd"
 
 const DISTRICTS:={"wijken":Vector3(2460.,1540.,-193.),"hele_urk":Vector3(1690.,2700.,175.)}
+# Absolute shot in chart space. A zero span hands control back to the atlas.
+var reisbeeld:=Vector4.ZERO
+var reishoek:=0.
 var grenzen:=preload("res://scripts/grenzen_07C.gd").new()
 var buurten:=preload("res://scripts/oost_06X2.gd").new()
 var _dem:Texture2D
@@ -22,6 +25,7 @@ func _shore_grid(on:bool)->void:
 	surface.set_shader_parameter("local_dem",reference_fields.forms_b if on else _dem)
 
 func past(t:float)->void:
+	reisbeeld=Vector4.ZERO
 	grenzen.actief=false
 	amstel.hide()
 	amstel.patrol=false
@@ -133,10 +137,16 @@ func set_forest_enabled(on:bool)->void:
 func _keep_survey()->bool:
 	return morgen.lesson and mode=="urk" and not port_only
 
+func _survey_frame()->bool:
+	# Keep the same dated shoreline and streets when pulling back to show
+	# the boundary. Their reveal still depends on the year, never the zoom.
+	return reisbeeld.y>0. or super._survey_frame()
+
 func _valid_view(key:String)->bool:
 	return key in DISTRICTS or super._valid_view(key)
 
 func target()->Vector3:
+	if reisbeeld.y>0.:return Vector3(reisbeeld.x,reisbeeld.y,reisbeeld.z)
 	if mode in DISTRICTS and present_position>=.999:return DISTRICTS[mode]
 	if _keep_survey() and held_view.y<=0.:
 		var f:=morgen.framing()
@@ -195,7 +205,7 @@ func set_projection()->void:
 	morgen.refresh(self)
 	leven.refresh(self)
 	ijstocht.refresh(self)
-	if not morgen.lesson:surface.set_shader_parameter("future_survey",mode in DISTRICTS and urban.amount>.001)
+	if not morgen.lesson:surface.set_shader_parameter("future_survey",_survey_frame() and urban.amount>.001)
 	buurten.present(urban.amount,morgen.year if morgen.lesson else 0.,forest_enabled)
 	picture.self_modulate=Color.WHITE.lerp(Color(.49,.62,.82),polder.dusk)
 
@@ -263,11 +273,16 @@ func _built_area()->float:
 	return maxf(super._near_town(),edge*close_up*smoothstep(1946.,1950.,year))
 
 func _goal_scale()->float:
+	if reisbeeld.y>0.:return 1.18
 	# The two village bookmarks share the same overhead crop too.
 	if (leven.lesson or morgen.lesson or zee.lesson or groei.lesson or polder.lesson) and mode=="urk" and not port_only:return 1.18
 	return super._goal_scale()
 
 func _position_camera(pitch:float)->void:
+	if reisbeeld.y>0.:
+		super._position_camera(lerpf(deg_to_rad(reishoek),PI*.5,top))
+		camera.position.y+=reisbeeld.w*(1.-top)
+		return
 	var onboard:=fish.lesson and mode=="urk" and not port_only and held_view.y<=0.
 	if onboard:
 		var dock:=1.-smoothstep(18.,290.,current.y)

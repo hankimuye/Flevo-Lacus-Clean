@@ -90,6 +90,12 @@ func _run()->void:
 	app._play()
 	check(app.work_playing and board.year==1970.,"Replay")
 	_jump(22.)
+	# A live scrub resumes at the new location. Pause explicitly before
+	# comparing the poses of the trawler and the trucks at fixed times.
+	app._process(0.)
+	check(app.work_playing and is_equal_approx(trip.seconds,22.),"Active scrub resumes at the trawler")
+	app._play()
+	check(not app.work_playing,"Pause the separate fishing trip")
 	var original:Transform3D=boat.global_transform
 	var view:Transform3D=eye.transform
 	check(trip.visible and boat.is_visible_in_tree() and boat.warps.size()==2 and boat.trawls.size()==2 and board.year==1975.,"Two trawls on the North Sea")

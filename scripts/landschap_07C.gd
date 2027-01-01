@@ -546,6 +546,7 @@ func _clear_lenses()->void:
 	_voorbeeld("",0.)
 
 func _clear_chapters()->void:
+	board.reisbeeld=Vector4.ZERO
 	board.ijstocht.clear(board)
 	board.amstel.patrol=false
 	board.groei.harbour=false
@@ -657,6 +658,7 @@ func _board_shot(t:float,lens:String,phase:float,elapsed:float)->void:
 		board.picture.material=_dissolve
 	else:_end_crossing()
 	_chapter_view(lens,t,phase,elapsed)
+	reis.camera.apply(board,reis_tijd)
 	selected_date=t
 	bult_timing=OLD_TIMES if on_bult else BULT_TIMES
 	if board.morgen.lesson:
@@ -684,6 +686,7 @@ func _board_shot(t:float,lens:String,phase:float,elapsed:float)->void:
 	_refresh_camera()
 
 func _chapter_view(lens:String,t:float,phase:float,elapsed:float)->void:
+	board.reisbeeld=Vector4.ZERO
 	board.port_only=false
 	board.touring=false
 	board.via_dike=false
@@ -705,14 +708,11 @@ func _chapter_view(lens:String,t:float,phase:float,elapsed:float)->void:
 		mode="urk"
 		board.held_view=board.DISTRICTS.hele_urk
 	board.mode=mode
+	# Prepare hidden assets in small batches as the view settles over Urk.
+	if lens=="wijken" and elapsed>=9.6:board.morgen.prepare(board)
 	if lens=="toekomst":
 		board.morgen.lesson=true
 		board.morgen.seek(phase)
-		# Start at the last survey view, then fly towards Port of Urk.
-		# Evaluating from the phase keeps this reversible when seeking.
-		if phase<2.:
-			var shot:Vector4=board.morgen.framing()
-			board.held_view=board.DISTRICTS.wijken.lerp(Vector3(shot.x,shot.y,shot.z),smoothstep(0.,2.,phase))
 	elif board.morgen.lesson:
 		board.morgen.reset(board)
 	board.amstel.patrol=lens=="amstel"

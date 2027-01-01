@@ -58,7 +58,7 @@ class Span:
 		block(p,.8,.8,-2.,.41*h,OAK)
 		tube([Vector4(p.x,p.y+h*.24,p.z,1.),Vector4(p.x,p.y+h*.47,p.z,h*.32),Vector4(p.x,p.y+h*.76,p.z,h*.24),Vector4(p.x,p.y+h,p.z,.45)],tint,6)
 
-func install(b)->void:
+func install(b,ground:PackedFloat32Array)->void:
 	name="Spuiweg"
 	paint=b.surface
 	paint.set_shader_parameter("spui_crossing",Vector2(CROSSING.x,CROSSING.z))
@@ -80,7 +80,6 @@ func install(b)->void:
 	crossing.add_child(leaf)
 	# Use the same elevation field as the modern ground, at its 8 m
 	# grid centres. Trees sit directly on the visible 16 m grid nodes.
-	var ground:=FileAccess.get_file_as_bytes(b.WATER_FILE).to_float32_array()
 	var axis:=POND_START.direction_to(POND_END)
 	var occupied:={}
 	for k in 6:

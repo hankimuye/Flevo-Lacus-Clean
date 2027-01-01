@@ -29,6 +29,7 @@ class Shot:
 const KEULEN:=["966","Urch in de oorkonde","Keizer Otto de Grote schenkt de helft van Urk aan het Sint-Pantaleonklooster in Keulen. De oorkonde noemt het eiland Urch en vermeldt ook weiden en visrechten."]
 const ELTEN:=["968","Wichman en het klooster in Elten","Graaf Wichman geeft grond aan het vrouwenklooster dat hij in Elten sticht. Zijn deel van Urk heeft hij in leen van Otto. Daarom draagt de keizer dat deel over."]
 
+var camera:=preload("res://scripts/camerareis_07C.gd").new()
 var shots:Array[Shot]=[]
 var duration:=0.
 var toekomst_start:=0.
@@ -91,6 +92,7 @@ func build(b)->void:
 	_oorlog()
 	_polder()
 	_toekomst()
+	camera.build(shots,b)
 	_board=null
 
 # One uninterrupted map per direction in the main tour. The local visit

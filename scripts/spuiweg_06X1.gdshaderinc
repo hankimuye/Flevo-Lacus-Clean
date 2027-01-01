@@ -8,8 +8,8 @@ float spui_length(vec2 p,vec2 a,vec2 b,float part) {
     return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,clamp(part,0.,1.)));
 }
 vec3 spui_route(vec2 p,vec3 col) {
+    float pix=road_pixel(p);
     if(p.x<3110. || p.x>5530. || p.y< -1780. || p.y>1810.)return col;
-    float pix=clamp(route_span/680.,.55,12.);
     float t=spui_age;
     // A possible basin in the search area by the Urkerdwarspad.
     // Its banks stay clear of the current farms and the new road.
@@ -62,13 +62,15 @@ vec3 spui_route(vec2 p,vec3 col) {
         if(t>4.15)r=min(r,spui_length(p,l,m,(t-4.15)/.18));
         if(t>4.33)r=min(r,spui_length(p,m,vec2(3183.,-1715.),(t-4.33)/.15));
     }
-    if(t>3.5 && route_span>2200.)r=min(r,spui_length(p,south,north,1.));
-    float aa=clamp(.81*pix,.64,8.);
-    float w=5.7+1.37*pix;
     float paved=smoothstep(0.,.46,t-(1741.-p.y)*.00110-.87*smoothstep(118.,195.,-p.y));
-    vec3 colour=mix(vec3(.81,.648,.387),vec3(.335,.346,.336),paved);
-    vec3 road=mix(colour,vec3(.96,.84,.64),smoothstep(w-2.-aa,w-2.+aa,r));
-    return mix(col,road,smoothstep(.0,.06,t)*(1.-smoothstep(w-aa,w+aa,r)));
+    // Keep the marker phase fixed to the map along the northwest route.
+    float station=dot(p,vec2(.55,.835));
+    vec3 road=local_road(col,r,1.,paved,station,pix);
+    if(t>3.5 && route_span>1900.){
+        float link=min(r,spui_length(p,south,north,1.));
+        road=mix(road,local_road(col,link,1.,paved,station,pix),smoothstep(1900.,2500.,route_span));
+    }
+    return mix(col,road,smoothstep(.0,.06,t));
 }
 
 // The polder lies below the canal in the exaggerated relief. Lift

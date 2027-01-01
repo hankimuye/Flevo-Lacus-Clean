@@ -56,26 +56,61 @@ func reset(b)->void:
 	hide()
 	seek(0.)
 
+# Only the guided tour calls prepare in advance. Each call resumes a
+# single batch while this branch of the scene tree is still hidden.
+signal _next_batch
+var _prepared_port
+
+func _read_field(path:String)->PackedFloat32Array:
+	var file:=FileAccess.open(path,FileAccess.READ)
+	var values:=PackedFloat32Array()
+	# The survey is compressed in a mounted map pack. Decode in small
+	# blocks, then share the same height field between homes and bridge.
+	const BLOCK:=512*1024
+	var length:=file.get_length()
+	for offset in range(0,length,BLOCK):
+		if offset>0:await _next_batch
+		values.append_array(file.get_buffer(mini(BLOCK,length-offset)).to_float32_array())
+	return values
+
+func prepare(b)->void:
+	if _prepared_port!=null:return
+	if _next_batch.has_connections():
+		_next_batch.emit()
+		return
+	# Instantiate each group just as its child nodes can be attached.
+	# Closing the scene midway must leave no detached models behind.
+	var ground:=await _read_field(b.WATER_FILE)
+	spui=preload("res://scripts/spuiweg_06X1.gd").new()
+	add_child(spui)
+	spui.install(b,ground)
+	await _next_batch
+	wonen=preload("res://scripts/wonen_06X1.gd").new()
+	add_child(wonen)
+	await wonen.install(b,ground,_next_batch)
+	ground=PackedFloat32Array()
+	var port:=preload("res://scripts/servicehaven_06X1.gd").new()
+	add_child(port)
+	await port.install(b,_next_batch)
+	await _next_batch
+	kade=preload("res://scripts/kadewerk_06X1.gd").new()
+	add_child(kade)
+	kade.install()
+	_register(self)
+	var hydro:=await _read_field(b.HYDRO)
+	ring=await _coast(hydro)
+	_prepared_port=port
+
 func refresh(b)->void:
 	if not lesson:return
 	visible=b.mode=="urk" and not b.port_only and b.in_works
 	b.surface.set_shader_parameter("future_survey",visible)
 	if not visible:return
-
-	# Lazy initialization keeps project data and its meshes out of the
-	# historical route, even at its very last frame.
+	# A direct jump or the standalone scenario needs every batch now.
 	if haven==null:
-		haven=preload("res://scripts/servicehaven_06X1.gd").new()
-		wonen=preload("res://scripts/wonen_06X1.gd").new()
-		spui=preload("res://scripts/spuiweg_06X1.gd").new()
-		for node in [haven,wonen,spui]:
-			add_child(node)
-			node.install(b)
-		kade=preload("res://scripts/kadewerk_06X1.gd").new()
-		add_child(kade)
-		kade.install()
-		_register(self)
-		ring=_coast(b.HYDRO)
+		prepare(b)
+		while _next_batch.has_connections():_next_batch.emit()
+		haven=_prepared_port
 	kade.refresh(year,seconds)
 	b.jachthaven.set_works(kade.opening)
 	haven.refresh(b,year,seconds)
@@ -89,12 +124,12 @@ func _register(node:Node)->void:
 # Trace zero crossings on the existing 8 m Kadaster 1924 distance field.
 # Each crossing is identified by its grid edge, never by rounded coordinates.
 # The historical hydrography file has no saddle cells or exact zeros.
-static func _coast(path:String)->PackedVector3Array:
-	var values:=FileAccess.get_file_as_bytes(path).to_float32_array()
+func _coast(values:PackedFloat32Array)->PackedVector3Array:
 	var xy:={}
 	var links:={}
 	var ids:=[0,1,514,513,0]
 	for z in range(160,335):
+		if z==220 or z==280:await _next_batch
 		for x in range(135,373):
 			var base:=513*z+x
 			var dry:=values[base*4+1]>0.

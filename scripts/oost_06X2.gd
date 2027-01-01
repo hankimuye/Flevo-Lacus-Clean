@@ -6,7 +6,6 @@ const ROOT:="res://data_oost_06X2/"
 const Mason=preload("res://scripts/bakens_06O.gd").Mason
 const Paviljoen=preload("res://scripts/strandpaviljoen_07C.gd")
 const CREDIT:="© OpenStreetMap contributors  ·  openstreetmap.org/copyright"
-const STREETS:=[Color("736f62"),Color("baa984"),Color("bcae96"),Color("cba57c")]
 const BANKS:=[Color("7f984e"),Color("598245"),Color("507344")]
 const HEIGHTS:=[12.,5.8,15.,21.]
 const ROOFS:=[Color("a7593d"),Color("8a7870"),Color("738188"),Color("847e70")]
@@ -144,26 +143,108 @@ func _block(batch:Mason,kind:int,v:PackedVector2Array,east:bool)->void:
 				if side[j]*polarity>=0.:part.append(face[j])
 			for j in range(2,part.size()):batch.face(part[0],part[j-1],part[j],Vector3.UP,roof)
 
-func _street(batch:Mason,kind:int,v:PackedVector2Array)->void:
+# Four schematic cross-sections from the mapped OSM classes. Use one
+# mipmapped strip for both the surveyed and proposed streets. A margin
+# on either side keeps the cycle path out of the street at a distance.
+static func _paving()->ImageTexture:
+	var img:=Image.create(512,128,false,Image.FORMAT_RGB8)
+	var colours:=[Color("545a5d"),Color("957e70"),Color("898578"),Color("ac6146")]
+	for k in 4:
+		var x:=128*k
+		img.fill_rect(Rect2i(x,0,128,128),colours[k])
+		for side in [0,1]:
+			var edge:int=x+16+side*96
+			img.fill_rect(Rect2i(edge-4,0,8,128),Color("e5cfa5"))
+			img.fill_rect(Rect2i(edge+3-side*8,0,2,128),Color("6d6255"))
+			if k==0:img.fill_rect(Rect2i(edge+7-side*16,0,2,128),Color("eee7cf"))
+	# Main roads have painted lines. Minor streets use warm paving,
+	# service roads a plain surface and cycle paths a red surface.
+	img.fill_rect(Rect2i(63,40,2,48),Color("faf4dd"))
+	for j in 32:
+		img.fill_rect(Rect2i(150,j*4,84,1),Color("877366"))
+		for i in 7:img.fill_rect(Rect2i(151+12*i+(j%2)*6,j*4,1,4),Color("867164"))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+class Streets:
+	var points:=PackedVector3Array()
+	var uv:=PackedVector2Array()
+	var faces:=PackedInt32Array()
+
+	func section(a:Vector3,b:Vector3,k:int,station:float,join:bool)->void:
+		var j:=points.size()
+		points.append(a)
+		points.append(b)
+		uv.append(Vector2((128.*k+16.)/512.,station*.1))
+		uv.append(Vector2((128.*k+112.)/512.,station*.1))
+		if join:
+			# Short curves can produce one concave corner. Pick the
+			# diagonal inside the road to avoid a fold in the texture.
+			var left:=points[j-2]
+			var right:=points[j-1]
+			if (right-left).cross(b-left).y<0. and (b-left).cross(a-left).y<0.:
+				faces.append_array([j-2,j-1,j+1,j+1,j,j-2])
+			else:
+				faces.append_array([j-2,j-1,j,j,j-1,j+1])
+
+	func mesh(paving:ImageTexture)->ArrayMesh:
+		var arrays:=[]
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX]=points
+		arrays[Mesh.ARRAY_TEX_UV]=uv
+		arrays[Mesh.ARRAY_INDEX]=faces
+		var result:=ArrayMesh.new()
+		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		var mat:=StandardMaterial3D.new()
+		mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+		mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		mat.albedo_texture=paving
+		result.surface_set_material(0,mat)
+		return result
+
+# Keep each end of a bend within its neighbouring piece. Very short
+# segments can otherwise fold the inner edge back over itself.
+static func _turn_room(d:float)->float:
+	var n:=maxi(1,ceili(d/5.))
+	return d*(.46 if n==1 else .91/n)
+
+func _street(batch:Streets,kind:int,v:PackedVector2Array)->void:
 	var k:=kind%4
 	var width:float=[4.15,3.15,2.1,1.28][k]
 	var rise:=.80-.065*k
+	var station:=0.
+	var join:=false
+	# Adjacent pieces share their vertices, including the mitred outer
+	# edge of a bend. Limit the mitre on very tight, short turns.
 	for i in range(1,v.size()):
 		var a:=v[i-1]
 		var b:=v[i]
-		var dir:=(b-a).normalized()
-		var side:=width*dir.orthogonal()
-		var n:=maxi(1,ceili(a.distance_to(b)/6.))
+		var length_here:=a.distance_to(b)
+		if length_here<.01:continue
+		var axis:=(b-a)/length_here
+		var side:=axis.orthogonal()*width
+		var turn:=side
+		if i+1<v.size():
+			var after:=b.direction_to(v[i+1])
+			turn=(axis+after).orthogonal()*width/maxf(.86,1.+axis.dot(after))
+			var room:=minf(_turn_room(length_here),_turn_room(b.distance_to(v[i+1])))
+			turn*=minf(1.,room/maxf(.01,absf(turn.dot(axis))))
+		var n:=maxi(1,ceili(length_here/5.))
 		for j in n:
-			var p:=a.lerp(b,j/float(n))-.3*dir
-			var q:=a.lerp(b,(j+1.)/n)+.3*dir
-			if kind<4 and not _dry(.5*(p+q)):continue
-			if kind>=4:
-				var y:=1.6
-				batch.quad(Vector3(p.x-side.x,y,p.y-side.y),Vector3(p.x+side.x,y,p.y+side.y),
-					Vector3(q.x+side.x,y,q.y+side.y),Vector3(q.x-side.x,y,q.y-side.y),Vector3.UP,STREETS[k])
-			else:
-				batch.quad(_point(p-side,rise),_point(p+side,rise),_point(q+side,rise),_point(q-side,rise),Vector3.UP,STREETS[k])
+			var p:=a.lerp(b,j/float(n))
+			var q:=a.lerp(b,(j+1.)/n)
+			if kind<4 and not _dry(.5*(p+q)):
+				join=false
+				continue
+			if not join:
+				batch.section(Vector3(p.x-side.x,1.6,p.y-side.y) if kind>=4 else _point(p-side,rise),
+					Vector3(p.x+side.x,1.6,p.y+side.y) if kind>=4 else _point(p+side,rise),k,station+length_here*j/n,false)
+			var w:=turn if j+1==n else side
+			batch.section(Vector3(q.x-w.x,1.6,q.y-w.y) if kind>=4 else _point(q-w,rise),
+				Vector3(q.x+w.x,1.6,q.y+w.y) if kind>=4 else _point(q+w,rise),k,station+length_here*(j+1.)/n,true)
+			join=true
+		station+=length_here
 
 func _green(batch:Mason,kind:int,v:PackedVector2Array)->void:
 	var tris:=Geometry2D.triangulate_polygon(v)
@@ -180,10 +261,12 @@ func setup(source:PackedFloat32Array)->bool:
 	var data=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
 	if not data is Dictionary or not data.has("files"):return false
 	meta=data
+	var paving:=_paving()
 	for key in ["groen","wegen","panden","later","kern"]:
 		var rows:=_data(key)
 		if rows.is_empty():return false
 		var batch:=Mason.new()
+		var roads:=Streets.new()
 		counts[key]=rows.size()
 		for row in rows:
 			var kind:=int(row[0])
@@ -191,12 +274,12 @@ func setup(source:PackedFloat32Array)->bool:
 			match key:
 				"panden","kern":_block(batch,kind,verts,key=="panden")
 				"groen":_green(batch,kind,verts)
-				_:_street(batch,kind,verts)
+				_:_street(roads,kind,verts)
 		if key=="kern":
 			core_mesh=batch.mesh()
 			continue
 		var group:=MeshInstance3D.new()
-		group.mesh=batch.mesh()
+		group.mesh=roads.mesh(paving) if key in ["wegen","later"] else batch.mesh()
 		group.name=key
 		group.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		group.layers=1<<18

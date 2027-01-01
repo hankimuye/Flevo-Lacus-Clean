@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-20
+# Urk door de tijd · de reis van 07C-21
 
 ## De reis bekijken
 
@@ -72,10 +72,19 @@ In de twintigste eeuw lopen veel verhalen tegelijk. De camera blijft bij de bouw
 | 68:41 | Intussen ontstaat Zuidelijk Flevoland. Na het droogmalen volgt de herdenking op Urk. |
 | 70:34 | Een kotter vaart naar de Noordzee. Na de uitleg over de netten keert de camera terug naar de haven. |
 | 72:59 en 75:16 | Eerst groeit de visafslag aan de Schipperkade. Later verhuist de zeevis naar de polder. |
+| 76:47 | Vanaf de Schipperkade gaat de camera naar de Natuurwijk. Om 77:03 komt de gemeentegrens in beeld, daarna de Polderwijk. |
+| 77:47 | Aan de noordkant en de zuidkant van Urk verandert de grens. Daarna zie je beide oevers van de Urkervaart. |
+| 78:32 | Een koelwagen rijdt over de Domineesweg. Via de jachthavens gaat de blik terug naar de oostelijke wijken. |
 | 79:24 | De kaart gaat vanaf de woonwijken naar de plannen voor de haven. De jaartallen tot 2040 horen bij één mogelijk verloop. |
 | 82:12 | De gouden lijn laat de kust van 1924 zien. Dit beeld blijft na afloop staan. |
 
 Na ongeveer 82 minuten en 28 seconden stopt de reis. Gebruik **Terug naar heden** om de plannen weer te verbergen.
+
+### De camera en de wegen
+
+Vanaf **74:18** volgt de camera één route die doorloopt tot het laatste beeld. Tijdens het verhaal over de groei van Urk gaat de jaarteller even terug van 2005 naar 2000. De camera beweegt dan van de haven naar de Natuurwijk. De datum bepaalt welke gebouwen er staan. De afspeeltijd bepaalt waar de camera staat, ook als je terugspoelt.
+
+Aan de gescheiden rijbanen en de middenberm herken je de A6. Bij de straten in het dorp geven verschillen in kleur en bestrating aan waar je een hoofdweg, woonstraat, dienstweg of fietspad ziet. Bij het uitzoomen verdwijnen de kleine streepjes op het wegdek. De kleuren, breedtes en belijning zijn schematisch. Voor de ligging van de wegen zijn dezelfde kaartgegevens gebruikt als voorheen. De Spuiweg hoort bij het mogelijke toekomstbeeld.
 
 ### De storm van 1883 en het Vissersmonument
 
@@ -219,6 +228,7 @@ godot --headless --path . --script tests/test_baggermolen_07C.gd
 godot --headless --path . --script tests/test_vissersleed_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_montage_07C.gd
+godot --headless --path . --script tests/test_camerareis_07C.gd
 godot --headless --path . --script tests/test_toekomst_reis_07C.gd
 godot --headless --path . --script tests/test_gebouwen_07C.gd
 godot --headless --path . --script tests/test_strandpaviljoen_07C.gd

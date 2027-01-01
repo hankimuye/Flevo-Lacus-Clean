@@ -117,9 +117,9 @@ func _row(x:float,z:float,u:float,v:float,sides:=2)->void:
 			if (j+3*k)%7==4:_tree(pos)
 			else:_house(pos,e)
 
-func install(b)->void:
+func install(b,ground:PackedFloat32Array,next_batch:Signal)->void:
 	name="NieuweWijken"
-	surface=FileAccess.get_file_as_bytes(b.WATER_FILE).to_float32_array()
+	surface=ground
 	s=Mason.new()
 	town=b.buurten
 	# Het Nieuwe Dorp and the entire north bank are in the OSM layer.
@@ -132,6 +132,7 @@ func install(b)->void:
 		_row(x,z,x+105.,z+151.,1)
 		if i==1:_house(_point(509,75),Vector2(.82,-.57),true)
 		_finish("Akkers"+str(i),2026.7+.74*i,1.10)
+	await next_batch
 	_row(650,274,678,316)
 	_row(680,253,707,293)
 	_path([671,350,733,308],true)
@@ -140,18 +141,21 @@ func install(b)->void:
 	for i in 2:
 		_row(325,184+20*i,465,112+26*i,1)
 		_finish("Oevers"+str(i),2030.+i,1.)
+	await next_batch
 	_path([327,474,333,628,714,623,731,595,733,445,658,347])
 	_path([325,475,305,256])
 	for i in 3:
 		_row(343,499+i*44,488,498+i*44)
 		_row(308,505+i*42,308,534+i*42)
 		_finish("Terpen"+str(i),2031.6+i*.55,1.)
+		await next_batch
 	_path([721,400,622,455,534,516,591,603],true)
 	for i in 4:
 		_row(529+i*40,469-i*28,593+i*40,573-i*28)
 		_row(334+i*95,666,419+i*95,666)
 		_row(334+i*95,698,419+i*95,698)
 		_finish("Erven"+str(i),2033.2+i*.52,1.)
+		if i%2==1:await next_batch
 	# Urk Oost, compact indicative blocks inside the two parcels, leaving
 	# the existing farm by the Urkerweg outside the illustrated area.
 	origin=Vector2(3183.,226.)
@@ -164,7 +168,8 @@ func install(b)->void:
 			_row(x+offset,-603,x+offset,-360)
 			_row(x+offset,-271,x+offset,(-148. if 164.<x+offset and x+offset<434. else -54.))
 		_finish("UrkOost"+str(i),2035.45+i*.79,1.15)
-	surface.clear()
+		await next_batch
+	surface=PackedFloat32Array()
 
 func refresh(b,year:float,_seconds:float)->void:
 	for grove in plantings:grove.visible=b.forest_enabled

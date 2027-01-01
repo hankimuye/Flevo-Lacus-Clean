@@ -126,22 +126,25 @@ func _estates()->void:
 			sheds.append(_add(self,"Bedrijfshal",building,p,t,.63))
 			_add(self,"Expeditie",lorry,p+Vector3(-12.,.35,26.),t+.45,.34,3)
 
-func install(_b)->void:
+func install(_b,next_batch:Signal)->void:
 	name="Servicehaven"
 	add_child(yard)
 	yard.name="Buitendijks"
 	yard.rotation.y=ANGLE
 	yard.position=Vector3(2048.,0.,2070.)
 	_estates()
+	await next_batch
 	quay=_add(yard,"Kade",Works.new().apron(),Vector3(-500.,0.,0.),2030.2,2.4,0)
 	_wall(Vector2(-514.,-8.),Vector2(-566.,230.),2030.,.62)
 	_wall(Vector2(-566.,230.),Vector2(-475.,351.),2030.62,.39)
 	_wall(Vector2(-475.,351.),Vector2(299.,351.),2031.01,1.69)
 	_wall(Vector2(516.,-8.),Vector2(563.,210.),2030.15,.56)
 	_wall(Vector2(563.,210.),Vector2(462.,349.),2030.71,.43)
+	await next_batch
 	var machine:=Works.new().crane()
 	var ship:=Market.cutter()
 	for i in 7:
+		if i==3:await next_batch
 		var x:=-420.+i*140.
 		var begin:=2031.42+i*.39
 		var trim:Color=[Works.BLUE,Works.SIGNAL,Works.DARK][i%3]
