@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2b5ha0xc8k6d"
-path="res://.godot/imported/flevo_lacus.svg-19c7d9d5df874b6aa07cb4ab13537520.ctex"
+uid="uid://dhumgagb6wip0"
+path="res://.godot/imported/flevo_lacus_splash.png-83f247d74f6321bbefa27ac6d686be07.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/flevo_lacus.svg"
-dest_files=["res://.godot/imported/flevo_lacus.svg-19c7d9d5df874b6aa07cb4ab13537520.ctex"]
+source_file="res://assets/flevo_lacus_splash.png"
+dest_files=["res://.godot/imported/flevo_lacus_splash.png-83f247d74f6321bbefa27ac6d686be07.ctex"]
 
 [params]
 
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

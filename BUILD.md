@@ -17,6 +17,7 @@ Open [het bronnenpaneel](scripts/source_credits.gd) in Godot. Wijzig de kop van 
 
 | Onderdeel | Begin hier |
 | --- | --- |
+| Icoon en opstartscherm | [Projectinstellingen](project.godot), [vierkant icoon](assets/flevo_lacus_icon.png) en [titelbeeld](assets/flevo_lacus_splash.png) |
 | Opstarten en kaartbestanden | [project.godot](project.godot) en [map_packs.gd](scripts/map_packs.gd) |
 | Hoofdscène en menu | [landschap_05Z.tscn](landschap_05Z.tscn) en [landschap_05Z.gd](scripts/landschap_05Z.gd) |
 | Camera en tijd | [camera_orbit.gd](scripts/camera_orbit.gd) en [presentatie_05Z.gd](scripts/presentatie_05Z.gd) |
