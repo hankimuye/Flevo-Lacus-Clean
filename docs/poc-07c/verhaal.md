@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-08
+# Urk door de tijd · de reis van 07C-09
 
 ## De reis bekijken
 
@@ -10,7 +10,7 @@ In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterk
 
 ### Van Keulen naar Urk en terug
 
-In **Ga naar periode** staan bij 1225 drie nieuwe keuzes. **Keulen – Urk en terug via Deventer** volgt dezelfde route als **Hele reis**. Met **Keulen – Urk en terug via Zutphen** zie je de andere mogelijkheid aan de IJssel. **Terugreis van Urk naar Keulen** begint na het bezoek aan de hof en volgt de variant via Deventer.
+In **Ga naar periode** staan bij 1225 drie keuzes. **Keulen – Urk en terug via Deventer** volgt dezelfde route als **Hele reis**. Met **Keulen – Urk en terug via Zutphen** zie je de andere mogelijkheid aan de IJssel. **Terugreis van Urk naar Keulen** begint na het bezoek aan de hof en volgt de variant via Deventer.
 
 De losse reis heeft een eigen tijdschuif, begint bij 00:00 en stopt bij de abdij. Met **Afspelen** kun je haar dan opnieuw bekijken. Via **Stop reis** ga je terug naar de atlas. Bij **Hele reis** gaat de rondleiding na de terugkomst in Keulen vanzelf verder met de afslag van het veen rond Urk.
 
@@ -31,13 +31,19 @@ In **Hele reis** zie je op vijf momenten een kaart met de streken rond Urk. De k
 
 Tijdens het vrij verkennen kun je vanaf 968 tot en met 1499 via **Lagen → Gewesten** dezelfde kaart aanzetten. Op iPhone en iPad staat die keuze in het menu onder **Kaartlagen**. Sleep de tijdschuif om verschillende perioden te vergelijken. Bij het starten van de rondleiding verschijnen de kaarten automatisch op de bijbehorende momenten.
 
-De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 296 passages en duurt op normaal tempo ongeveer 78 minuten.
+De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 298 passages en duurt op normaal tempo 78 minuten en 55 seconden.
+
+### Een dienstmeisje naar Amsterdam
+
+Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **51:42** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
+
+De reis rond 1920 is een anonieme reconstructie. De kaart toont de route schematisch. Het project *Urker dienstmeisjes* beschrijft [de overtocht en de treinverbinding](https://urkerdienstmeisjes.nl/vertelpunten/plek-van-vreugde-en-verdriet/) en [het werk bij Joodse gezinnen in Amsterdam](https://urkerdienstmeisjes.nl/vertelpunten/dienen-in-joods-amsterdam/).
 
 ### Tijdelijk versnellen bij het testen
 
 Kies **4×** bij **Tempo** op de Mac of in het menu onder **Afspeeltempo** op iPhone of iPad. Het afspelen gaat dan vier keer zo snel. Bij de start van de app staat het tempo op **1×**. Wissel op elk moment terug naar **1×** om de tekst en de bewegingen te beoordelen.
 
-De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Door de reis uit Keulen verschuiven de tijdstippen vanaf het jaar 1200. Op 4× duurt de volledige reis ongeveer 19 minuten en 36 seconden.
+De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Door de reis naar Amsterdam verschuiven de latere passages vanaf 1920 met 32 seconden. Op 4× duurt de volledige reis ongeveer 19 minuten en 44 seconden.
 
 ### Een animatie opnieuw bekijken
 
@@ -111,6 +117,7 @@ De tests volgen beide routes, controleren de tekst en datum per stap en kijken b
 godot --headless --path . --script tests/test_chronology_07C.gd
 godot --headless --path . --script tests/test_gewesten_07C.gd
 godot --headless --path . --script tests/test_keulen_07C.gd
+godot --headless --path . --script tests/test_dienen_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_reis_07C.gd
 godot --headless --path . --script tests/test_tijdschuif_07C.gd

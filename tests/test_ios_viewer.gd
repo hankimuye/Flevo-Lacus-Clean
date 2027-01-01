@@ -48,6 +48,23 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	shell._home()
 	await settle()
 	check(not route.visible and home(), "Leave the visit " + str(points))
+	app._book_date(app.book.get_item_index(app.DIENEN))
+	app._pause()
+	await settle()
+	var trip = app.dienen
+	var bounds: Rect2 = trip.get_global_rect()
+	var labels_fit: bool = trip.labels.size()==3
+	for box in trip.labels.values():
+		labels_fit = labels_fit and Rect2(Vector2.ZERO,trip.size).encloses(box)
+		if trip.compact:
+			labels_fit = labels_fit and box.position.y >= 39. and not box.intersects(trip.prent.get_rect())
+	check(trip.is_visible_in_tree() and shell.map_rect.encloses(bounds) and labels_fit, "Amsterdam map and stops fit " + str(points))
+	app._seek_trip(24.)
+	await settle()
+	check(trip.fase==3 and trip.prent.is_visible_in_tree(), "Amsterdam arrival " + str(points))
+	shell._home()
+	await settle()
+	check(not trip.visible and home(), "Leave Amsterdam " + str(points))
 	print("Layout ",points," map ",shell.map_rect, " controls ", shell.controls.size, " info ",shell.info.size)
 	await click(shell.menu)
 	check(shell.drawer.visible and limits.encloses(shell.panel_close.get_global_rect()), "Drawer fits " + str(points))

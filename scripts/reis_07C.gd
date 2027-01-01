@@ -32,6 +32,8 @@ var duration:=0.
 var keulen_start:=0.
 var keulen_terug:=0.
 var keulen_eind:=0.
+var dienen_start:=0.
+var dienen_eind:=0.
 var _year:=-9050.
 var _board
 
@@ -256,7 +258,11 @@ func _oorlog()->void:
 	local(1917.25,"eiland",1916.8)
 	local(1918.2,"eiland",1917.65)
 	local(1918.95,"eiland",1918.5)
-	local(1922.9,"eiland",1919.35)
+	local(1920.,"eiland",1919.35)
+	dienen_start=duration
+	add(1920.,"dienen",["ROND 1920","Een dienstmeisje naar Amsterdam","Een moeder brengt haar dochter naar Amsterdam om er te gaan dienen. In Enkhuizen stappen ze van de boot op de trein."],Vector2.ZERO,18.)
+	add(1920.,"dienen",["AMSTERDAM","In dienst bij een gezin","Het meisje helpt bij een Joods gezin in het huishouden. Een deel van haar loon gaat naar haar familie op Urk."])
+	dienen_eind=duration
 	local(1924.,"leven",1923.85)
 	local(1924.66,"leven",1924.5)
 	local(1924.85,"leven",1924.76)

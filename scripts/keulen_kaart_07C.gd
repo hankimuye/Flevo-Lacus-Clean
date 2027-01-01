@@ -1,17 +1,8 @@
-extends Control
+extends "res://scripts/reiskaart_07C.gd"
 ## A north-up travelling map. The local terrain around Urk does not extend
 ## to Cologne. The stops are projected at about 1.6 px/km, the connecting
 ## lines describe their order, never surveyed roads or jurisdiction borders.
 const Beeld=preload("res://scripts/keulen_beeld_07C.gd")
-const FRAME:=Vector2(820,412)
-const INK:=Color("102f39")
-const SEA:=Color("327582")
-const WATER:=Color("84bdc1")
-const PAPER:=Color("fbf6df")
-const GOLD:=Color("ffd582")
-const MINT:=Color("a7e7d5")
-const RED:=Color("ac4127")
-const LAND:=Color("eae4cd")
 const NAMES:=["Keulen","Neuss","Binsheim","Lüttingen","Warbeyen","Hengelo (Gld.)","Deventer","Urk","Zutphen"]
 const POINTS:=[Vector2(273,380),Vector2(239,326),Vector2(240,262),Vector2(209,228),
 	Vector2(175,201),Vector2(189,152),Vector2(170,111),Vector2(96,28),Vector2(175,133)]
@@ -21,64 +12,14 @@ const RIVER:=[[151,188],[159,178],[161,171],[170,164],[166,155],[168,146],[173,1
 const RHINE:=[[-10,204],[56,199],[86,200],[105,196],[133,192],[148,187],[166,193],[181,189],[192,199],[193,206],[206,213],[214,225],[216,237],[228,244],[238,242],[250,259],[262,265],[252,275],[260,290],[252,297],[263,306],[250,320],[264,338],[264,349],[277,364],[275,380],[292,394],[298,423]]
 const COAST:=[[-10,-10],[85,-10],[101,-2],[112,-5],[121,9],[116,19],[122,26],[119,37],[126,43],[112,49],[100,64],[77,83],[57,76],[40,75],[39,67],[50,61],[46,53],[54,41],[46,30],[66,28],[68,18],[49,12],[39,0],[-10,1]]
 const IJSSEL_STOPS:=[6,8]
-var prent:=Beeld.new()
 var terug:=false
 var zutphen:=false
 var halte:=-1
 var plek:=-1
 var plaats:=""
-var tekst:=""
-var kop:=""
-var tijd:=0.
 var voortgang:=0.
-var stip:=Vector2.ZERO
-var labels:={}
-var expanded:=false
-var compact:=false
-var _pane:=Vector2.ZERO
-var _date_above:=false
-var _zoom:=1.
-var _origin:=Vector2.ZERO
-var _font:Font
-var _lines:=PackedStringArray()
-
-func _ready()->void:
-	mouse_filter=MOUSE_FILTER_IGNORE
-	clip_contents=true
-	add_child(prent)
-	_font=ThemeDB.fallback_font
-	var host:=get_parent_control()
-	if host:host.resized.connect(formaat)
-	else:get_viewport().size_changed.connect(formaat)
-	hide()
-
-func fit_mobile(pane:Vector2,date_above:bool)->void:
-	if pane==_pane and date_above==_date_above:return
-	_pane=pane
-	_date_above=date_above
-	formaat()
-
-func formaat()->void:
-	if not is_inside_tree():return
-	var host:=get_parent_control()
-	var field:=host.size if host else get_viewport_rect().size
-	var mobile:=_pane.x>0. and _pane.y>0.
-	var pane:=_pane if mobile else field
-	var top:=field.y*.119 if expanded else 62.
-	var bottom:=field.y*.17 if expanded else 65.
-	if mobile:
-		top=48. if _date_above else 6.
-		bottom=6.
-	var room:=pane-Vector2(12.,top+bottom)
-	if room.x<=0. or room.y<=0.:return
-	compact=mobile and (room.x<670. or room.y<335.)
-	size=Vector2(380.,clampf(380.*room.y/room.x,272.,461.)) if compact else FRAME
-	var factor:=minf(room.x/size.x,room.y/size.y)
-	scale=field/pane*factor
-	position=(Vector2(6.,top)+(room-size*factor)*.5)*field/pane
-	prent.scale=Vector2.ONE*(.335 if compact else 1.)
-	prent.position=Vector2(6.,size.y-62.) if compact else Vector2(380,87)
-	queue_redraw()
+func _init()->void:
+	prent=Beeld.new()
 
 func _stop(i:int)->int:
 	var n:=7-i if terug else i
@@ -94,16 +35,6 @@ func _waterway()->PackedVector2Array:
 func _segment(i:int)->PackedVector2Array:
 	if i==(1 if terug else 7):return _waterway()
 	return PackedVector2Array([POINTS[_stop(i-1)],POINTS[_stop(i)]])
-
-func _along(path:PackedVector2Array,u:float)->Vector2:
-	var length:=0.
-	for i in range(1,path.size()):length+=path[i-1].distance_to(path[i])
-	var d:=length*u
-	for i in range(1,path.size()):
-		var part:=path[i-1].distance_to(path[i])
-		if d<=part:return path[i-1].lerp(path[i],d/part)
-		d-=part
-	return path[-1]
 
 func toon(is_return:bool,step:int,seconds:float,body:String,via_zutphen:bool,leg_time:=0.)->void:
 	if not visible:formaat()
@@ -142,18 +73,6 @@ func toon(is_return:bool,step:int,seconds:float,body:String,via_zutphen:bool,leg
 	prent.toon(scene,scene_time,terug)
 	queue_redraw()
 
-func _wrap(line:String,width:float,pt:int)->PackedStringArray:
-	var lines:=PackedStringArray()
-	var row:=""
-	for word in line.split(" ",false):
-		var next:=word if row.is_empty() else row+" "+word
-		if _font.get_string_size(next,HORIZONTAL_ALIGNMENT_LEFT,-1,pt).x>width:
-			lines.append(row)
-			row=word
-		else:row=next
-	lines.append(row)
-	return lines
-
 func _camera()->void:
 	# The first and last stops pull out to the whole route. Elsewhere,
 	# translate and zoom the terrain underneath labels of constant size.
@@ -167,17 +86,6 @@ func _camera()->void:
 	var extent:=Vector2(380,412)*_zoom
 	var center:=room*.5-stip*_zoom
 	_origin=Vector2(0,top)+center.clamp(room-extent,Vector2.ZERO)
-
-func _p(pt:Vector2)->Vector2:return _origin+pt*_zoom
-
-func _path(vertices:Array)->PackedVector2Array:
-	var out:=PackedVector2Array()
-	for pair in vertices:out.append(_p(Vector2(pair[0],pair[1])))
-	return out
-
-func _word(at:Vector2,line:String,pt:int,ink:Color,edge:=false)->void:
-	if edge:draw_string_outline(_font,at,line,HORIZONTAL_ALIGNMENT_LEFT,-1,pt,4,LAND)
-	draw_string(_font,at,line,HORIZONTAL_ALIGNMENT_LEFT,-1,pt,ink)
 
 func _terrain()->void:
 	draw_rect(Rect2(Vector2.ZERO,size),LAND)
