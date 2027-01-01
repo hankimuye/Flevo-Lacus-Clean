@@ -1,10 +1,12 @@
-# Urk door de tijd · de reis van 07C-10
+# Urk door de tijd · de reis van 07C-11
 
 ## De reis bekijken
 
-Met **Hele reis** begint de geschiedenis bij de ijstijden en eindigt ze bij **Heden**. De kaart gaat ook naar de plekken waar iets gebeurt. Zo reist de kijker van de Urker haven mee naar de boomkorkotter op de Noordzee. Bij de drooglegging past de hele Noordoostpolder in beeld. Daarna komt de camera terug bij Urk voor een doorsnede van gemaal Vissering.
+Klik op het beginscherm op **Afspelen** of druk op de spatiebalk. Je volgt de hele reis van de ijstijden tot **Heden**. Aan de teller en de knop **Stop reis** zie je dat de rondleiding loopt. De kaart gaat ook naar de plekken waar iets gebeurt. Zo reist de kijker van de Urker haven mee naar de boomkorkotter op de Noordzee. Bij de drooglegging past de hele Noordoostpolder in beeld. Daarna komt de camera terug bij Urk voor een doorsnede van gemaal Vissering.
 
-Met **Afspelen** kun je in de gewone atlas vanaf het gekozen jaar verder kijken. Vanaf het begin duurt dit overzicht op normaal tempo ongeveer 27 minuten. **Pauze** houdt de tekst in beeld. Kies daarna **Afspelen** om dezelfde reis te vervolgen. Met de terugspoelknop kun je de laatste tien seconden opnieuw zien.
+Kies **Pauze** om rustig te lezen. Met **Afspelen** kijk je verder waar je gebleven was. Met **10 s terug** herhaal je het laatste stukje. Op de landschapskaart kun je tijdens de reis inzoomen met het muiswiel of de zoombalk. Bij de volgende scène kiest de camera weer de plek die bij het verhaal hoort.
+
+Voor de korte versie kies je **Ga naar periode → Kort overzicht · 27 min**. Als je in de atlas zelf een ander jaar kiest, speelt **Afspelen** vanaf dat jaar verder. Met **Hele reis** begin je weer bij de ijstijden.
 
 In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie in het menu een periode kiest, verlaat de rondleiding. De toekomstbeelden na **Heden** zijn apart te bekijken.
 

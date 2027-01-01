@@ -145,7 +145,7 @@ func run() -> void:
 				[Vector2i(1024,1366),Vector4(0,24,0,20),2], [Vector2i(1366,1024),Vector4(0,24,0,20),2]]:
 		await exercise_layout(args[0],args[1],args[2])
 	await click(shell.play)
-	check(app.moving_time and shell.play.text=="Pauze","Begin playback")
+	check(app.journey==app.Leg.ICE and app.moving_time and shell.play.text=="Pauze","First Play starts the full journey")
 	await click(shell.play)
 	check(not app.moving_time,"Pause at current year")
 	app.pick_year(-5769)

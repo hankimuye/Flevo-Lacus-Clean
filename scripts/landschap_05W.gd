@@ -1,7 +1,7 @@
 extends "res://scripts/landschap_05V.gd"
 
-# The viewer opens in exploration mode. Only the explicit button links
-# chapter endings. Neither ordinary playback nor a shortcut opts in.
+# The atlas opens paused. A guided journey links chapter endings.
+# The opening Play action in 07C uses the same journey as this button.
 enum Leg { OFF, ICE, LAKES, VILLAGE, BULT, MODERN }
 var journey:=Leg.OFF
 var journey_button:Button
@@ -268,12 +268,3 @@ func go(key:String)->void:
 func look(key:String)->void:
 	if key=="cliff":_release_journey()
 	super.look(key)
-
-func _scrub_distance(v:float)->void:
-	_release_journey()
-	super._scrub_distance(v)
-
-func _map_input(event:InputEvent)->void:
-	if not board.visible and event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-		_release_journey()
-	super._map_input(event)

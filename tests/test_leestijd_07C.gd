@@ -31,13 +31,15 @@ func _replay()->void:
 	click(app.journey_button)
 
 func _route(guided:bool)->void:
-	var name:="Hele reis" if guided else "Afspelen"
+	var name:="Afspelen · Hele reis" if guided else "Kort overzicht"
 	var speed:=2. if guided else 1.
 	app._choose_speed(speed)
 	app.pick_year(app._opening_year())
 	f.move_to("region","tilt",0.)
 	await flush()
-	click(app.journey_button if guided else app.play)
+	if guided:click(app.play)
+	else:await work_book(app.KORT_OVERZICHT)
+	check((app.journey==app.Leg.ICE) if guided else (app.journey==app.Leg.OFF),name+" starts in the intended mode")
 	var seconds:=0.
 	var since:=0.
 	var title:String=app.topic.text
@@ -49,9 +51,14 @@ func _route(guided:bool)->void:
 	var elapsed_step:=STEP/speed
 	var forward:=true
 	var previous:float=app.selected_date
+	var next_shot:=0
+	var complete:=true
 	for i in 85*60*4:
 		if not (app.moving_time or app.work_playing or app._wait_for_region):break
 		if title=="Mammoeten en rendieren" and _herds_visible():animals+=STEP
+		if guided and app.beeld>=0 and app.beeld!=next_shot-1:
+			complete=complete and app.beeld==next_shot and app.topic.text==app.reis.shots[app.beeld].copy[1] and app.intro.text==app.reis.shots[app.beeld].copy[2]
+			next_shot+=1
 		app._process(elapsed_step)
 		if f.running:f.advance(elapsed_step)
 		if f.switching:f.advance_change(elapsed_step)
@@ -73,6 +80,7 @@ func _route(guided:bool)->void:
 	print(name," at ",speed,"x, ",seen.size()," passages in ",seconds," normal-speed seconds. Herds visible for ",animals," s.")
 	check(forward and not app.work_playing and not app.moving_time and app.selected_date==app.MODERN_DATE and seen.size()>75,
 		name+" reaches Heden in chronological order")
+	if guided:check(complete and next_shot==app.reis.shots.size(),"Main Play shows every scripted passage in sequence")
 	check(not repeats,name+" has no returning passages")
 	check(short.is_empty(),name+" meets the reading budget for every passage. Short: "+", ".join(short))
 	check("Urker vissers" in " ".join(seen.keys()) and "mammoetbotten" in " ".join(seen.keys()),name+" connects the herds to Urk's North Sea fishermen")

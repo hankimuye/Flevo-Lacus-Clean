@@ -131,11 +131,12 @@ func _drag_works()->void:
 	click(app.journey_button)
 
 func _take_control()->void:
-	click(app.play)
+	await work_book(app.KORT_OVERZICHT)
 	app._process(.125)
-	check(app.moving_time and app.journey==app.Leg.OFF,"Ordinary Afspelen stays independent")
+	check(app.moving_time and app.journey==app.Leg.OFF,"Explicit overview stays independent")
+	click(app.atlas_button)
 	click(app.play)
-	click(app.journey_button)
+	check(app.journey==app.Leg.ICE,"Main Play starts the complete itinerary")
 	var origin:float=app.selected_date
 	app._process(.125)
 	key(KEY_SPACE)

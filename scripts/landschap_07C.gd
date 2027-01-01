@@ -16,6 +16,7 @@ var keulen:=preload("res://scripts/keulen_kaart_07C.gd").new()
 const DIENEN:=280263
 const RAMPJAAR:=280264
 const MONUMENT:=280265
+const KORT_OVERZICHT:=280266
 var vissersleed:=preload("res://scripts/vissersleed_07C.gd").new()
 var _deelreizen:={}
 var _deel_id:=-1
@@ -331,7 +332,16 @@ func _toggle_port()->void:
 		_release_journey()
 	super._toggle_port()
 
+# The main button, Space and the enlarged map share this entry point.
+# _toggle_journey sets Leg.ICE before asking _play to run the clock.
+func _start_volledige_reis()->bool:
+	return journey==Leg.OFF and selected_date==_opening_year() and not _ordinary_story \
+		and not (moving_time or work_playing or episode_active or has_pending or _wait_for_region)
+
 func _play()->void:
+	if _start_volledige_reis():
+		_toggle_journey()
+		return
 	if _kort_begin>=0. and not moving_time and travel_seconds>=_reisduur():_seek_trip(0.)
 	if journey==Leg.OFF and _vrije_kaart:_kies_gewesten(false)
 	if not _detail_copy.is_empty():
@@ -400,6 +410,7 @@ func _shot_year(shot:Reis.Shot,u:float)->float:
 
 func _render_tour(seconds:float)->void:
 	reis_tijd=seconds
+	var previous:=beeld
 	if beeld<0 or seconds<reis.shots[beeld].at:beeld=0
 	while beeld+1<reis.shots.size() and seconds>=reis.shots[beeld+1].at:beeld+=1
 	var shot:=reis.shots[beeld]
@@ -408,7 +419,7 @@ func _render_tour(seconds:float)->void:
 	var t:=_shot_year(shot,fraction)
 	var phase:=lerpf(shot.action.x,shot.action.y,fraction)
 	if shot.start<OLD_TIMES[0][1] or shot.lens=="west":
-		_landscape_shot(t,shot.lens,phase)
+		_landscape_shot(t,shot.lens,phase,beeld!=previous)
 	else:
 		_board_shot(t,shot.lens,phase,elapsed)
 	_voorbeeld(shot.lens,elapsed)
@@ -469,7 +480,7 @@ func _release_journey()->void:
 		else:field.draw_frame()
 	super._release_journey()
 
-func _landscape_shot(t:float,lens:String,phase:float)->void:
+func _landscape_shot(t:float,lens:String,phase:float,new_shot:bool)->void:
 	_end_crossing()
 	if board.visible:
 		var above:bool=board.overhead
@@ -503,7 +514,9 @@ func _landscape_shot(t:float,lens:String,phase:float)->void:
 	# All prehistoric sites share one regional camera. Its position follows
 	# the date across chapter boundaries, including after a backward seek.
 	var area:="urk" if lens=="west" else "region"
-	if field.area!=area:field.move_to(area,field.angle,0.)
+	# Keep manual zoom until the next shot. Its subject may be elsewhere.
+	if new_shot and (field.area!=area or field.goal_depth!=(1. if area=="urk" else 0.)):
+		field.move_to(area,field.angle,0.)
 	field.guided=field.church_trip
 	moving_time=true
 	self_driven=true
@@ -617,6 +630,14 @@ func _reading_span()->float:
 
 func _feedback()->void:
 	super._feedback()
+	if unified and is_instance_valid(presentation.play):
+		var tip:="Afspelen of pauzeren bij het gekozen jaar (spatiebalk)"
+		if journey!=Leg.OFF:tip="Pauzeer of vervolg de reis (spatiebalk)"
+		elif _start_volledige_reis():tip="Start de hele reis · 81 min (spatiebalk)"
+		elif _ordinary_story:tip="Pauzeer of vervolg het overzicht (spatiebalk)"
+		if play.tooltip_text!=tip:
+			play.tooltip_text=tip
+			presentation.play.tooltip_text=tip
 	if unified and is_instance_valid(gewesten) and gewesten.is_inside_tree():_vrije_gewesten()
 	if journey==Leg.OFF and _detail_copy.is_empty() and unified and canvas.visible:
 		var ledger:bool=not board.visible and field.area=="region" and field.shown_source=="model" and not field.regional.early.inspect
@@ -636,7 +657,7 @@ func _feedback()->void:
 # Sort by the destination, never by the numerical command ID. The
 # Saalien bookmarks are phases of a single undated reconstruction.
 func _period_key(id:int)->float:
-	var fixed:={1:-200000.,2:-148060.,PLAY_TILL:-148059.,270070:-148058.,270080:-148057.,
+	var fixed:={KORT_OVERZICHT:-200000.,1:-200000.,2:-148060.,PLAY_TILL:-148059.,270070:-148058.,270080:-148057.,
 		270862:-148056.,270089:-148055.,270938:-148054.,260132:-130050.,3:-123050.,
 		260115:-113050.,260070:-68050.,STEPPE_EXAMPLE:-41050.,260030:-28050.,260026:-24050.,
 		260000:-23550.,250025:-23050.,250023:-21050.,4:-18050.,250017:-15050.,250015:-13050.,
@@ -696,6 +717,7 @@ func _perioden()->void:
 	var prompt:String=book.get_item_text(0)
 	book.clear()
 	book.add_item(prompt,0)
+	book.add_item("Kort overzicht · 27 min",KORT_OVERZICHT)
 	for item in items:
 		if item[2]==PLAY_TOEKOMST:book.add_separator("Vooruitblik")
 		book.add_item(item[3],item[2])
@@ -718,6 +740,13 @@ func _book_date(index:int)->void:
 	if not _detail_copy.is_empty():
 		_detail_copy=[]
 		_voorbeeld("",0.)
+	if id==KORT_OVERZICHT:
+		_atlas_home()
+		# Preserve the explicit choice even when paused on the very first frame.
+		_ordinary_story=true
+		_play()
+		_feedback()
+		return
 	if _deelreizen.has(id) or id in KEULEN_MENU:
 		_open_deelreis(id)
 		return

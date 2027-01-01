@@ -34,12 +34,17 @@ func run() -> void:
 	bridge._controls = dock
 	bridge.set_process(true)
 	await send("play")
+	check(app.journey == app.Leg.ICE, "First Play starts the full journey")
 	var first: String = dock.stamp
 	var synced := true
-	for frame in 12:
+	# The opening date is rounded to 50-year intervals. Fast displays can
+	# show the same number for more than twelve consecutive frames.
+	var until: float = app.travel_seconds + .35
+	for frame in 240:
 		await process_frame
 		if dock.stamp != app.interface.date_label.text:
 			synced = false
+		if frame >= 11 and app.travel_seconds >= until: break
 	check(dock.stamp != first and synced, "Phone and atlas agree on each advancing frame")
 	await send("play")
 	app.pick_year(1570)

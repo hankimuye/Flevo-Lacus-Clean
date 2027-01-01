@@ -2,15 +2,17 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en eindigt bij het huidige Urk. Daarna kun je een mogelijk toekomstbeeld tot 2040 bekijken.
 
-**Vrije uitgave 0.99.49** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Godot-testversie 07C-11** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-**Testversie 07C-10 · De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **44:04**. Bij **69:28** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
+**De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 81 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
+
+**De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **44:04**. Bij **69:28** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
 
 **Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dochter met de boot en de trein naar Amsterdam. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **52:35**.
 
 **Van Keulen naar Urk en terug** · Kies bij **Ga naar periode** de reis van **1225** via Deventer of Zutphen. De heenreis is een reconstructie. Volg de wagen en het schip op de kaart, bekijk het bezoek aan de hof in 3D en reis met de kameraar terug naar de abdij. De losse reis duurt ruim vijf minuten, bij het tijdelijke testtempo **4×** ongeveer 76 seconden.
 
-**Hele reis** vertelt de geschiedenis van de ijstijden tot nu in ongeveer 81 minuten en volgt de variant via Deventer. De teller toont steeds de tijd bij 1×. **Afspelen** geeft vanaf het begin een overzicht van ongeveer 27 minuten. De oudere desktopdownloads hieronder bevatten deze wijzigingen nog niet.
+De volledige reis volgt de route via Deventer. De teller toont steeds de tijd bij 1×.
 
 [Verhaal en bediening](docs/poc-07c/verhaal.md) · [Gewesten, heren en vrouwen van Urk](docs/poc-07c/gewesten.md) · [Reliëf, begroeiing en dieren](docs/poc-07c/landschap.md) · [Dijken, gemaal, brug en gemeentegrenzen](docs/poc-07c/water.md)
 
@@ -18,17 +20,17 @@ Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de
 
 **Webproef POC-07A** · De eerdere browserproef staat apart. [Bekijk de metingen, schermafbeeldingen en bouwinstructies](docs/poc-07a/).
 
-## Desktopversies testen zonder Godot
+## Eerdere desktopversies zonder Godot
 
-[Download de testversie](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.49-test.2) of kies je computer hieronder. De kaarten zitten in de download. Je kunt de atlas daarna zonder internet gebruiken.
+In versie 0.99.50 start je het volledige verhaal met **Hele reis**. [Download de testversie](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.50-test.3) of kies je computer hieronder. De kaarten zitten in de download. Je kunt de atlas daarna zonder internet gebruiken.
 
 | Computer | Download | Eerste keer starten |
 | --- | --- | --- |
-| Mac met Apple Silicon of Intel | [macOS · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/Flevo-Lacus-0.99.49-macOS-universal.zip) | Pak uit, sleep **Flevo Lacus.app** naar Programma’s en open de app. |
-| Windows met Intel of AMD, 64-bit | [Windows · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/Flevo-Lacus-0.99.49-Windows-x86_64.zip) | Kies **Alles uitpakken** en dubbelklik op **Flevo-Lacus.exe**. |
-| Linux met Intel of AMD, 64-bit | [Linux · tar.gz](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/Flevo-Lacus-0.99.49-Linux-x86_64.tar.gz) | Pak uit en start `./Flevo-Lacus` vanuit de uitgepakte map. |
+| Mac met Apple Silicon of Intel | [macOS · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/Flevo-Lacus-0.99.50-macOS-universal.zip) | Pak uit, sleep **Flevo Lacus.app** naar Programma’s en open de app. |
+| Windows met Intel of AMD, 64-bit | [Windows · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/Flevo-Lacus-0.99.50-Windows-x86_64.zip) | Kies **Alles uitpakken** en dubbelklik op **Flevo-Lacus.exe**. |
+| Linux met Intel of AMD, 64-bit | [Linux · tar.gz](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/Flevo-Lacus-0.99.50-Linux-x86_64.tar.gz) | Pak uit en start `./Flevo-Lacus` vanuit de uitgepakte map. |
 
-Laat op Windows en Linux **Flevo-Lacus.pck** en de andere bestanden bij het programma staan. De Mac-app is lokaal ondertekend en heeft geen Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Een waarschuwing bij het openen is dus mogelijk. Controleer eerst de herkomst en de [SHA-256-controlesommen](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.49-test.2/SHA256SUMS.txt). Lees bij twijfel de [uitleg van Apple](https://support.apple.com/nl-nl/102445).
+Laat op Windows en Linux **Flevo-Lacus.pck** en de andere bestanden bij het programma staan. De Mac-app is lokaal ondertekend en heeft geen Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Een waarschuwing bij het openen is dus mogelijk. Controleer eerst de herkomst en de [SHA-256-controlesommen](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/SHA256SUMS.txt). Lees bij twijfel de [uitleg van Apple](https://support.apple.com/nl-nl/102445).
 
 Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-Lacus-Clean/issues/new) met je besturingssysteem, het kaartjaar en wat je deed. Een schermafbeelding helpt bij het terugvinden van de plek.
 
@@ -41,7 +43,7 @@ Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-L
 
 Voor deze stappen heb je geen GitHub-account, Python, Git LFS, API-sleutels of aparte downloads van kaartgegevens nodig. Een eigen Mac-app maak je met het meegeleverde [exportprofiel voor macOS](MACOS.md).
 
-## Nieuw in 0.99.49
+## De afspeelknop
 
 De gouden knop **Afspelen** staat links van het jaartal. Tijdens het afspelen verandert de knop in **Pauze**. In de kaartvullende weergave blijven de knoppen zichtbaar zolang de tijd stilstaat. Beweeg tijdens het afspelen de muis om ze weer te zien.
 
@@ -63,7 +65,8 @@ Op je telefoon zit er ook een grote knop **Afspelen** onder de kaart. Als je je 
 | Het verdwijnen van de oude kerk | Vergelijk 1559, 1570 en 1600 vanuit dezelfde richting. |
 | Het ontstaan van de polder | Volg de dijken vanaf 1938 en kijk wat er rond 1942 verandert. |
 | De huidige bebouwing | Kies **Heden · Heel Urk** of **Heden · Oostelijke wijken**. Druk op **B** voor de gedetailleerde daken in het kleinere 3DBAG-gebied. Druk opnieuw op **B** voor het hele dorp. |
-| Een rondleiding | Kies **Hele reis**. Je kunt ook zelf de tijd en camera blijven bedienen. |
+| Opnieuw beginnen | Kies **Hele reis** om vanaf een ander jaar bij de ijstijden te beginnen. |
+| Het korte verhaal | Kies **Ga naar periode → Kort overzicht · 27 min**. |
 
 Tijdens **Hele reis** volgt de grote tijdschuif de speeltijd. Ook als het jaar stilstaat kun je zo binnen een animatie teruggaan. Tijdens het slepen staat de tijd stil. Laat je los, dan gaat de reis verder, tenzij je al had gepauzeerd. Met **10 s terug** herhaal je een kort stukje. Kies **Stop reis** om terug te keren naar de gewone tijdlijn.
 
