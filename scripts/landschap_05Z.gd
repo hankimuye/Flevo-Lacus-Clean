@@ -260,7 +260,7 @@ const RIDGE_TIMES:=[[0.,-3649.],[6.,-3599.],[12.,-3449.],[18.,-3049.],[23.,-2549
 	[31.,-2399.],[39.,-2199.],[44.,-1999.],[53.,-1799.],[59.,-1699.],[63.,-1659.],
 	[69.,-1499.],[80.,-1249.]]
 # 36 seconds at normal speed. The same chapter clock supports pause,
-# scrubbing and the four existing speed settings.
+# scrubbing and all playback speeds.
 const FARM_TIMES:=[[0.,-4259.],[6.,-4239.],[16.,-4199.],[24.,-4169.],[31.,-4149.],[36.,-4129.]]
 const Places=preload("res://scripts/plek_06G.gd")
 var layers:=preload("res://scripts/lagen_06E.gd").new()

@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-06
+# Urk door de tijd · de reis van 07C-07
 
 ## De reis bekijken
 
@@ -15,6 +15,12 @@ In **Hele reis** zie je op vijf momenten een kaart met de streken rond Urk. De k
 Tijdens het vrij verkennen kun je vanaf 968 tot en met 1499 via **Lagen → Gewesten** dezelfde kaart aanzetten. Op iPhone en iPad staat die keuze in het menu onder **Kaartlagen**. Sleep de tijdschuif om verschillende perioden te vergelijken. Bij het starten van de rondleiding verschijnen de kaarten automatisch op de bijbehorende momenten.
 
 De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 279 passages en duurt op normaal tempo ongeveer 74 minuten.
+
+### Tijdelijk versnellen bij het testen
+
+Kies **4×** bij **Tempo** op de Mac of in het menu onder **Afspeeltempo** op iPhone of iPad. Het afspelen gaat dan vier keer zo snel. Bij de start van de app staat het tempo op **1×**. Wissel op elk moment terug naar **1×** om de tekst en de bewegingen te beoordelen.
+
+De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. De tijdstippen van 07C-06 blijven geldig. Op 4× duurt de volledige reis ongeveer 18 minuten en 28 seconden.
 
 ### Een animatie opnieuw bekijken
 
@@ -56,6 +62,14 @@ In 966 schenkt keizer Otto I de helft van Urk aan het Sint-Pantaleonklooster in 
 
 Graaf Wichman stichtte in Elten een vrouwenklooster en schonk daar bezittingen aan. Het deel van Urk dat hij in leen had, kon hij niet als eigen grond overdragen. De oorkonde van 968 noemt Otto als degene die dit deel aan het klooster in Elten schonk. De kaart tekent geen grens tussen de twee delen. Zie de [Canon van Urk over Elten](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-968/) en [V. Vreugdenhil, *Het verdronken land van Urk* (1999)](https://journal-archive.aup.nl/tijdschrift-voor-historische-geografie/1999/Vreugdenhil_V._-_Het_verdronken_land_van_Urk_-_jaargang_1999-1.pdf#page=3).
 
+### De reis van de Keulse kameraar
+
+De kameraar beheerde de inkomsten van het klooster. Een regeling van rond 1225 vermeldt wat het gezelschap op Urk moest krijgen en wie het op de terugweg moest vervoeren. In [B. Hilliger, *Die Urbare von S. Pantaleon in Köln* (1902)](https://upload.wikimedia.org/wikipedia/commons/e/e8/Publikationen_der_GRhG_20%2C_Bd._1_Rheinische_Urbare_%28IA_rheinischeurbare201unse%29.pdf) staat de reis in Urbar A, XVII, § 98, blz. 130–131. De zeven paar schoenen staan apart in § 132, blz. 134.
+
+Onderweg naar huis kon de kameraar in **Deventer of Zutphen** de beheerder van **Hengelo in Gelderland** laten weten dat hij een wagen nodig had. De tekst noemt vervolgens de hoven van **Warbeyen**, **Lüttingen** en **Binsheim**, en als laatste **Neuss**. Voor de identificatie van Binsheim bespreekt Hilliger deze reis ook in zijn inleiding op blz. XLVII. [Henstra, *Fon jelde*, blz. 141–142, noot 23](https://www.academia.edu/1311683/Popkema_A_T_red_Fon_jelde_Opstellen_van_Dirk_Jan_Henstra_over_middeleeuws_Frisia) geeft de Latijnse tekst en een Nederlandse vertaling tot Werbede.
+
+De afspraken vertellen ons welke hulp de reizigers mochten verwachten. Ze bewijzen niet welke weg één gezelschap precies nam. De tussenstops op de heenweg vanuit Keulen en het laatste stuk van Neuss naar Keulen blijven een reconstructie. Nagele en Stavoren horen bij een eerdere afspraak over de pacht. De proefkaart van de hele reis staat los van de bestaande aankomst in de atlas.
+
 ### Het eiland
 
 De [oorkonde van 966](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-966/) en de latere pacht worden afzonderlijk verteld. De aankomst van de vertegenwoordiger van de Keulse abdij is een reconstructie. Voor de afspraken over de pacht is gebruikgemaakt van [Dirk Jan Henstra, *Fon jelde*](https://www.academia.edu/1311683/Popkema_A_T_red_Fon_jelde_Opstellen_van_Dirk_Jan_Henstra_over_middeleeuws_Frisia). Ook de plaats van een verdronken dorp kan onzeker zijn, zoals blijkt uit het [onderzoek van Van Popta e.a.](https://doi.org/10.1017/eaa.2019.36).
@@ -80,6 +94,7 @@ godot --headless --path . --script tests/test_gewesten_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_reis_07C.gd
 godot --headless --path . --script tests/test_tijdschuif_07C.gd
+godot --headless --path . --script tests/test_tempo_07C.gd
 godot --headless --path . --script tests/test_rivierduin_07C.gd
 godot --headless --path . --script tests/test_landscape_05W.gd
 godot --headless --path . --script tests/test_kerk_07C.gd

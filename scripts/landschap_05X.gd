@@ -2,7 +2,8 @@ extends "res://scripts/landschap_05W.gd"
 
 # Scale only the three time inputs. Navigation, orbit, camera transitions
 # requested by the pupil and the rest of the scene run in real time.
-const SPEEDS:={.25:"0,25×",.5:"0,5×",1.:"1×",2.:"2×"}
+# 07C-07: remove the final entry after the Mac test. Both menus use this list.
+const SPEEDS:={.25:"0,25×",.5:"0,5×",1.:"1×",2.:"2×",4.:"4×"}
 const REPLAY_SECONDS:=10.
 var speed:=1.
 var speed_buttons:Dictionary={}
@@ -25,8 +26,8 @@ func _ready()->void:
 	heading.add_theme_font_size_override("font_size",13)
 	tempo_row.add_child(heading)
 	for rate in SPEEDS:
-		var b:=_footer_button(tempo_row,SPEEDS[rate],48,true)
-		b.tooltip_text="Afspeeltempo  "+SPEEDS[rate]
+		var b:=_footer_button(tempo_row,SPEEDS[rate],42,true)
+		b.tooltip_text="Tijdelijk testtempo  4×" if rate==4. else "Afspeeltempo  "+SPEEDS[rate]
 		b.pressed.connect(_choose_speed.bind(rate))
 		speed_buttons[rate]=b
 	_choose_speed(1.)
@@ -154,9 +155,9 @@ func _process(delta:float)->void:
 		super._process(delta)
 		return
 	var dt:=clampf(delta,0.,.25)*speed
-	# A slow frame at 2× may need two bounded steps. Give the camera
-	# just its share of real time on each pass through the controller.
-	var count:=2 if dt>.25 else 1
+	# Individual chapter clocks cap a step at 0.25 s. Split a slow
+	# frame into up to four steps at 4×, preserving real camera time.
+	var count:=maxi(1,ceili(dt/.25))
 	for i in count:
 		var tracking:=journey!=Leg.OFF and (moving_time or work_playing)
 		if not tracking or not _tour_step(dt/count):

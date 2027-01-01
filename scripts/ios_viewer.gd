@@ -499,7 +499,7 @@ func _show_menu() -> void:
 	var tempos := HBoxContainer.new()
 	rows.add_child(tempos)
 	for rate in app.SPEEDS:
-		var chip := _button(tempos, app.SPEEDS[rate], _perform.bind(app._choose_speed.bind(rate)), 50)
+		var chip := _button(tempos, app.SPEEDS[rate], _perform.bind(app._choose_speed.bind(rate)), 44)
 		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if app.speed == rate: chip.add_theme_color_override("font_color", GOLD)
 	_section("Kijkrichting")

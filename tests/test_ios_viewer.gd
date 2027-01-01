@@ -38,6 +38,13 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	print("Layout ",points," map ",shell.map_rect, " controls ", shell.controls.size, " info ",shell.info.size)
 	await click(shell.menu)
 	check(shell.drawer.visible and limits.encloses(shell.panel_close.get_global_rect()), "Drawer fits " + str(points))
+	var test_speed: Button
+	for row in shell.rows.get_children():
+		if row is HBoxContainer:
+			for child in row.get_children():
+				if child is Button and child.text == "4×": test_speed = child
+	var clip: Rect2 = shell.scroll.get_global_rect()
+	check(is_instance_valid(test_speed) and test_speed.size.x >= 44. and test_speed.get_global_rect().end.x <= clip.end.x + .01, "4× fits in the speed selector " + str(points))
 	await click(shell.panel_close)
 	if points.x == 568: await exercise_touch_scroll()
 	if points.x == 844 or points == Vector2i(1024,768):
