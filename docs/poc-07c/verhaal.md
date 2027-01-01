@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-15
+# Urk door de tijd · de reis van 07C-18
 
 ## De reis bekijken
 
@@ -79,7 +79,11 @@ De teller geeft minuten en seconden aan. De twee verhalen zijn ook los te bekijk
 
 Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **50:21** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
 
+Veel jongens konden met de vissers mee. Ook [aan de wal was er werk](https://www.urkeruitgaven.nl/canon/vaarwel-mijn-zuiderzee/), bijvoorbeeld in de rokerijen. Meisjes konden ansjovis koppen of garnalen pellen. Dat werk was seizoensgebonden en betaalde weinig. Het gezinsinkomen schommelde met de visvangst. Een dienstmeisje vertelde dat haar vader bij thuiskomst meteen de helft van haar verdiensten vroeg. Zijn botter moest de helling op. Zie [*1001 dienstmeisjes*](https://www.urkeruitgaven.nl/essay/1001-dienstmeisjes/), p. 3 en 11, en [de lesbrief over Urker dienstmeisjes](https://urkerdienstmeisjes.nl/wp-content/uploads/2023/02/Lesbrief-Dienstmeisjes.pdf).
+
 De reis rond 1920 is een anonieme reconstructie. In *1001 dienstmeisjes* van Lucia de Vries en Arjan Baarssen (*Urcker Kronieken*, 2020, nr. 5, p. 30 en 33) vertelt een van de meisjes hoe haar moeder haar op haar dertiende naar Amsterdam bracht. Ze moest op een stoof staan om bij het aanrecht te kunnen. Haar loon ging per postwissel naar huis. De herinnering aan werk bij Joodse gezinnen in Amsterdam is één verhaal uit een veel bredere geschiedenis. Urker meisjes werkten ook in andere plaatsen en bij andere gezinnen.
+
+Veel Urker dienstmeisjes werkten [tot ze trouwden](https://ajbaarssen.com/2019/08/05/mijn-overgrootmoeder-in-dienst-bij-joden/). Volgens [Stichting Urker Uitgaven](https://www.urkeruitgaven.nl/nieuws/urk-krijgt-dienstmeisjesroute-en-lesbrief/) bleef ongeveer één op de drie Urker dienstmeisjes aan de wal wonen. Die schatting betreft de dienstmeisjes uit de hele onderzochte periode. Het jaartal 1920 geeft aan wanneer de scène speelt. Op p. 20 van *1001 dienstmeisjes* schatten de onderzoekers dat ongeveer 35 procent met een niet-Urker trouwde. Dat cijfer gaat over de herkomst van de partner. Het vertelt ons op zichzelf niet waar het paar ging wonen.
 
 De kaart toont de route schematisch. Het project *Urker dienstmeisjes* beschrijft [de overtocht en de treinverbinding](https://urkerdienstmeisjes.nl/vertelpunten/plek-van-vreugde-en-verdriet/) en [het werk bij Joodse gezinnen in Amsterdam](https://urkerdienstmeisjes.nl/vertelpunten/dienen-in-joods-amsterdam/).
 

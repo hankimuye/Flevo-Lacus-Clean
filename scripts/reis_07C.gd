@@ -311,8 +311,8 @@ func _oorlog()->void:
 	local(1918.95,"eiland",1918.5)
 	local(1920.,"eiland",1919.35)
 	dienen_start=duration
-	add(1920.,"dienen",["ROND 1920","Een dienstmeisje naar Amsterdam","Ze is pas dertien. Haar moeder brengt haar naar Amsterdam om er te gaan dienen. In Enkhuizen stappen ze van de boot op de trein."],Vector2.ZERO,18.)
-	add(1920.,"dienen",["AMSTERDAM","In dienst bij een gezin","Bij een Joods gezin staat ze op een stoof om bij het aanrecht te kunnen. Haar loon stuurt ze naar Urk."])
+	add(1920.,"dienen",["ROND 1920","Een dienstmeisje naar Amsterdam","Op Urk kunnen veel jongens met de vissers mee. Voor meisjes is er weinig betaald werk. Daarom brengt deze moeder haar dertienjarige dochter naar een Joods gezin in Amsterdam."],Vector2.ZERO,18.)
+	add(1920.,"dienen",["AMSTERDAM","In dienst bij een gezin","Ze stuurt haar loon naar huis. Veel Urker dienstmeisjes werken tot ze trouwen. Ongeveer één op de drie blijft buiten Urk wonen."])
 	dienen_eind=duration
 	local(1924.,"leven",1923.85)
 	local(1924.66,"leven",1924.5)
