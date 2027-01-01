@@ -1,14 +1,16 @@
 # Flevo Lacus · Urk door de tijd
 
-Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en eindigt bij het huidige Urk. Daarna kun je een mogelijk toekomstbeeld tot 2040 bekijken.
+Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en loopt via het Urk van nu door naar een mogelijk toekomstbeeld voor 2040.
 
-**Godot-testversie 07C-11** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Godot-testversie 07C-12** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-**De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 81 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
+**De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 84 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
 
-**De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **44:04**. Bij **69:28** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
+**De bouw van de Ketelbrug** · Vanaf **68:50** volg je de aanleg van de opritten tot de opening in 1970. Bij **70:30** verschijnt **Intussen · 1967**. Terwijl de brug werd gebouwd, ontstond ook Zuidelijk Flevoland. De teller loopt door. [Bekijk de andere kijkmomenten](docs/poc-07c/verhaal.md#van-de-werkhaven-naar-de-toekomst).
 
-**Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dochter met de boot en de trein naar Amsterdam. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **52:35**.
+**De storm van 1883 en het Vissersmonument** · In **Ga naar periode** vind je **1883 · De storm op de Noordzee** en **1968 · Het Vissersmonument**. In **Hele reis** begint de storm rond **44:04**. Bij **71:01** keert het verhaal terug op de muur met de namen van de omgekomen vissers.
+
+**Een dienstmeisje naar Amsterdam** · Kies in **Ga naar periode** het verhaal uit **1920**. Een moeder brengt haar dochter met de boot en de trein naar Amsterdam. De reis duurt 32 seconden en is ook te zien in **Hele reis** bij **52:37**.
 
 **Van Keulen naar Urk en terug** · Kies bij **Ga naar periode** de reis van **1225** via Deventer of Zutphen. De heenreis is een reconstructie. Volg de wagen en het schip op de kaart, bekijk het bezoek aan de hof in 3D en reis met de kameraar terug naar de abdij. De losse reis duurt ruim vijf minuten, bij het tijdelijke testtempo **4×** ongeveer 76 seconden.
 
@@ -70,7 +72,7 @@ Op je telefoon zit er ook een grote knop **Afspelen** onder de kaart. Als je je 
 
 Tijdens **Hele reis** volgt de grote tijdschuif de speeltijd. Ook als het jaar stilstaat kun je zo binnen een animatie teruggaan. Tijdens het slepen staat de tijd stil. Laat je los, dan gaat de reis verder, tenzij je al had gepauzeerd. Met **10 s terug** herhaal je een kort stukje. Kies **Stop reis** om terug te keren naar de gewone tijdlijn.
 
-Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. Het eindbeeld **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Het toekomstbeeld is een scenario.
+Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussenbeelden laten zien hoe het landschap kan zijn veranderd. De kaart **Heden** gebruikt gegevens uit verschillende meetjaren, bijgewerkt tot 2026. Vanaf **81:13** volgt automatisch een toekomstbeeld. In het slotbeeld zie je waar de kust van 1924 door het dorp van de toekomst zou lopen.
 
 ## Bouwen en aanpassen
 

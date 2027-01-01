@@ -1,14 +1,33 @@
-# Urk door de tijd · de reis van 07C-11
+# Urk door de tijd · de reis van 07C-12
 
 ## De reis bekijken
 
-Klik op het beginscherm op **Afspelen** of druk op de spatiebalk. Je volgt de hele reis van de ijstijden tot **Heden**. Aan de teller en de knop **Stop reis** zie je dat de rondleiding loopt. De kaart gaat ook naar de plekken waar iets gebeurt. Zo reist de kijker van de Urker haven mee naar de boomkorkotter op de Noordzee. Bij de drooglegging past de hele Noordoostpolder in beeld. Daarna komt de camera terug bij Urk voor een doorsnede van gemaal Vissering.
+Klik op het beginscherm op **Afspelen** of druk op de spatiebalk. Je volgt het verhaal van de ijstijden tot het Urk van nu. Daarna gaat de reis vanzelf verder met een mogelijk toekomstbeeld tot 2040. Aan de teller en de knop **Stop reis** zie je dat de rondleiding loopt. De kaart gaat ook naar de plekken waar iets gebeurt. Zo reist de kijker van de Urker haven mee naar de boomkorkotter op de Noordzee. Bij de drooglegging past de hele Noordoostpolder in beeld. Daarna komt de camera terug bij Urk voor een doorsnede van gemaal Vissering.
 
 Kies **Pauze** om rustig te lezen. Met **Afspelen** kijk je verder waar je gebleven was. Met **10 s terug** herhaal je het laatste stukje. Op de landschapskaart kun je tijdens de reis inzoomen met het muiswiel of de zoombalk. Bij de volgende scène kiest de camera weer de plek die bij het verhaal hoort.
 
 Voor de korte versie kies je **Ga naar periode → Kort overzicht · 27 min**. Als je in de atlas zelf een ander jaar kiest, speelt **Afspelen** vanaf dat jaar verder. Met **Hele reis** begin je weer bij de ijstijden.
 
-In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie in het menu een periode kiest, verlaat de rondleiding. De toekomstbeelden na **Heden** zijn apart te bekijken.
+In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie in het menu een periode kiest, verlaat de rondleiding. Je kunt de toekomstbeelden ook apart bekijken.
+
+## Van de Werkhaven naar de toekomst
+
+In de twintigste eeuw lopen veel verhalen tegelijk. De camera blijft bij de bouwers van de Ketelbrug tot de eerste auto's over de brug rijden. Daarna gaat de kaart een paar jaar terug voor het verhaal van Zuidelijk Flevoland. **Intussen** kondigt zo’n terugstap aan. Aan de jaarteller zie je wanneer dit deel van het verhaal begint. De speeltijd loopt gewoon door.
+
+| Teller | Waar je op kunt letten |
+| --- | --- |
+| 56:12 | Vanuit de Werkhaven volgen we de dijkbouwers. Op 3 oktober 1939 geven de twee burgemeesters elkaar de hand. |
+| 57:48 | De hele Noordoostpolder blijft in beeld tot het land droogvalt. Dan zie je de pomp van gemaal Vissering. |
+| 60:00 | Terug naar 1939. Bij de aanleg van de sluis vallen de drinkwaterputten op Urk droog. Daarna zien we hoe de oorlog het leven op het eiland verandert. |
+| 63:44 | Van de bus naar de twee bruggen bij Ramspol. |
+| 68:50 | De Ketelbrug, van de eerste opritten tot de opening op 15 juli 1970. |
+| 70:30 | Intussen ontstaat Zuidelijk Flevoland. Na het droogmalen volgt de herdenking op Urk. |
+| 72:23 | Een kotter vaart naar de Noordzee. Na de uitleg over de netten keert de camera terug naar de haven. |
+| 74:48 en 77:05 | Eerst groeit de visafslag aan de Schipperkade. Later verhuist de zeevis naar de polder. |
+| 81:13 | De kaart gaat vanaf de woonwijken naar de plannen voor de haven. De jaartallen tot 2040 horen bij één mogelijk verloop. |
+| 84:02 | De gouden lijn laat de kust van 1924 zien. Dit beeld blijft na afloop staan. |
+
+Na ongeveer 84 minuten en 17 seconden stopt de reis. Gebruik **Terug naar heden** om de plannen weer te verbergen.
 
 ### Van Keulen naar Urk en terug
 
@@ -42,13 +61,13 @@ In de nacht van 5 op 6 maart 1883 vergaan acht Urker schuiten. Na de storm kijkt
 | Ga naar periode | Hele reis | Duur bij 1× |
 | --- | ---: | ---: |
 | 1883 · De storm op de Noordzee | 44:04 | 38 seconden |
-| 1968 · Het Vissersmonument | 69:28 | 40 seconden |
+| 1968 · Het Vissersmonument | 71:01 | 40 seconden |
 
-De teller geeft minuten en seconden aan. De twee verhalen zijn ook los te bekijken. In de volledige reis volgen we na de storm eerst de geschiedenis van het dorp. De onthulling valt op 11 mei 1968, tussen het zichtbaar worden van de eerste stroken land in Zuidelijk Flevoland en de [droogverklaring van 29 mei](https://www.flevolanderfgoed.nl/home/erfgoed/zuidelijk-flevoland-2/gemalen-3.html).
+De teller geeft minuten en seconden aan. De twee verhalen zijn ook los te bekijken. In de volledige reis volgen we na de storm eerst de geschiedenis van het dorp. We volgen de drooglegging van Zuidelijk Flevoland tot de [droogverklaring op 29 mei 1968](https://www.flevolanderfgoed.nl/home/erfgoed/zuidelijk-flevoland-2/gemalen-3.html). Dan gaan we terug naar de onthulling van het Vissersmonument op 11 mei van datzelfde jaar.
 
 ### Een dienstmeisje naar Amsterdam
 
-Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **52:35** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
+Kies **Ga naar periode → 1920 · Een dienstmeisje naar Amsterdam** of kijk vanaf **52:37** in **Hele reis**. Een moeder brengt haar dochter naar een Joods gezin in Amsterdam. Ze varen van Urk naar Enkhuizen en reizen verder met de trein. Na 32 seconden gaat de rondleiding op Urk verder. De losse scène stopt bij de voordeur.
 
 De reis rond 1920 is een anonieme reconstructie. De kaart toont de route schematisch. Het project *Urker dienstmeisjes* beschrijft [de overtocht en de treinverbinding](https://urkerdienstmeisjes.nl/vertelpunten/plek-van-vreugde-en-verdriet/) en [het werk bij Joodse gezinnen in Amsterdam](https://urkerdienstmeisjes.nl/vertelpunten/dienen-in-joods-amsterdam/).
 
@@ -56,7 +75,7 @@ De reis rond 1920 is een anonieme reconstructie. De kaart toont de route schemat
 
 Kies **4×** bij **Tempo** op de Mac of in het menu onder **Afspeeltempo** op iPhone of iPad. Het afspelen gaat dan vier keer zo snel. Bij de start van de app staat het tempo op **1×**. Wissel op elk moment terug naar **1×** om de tekst en de bewegingen te beoordelen.
 
-De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Op 4× duurt de volledige reis ongeveer 20 minuten en 11 seconden.
+De teller houdt de tijd van de kijklijst bij. Daardoor komt **10 s terug** bij elk tempo bij dezelfde eerdere passage uit. Op 4× duurt de volledige reis ongeveer 21 minuten en 4 seconden.
 
 ### Een animatie opnieuw bekijken
 
@@ -112,7 +131,13 @@ De ligging van plaatsen en water is schematisch. De wagen, de overstap bij de IJ
 
 De [oorkonde van 966](https://www.urkeruitgaven.nl/canon/de-oorkonde-van-966/) en de latere pacht worden afzonderlijk verteld. De aankomst van de vertegenwoordiger van de Keulse abdij is een reconstructie. Voor de afspraken over de pacht is gebruikgemaakt van [Dirk Jan Henstra, *Fon jelde*](https://www.academia.edu/1311683/Popkema_A_T_red_Fon_jelde_Opstellen_van_Dirk_Jan_Henstra_over_middeleeuws_Frisia). Ook de plaats van een verdronken dorp kan onzeker zijn, zoals blijkt uit het [onderzoek van Van Popta e.a.](https://doi.org/10.1017/eaa.2019.36).
 
-De Sterkte, de ligging van de afgeslagen kerk en de overtocht ernaartoe zijn benaderingen. Bij de latere kerk op de Bult komen achtereenvolgens het tijdelijke baken en de bouw van het [Kerkje aan de Zee](https://www.flevolanderfgoed.nl/home/erfgoed/noordoostpolder-2/urk-3/kerkje-aan-de-zee.html) in beeld. De verdeling van de bouwfasen over 1786 is illustratief.
+De [Canon van Urk](https://www.urkeruitgaven.nl/canon/het-huys-te-urck/) beschrijft de Sterkte en de wacht op het eiland. In het model heeft het gebouw een stenen voet, een buitentrap en een houten weergang met luiken. De vorm van het gebouw en zijn plek in het dorp zijn een mogelijke reconstructie.
+
+De Bethelkerk verandert in zes stappen. De [beschrijving in het Rijksmonumentenregister](https://monumentenregister.cultureelerfgoed.nl/monumenten/515906) helpt de zaal uit 1885 te onderscheiden van de oudere aanbouw met het torentje. In 1951 vervangt een [rond raam met glas in lood](https://www.flevolanderfgoed.nl/home/kunst/noordoostpolder/urk/de-wonderbare-visvangst.html) de drie boogramen in de voorgevel. De kleuren van het glas zijn vereenvoudigd.
+
+Het [strandpaviljoen aan de Staversekade](https://hetstrandpaviljoenurk.nl/) verschijnt op de gewone kaart van nu en in het toekomstbeeld. Twee gebouwcontouren uit de kaart vormen samen één model met een [verhoogd terras](https://kontent-structures.com/nl/projecten/terrasoverkapping-strandpaviljoen-urk/), een trap en een glazen pui. De inrichting en wandversiering zijn schematisch. Met **B** kun je de oorspronkelijke 3DBAG-weergave bekijken.
+
+De ligging van de afgeslagen kerk en de overtocht ernaartoe zijn benaderingen. Bij de latere kerk op de Bult komen achtereenvolgens het tijdelijke baken en de bouw van het [Kerkje aan de Zee](https://www.flevolanderfgoed.nl/home/erfgoed/noordoostpolder-2/urk-3/kerkje-aan-de-zee.html) in beeld. De verdeling van de bouwfasen over 1786 is illustratief.
 
 De schepen liggen vóór de aanleg van de haven voor anker aan de oostkant. [Het Topshoofd](https://www.flevolanderfgoed.nl/home/erfgoed/noordoostpolder-2/urk-3/topshoofd.html) gaf extra beschutting. De [geschiedenis van het palenscherm](https://www.flevolanderfgoed.nl/home/erfgoed/noordoostpolder-2/urk-3/palenscherm.html) vermeldt de Amsterdamse loterij van 1711 voor de zeewering van Urk en Emmeloord op Schokland.
 
@@ -145,6 +170,11 @@ godot --headless --path . --script tests/test_keulen_07C.gd
 godot --headless --path . --script tests/test_dienen_07C.gd
 godot --headless --path . --script tests/test_vissersleed_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
+godot --headless --path . --script tests/test_montage_07C.gd
+godot --headless --path . --script tests/test_toekomst_reis_07C.gd
+godot --headless --path . --script tests/test_gebouwen_07C.gd
+godot --headless --path . --script tests/test_strandpaviljoen_07C.gd
+godot --headless --path . --script tests/test_landscape_05W.gd
 godot --headless --path . --script tests/test_reis_07C.gd
 godot --headless --path . --script tests/test_tijdschuif_07C.gd
 godot --headless --path . --script tests/test_tempo_07C.gd

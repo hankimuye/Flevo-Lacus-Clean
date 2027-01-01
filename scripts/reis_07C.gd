@@ -1,6 +1,7 @@
 extends RefCounted
-## Each shot starts at the preceding end date. A date may stand still
-## while an action plays out (the visit, the cog, the nets and the port).
+## Elapsed time orders the scenes. Most dates join, but a parallel story
+## may return to a few years earlier. The landscape always uses the date
+## of the scene on screen. The two sliders always use elapsed time.
 ## Dates before the common era use the atlas' astronomical year numbers.
 # Opening chapter seek markers measured at 1x. Normal playback and
 # replay still use the live ice model and its exact fractional clock.
@@ -16,6 +17,7 @@ const ICE_DATES:=[[0.,-199999.],[16.25,-194044.],[29.5,-188050.],[214.,-130050.]
 	[397.,-18968.],[413.,-16040.],[430.75,-11882.],[INTRO,-9050.]]
 
 class Shot:
+	var terugblik:=false
 	var start:float
 	var finish:float
 	var lens:String
@@ -29,6 +31,7 @@ const ELTEN:=["968","Wichman en het klooster in Elten","Graaf Wichman geeft gron
 
 var shots:Array[Shot]=[]
 var duration:=0.
+var toekomst_start:=0.
 var keulen_start:=0.
 var keulen_terug:=0.
 var keulen_eind:=0.
@@ -44,12 +47,23 @@ var dienen_eind:=0.
 var _year:=-9050.
 var _board
 
+func _verder(year:float)->void:
+	assert(year>_year)
+	_year=year
+
+# Start a related sequence in the same period without animating backwards.
+# This is the only way to step back. Each such cut gets a visible date cue.
+func _intussen(year:float)->void:
+	assert(year<_year and _year-year<=6.)
+	_year=year
+
 func add(until:float,lens:String,copy:Array,action:=Vector2.ZERO,minimum:=14.)->void:
 	assert(until>=_year and copy.size()==3 and not copy[2].is_empty())
 	var shot:=Shot.new()
 	shot.start=_year
 	shot.finish=until
 	shot.lens=lens
+	shot.terugblik=not shots.is_empty() and _year<shots[-1].finish
 	shot.copy=copy
 	shot.action=action
 	shot.seconds=maxf(minimum,preload("res://scripts/landschap_05X.gd").reading_seconds(copy[2])+1.)
@@ -73,6 +87,7 @@ func build(b)->void:
 	_eiland()
 	_oorlog()
 	_polder()
+	_toekomst()
 	_board=null
 
 # The map and the 3D landing share the same shot clock. The register
@@ -194,7 +209,7 @@ func _eiland()->void:
 	add(1660.,"pilot",["HET LANDRECHT","De regels van Johan","Johan van de Werve legt de rechten en plichten van de inwoners vast in 32 artikelen. Zelfs de eed met vijf helpers uit Hermans tijd staat er nog in."])
 	add(1661.,"pilot",["1660","Amsterdam wordt heer","Amsterdam koopt de rechten op Urk en Emmeloord van Johan van de Werve. De stad wil het eiland behouden als baken voor haar schepen."])
 	add(1661.56,"amstel",["1661","Bezoek uit Amsterdam","Op 21 augustus varen Urker bestuurders hun Amsterdamse gasten tegemoet. Het grote schip blijft voor de kust liggen. Met een kleine boot komen de gasten aan land."],Vector2.ZERO,18.)
-	add(1661.76,"pilot",["URK","Samen naar de preek","De bezoekers wonen een preek bij. Ook katholieke Urkers komen er luisteren. De Amsterdammers willen meer gereformeerden in het bestuur van het eiland."])
+	add(1661.76,"amstel",["URK","Samen naar de preek","De bezoekers wonen een preek bij. Ook katholieke Urkers komen er luisteren. De Amsterdammers willen meer gereformeerden in het bestuur van het eiland."])
 	add(1661.92,"amstel",["1661","Op de rand van de klif","De bezoekers meten nog maar dertig voet tussen de vuurbaak en de zee. Als nog meer grond wegspoelt, dreigt de vuurbaak in zee te vallen."])
 	add(1662.,"pilot",["SCHEEPVAART","De Commissie van de Pilotage","Amsterdam, Hoorn, Enkhuizen en Medemblik houden samen toezicht op loodsen, tonnen en bakens. De schippers moeten het vuur ook bij slecht weer kunnen zien."])
 	add(1662.99,"pilot",["1662","Sinaasappelen en witte port","Het schip de Samuel loopt vast. Dominee Landswerven bemiddelt tussen de Urker vissers en een Amsterdamse koopman over de geborgen lading."])
@@ -254,21 +269,23 @@ func _eiland()->void:
 	local(1902.,"dorp",1901.89)
 	local(1903.1,"eiland",1903.)
 	local(1905.,"leven",1904.)
-	local(1905.5,"leven",1905.45)
 	local(1908.,"eiland",1905.63)
 	local(1911.,"eiland",1910.5)
+	_intussen(1905.)
+	local(1905.5,"leven",1905.45)
 	local(1914.,"leven",1911.75)
+	local(1914.9,"eiland",1914.56)
 
 func _oorlog()->void:
-	local(1914.9,"eiland",1914.56)
+	# Internering, de waterput en de latere bestemming van de barak.
 	local(1915.04,"eiland",1914.998)
 	add(1915.29,"eiland",["EERSTE WERELDOORLOG","Een barak op de Bult","Er komen meer officieren naar Urk. Op de hoge kant van het eiland verrijst een houten barak. Om het terrein komt een hek."])
 	local(1915.55,"eiland",1915.29)
 	local(1915.80,"leven",1915.7)
 	local(1916.01,"eiland",1915.999)
-	local(1916.055,"eiland",1916.0355)
+	add(1916.055,"eiland",["ZUIDERZEE","De stormvloed van januari","In de nacht van 13 op 14 januari 1916 stijgt het water tot 2,63 meter boven NAP. Het weiland loopt onder. De Bult, waar ook de barak staat, blijft droog."])
 	local(1917.25,"eiland",1916.8)
-	local(1918.2,"eiland",1917.65)
+	add(1918.2,"eiland",["URK","De barak blijft staan","In mei 1917 vertrekken de laatste officieren naar Zeist. Op Urk blijft de houten barak voorlopig leeg."])
 	local(1918.95,"eiland",1918.5)
 	local(1920.,"eiland",1919.35)
 	dienen_start=duration
@@ -279,105 +296,155 @@ func _oorlog()->void:
 	local(1924.66,"leven",1924.5)
 	local(1924.85,"leven",1924.76)
 	local(1927.,"eiland",1924.95)
-	add(1930.11,"noord",["ZUIDERZEE","De eerste polderdijk","Bij Noord-Holland sluiten dijkwerkers een deel van de Zuiderzee af. In de Wieringermeer kunnen gemalen nu water uit het omringde gebied pompen."])
-	add(1930.9,"noord",["1930","De Wieringermeer valt droog","Binnen de dijk zakt het water. Het drooggevallen land is eerst nog te nat om te bewerken. Via sloten en greppels kan het verder drogen."])
 	local(1932.13,"eiland",1932.06)
+
+	# Blijf bij het overzicht van de Zuiderzee tot de Afsluitdijk dicht is.
+	_intussen(1927.)
+	add(1930.11,"noord",["ZUIDERZEE","De eerste polderdijk","Bij Noord-Holland sluiten dijkwerkers een deel van de Zuiderzee af. In de Wieringermeer kunnen gemalen nu water uit het omringde gebied pompen."])
+	add(1932.13,"noord",["1930","De Wieringermeer valt droog","Binnen de dijk zakt het water. Het drooggevallen land is eerst nog te nat om te bewerken. Via sloten en greppels kan het verder drogen."])
 	add(1932.4043715847,"noord",["ZUIDERZEE","De Afsluitdijk","Van verschillende kanten groeit de dijk tussen Noord-Holland en Friesland. Door het laatste gat, de Vlieter, stroomt nog zeewater."])
 	add(1932.49,"noord",["28 MEI 1932","Van Zuiderzee naar IJsselmeer","De laatste opening gaat dicht. De getijden verdwijnen. Rivierwater stroomt nog wel het meer in en via sluizen kan het water naar de Waddenzee."])
+
+	# Van de bouwvloot naar de handdruk op de dijk.
 	local(1934.3,"polder",1933.)
 	local(1935.25,"polder",1934.94)
 	local(1936.2,"polder",1935.67)
 	local(1937.04,"polder",1936.98)
 	local(1938.16,"polder",1937.4)
-	local(1939.33,"polder",1939.23)
-	local(1939.71,"leven",1939.5)
+	local(1939.71,"polder",1939.23)
 	local(1939.+275./365.,"polder",1939.7522)
 	local(1939.756,"polder",1939.755)
-	add(1940.35,"polder",["URK","Een schiereiland","Voor het eerst kunnen Urkers over de dijk naar Friesland lopen. Aan de oostkant van Urk ligt nog open water. De dijk naar Ramspol is nog in aanbouw."])
-	local(1940.365,"polder",1940.3623)
-	local(1940.8,"polder",1940.54)
+	add(1940.35,"polder",["URK","Een schiereiland","Urk is nu een schiereiland. Aan de oostkant ligt nog open water. Om ook dat stuk van het IJsselmeer droog te leggen, moet de dijk van Urk naar Ramspol nog dicht."])
+
+	# Eén beeld van de ring en het zakkende peil. Pas daarna naar het gemaal.
+	_verder(1940.8)
 	add(1940.90984,"ring",["NOVEMBER 1940","De laatste openingen","Bij het Zwolsche Diep en De Voorst sluiten arbeiders de openingen in de dijk. Zolang er nog een gat is, kan het IJsselmeerwater de polder in."])
-	local(1940.94808743169,"polder",1940.934)
+	local(1940.94808743169,"ring",1940.934)
 	add(1941.01643835616,"ring",["13 DECEMBER 1940","De ring is dicht","De dijk om de Noordoostpolder is klaar. Binnen de dijk staat nu nog evenveel water als erbuiten. De gemalen moeten het verschil gaan maken."])
-	add(1942.34,"ring",["NOORDOOSTPOLDER","Het peil zakt","Op 7 januari 1941 begint het gemaal bij Lemmer te pompen. In april helpt het gemaal bij De Voorst mee. De hoogste delen van de bodem vallen het eerst droog."],Vector2.ZERO,27.)
-	local(1942.51,"ring",1942.39)
+	add(1942.51,"ring",["NOORDOOSTPOLDER","Het peil zakt","Op 7 januari 1941 begint het gemaal bij Lemmer te pompen. In april helpt het gemaal bij De Voorst mee. De hoogste delen van de bodem vallen het eerst droog."],Vector2.ZERO,27.)
 	add(1942.68767123288,"ring",["NOORDOOSTPOLDER","Het laatste water","Tussen Urk en Schokland komt de bodem boven water. De laagste stukken blijven het langst nat. Met greppels en sloten maken arbeiders de grond geschikt voor landbouw."],Vector2.ZERO,20.)
 	add(1942.+305./365.,"ring",["9 SEPTEMBER 1942","De Noordoostpolder valt droog","De Noordoostpolder geldt nu als droog. Urk ligt aan de rand van het nieuwe land. Schokland ligt midden in de polder. Het gemaal bij Urk moet nog beginnen."])
 	add(1942.958,"pomp",["2 NOVEMBER 1942","Gemaal Vissering","Een stoommachine drijft de pomp aan. De draaiende waaier stuwt het water uit de lage polder omhoog naar het IJsselmeer. Ook na de drooglegging blijft dat nodig als het regent."],Vector2.ZERO,23.)
+
+	# Terug naar de mensen op Urk tijdens de aanleg van de polder.
+	_intussen(1939.33)
+	local(1939.93,"leven",1939.5)
+	_verder(1940.35)
+	add(1940.365,"polder",["URK","De vloot moet weg","Terwijl de dijk nog open is, valt Duitsland Nederland binnen. Op 12 mei 1940 stuurt de overheid de Urker botters naar Amsterdam. Zo kan het Duitse leger er het IJsselmeer niet mee oversteken."])
+	local(1940.8,"polder",1940.54)
+	_verder(1942.34)
+	add(1942.51,"urk",_board.polder.story(1942.39))
+	_verder(1942.958)
 	local(1943.4,"polder",1942.9607)
 	local(1944.84,"polder",1944.56)
 	local(1944.878,"polder",1944.85)
 	local(1945.2,"polder",1944.8801)
-	local(1945.+103./365.,"polder",1945.24)
 	local(1945.+105./365.,"leven",1945.+104.89/365.)
-	add(1945.30,"noord",["17 APRIL 1945","De Wieringermeer loopt vol","Duitse militairen blazen de dijk van de Wieringermeer op twee plaatsen op. Het water uit het IJsselmeer stroomt de polder in."])
+	add(1945.30,"polder",["URK","De laatste bezettingsdagen","Op 16 april vertrekken de laatste Duitse militairen uit Urk. Drie dagen later vallen op het plein voor het raadhuis twee doden door een schot van een politieagent."])
 	local(1945.34,"polder",1945.31)
+	_intussen(1945.+106./365.)
+	add(1945.32,"noord",["17 APRIL 1945","De Wieringermeer loopt vol","Op 17 april 1945 blazen Duitse militairen de dijk van de Wieringermeer op twee plaatsen op. Het water van het IJsselmeer stroomt over de akkers."])
 	add(1946.,"noord",["WIERINGERMEER","Opnieuw droog","Een nieuwe dam sluit in augustus de doorbraken af. De gemalen kunnen de polder weer leegpompen. Eind 1945 ligt de bodem opnieuw boven water."])
 
 func _polder()->void:
+	# Van de boot in de bus en via de nieuwe oeververbinding naar Kampen.
 	local(1947.,"groei",1946.)
-	add(1948.35,"ram",["RAMSPOL","Pijlers in het water","Van Kampen naar de polder moet het verkeer over twee wateren. In 1947 begint de aanleg van de vaste verbinding. Eerst komen er betonnen funderingen."])
+	_verder(1948.35)
 	local(1948.7,"leven",1948.68)
-	local(1948.79,"leven",1948.755)
-	local(1948.91,"leven",1948.89)
+	add(1948.79,"leven",["URKERWEG","Naar Kampen over de weg","De bus rijdt via Emmeloord naar Kampen. Bij Ramspol loopt de weg nog dood bij het water. Daar brengt een pont het verkeer naar de overkant."])
+	_intussen(1947.)
+	add(1948.91,"ram",["RAMSPOL","Pijlers in het water","Van Kampen naar de polder moet het verkeer over twee wateren. In 1947 begint de aanleg van de vaste verbinding. Eerst komen er betonnen funderingen."])
 	add(1949.18,"ram",["RAMSPOL","Twee bruggen","Stalen delen overspannen de Ramsgeul. Voor het Ramsdiep is de pont nog nodig. Tussen de twee wateren ligt een dam."])
 	add(1949.19,"ram",["MAART 1949","Een brug met een klep","In drie dagen plaatsen de bouwers de twee vaste delen en de brugklep boven het Ramsdiep. De klep kan omhoog om schepen door te laten."])
 	add(1949.38,"ram",["RAMSPOL","De weg naar Kampen","Op 11 mei 1949 gaat de verbinding open voor verkeer. Voortaan kan de bus over twee bruggen en een dam naar Kampen rijden."])
+	_intussen(1948.79)
+	local(1948.91,"leven",1948.89)
+	_verder(1949.38)
 	local(1950.,"kade",1949.4)
 	local(1950.25,"leven",1950.19)
 	add(1950.495,"grens",["1 APRIL 1950","Het eiland krijgt poldergrond","Urk krijgt 101 hectare erbij. De grond komt van het openbaar lichaam dat de polder bestuurt. De gemeente Noordoostpolder bestaat dan nog niet."])
 	add(1954.7,"routes",["URK","Wegen langs de vaart","De Urkerweg volgt het water naar Emmeloord. Aan de andere kant van de sluis loopt de Domineesweg naar het oosten, richting Nagele."])
 	local(1956.65,"groei",1956.6)
+	local(1961.96,"groei",1961.94)
+	_intussen(1956.65)
 	add(1957.6,"follow",["OOSTELIJK FLEVOLAND","Een tweede grote polder","In 1956 sluit de ringdijk om Oostelijk Flevoland. In 1957 is ook dit deel van de vroegere Zuiderzee drooggemalen. De Knardijk wordt de grens met de volgende polder."])
 	add(1960.,"routes",["URK","Een bos op de zeebodem","Ten noorden van het dorp planten arbeiders het Urkerbos. Langs de dijk liggen stenen die het landijs hier lang geleden achterliet."])
-	local(1961.96,"groei",1961.94)
 	add(1963.42,"routes",["URKERBOS","Wegen door het bos","De Staartweg loopt langs de zuidkant van het bos. De Vormtweg buigt door het bos in de richting van de dijk."])
 	add(1964.,"grens",["1 JUNI 1963","Een nieuwe gemeentegrens","Het dorp groeit over de rand van het vroegere eiland. Een strook van 371 hectare gaat van de gemeente Noordoostpolder naar Urk."])
-	local(1965.26,"kade",1964.6)
-	add(1965.57,"ketel",["KETELMEER","Zand voor de opritten","Bij de Kamperhoek en de Zwolse Hoek spuiten arbeiders zand op. Zo maken ze aan beide oevers een oprit voor de Ketelbrug."])
+
+	# De afslag en het werk aan de wal, daarna de brug van oever tot oever.
+	local(1965.32,"kade",1964.6)
 	local(1966.3,"kade",1965.9)
-	local(1967.58,"groei",1966.8)
-	add(1967.774,"ketel",["AUGUSTUS 1967","Pijlers in het Ketelmeer","Op stevige voeten in het meer komen pijlers. Daarop rust straks het wegdek. De volgorde waarin je de pijlers ziet verschijnen is een reconstructie."])
-	add(ONTHULLING,"follow",["ZUIDELIJK FLEVOLAND","De eerste stroken land","In oktober 1967 gaat de dijk rond Zuidelijk Flevoland dicht. De gemalen pompen het water weg. In februari 1968 steken de eerste stroken land boven water uit."])
+	add(1967.58,"kade",["SCHIPPERKADE","Een nieuwe hal","In de nieuwe hal aan de Burgemeester J. Schipperkade komt de platvis uit de Noordzee binnen. Op de wal vinden steeds meer mensen werk als sorteerder, fileerder of chauffeur."])
+	_ketelbrug()
+
+	# De polder en de herdenking krijgen elk een eigen, ononderbroken bezoek.
+	_intussen(1967.774)
+	add(ONTHULLING,"follow",["ZUIDELIJK FLEVOLAND","De eerste stroken land","Terwijl aan de Ketelbrug wordt gebouwd, sluit in oktober 1967 de dijk rond Zuidelijk Flevoland. De gemalen pompen het water weg. In februari 1968 verschijnen de eerste stroken land."])
+	add(1968.6,"follow",["ZUIDELIJK FLEVOLAND","De laatste grote polder","Op 29 mei 1968 wordt Zuidelijk Flevoland droog verklaard. De Knardijk ligt nu tussen twee polders."])
+	_intussen(ONTHULLING)
 	monument_start=duration
 	add(ONTHULLING,"namen",["URK","De namen op de muur","In de loop van de tijd zijn honderden Urker vissers op zee omgekomen. Vaak is er geen graf. Urkers zamelen geld in voor een monument. Op de muur staan ook namen uit 1883."],Vector2.ZERO,21.)
 	add(ONTHULLING,"monument",["11 MEI 1968","Het Vissersmonument","Op 11 mei 1968 onthult koningin Juliana het Vissersmonument op Urk. De bronzen vissersvrouw kijkt over haar schouder naar zee. Zij staat voor de mensen die achterbleven."],Vector2.ZERO,19.)
 	monument_eind=duration
-	add(1968.6,"follow",["ZUIDELIJK FLEVOLAND","De laatste grote polder","Op 29 mei 1968 wordt Zuidelijk Flevoland droog verklaard. De Knardijk ligt nu tussen twee polders."])
-	add(1969.08,"ketel",["KETELMEER","Een brug vanaf beide oevers","De opritten verkleinen de afstand die de brug moet overspannen. Boven het water werken de bouwers vanaf de pijlers verder."])
-	add(1969.75,"ketel",["KETELBRUG","In evenwicht","Aan beide kanten van een pijler komt tegelijk een betonnen stuk wegdek. Zo blijft het geheel in evenwicht. De delen groeien naar elkaar toe."])
 	local(1970.,"groei",1969.93)
-	add(1970.13,"ketel",["WINTER 1969–1970","IJs op het meer","De vorst legt de bouw stil. De drijvende kraan kan door het ijs de brug niet bereiken. Na de dooi gaat het werk verder."])
-	add(1970.+195./365.,"ketel",["KETELBRUG","Ruimte voor schepen","De beweegbare delen van de Ketelbrug kunnen omhoog. Zo kunnen ook hoge schepen tussen het IJsselmeer en het Ketelmeer blijven varen."])
-	add(1970.+195./365.,"ketel",["15 JULI 1970","De Ketelbrug gaat open","De brug verbindt de Noordoostpolder met Oostelijk Flevoland. Voor verkeer uit het zuiden wordt de reis naar Urk veel korter."],Vector2(0,4.3))
-	add(1971.95,"zee",["URK","Kotters in de haven","Grotere kotters varen vanuit de haven naar zee. Vissers vangen op de Noordzee onder meer schol en tong."],Vector2(1.3,4))
+	_verder(1971.95)
 	add(1973.6,"routes",["FLEVOLAND","Naar Emmeloord over de A6","Vanaf de Ketelbrug loopt een nieuwe weg door de polder naar Emmeloord. De afslag bij de Domineesweg verbindt Urk met deze route."])
-	local(1974.68,"kade",1974.65)
-	local(1974.94,"groei",1974.93)
-	add(1975.,"zee",["NOORDZEE","Naar de visgronden","De camera gaat van Urk over Noord-Holland naar de Noordzee. Daar sleept een Urker kotter twee netten over de zeebodem."],Vector2(10,18))
+	_verder(1975.)
+	add(1975.9,"follow",["IJSSELMEER","De Houtribdijk","Tussen Enkhuizen en Lelystad gaat de dijk dicht. Ten zuidwesten ontstaat het Markermeer. De geplande polder in dat meer komt er uiteindelijk niet."])
+	_vis_en_wonen()
+
+func _ketelbrug()->void:
+	# Match the 3D construction clock, including the winter pause and opening.
+	var brug=_board.bridges
+	_intussen(brug.WORKS)
+	add(brug.PIERS,"ketel",["KETELMEER","Zand voor de opritten","Bij de Kamperhoek en de Zwolse Hoek spuiten arbeiders zand op. Zo maken ze aan beide oevers een oprit voor de Ketelbrug."])
+	add(1968.83,"ketel",["AUGUSTUS 1967","Pijlers in het Ketelmeer","Op stevige voeten in het meer komen pijlers. Daarop rust straks het wegdek. De volgorde waarin je de pijlers ziet verschijnen is een reconstructie."])
+	add(1969.08,"ketel",["KETELMEER","Een brug vanaf beide oevers","De opritten verkleinen de afstand die de brug moet overspannen. Boven het water werken de bouwers vanaf de pijlers verder."])
+	add(brug.FROST,"ketel",["KETELBRUG","In evenwicht","Aan beide kanten van een pijler komt tegelijk een betonnen stuk wegdek. Zo blijft het geheel in evenwicht. De delen groeien naar elkaar toe."])
+	add(brug.THAW,"ketel",["WINTER 1969–1970","IJs op het meer","De vorst legt de bouw stil. De drijvende kraan kan door het ijs de brug niet bereiken. Na de dooi gaat het werk verder."])
+	add(brug.K_OPEN,"ketel",["KETELBRUG","Ruimte voor schepen","De beweegbare delen van de Ketelbrug kunnen omhoog. Zo kunnen ook hoge schepen tussen het IJsselmeer en het Ketelmeer blijven varen."])
+	add(brug.K_OPEN,"ketel",["15 JULI 1970","De Ketelbrug gaat open","De brug verbindt de Noordoostpolder met Oostelijk Flevoland. Voor verkeer uit het zuiden wordt de reis naar Urk veel korter."],Vector2(0,4.3))
+
+func _vis_en_wonen()->void:
+	# Dezelfde kotter van de haven naar de visgronden, dan terug naar Urk.
+	_intussen(1971.)
+	add(1973.,"zee",["URK","Kotters in de haven","Grotere kotters varen vanuit de haven naar zee. Vissers vangen op de Noordzee onder meer schol en tong."],Vector2(1.3,6))
+	add(1975.,"zee",["NOORDZEE","Naar de visgronden","Voor de kust van Noord-Holland liggen de visgronden van de Urker kotters. We volgen een schip dat hier met twee netten op platvis vist."],Vector2(6,18))
 	add(1975.,"zee",["1975","De boomkorkotter","Aan beide kanten van de kotter steekt een lange arm naar buiten. Zo’n arm heet een giek. Aan kabels bij de gieken hangen de twee netten."],Vector2(18,28),18.)
 	add(1975.,"zee",["BOOMKOR","Twee netten over de bodem","Een stalen buis, de boom, houdt elk net open. Kettingen slepen over de bodem en schrikken platvis op. De netten volgen vlak erachter."],Vector2(28,40),19.)
-	add(1975.9,"follow",["IJSSELMEER","De Houtribdijk","Tussen Enkhuizen en Lelystad gaat de dijk dicht. Ten zuidwesten ontstaat het Markermeer. De geplande polder in dat meer komt er uiteindelijk niet."])
+	add(1975.,"zee",["AAN WAL","Terug naar de haven","Na een reis op de Noordzee moet de vangst naar de afslag. In de haven van Urk is steeds meer ruimte nodig om al die vis te lossen en te verkopen."],Vector2(40,52),18.)
+
+	# Wonen op het oude eiland en in de aangrenzende polder.
+	add(1976.,"groei",["SCHELPENHOEK EN WAAIERSHOEK","Wonen op de zeebodem","Ook buiten de haven verandert Urk. Tussen de Staartweg en De Noord bouwen Urkers huizen op de vroegere zeebodem. Veel woningen hebben lichte bakstenen en donkere daken."])
 	local(1978.34,"groei",1977.33)
 	add(1978.67,"grens",["1 MEI 1978","Ruimte voor het groeiende dorp","Urk wordt 37 hectare groter. Het gaat om grond van de buurgemeente Noordoostpolder. Een hectare is een stuk grond van honderd bij honderd meter."])
+	add(1979.15,"groei",["URK","De wijk Hooiland","In de jaren zeventig breidt Urk verder uit. Op de voormalige zeebodem komen straten, woningen en voorzieningen. Aan de kust blijft de oude kern herkenbaar."])
+
+	# Volg de Schipperkade van de eerste uitbreiding tot de aanvoer per vrachtwagen.
+	_intussen(1974.15)
+	local(1974.68,"kade",1974.65)
 	local(1979.15,"kade",1978.95)
-	add(1981.,"groei",["URK","De wijk Hooiland","In de jaren zeventig breidt Urk verder uit. Op de voormalige zeebodem komen straten, woningen en voorzieningen. Aan de kust blijft de oude kern herkenbaar."])
 	local(1982.39,"kade",1981.8)
-	add(1983.,"zee",["SCHIPPERKADE","De vangst komt over de weg","Steeds vaker lossen de vissers hun vangst in een zeehaven. Koelwagens brengen de kisten naar de visafslag in de haven van Urk."],Vector2(52,54.1))
-	local(1986.,"kade",1984.)
+	add(1983.,"kade",["SCHIPPERKADE","De vangst komt over de weg","Op 22 mei 1982 opent de vernieuwde visafslag. Aan de waterkant meren vissersschepen af. Aan de landkant rijden koelwagens met kisten vis de kade op."],Vector2(52,54.1))
+	add(1986.,"kade",["VISAFSLAG","De kotter blijft aan zee","Grote kotters lossen steeds vaker in zeehavens als Harlingen en IJmuiden. De koelwagens brengen de vangst naar Urk. Zo kan de vis hier worden verkocht terwijl de kotter aan de kust ligt."])
 	local(1992.,"groei",1989.93)
 	add(1992.6,"grens",["1 JANUARI 1992","De grens schuift op","Noordoostpolder staat 103 hectare af aan Urk. De gemeentegrens ligt nu verder van het vroegere eiland."])
-	local(1995.,"groei",1993.9)
-	add(1996.42,"routes",["URK","Een dorp aan de bosrand","Tussen het oude eiland en de bosrand liggen nu woonwijken. De Staartweg en de Vormtweg verbinden het dorp met het bos."])
+	add(1993.,"routes",["URK","Een dorp aan de bosrand","Tussen het oude eiland en de bosrand liggen nu woonwijken. De Staartweg en de Vormtweg verbinden het dorp met het bos."])
+	local(1996.42,"groei",1993.9)
+
+	# Houd de twee visafslagen in beeld tot het oude gebouw is gesloopt.
 	local(1997.46,"kade",1997.25)
-	add(1998.1,"zee",["WESTWAL","De zeevis verhuist","In 1997 verhuist de veiling van zeevis naar de overkant van de Urkervaart. De veiling voor vis uit het IJsselmeer blijft in de haven."],Vector2(58,59.2))
-	local(1999.3,"groei",1998.)
+	add(1998.1,"kade",["WESTWAL","De zeevis verhuist","In 1997 verhuist de veiling van zeevis naar de overkant van de Urkervaart. De veiling voor vis uit het IJsselmeer blijft in de haven."],Vector2(58,59.2))
+	add(1999.3,"kade",["WESTWAL","Twee afslagen","Voor de handelaren maakt het nu uit welke vis ze willen kopen. Voor schol en tong moeten ze naar de Westwal. Voor vis uit het IJsselmeer gaan ze nog naar de haven."])
 	local(2000.,"kade",1999.6)
+	local(2002.,"kade",2001.68)
+	local(2005.96,"kade",2005.95)
+	_intussen(2000.)
 	local(2001.,"groei",2000.92)
 	add(2001.45,"grens",["1 JANUARI 2001","Bijna vijf vierkante kilometer erbij","483 hectare poldergrond gaat over naar Urk. Het grondgebied van de gemeente groeit in één keer met bijna vijf vierkante kilometer."])
-	local(2002.,"kade",2001.68)
 	local(2005.,"groei",2004.72)
-	local(2005.96,"kade",2005.95)
+	_verder(2005.96)
 	add(2019.,"urk",["URK","Het eiland in de polder","De bult, de oude haven en de vorm van de kust verraden nog waar het eiland lag. De nieuwere wijken liggen veel verder naar het oosten."])
 	add(2020.,"grens",["1 JANUARI 2019","Aan twee kanten van Urk","Urk krijgt 164 hectare land van Noordoostpolder. De grens verandert in het noorden bij het Urkerveld en ten zuiden van het dorp bij het haventerrein."])
 	add(2027.,"hele_urk",["HEDEN","Aan weerszijden van de Urkervaart","Ten noorden van de vaart liggen woonwijken en winkels. Aan de zuidkant staan veel bedrijven. Ook daar komen woningen."])
@@ -385,3 +452,18 @@ func _polder()->void:
 	add(2027.,"zee",["DOMINEESWEG","Onderweg met de vangst","Vrachtwagens brengen de verkochte vis naar de verwerkende bedrijven en hun klanten. In de gekoelde laadruimte blijft de vis onderweg koud."],Vector2(80,91))
 	add(2027.,"zee",["WESTHAVEN EN OOSTHAVEN","Onder zeil naar Urk","In de zomer liggen er zeiljachten en motorboten in de oude vissershavens. Aan de hoge masten herken je de zeiljachten, ook als de zeilen zijn opgeborgen."],Vector2(91,110),21.)
 	add(2027.,"wijken",["URK VANDAAG","Van keileem tot woonwijk","Langs de Urkervaart reikt het dorp ver de polder in. Achter de nieuwe wijken ligt de oude kern nog steeds op de hoogte die het landijs heeft achtergelaten."])
+
+# Play the same scenario as the separate preview. Give each caption its own
+# reading time, with the original motion mapped onto that interval.
+func _toekomst()->void:
+	toekomst_start=duration
+	var cuts:=[0.,7.,16.,25.,36.,42.,51.,62.,68.,77.,89.,99.,110.]
+	for i in range(cuts.size()-1):
+		_board.morgen.seek(cuts[i])
+		var copy:Array=_board.morgen.story().duplicate()
+		copy[0]="TOEKOMSTBEELD"
+		if i==0:
+			copy[1]="Urk na 2027"
+			copy[2]="Bij het bedrijventerrein Port of Urk kan een haven buiten de dijk komen. Zo zou Urk er in 2040 uit kunnen zien. De plannen en de jaartallen kunnen nog veranderen."
+		add(2027.,"toekomst",copy,Vector2(cuts[i],cuts[i+1]))
+	_board.morgen.seek(0.)

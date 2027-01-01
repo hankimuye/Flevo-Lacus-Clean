@@ -120,7 +120,7 @@ func _run()->void:
 	await flush()
 	click(app.journey_button)
 	await _passage(app.reis.ramp_start,app.reis.ramp_eind,"UK en een nummer","Een grotere kerkzaal")
-	await _passage(app.reis.monument_start,app.reis.monument_eind,"De eerste stroken land","De laatste grote polder")
+	await _passage(app.reis.monument_start,app.reis.monument_eind,"De laatste grote polder","Verder naar het oosten")
 	click(app.journey_button)
 	print("Vissersleed 07C: %d passed, %d failed"%[passed,failed])
 	quit(1 if failed else 0)

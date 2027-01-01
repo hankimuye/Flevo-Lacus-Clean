@@ -369,17 +369,18 @@ func tick() -> void:
 		app.presentation.toggle()
 	_fit_surface()
 	var future: bool = not archive and app.board.morgen.lesson and app.on_bult
-	clock.visible = not archive and not future
-	scenario.visible = future
-	if future: scenario.set_value_no_signal(app.board.morgen.seconds)
+	scenario.visible = future and app.journey == app.Leg.OFF
+	clock.visible = not archive and not scenario.visible
+	if scenario.visible: scenario.set_value_no_signal(app.board.morgen.seconds)
 	play.text = app.play.text
 	if archive: return
-	var stamp: String = app.interface.date_label.text
-	if future: stamp += " · toekomstbeeld"
+	var year: String = app.interface.date_label.text
+	var stamp := year + " · toekomstbeeld" if future else year
 	if date.text != stamp:
 		date.text = stamp
 		mini_date.text = stamp
-		small_date.text = stamp
+		# The compact header shares its row with the Atlas button.
+		small_date.text = year + " · scenario" if future else year
 		date.add_theme_font_size_override("font_size", 17 if stamp.length() > 17 else 22)
 	elapsed.text = app.presentation.elapsed.text
 	small_elapsed.text = elapsed.text

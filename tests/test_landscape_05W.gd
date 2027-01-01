@@ -36,7 +36,7 @@ func _complete_trip(above:bool)->void:
 		steps+=1
 		ok=ok and canvas==app.canvas and (working() if board.visible else one_canvas()) and f.regional.ground.mesh==mesh and f.wide==board.screen and board.camera==cam and board.surface==f.regional.paint
 		view_ok=view_ok and (board.overhead if board.visible else f.angle=="top")==above and app.bearing==bearing and board.bearing==bearing and f.regional.bearing==bearing
-		if order_ok and (app.selected_date<date-.000001 or app.interface.slider.value<pos-.000001):
+		if order_ok and (not _story_order(previous_shot,date) or app.interface.slider.value<pos-.000001):
 			print("Backwards at ",date," to ",app.selected_date," slider ",pos," to ",app.interface.slider.value)
 			order_ok=false
 		if app.beeld>=0 and previous_shot!=app.beeld:
@@ -71,14 +71,14 @@ func _complete_trip(above:bool)->void:
 		if date==1975. and board.zee.kotter.is_visible_in_tree():years.cutter=true
 	print(side," ticks ",steps," seconds ",steps*interval," landmarks ",years.keys()," dike hold ",held," blend ",crossing)
 	check(ok and visited.keys()==[1,2,3,4,5],"One continuous canvas through all legs, "+side)
-	check(order_ok,"Dates and master slider move forward, "+side)
+	check(order_ok,"Only marked cuts back in time, slider moves forward, "+side)
 	check(sequence and previous_shot==app.reis.shots.size()-1,"All shots play in order without skips, "+side)
 	check(view_ok,"Player angle survives every handover, "+side)
 	check(overflow.is_empty(),"Captions and controls fit, "+side)
 	check(years.size()==14,"Ice, passage, Cologne, Sterkte, islet, tower, remnant, harbour, cadastre, Werkhaven, polder, Ketelbrug, A6 and beam trawler, "+side)
 	check(mix_ok and crossing==roundi(app.CROSSING/interval) and board.picture.material==null and board.names.modulate.a==1.,"Three-second blend in 1617 without a lingering overlay, "+side)
 	check(held*interval>=12.,"Afsluitdijk closure stays visible long enough to read, "+side)
-	check(app.journey==app.Leg.OFF and not app.work_playing and not board.touring and date==app.MODERN_DATE and app.interface.date_label.text=="Heden" and app.journey_button.text=="Hele reis","Stops at Heden and releases the guide, "+side)
+	check(app.journey==app.Leg.OFF and not app.work_playing and not board.touring and date==app.MODERN_DATE and app.interface.date_label.text=="2040" and board.morgen.lesson and board.morgen.year==2040. and app.journey_button.text=="Hele reis","Stops at the 2040 scenario and releases the guide, "+side)
 
 # Take a position from the production itinerary for the interruption
 # tests only. The two complete journeys never call this helper.

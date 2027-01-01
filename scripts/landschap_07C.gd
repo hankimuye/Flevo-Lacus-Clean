@@ -82,6 +82,7 @@ func _ready()->void:
 	board.add_child(vissersleed)
 	layers.areas.toggled.connect(_kies_gewesten)
 	presentation.hud.visibility_changed.connect(_gewesten_formaat)
+	_feedback()
 
 func _gewesten_formaat()->void:
 	for kaart in [keulen,dienen,vissersleed]:
@@ -140,8 +141,8 @@ func _sync_island_seek()->void:
 		seek.set_value_no_signal(inverse_lerp(_kort_begin,_kort_eind,reis_tijd)*seek.max_value)
 		return
 	seek.get_parent().get_child(0).text="1617"
-	seek.get_parent().get_child(1).text="Heden"
-	seek.tooltip_text="Kies een moment tussen de eerste vuurbaak en het huidige Urk."
+	seek.get_parent().get_child(1).text="2040"
+	seek.tooltip_text="Van de eerste vuurbaak tot een mogelijk Urk in 2040."
 	seek.set_value_no_signal(inverse_lerp(_kaart_start,reis.duration,reis_tijd)*seek.max_value)
 
 # Godot may emit value_changed before drag_started on a track click.
@@ -174,6 +175,11 @@ func _process(delta:float)->void:
 	_resume_seek()
 	if is_instance_valid(_illustratie):
 		_illustratie.visible=layers.enabled.habitation and not _kaartje.is_empty()
+
+func _journey_caption()->void:
+	super._journey_caption()
+	if journey==Leg.OFF:
+		journey_button.tooltip_text="Van de ijstijden tot nu, met een vooruitblik op 2040. Pauzeer met de spatiebalk."
 
 func _toggle_journey()->void:
 	if journey==Leg.OFF:
@@ -218,6 +224,7 @@ func _open_deelreis(id:int)->void:
 func _refresh_transport()->void:
 	if _kort_begin>=0.:travel_seconds=minf(travel_seconds,_reisduur())
 	super._refresh_transport()
+	interface.endpoint_row.get_child(-1).text="2040" if journey!=Leg.OFF and _kort_begin<0. else "Heden"
 	if journey!=Leg.OFF and reis.duration>0.:
 		_sync_reis()
 
@@ -323,8 +330,23 @@ func _rewind()->void:
 	super._rewind()
 
 func _local_stops()->Array:
-	if reis_tijd>=0. and journey!=Leg.OFF:return []
+	if reis_tijd>=0. and journey!=Leg.OFF and not board.morgen.lesson:return []
 	return super._local_stops()
+
+func _visit(y:int)->void:
+	if journey==Leg.OFF or not board.morgen.lesson:
+		super._visit(y)
+		return
+	# Scenario shortcuts refer to the short animation. Map its seconds
+	# back to the full itinerary, which also includes time for reading.
+	var index:=bult_buttons.keys().find(y)
+	if index<0:return
+	var target:float=FUTURE_SEC[FUTURE_STOPS[index]]
+	for shot in reis.shots:
+		if shot.lens!="toekomst" or target>shot.action.y:continue
+		var u:=inverse_lerp(shot.action.x,shot.action.y,target)
+		_seek_trip(_ijsduur+shot.at+u*shot.seconds)
+		return
 
 func _toggle_port()->void:
 	if reis_tijd>=0.:
@@ -371,10 +393,12 @@ func _tour_step(seconds:float)->bool:
 		_pause()
 		return true
 	if reis_tijd+seconds>=reis.duration:
+		# Hold the 1924/2040 comparison. From here the independent
+		# scenario can be explored again, or the viewer can return to now.
+		travel_seconds=_reisduur()
+		_render_tour(reis.duration)
 		_pause()
 		_release_journey()
-		pick_year(MODERN_DATE)
-		board.set_camera("hele_urk",board.overhead,0.)
 		_refresh_camera()
 		_feedback()
 		return true
@@ -415,7 +439,9 @@ func _render_tour(seconds:float)->void:
 	while beeld+1<reis.shots.size() and seconds>=reis.shots[beeld+1].at:beeld+=1
 	var shot:=reis.shots[beeld]
 	var elapsed:=seconds-shot.at
-	var fraction:=clampf(elapsed/shot.seconds,0.,1.)
+	# Avoid rounding the last 110-second marker down by a fraction of a
+	# tick. The local replay controller checks that exact endpoint.
+	var fraction:=1. if seconds>=reis.duration else clampf(elapsed/shot.seconds,0.,1.)
 	var t:=_shot_year(shot,fraction)
 	var phase:=lerpf(shot.action.x,shot.action.y,fraction)
 	if shot.start<OLD_TIMES[0][1] or shot.lens=="west":
@@ -431,9 +457,16 @@ func _render_tour(seconds:float)->void:
 		dienen.toon(seconds-reis.dienen_start,shot.copy[2])
 	elif shot.lens in vissersleed.SCENES:
 		vissersleed.toon(shot.lens,elapsed,shot.seconds,shot.copy[2],seconds-reis.monument_start)
-	_show_story(shot.copy)
+	_show_shot(shot)
 	_kaartwaarde=interface.slider.value
 	_sync_reis()
+
+func _show_shot(shot:Reis.Shot)->void:
+	# A standalone visit has no previous scene to refer back to.
+	if shot.terugblik and _kort_begin<0.:
+		_show_story(["INTUSSEN · "+str(floori(shot.start)),shot.copy[1],shot.copy[2]])
+	else:
+		_show_story(shot.copy)
 
 func _clear_lenses()->void:
 	var r=field.regional
@@ -475,8 +508,9 @@ func _release_journey()->void:
 		_clear_chapters()
 		if board.visible:
 			board.touring=false
-			board.held_view=board.current
+			board.held_view=Vector3.ZERO if board.morgen.lesson else board.current
 			board.set_projection()
+			if board.morgen.lesson:_sync_island_seek()
 		else:field.draw_frame()
 	super._release_journey()
 
@@ -545,8 +579,8 @@ func _board_shot(t:float,lens:String,phase:float,elapsed:float)->void:
 	work_playing=true
 	play.text="Pauze"
 	stop_at=-1.
-	on_bult=t<FIRST_YEAR
-	journey=Leg.BULT if on_bult else Leg.MODERN
+	on_bult=t<FIRST_YEAR or lens=="toekomst"
+	journey=Leg.BULT if t<FIRST_YEAR else Leg.MODERN
 	_journey_caption()
 	if reis_tijd<_kaart_start+CROSSING:
 		crossing_time=maxf(0.,reis_tijd-_kaart_start)
@@ -555,7 +589,12 @@ func _board_shot(t:float,lens:String,phase:float,elapsed:float)->void:
 	_chapter_view(lens,t,phase,elapsed)
 	selected_date=t
 	bult_timing=OLD_TIMES if on_bult else BULT_TIMES
-	if on_bult:work_clock=LEAD-DURATION_V+_between(OLD_TIMES,t,1)
+	if board.morgen.lesson:
+		# The survey stays at its last real date. The scenario has a
+		# separate calendar and a local clock for replay after the end.
+		bult_timing=[[0.,MODERN_DATE],[DURATION_V,MODERN_DATE]]
+		work_clock=LEAD-DURATION_V+phase
+	elif on_bult:work_clock=LEAD-DURATION_V+_between(OLD_TIMES,t,1)
 	elif t<1850.:work_clock=lerpf(LEAD,0.,(t-FIRST_YEAR)/18.)
 	else:work_clock=_between(clock_knots,t,1)
 	if t<1850.:
@@ -596,6 +635,16 @@ func _chapter_view(lens:String,t:float,phase:float,elapsed:float)->void:
 		mode="urk"
 		board.held_view=board.DISTRICTS.hele_urk
 	board.mode=mode
+	if lens=="toekomst":
+		board.morgen.lesson=true
+		board.morgen.seek(phase)
+		# Start at the last survey view, then fly towards Port of Urk.
+		# Evaluating from the phase keeps this reversible when seeking.
+		if phase<2.:
+			var shot:Vector4=board.morgen.framing()
+			board.held_view=board.DISTRICTS.wijken.lerp(Vector3(shot.x,shot.y,shot.z),smoothstep(0.,2.,phase))
+	elif board.morgen.lesson:
+		board.morgen.reset(board)
 	board.amstel.patrol=lens=="amstel"
 	board.pilot.lesson=lens=="pilot"
 	board.fish.lesson=lens=="fish"
@@ -633,7 +682,8 @@ func _feedback()->void:
 	if unified and is_instance_valid(presentation.play):
 		var tip:="Afspelen of pauzeren bij het gekozen jaar (spatiebalk)"
 		if journey!=Leg.OFF:tip="Pauzeer of vervolg de reis (spatiebalk)"
-		elif _start_volledige_reis():tip="Start de hele reis · 81 min (spatiebalk)"
+		elif _start_volledige_reis():
+			tip="Start de hele reis · %d min bij 1× (spatiebalk)"%roundi((Reis.INTRO+reis.duration)/60.)
 		elif _ordinary_story:tip="Pauzeer of vervolg het overzicht (spatiebalk)"
 		if play.tooltip_text!=tip:
 			play.tooltip_text=tip
@@ -650,9 +700,9 @@ func _feedback()->void:
 	if not _detail_copy.is_empty() and canvas.visible:
 		_show_story(_detail_copy)
 	if beeld<0 or journey==Leg.OFF or not canvas.visible:return
-	if board.visible:
+	if board.visible and not board.morgen.lesson:
 		interface.date_label.text=str(floori(selected_date)) if selected_date<MODERN_DATE else "Heden"
-	_show_story(reis.shots[beeld].copy)
+	_show_shot(reis.shots[beeld])
 
 # Sort by the destination, never by the numerical command ID. The
 # Saalien bookmarks are phases of a single undated reconstruction.

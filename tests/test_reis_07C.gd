@@ -39,8 +39,9 @@ func _landmarks()->void:
 	var found:={}
 	var r=f.regional
 	for shot in app.reis.shots:
+		var prior:int=app.beeld
 		app._render_tour(shot.at+.55*shot.seconds)
-		order_ok=order_ok and app.selected_date>=last and app.interface.slider.value>=pos
+		order_ok=order_ok and _story_order(prior,last) and app.interface.slider.value>=pos
 		if board.visible:
 			order_ok=order_ok and app.seek.value>=local_pos
 			local_pos=app.seek.value
@@ -68,7 +69,7 @@ func _landmarks()->void:
 			"Twee netten over de bodem":found.netten=_framed(board.zee.kotter.trawls[0],board.camera) and _framed(board.zee.kotter.trawls[1],board.camera)
 		if app.beeld%20==0:await flush(1)
 	print("Complete journey ",app.reis.shots.size()," shots after the ice age, ",app.reis.duration," s")
-	check(order_ok,"Year and both sliders advance through all changes of lens")
+	check(order_ok,"Both sliders advance even across dated cuts")
 	check(fit and texts,"Captions are visible, fit and contain no quiz prompts")
 	check(found.size()==17,"All landmarks were visited")
 	for id in found:check(found[id],"Visible through the active camera: "+str(id))

@@ -173,7 +173,8 @@ func _update_card()->void:
 	var stamp:String=app.interface.date_label.text
 	var plans:bool=app.board.morgen.lesson and app.on_bult
 	var ring:bool=plans and app.board.morgen.seconds>=99.
-	var cache:=stamp+str(plans)+str(ring)
+	var parallel:bool=app.journey!=app.Leg.OFF and app.evidence.text.begins_with("INTUSSEN · ")
+	var cache:=stamp+str(plans)+str(ring)+str(parallel)
 	if cache==_stamp:return
 	_stamp=cache
 	line.color=Color("#69dfd1") if plans else Color("#e8bf72")
@@ -187,6 +188,7 @@ func _update_card()->void:
 	if plans:
 		era.text="Toekomstbeeld"
 		elapsed.text="Kustlijn van 1924" if ring else "Urk  ·  2027 – 2040"
+	elif parallel:elapsed.text="Intussen"
 	elif app.episode_active:elapsed.text=app.ICE_WINDOW
 	elif stamp=="Heden":elapsed.text="Ruim 202.000 jaar verstreken"
 	elif stamp=="ca. 2000" or stamp.ends_with("– nu"):elapsed.text="ca. 202.000 jaar verstreken"
@@ -205,7 +207,8 @@ func tick(delta:float)->void:
 	_refresh()
 	if not active:return
 	_update_card()
-	var plans:bool=app.board.morgen.lesson and app.on_bult
+	# Keep the itinerary slider through the automatic finale.
+	var plans:bool=app.board.morgen.lesson and app.on_bult and app.journey==app.Leg.OFF
 	future.visible=app.future_button.visible
 	future.text=app.future_button.text
 	scenario.visible=plans

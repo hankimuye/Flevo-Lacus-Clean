@@ -64,6 +64,11 @@ godot --headless --path . --script res://tests/test_chronology_07C.gd
 godot --headless --path . --script res://tests/test_play_07A.gd
 godot --headless --path . --script res://tests/test_zoom_reis_07C.gd
 godot --headless --path . --script res://tests/test_leestijd_07C.gd
+godot --headless --path . --script res://tests/test_montage_07C.gd
+godot --headless --path . --script res://tests/test_toekomst_reis_07C.gd
+godot --headless --path . --script res://tests/test_gebouwen_07C.gd
+godot --headless --path . --script res://tests/test_strandpaviljoen_07C.gd
+godot --headless --path . --script res://tests/test_landscape_05W.gd
 godot --headless --path . --script res://tests/test_fauna_06F.gd
 godot --headless --path . --script res://tests/test_ios_viewer.gd -- --ios-preview
 ```

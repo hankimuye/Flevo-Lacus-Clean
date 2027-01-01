@@ -59,12 +59,13 @@ func _route(guided:bool)->void:
 		if guided and app.beeld>=0 and app.beeld!=next_shot-1:
 			complete=complete and app.beeld==next_shot and app.topic.text==app.reis.shots[app.beeld].copy[1] and app.intro.text==app.reis.shots[app.beeld].copy[2]
 			next_shot+=1
+		var prior:int=app.beeld
 		app._process(elapsed_step)
 		if f.running:f.advance(elapsed_step)
 		if f.switching:f.advance_change(elapsed_step)
 		if board.moving:board.advance(elapsed_step)
 		seconds+=STEP
-		forward=forward and app.selected_date>=previous-.00001
+		forward=forward and (_story_order(prior,previous) if guided else app.selected_date>=previous-.00001)
 		previous=app.selected_date
 		if title!=app.topic.text or body!=app.intro.text or not (app.moving_time or app.work_playing or app._wait_for_region):
 			var key:=title+"\n"+body
@@ -79,8 +80,8 @@ func _route(guided:bool)->void:
 		if i%80==0:await flush(1)
 	print(name," at ",speed,"x, ",seen.size()," passages in ",seconds," normal-speed seconds. Herds visible for ",animals," s.")
 	check(forward and not app.work_playing and not app.moving_time and app.selected_date==app.MODERN_DATE and seen.size()>75,
-		name+" reaches Heden in chronological order")
-	if guided:check(complete and next_shot==app.reis.shots.size(),"Main Play shows every scripted passage in sequence")
+		name+" finishes with no unexplained changes of date")
+	if guided:check(complete and board.morgen.year==2040. and app.interface.date_label.text=="2040" and next_shot==app.reis.shots.size(),"Main Play shows every scripted passage in sequence")
 	check(not repeats,name+" has no returning passages")
 	check(short.is_empty(),name+" meets the reading budget for every passage. Short: "+", ".join(short))
 	check("Urker vissers" in " ".join(seen.keys()) and "mammoetbotten" in " ".join(seen.keys()),name+" connects the herds to Urk's North Sea fishermen")

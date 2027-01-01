@@ -5,6 +5,13 @@ var board
 var dikes
 var nop_beds:=PackedFloat32Array()
 
+# Only the first tick of an explicitly dated parallel story may go back.
+func _story_order(previous:int,date:float)->bool:
+	if app.selected_date>=date-.000001:return true
+	if app.beeld<0 or app.beeld!=previous+1 or app.journey==app.Leg.OFF:return false
+	var shot=app.reis.shots[app.beeld]
+	return shot.terugblik and date-app.selected_date<=6. and app.selected_date>=shot.start and app.evidence.text=="INTUSSEN · "+str(floori(shot.start))
+
 func working()->bool:
 	return app.canvas.is_visible_in_tree() and board.is_visible_in_tree() and not f.visible and not f.active and not app.espelo_inset.visible and not app.east_panel.visible and app.regional_active and not app.source_choice.visible and app.guide.visible
 

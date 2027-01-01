@@ -4,6 +4,7 @@ extends Node3D
 ## See design/Oost_06X2.md and data_oost_06X2/manifest.json.
 const ROOT:="res://data_oost_06X2/"
 const Mason=preload("res://scripts/bakens_06O.gd").Mason
+const Paviljoen=preload("res://scripts/strandpaviljoen_07C.gd")
 const CREDIT:="© OpenStreetMap contributors  ·  openstreetmap.org/copyright"
 const STREETS:=[Color("736f62"),Color("baa984"),Color("bcae96"),Color("cba57c")]
 const BANKS:=[Color("7f984e"),Color("598245"),Color("507344")]
@@ -87,6 +88,13 @@ func _block(batch:Mason,kind:int,v:PackedVector2Array,east:bool)->void:
 	for p in v:mid+=p
 	mid/=float(v.size())
 	var base:=_elevation(mid)
+	# These two footprints on the Staversekade share one deck.
+	# Keep both sites reserved and leave the separate 3DBAG survey intact.
+	if not east and kind==3 and v.size()==4:
+		if mid.distance_squared_to(Paviljoen.DOUCHES)<.01:return
+		if mid.distance_squared_to(Paviljoen.ZAAL)<.01:
+			Paviljoen.new().append_to(batch,base)
+			return
 	var eave:float=base+HEIGHTS[kind]
 	var roof:Color=ROOFS[kind]
 	var brick:=Color("d4b490") if kind<2 else Color("c8c2ad")
