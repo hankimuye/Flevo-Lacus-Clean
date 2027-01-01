@@ -37,6 +37,7 @@ var water:=Vector2.ZERO
 var dates:Array[float]=[]
 var muted:=false
 var tag_rects:Array[Rect2]=[]
+var label_bounds:=Rect2()
 var last_size:=0.
 var view_ready:=false
 var diep:float
@@ -171,6 +172,7 @@ func _tag(text:String,v:Vector3,offset:Vector2,point:bool=true,accent:bool=false
 	var where:=(p+offset).round()
 	var rect:=Rect2(where-Vector2(w*.5,13.),Vector2(w,26.))
 	var safe:=Rect2(7,55,size.x-14,size.y-112)
+	if label_bounds.has_area():safe=safe.intersection(label_bounds)
 	if not safe.encloses(rect) or not Rect2(Vector2.ZERO,size).has_point(p):return
 	for used in tag_rects:
 		if rect.grow(2).intersects(used):return

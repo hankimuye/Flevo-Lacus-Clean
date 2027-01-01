@@ -26,11 +26,13 @@ const NORTH:=[[-13,-42],[-14,-50],[-9,-58],[-7,-63],[3,-65],[8,-64]]
 const EAST:=[[16,-66],[29,-73],[41,-71],[45,-65],[51,-65],[54,-71],[62,-75],[80,-78],[100,-82],[100,84]]
 var expanded:=false
 var _pane:=Vector2.ZERO
+var _safe:=Rect2()
 var _date_above:=false
 
-func fit_mobile(pane:Vector2,date_above:bool)->void:
-	if pane==_pane and date_above==_date_above:return
+func fit_mobile(pane:Vector2,date_above:bool,safe:Rect2)->void:
+	if pane==_pane and date_above==_date_above and safe==_safe:return
 	_pane=pane
+	_safe=safe
 	_date_above=date_above
 	queue_redraw()
 
@@ -174,7 +176,7 @@ func _draw()->void:
 	_font=ThemeDB.fallback_font
 	# In presentation mode the whole UI is scaled, not resized.
 	var mobile:=_pane.x>0. and _pane.y>0.
-	var pane:=_pane if mobile else size
+	var pane:=_safe.size if mobile else size
 	var top:=size.y*.119 if expanded else 62.
 	var bottom:=size.y*.17 if expanded else 65.
 	if mobile:
@@ -187,7 +189,9 @@ func _draw()->void:
 	var factor:=minf((pane.x-12.)/frame.x,(pane.y-top-bottom)/frame.y)
 	if factor<=0.:return
 	var origin:=Vector2((pane.x-frame.x*factor)*.5,top+(pane.y-top-bottom-frame.y*factor)*.5)
-	var scale_px:=size/pane
+	# Position in safe points, then undo the stretch of the entire map.
+	if mobile:origin+=_safe.position
+	var scale_px:=size/_pane if mobile else Vector2.ONE
 	bounds=Rect2(origin*scale_px,frame*factor*scale_px)
 	draw_set_transform(bounds.position,0.,scale_px*factor)
 	draw_rect(Rect2(Vector2(-4,-3),frame+Vector2(8,9)),Color("081e26bb"))

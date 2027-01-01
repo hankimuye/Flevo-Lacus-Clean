@@ -137,13 +137,19 @@ func _layout_ok() -> bool:
 		return app.intro.is_visible_in_tree() and view.encloses(app.intro.get_global_rect())
 	var shell = app.ios_viewer
 	var limits: Rect2 = shell.content.get_global_rect().grow(.5)
-	if not app.field.get_global_rect().is_equal_approx(shell.map_rect) or not limits.encloses(shell.map_rect):
+	# Terrain may continue under the camera cutout. Text and controls may not.
+	if not app.field.get_global_rect().is_equal_approx(shell.map_rect):
+		return false
+	var art: Rect2 = shell.map.get_global_transform() * shell.safe_map
+	if not limits.encloses(art) or not shell.map_rect.grow(.5).encloses(art):
+		return false
+	if shell.credit.visible and not art.grow(.5).encloses(shell.credit.get_global_rect()):
 		return false
 	if not limits.encloses(shell.controls.get_global_rect()) or shell.drawer.visible:
 		return false
 	if shell.info.visible:
 		return limits.encloses(shell.info.get_global_rect()) and not shell.story_scroll.get_v_scroll_bar().visible
-	return shell.mini_date.visible and shell.mini_date.text != ""
+	return shell.mini_date.visible and shell.mini_date.text != "" and art.grow(.5).encloses(shell.mini_date.get_global_rect())
 
 func _save_frame(path: String) -> bool:
 	await RenderingServer.frame_post_draw

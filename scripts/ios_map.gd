@@ -11,6 +11,7 @@ var _names: Dictionary = {}
 var aspect := ASPECT
 var wide_scale := 1.
 var local_scale := 1.
+var _caption_uv := Rect2(0., 0., 1., 1.)
 
 func install(viewer) -> void:
 	app = viewer
@@ -26,9 +27,10 @@ func install(viewer) -> void:
 		lens.make_current()
 		lenses.append(lens)
 
-func resize(pane: Vector2) -> void:
+func resize(pane: Vector2, safe: Rect2) -> void:
 	if pane.x < 1. or pane.y < 1.: return
 	aspect = pane.aspect()
+	_caption_uv = Rect2(safe.position / pane, safe.size / pane)
 	# Redistribute the existing pixel budget across the new shape.
 	var height := sqrt(float(REFERENCE.x * REFERENCE.y) / aspect)
 	var target := Vector2i(roundi(height * aspect), roundi(height))
@@ -92,13 +94,14 @@ func _project(lens: Camera3D, factor: float) -> void:
 func _fit_names(camera: Camera3D) -> void:
 	# Leave the historical visibility flags and anchor positions intact.
 	# Suppress a partial word if the source bounds force a tighter crop.
-	var half := Vector2(aspect, 1.) * (lenses[0].size * .5)
+	var span := Vector2(aspect, 1.) * lenses[0].size
+	var frame := Rect2((_caption_uv.position - Vector2(.5,.5)) * span, _caption_uv.size * span)
 	for label: Label3D in _names:
 		if not label.is_visible_in_tree(): continue
 		var point := camera.to_local(label.global_position)
 		var unit := label.pixel_size * label.font_size
 		var margin := Vector2(.34 * label.text.length() + .25, .75) * unit
-		var inside := absf(point.x) + margin.x < half.x and absf(point.y) + margin.y < half.y
+		var inside := frame.encloses(Rect2(Vector2(point.x, -point.y) - margin, margin * 2.))
 		var mask: int = _names[label] if inside else 0
 		if label.layers != mask: label.layers = mask
 
@@ -118,6 +121,14 @@ func sync() -> void:
 	if f.wide.render_target_update_mode != SubViewport.UPDATE_DISABLED:
 		_fit_names(f.regional.camera)
 	_overlay(app.board.names, wide_scale)
+	# Modern place names are painted in the original atlas coordinates.
+	# Convert the same visible area back through the marker transform.
+	var names: Control = app.board.names
+	var visible := Rect2(_caption_uv.position * names.size, _caption_uv.size * names.size)
+	var bounds := names.get_transform().affine_inverse() * visible
+	if not app.board.label_bounds.is_equal_approx(bounds):
+		app.board.label_bounds = bounds
+		names.queue_redraw()
 	_overlay(f.point, wide_scale)
 	_overlay(app.study, wide_scale)
 	_overlay(app.tags, local_scale)

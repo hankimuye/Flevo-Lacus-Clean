@@ -37,10 +37,11 @@ De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon
 
 ## Bediening
 
-- **Afspelen** en **Pauze** staan onder de kaart. Sleep de schuif om direct een tijdstip te kiezen. De tijd staat stil als je de atlas opent.
+- **Afspelen** en **Pauze** staan onderaan. Sleep de schuif om direct een tijdstip te kiezen. De tijd staat stil als je de atlas opent.
+- Op de iPhone vult de kaart in staande stand de hele breedte. Tijdens de reis staat bij een gebeurtenis met een eigen jaartal dat jaar boven de tekst, ook als het landschap zich verder ontwikkelt. Bij **Intussen** keert het verhaal even terug naar een gebeurtenis die in dezelfde periode plaatsvond. Als je vrij door de atlas bladert, zie je het gekozen kaartjaar.
 - Tik op **Periodes** om een hoofdstuk te kiezen. Met **Atlas** keer je terug naar het begin rond 200.000 v.Chr.
 - Veeg horizontaal over het landschap om te draaien. Beweeg twee vingers uit elkaar om in te zoomen en naar elkaar toe om uit te zoomen. **Boven** en **Schuin** veranderen de kijkhoek.
-- Draai het scherm voor uitleg naast de kaart. Kies in liggende stand **Menu → Grotere kaart** voor meer ruimte. Via **Menu → Kaart met uitleg** keer je terug.
+- Draai het scherm voor uitleg naast de kaart. Kies in liggende stand **Menu → Grotere kaart** voor meer ruimte. Op de iPhone loopt het landschap dan door achter de afspeelbalk. Via **Menu → Kaart met uitleg** keer je terug.
 - **Menu** bevat onder meer de hele reis, het tempo, de kijkrichting, begroeiing, dieren, bewoning en bronnen. Bij de huidige kaart van Urk kun je ook de gebouwen van 3DBAG inschakelen. Veeg omhoog om verder te lezen. Kies na **Kaarten vergelijken** de grote knop **Terug naar 3D** om bij hetzelfde jaar verder te gaan.
 - De tijdlijn pauzeert zodra de app de focus verliest.
 
@@ -48,10 +49,11 @@ De officiële Godot 4.8-template heeft een [bekend probleem met de Apple Silicon
 
 Voor iOS is de bovengrens op 60 beelden per seconde ingesteld. De tekst en bediening volgen de schermdichtheid. De plaatsnamen en cameraroutes gebruiken een rekenvlak van 1280 × 720. De 3D-kaart volgt de vorm van het kaartvak. Het aantal pixels blijft vrijwel gelijk. Bij historische kaarten met een beperkt bereik past de camera de uitsnede aan de beschikbare gegevens aan. De drie 3D-weergaven gebruiken een schaalfactor van 0,75 bij een korte zijde onder 600 punten en 0,875 op grotere schermen. MSAA staat daar uit. Dit verlaagt het aantal te tekenen pixels. De werkelijke beeldsnelheid en het geheugengebruik moeten op fysieke apparaten worden gemeten.
 
-Een snelle controle op de computer kan met `godot --path . -- --ios-preview`. Dit toont de mobiele interface. Voor de geautomatiseerde scherm- en aanraakproeven gebruik je na import de volgende opdracht.
+Een snelle controle op de computer kan met `godot --path . -- --ios-preview`. Dit toont de mobiele interface. De eerste opdracht hieronder test de indeling en bediening. De tweede controleert per scène of de uitleg past op een iPhone van 402 × 874 punten, staand en liggend.
 
 ```sh
 godot --headless --path . --script res://tests/test_ios_viewer.gd -- --ios-preview
+godot --headless --path . --script res://tests/test_ios_captions.gd -- --ios-preview --full-tour
 ```
 
 Controleer op beide toestellen ook de eerste start zonder wifi, de leesbaarheid naast de camera-uitsparing, draaien tijdens afspelen, scrollen door de periodes en terugkeren uit de achtergrond. Vergelijk het ijs, de kust van 1570, Urk in 1832 en de huidige woonwijken. Let bij het huidige Urk vooral op geheugen, warmte en haperingen bij zoomen. De kleine vergelijkingskaarten behouden de oorspronkelijke bediening.

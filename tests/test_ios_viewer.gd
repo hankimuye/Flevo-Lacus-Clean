@@ -13,7 +13,20 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	for ctl in [shell.play,shell.menu,shell.clock,shell.home,shell.angle,shell.chapters]:
 		var rect: Rect2 = ctl.get_global_rect()
 		check(limits.encloses(rect) and ctl.size.y >= 44., "Reachable " + str(points) + " " + str(ctl.name))
-	check(limits.encloses(shell.map_rect) and not shell.map_rect.intersects(shell.info.get_global_rect()) and not shell.map_rect.intersects(shell.controls.get_global_rect()),"Safe map " + str(points))
+	var screen := root.get_visible_rect()
+	var art: Rect2 = (shell.map.get_global_transform() * shell.safe_map).grow(.1)
+	check(limits.grow(.2).encloses(art) and screen.grow(.1).encloses(shell.map_rect)
+			and not shell.map_rect.intersects(shell.info.get_global_rect())
+			and not shell.map_rect.intersects(shell.controls.get_global_rect()), "Safe map " + str(points))
+	if mini(points.x, points.y) < 600:
+		check(shell.map_rect.position.is_zero_approx() and shell.controls.size.y == 44.
+				and shell.description.get_theme_font_size("font_size") == (14 if points.x < 360 else 15)
+				and shell.play.get_theme_font_size("font_size") == 15, "Compact phone " + str(points))
+		if points.x < points.y:
+			check(shell.map.size.x == points.x and shell.home.position.y == shell.chapters.position.y
+					and shell.navigation == shell.home.get_parent(), "Full width and one navigation row")
+			if points.x == 402:
+				check(shell.map.size.y >= 500., "More height for Urk in portrait")
 	check(app.field.get_global_rect().is_equal_approx(shell.map_rect), "Aligned map " + str(points))
 	if points.x > points.y:
 		check(is_equal_approx(shell.map.size.y,shell.info.size.y) and is_equal_approx(shell.map.position.y,shell.info.position.y), "Full height " + str(points))
@@ -30,8 +43,8 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	var occupied: Rect2 = chart.get_global_transform() * chart.bounds
 	# The viewport rounds the reference canvas to whole pixels on each axis. Compare in display points.
 	var size_points: Vector2 = occupied.size / shell.content.scale
-	var ratio := 486./412. if shell.map.size.x < 700. or shell.map.size.y < 372. else 798./412.
-	check(chart.is_visible_in_tree() and chart.labels.has("Westergo") and shell.map_rect.encloses(occupied) and absf(size_points.aspect()-ratio)<.00001, "Medieval map fits without stretching " + str(points))
+	var ratio := 486./412. if shell.safe_map.size.x < 700. or shell.safe_map.size.y < 372. else 798./412.
+	check(chart.is_visible_in_tree() and chart.labels.has("Westergo") and art.encloses(occupied) and absf(size_points.aspect()-ratio)<.00001, "Medieval map fits without stretching " + str(points))
 	shell._home()
 	await settle()
 	check(not app.gewesten.visible, "Leave the regional chart " + str(points))
@@ -41,7 +54,7 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	var route = app.keulen
 	var footprint: Rect2 = route.get_global_rect()
 	var actual: Vector2 = footprint.size / shell.content.scale
-	check(route.is_visible_in_tree() and route.plaats=="Keulen" and "RECONSTRUCTIE" in route.kop and route.labels.has(0) and shell.map_rect.encloses(footprint) and absf(actual.aspect()-route.size.aspect())<.0001, "Cologne and reconstruction fit " + str(points))
+	check(route.is_visible_in_tree() and route.plaats=="Keulen" and "RECONSTRUCTIE" in route.kop and route.labels.has(0) and art.encloses(footprint) and absf(actual.aspect()-route.size.aspect())<.0001, "Cologne and reconstruction fit " + str(points))
 	app._seek_trip(app.reis.keulen_terug-app.reis.keulen_start+25.)
 	await settle()
 	check(route.terug and route.labels.has(6) and route.prent.is_visible_in_tree() and route.plaats=="Deventer", "Return and transfer fit " + str(points))
@@ -58,7 +71,7 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 		labels_fit = labels_fit and Rect2(Vector2.ZERO,trip.size).encloses(box)
 		if trip.compact:
 			labels_fit = labels_fit and box.position.y >= 39. and not box.intersects(trip.prent.get_rect())
-	check(trip.is_visible_in_tree() and shell.map_rect.encloses(bounds) and labels_fit, "Amsterdam map and stops fit " + str(points))
+	check(trip.is_visible_in_tree() and art.encloses(bounds) and labels_fit, "Amsterdam map and stops fit " + str(points))
 	app._seek_trip(24.)
 	await settle()
 	check(trip.fase==3 and trip.prent.is_visible_in_tree(), "Amsterdam arrival " + str(points))
@@ -70,7 +83,7 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	await settle()
 	var dredge: Rect2 = app.bagger.get_global_rect()
 	var section: Vector2 = dredge.size / shell.content.scale
-	check(app.bagger.is_visible_in_tree() and shell.map_rect.encloses(dredge) and absf(section.aspect()-app.bagger.size.aspect())<.0001, "Dredger cutaway fits " + str(points))
+	check(app.bagger.is_visible_in_tree() and art.encloses(dredge) and absf(section.aspect()-app.bagger.size.aspect())<.0001, "Dredger cutaway fits " + str(points))
 	if points.x>points.y:
 		shell._toggle_wide()
 		await settle()
@@ -87,12 +100,12 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 		for seconds in [1.,29.]:
 			app._seek_trip(seconds)
 			await settle()
-			var art = panel.ramp if episode == app.RAMPJAAR else panel.gedenkteken
+			var illustration = panel.ramp if episode == app.RAMPJAAR else panel.gedenkteken
 			var rect: Rect2 = panel.get_global_rect()
 			var image_size: Vector2 = rect.size / shell.content.scale
-			fits = fits and art.is_visible_in_tree() and shell.map_rect.encloses(rect)
+			fits = fits and illustration.is_visible_in_tree() and art.encloses(rect)
 			fits = fits and absf(image_size.aspect() - panel.size.aspect()) < .0001
-			fits = fits and art.get_global_rect().grow(.1).encloses(panel.prent.get_global_rect())
+			fits = fits and illustration.get_global_rect().grow(.1).encloses(panel.prent.get_global_rect())
 		check(fits, "Maritime history fits " + str(points) + " " + str(episode))
 		if points.x>points.y:
 			shell._toggle_wide()
@@ -101,7 +114,7 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 		shell._home()
 		await settle()
 		check(not panel.visible and home(), "Leave panorama " + str(points))
-	print("Layout ",points," map ",shell.map_rect, " controls ", shell.controls.size, " info ",shell.info.size)
+	print("Layout ",points," map ",shell.map.size, " controls ", shell.controls.size, " info ",shell.info.size)
 	await click(shell.menu)
 	check(shell.drawer.visible and limits.encloses(shell.panel_close.get_global_rect()), "Drawer fits " + str(points))
 	var test_speed: Button
@@ -121,10 +134,25 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 		check(refs is RichTextLabel and refs.text == app.refs_text.text and "Privacyverklaring" in refs.text and "Hulp en contact" in refs.text and refs.meta_clicked.is_connected(app._open_credit_link), "Privacy and help links in drawer " + str(points))
 	await click(shell.panel_close)
 	if points.x == 568: await exercise_touch_scroll()
-	if points.x == 844 or points == Vector2i(1024,768):
+	if points.x in [844,874] or points == Vector2i(1024,768):
 		var old_width: float = shell.map.size.x
 		await click(shell.menu)
 		await click(shell.rows.get_child(3))
+		if points.x in [844,874]:
+			check(shell.map_rect.is_equal_approx(screen) and shell.transport_bg.visible
+					and limits.encloses(shell.mini_date.get_global_rect())
+					and limits.encloses(shell.credit.get_global_rect())
+					and not shell._touch_map.intersects(shell.controls.get_rect()),
+					"Large map fills screen while controls and captions stay safe")
+			print("Phone landscape ", shell.map.size, " safe ", shell.safe_map)
+			await click(shell.play)
+			check(app.moving_time, "Play over full screen map")
+			await click(shell.play)
+			check(not app.moving_time, "Pause over full screen map")
+			shell._home()
+			await settle()
+			shell._toggle_wide()
+			await settle()
 		check(shell.map.size.x > old_width and shell.mini_date.is_visible_in_tree() and not shell.info.visible, "Larger map keeps year visible")
 		await click(shell.menu)
 		await click(shell.rows.get_child(3))
@@ -162,6 +190,7 @@ func run() -> void:
 	check(home() and app.presentation.active, "Start still in the Ice Age")
 	for args in [[Vector2i(320,568),Vector4(0,20,0,0),2], [Vector2i(568,320),Vector4.ZERO,2],
 				[Vector2i(390,844),Vector4(0,47,0,34),3], [Vector2i(844,390),Vector4(47,0,47,21),3],
+				[Vector2i(402,874),Vector4(0,62,0,34),3], [Vector2i(874,402),Vector4(62,0,62,21),3],
 				[Vector2i(768,1024),Vector4(0,24,0,20),2], [Vector2i(1024,768),Vector4(0,24,0,20),2],
 				[Vector2i(1024,1366),Vector4(0,24,0,20),2], [Vector2i(1366,1024),Vector4(0,24,0,20),2]]:
 		await exercise_layout(args[0],args[1],args[2])

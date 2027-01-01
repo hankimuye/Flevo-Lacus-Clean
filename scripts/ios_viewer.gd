@@ -1,6 +1,8 @@
 extends CanvasLayer
 ## Native layout over the same timeline, camera and landscape as the desktop atlas.
 ## Only the display adapter knows about physical pixels and safe insets.
+signal map_layout_changed
+
 const Gestures = preload("res://scripts/ios_gestures.gd")
 const PlayStyle = preload("res://scripts/play_button.gd")
 const INK := Color("#102b36")
@@ -8,12 +10,17 @@ const TEAL := Color("#1e4450")
 const LIGHT := Color("#fff9eb")
 const MINT := Color("#99dfd0")
 const GOLD := Color("#f1c87d")
+const WIDE_COLUMN_MIN := 660.
+const PHONE_BUTTON := 44
 var app
 var gestures := Gestures.new()
 var surface := preload("res://scripts/ios_map.gd").new()
 var content := Control.new()
 var info := Panel.new()
 var controls := HBoxContainer.new()
+var transport_bg := Panel.new()
+var head := HBoxContainer.new()
+var navigation := HBoxContainer.new()
 var drawer := Panel.new()
 var sheet := PanelContainer.new()
 var rows := VBoxContainer.new()
@@ -43,6 +50,11 @@ var panel_title: Label
 var panel_close: Button
 var area := Rect2()
 var map_rect := Rect2()
+# Bounds for artwork in map-local points. Only terrain can extend behind
+# the phone cutout and the floating transport in the large map view.
+var safe_map := Rect2()
+var _touch_map := Rect2()
+var _phone := false
 var _last_bounds := Rect2()
 var _last_size := Vector2.ZERO
 var _last_scale := -1.0
@@ -109,6 +121,10 @@ func _stack(parent: Control, gap: int) -> VBoxContainer:
 	return stack
 
 func _transport() -> void:
+	content.add_child(transport_bg)
+	transport_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	transport_bg.add_theme_stylebox_override("panel", _box(Color("#102b36e8"), 13))
+	transport_bg.hide()
 	content.add_child(controls)
 	controls.add_theme_constant_override("separation", 10)
 	play = _button(controls, "Afspelen", app._play_here)
@@ -138,7 +154,6 @@ func _build_info() -> void:
 	info.add_theme_stylebox_override("panel", _box(INK, 16))
 	var col := _stack(info, 6)
 	_fill(col, 10.)
-	var head := HBoxContainer.new()
 	col.add_child(head)
 	title = _label(head, "FLEVO LACUS", 16, MINT)
 	summary = _stack(head, 0)
@@ -156,12 +171,11 @@ func _build_info() -> void:
 	heading = _label(text, "", 20, LIGHT, true)
 	description = _label(text, "", 16, Color("#deeeea"), true)
 	directions = _label(col, "Veeg om te draaien. Beweeg twee vingers uit elkaar om in te zoomen.", 14, MINT, true)
-	var row := HBoxContainer.new()
-	col.add_child(row)
-	row.add_theme_constant_override("separation", 7)
-	chapters = _button(row, "Periodes", _show_periods, 94)
+	col.add_child(navigation)
+	navigation.add_theme_constant_override("separation", 7)
+	chapters = _button(navigation, "Periodes", _show_periods, 94)
 	chapters.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	angle = _button(row, "Boven", _look, 83)
+	angle = _button(navigation, "Boven", _look, 83)
 	angle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func _build_drawer() -> void:
@@ -247,6 +261,32 @@ func _resize() -> void:
 		if display.intersects(safe): safe = safe.intersection(display)
 	layout(pixels, safe, density)
 
+func _size_controls(height: int) -> void:
+	# Keep the tappable areas at least 44 points high, even on a small phone.
+	for button: Button in [home, chapters, angle, menu, back, play]:
+		button.add_theme_font_size_override("font_size", 15 if _phone else 16)
+		button.custom_minimum_size.y = mini(height, 46) if button in [home, chapters, angle] else height
+	play.custom_minimum_size.x = 112 if _phone else 122
+	for button: Button in [home, menu]:
+		button.custom_minimum_size.x = 60 if _phone else 68
+	for line: HSlider in [clock, scenario]:
+		line.custom_minimum_size.y = height
+	var narrow := _phone and content.size.x < 360.
+	heading.add_theme_font_size_override("font_size", 17 if narrow else (18 if _phone else 20))
+	description.add_theme_font_size_override("font_size", 14 if narrow else (15 if _phone else 16))
+	description.add_theme_constant_override("line_spacing", 0 if narrow else (1 if _phone else 3))
+	mini_date.add_theme_font_size_override("font_size", 15 if _phone else 16)
+	# One navigation row leaves the full story column for dates and text.
+	var together := _phone and (not _landscape or content.size.x >= WIDE_COLUMN_MIN)
+	var parent := navigation if together else head
+	if home.get_parent() != parent:
+		home.reparent(parent, false)
+		if together: navigation.move_child(home, 0)
+	home.size_flags_horizontal = Control.SIZE_EXPAND_FILL if together else Control.SIZE_FILL
+	_fill(head.get_parent(), 6. if _phone else 10.)
+	head.get_parent().add_theme_constant_override("separation", 4 if _phone else 6)
+	category.get_parent().add_theme_constant_override("separation", 3 if _phone else 5)
+
 func layout(pixels: Vector2, safe: Rect2, density: float) -> void:
 	if pixels.x <= 0. or pixels.y <= 0. or not safe.has_area(): return
 	var view := get_viewport().get_visible_rect().size
@@ -263,63 +303,85 @@ func layout(pixels: Vector2, safe: Rect2, density: float) -> void:
 		_changing_density = true
 		get_viewport().oversampling_override = density
 		_changing_density = false
-	# All dimensions below are in points. Keep the system's safe area on
-	# all four sides, including landscape cutouts and the home indicator.
+	# Controls use the safe area in points. The landscape can continue
+	# underneath the cutout, including when the phone is rotated.
 	var points := (safe.size / density).floor()
 	var sx := view / pixels
 	content.scale = sx * density
-	content.position = safe.position * sx
+	content.position = (safe.position / density) * content.scale
 	content.size = points
-	var gap := 10. if points.x >= 360. else 6.
-	area = Rect2(Vector2.ONE * gap, points - Vector2.ONE * gap * 2.)
-	var width := area.size.x
-	var height := area.size.y
-	controls.position = Vector2(gap, area.end.y - 48.)
-	controls.size = Vector2(width, 48.)
-	controls.add_theme_constant_override("separation", int(gap))
-	drawer.size = points
-	sheet.size = area.size.min(Vector2(620, 860))
-	sheet.position = (points - sheet.size) * .5
-	var room := Vector2(width, height - 48. - gap)
-	var pane := room
+	_phone = minf(pixels.x, pixels.y) / density < 600.
 	_landscape = points.x > points.y
 	var wide := _landscape and _wide_map
+	var height := PHONE_BUTTON if _phone else 48
+	_size_controls(height)
+	var gap := 6. if _phone else 10.
+	var pad := 4. if _phone else gap
+	area = Rect2(Vector2.ONE * gap, points - Vector2.ONE * gap * 2.)
+	var width := area.size.x
+	controls.position = Vector2(gap, points.y - pad - height)
+	controls.size = Vector2(width, height)
+	controls.add_theme_constant_override("separation", int(gap))
+	var screen := Rect2(-safe.position / density, pixels / density)
+	drawer.position = screen.position
+	drawer.size = screen.size
+	sheet.size = area.size.min(Vector2(620, 860))
+	sheet.position = (points - sheet.size) * .5 - drawer.position
+	var room := Vector2(width, controls.position.y - gap * 2.)
+	var pane := Rect2(area.position, room)
 	info.visible = not _archive and not wide
 	mini_date.visible = wide
-	mini_date.size = Vector2(192.,36.)
 	if _landscape and not wide:
 		var col := clampf(roundf(width * .265), 222., 310.)
-		pane.x = width - col - gap
-		info.position = Vector2(gap + pane.x + gap, gap)
+		if _phone and points.x >= WIDE_COLUMN_MIN: col = 264.
+		pane.size.x = width - col - gap
+		info.position = Vector2(pane.end.x + gap, gap)
 		info.size = Vector2(col, room.y)
 	elif not _landscape:
-		# Keep the story readable while giving the remaining height to Urk.
-		var story_height := clampf(roundf(room.y * .38), 224., 302.)
-		pane.y = maxf(1., minf(width, room.y - gap - story_height))
-		info.position = Vector2(gap, pane.y + gap * 2.)
-		info.size = Vector2(width, room.y - pane.y - gap)
-	var compact := info.size.y < 380.
+		# Stable height across shots, including when the title wraps.
+		var story_height := clampf(roundf(room.y * .38), 254. if _phone else 224., 302.)
+		pane.size.y = maxf(1., room.y - gap - story_height)
+		if not _phone: pane.size.y = minf(width, pane.size.y)
+		info.position = Vector2(gap, pane.end.y + gap)
+		info.size = Vector2(width, room.y - pane.size.y - gap)
+	var compact := _phone or info.size.y < 380.
 	title.visible = not compact
 	summary.visible = compact
 	date.visible = not compact
-	elapsed.visible = not compact
-	small_elapsed.visible = info.size.x >= 278.
-	small_date.add_theme_font_size_override("font_size", 14 if info.size.x < 260. else 18)
-	directions.visible = info.size.y >= 430.
-	map.size = pane
-	map.position = Vector2.ONE * gap
-	surface.resize(pane)
+	small_date.add_theme_font_size_override("font_size", 14 if info.size.x < 260. else (17 if _phone else 18))
+	directions.visible = not _phone and info.size.y >= 430.
+	if _phone:
+		var end := pane.end
+		if not _landscape or wide: end.x = screen.end.x
+		if wide: end.y = screen.end.y
+		pane = Rect2(screen.position, end - screen.position)
+		if _landscape and not wide:
+			info.position.y = 0.
+			info.size.y = pane.end.y
+	map.position = pane.position
+	map.size = pane.size
+	_touch_map = pane
+	_touch_map.end.y = minf(pane.end.y, controls.position.y - gap)
+	safe_map = _touch_map.intersection(Rect2(Vector2.ZERO, points))
+	safe_map.position -= map.position
+	transport_bg.position = controls.position - Vector2.ONE * pad
+	transport_bg.size = controls.size + Vector2.ONE * pad * 2.
+	transport_bg.visible = _phone and wide and not _archive
+	mini_date.position = safe_map.position + Vector2(6., 6.)
+	_fit_stamp()
+	surface.resize(map.size, safe_map)
 	map_rect = map.get_global_rect()
-	credit.position = Vector2(4., map.size.y - 58.)
-	credit.size = Vector2(map.size.x - 10., 54.)
+	credit.position = Vector2(safe_map.position.x + 4., safe_map.end.y - 58.)
+	credit.size = Vector2(safe_map.size.x - 10., 54.)
 	_fit_surface()
+	map_layout_changed.emit()
 
 func _fit_surface() -> void:
 	if not is_instance_valid(app): return
 	if _archive:
 		# Keep both the reference map and the large return action reachable.
 		var screen := get_viewport().get_visible_rect().size
-		var room := Vector2(area.size.x, area.size.y - 58.) * content.scale
+		var room := Vector2(area.size.x, controls.position.y - area.position.y * 2.) * content.scale
 		var scale_factor := minf(room.x / screen.x, room.y / screen.y)
 		var origin := content.position + area.position * content.scale + (room - screen * scale_factor) * .5
 		app.interface.transform = Transform2D.IDENTITY.scaled(Vector2.ONE * scale_factor).translated(origin)
@@ -331,15 +393,15 @@ func _fit_surface() -> void:
 	app.ui.scale = zoom
 	app.ui.position = map_rect.position - app.field.position * zoom
 	if is_instance_valid(app.get("gewesten")):
-		app.gewesten.fit_mobile(map.size, mini_date.visible)
+		app.gewesten.fit_mobile(map.size, mini_date.visible, safe_map)
 	if is_instance_valid(app.get("keulen")):
-		app.keulen.fit_mobile(map.size, mini_date.visible)
+		app.keulen.fit_mobile(map.size, mini_date.visible, safe_map)
 	if is_instance_valid(app.get("dienen")):
-		app.dienen.fit_mobile(map.size, mini_date.visible)
+		app.dienen.fit_mobile(map.size, mini_date.visible, safe_map)
 	if is_instance_valid(app.get("bagger")):
-		app.bagger.fit_mobile(map.size, mini_date.visible)
+		app.bagger.fit_mobile(map.size, mini_date.visible, safe_map)
 	if is_instance_valid(app.get("vissersleed")):
-		app.vissersleed.fit_mobile(map.size, mini_date.visible)
+		app.vissersleed.fit_mobile(map.size, mini_date.visible, safe_map)
 
 func _process(_delta: float) -> void:
 	if OS.has_feature("ios"): _resize_if_needed()
@@ -355,13 +417,46 @@ func _resize_if_needed() -> void:
 	if _last_size != size or r != _last_bounds or _last_scale != maxf(1.,DisplayServer.screen_get_scale()):
 		_resize()
 
+func _fit_stamp() -> void:
+	var font := mini_date.get_theme_font("font")
+	var pt := mini_date.get_theme_font_size("font_size")
+	var width := ceilf(font.get_string_size(mini_date.text, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x)
+	mini_date.size = Vector2(minf(width + 16., safe_map.size.x - 12.), 36.)
+
 func _header_shows(caption: String) -> bool:
 	# In narrow landscape the interval is only available in the story.
 	var interval := small_elapsed if summary.visible else elapsed
 	if interval.is_visible_in_tree() and interval.text == caption: return true
 	var stamp := small_date if summary.visible else date
 	if not stamp.is_visible_in_tree(): return false
-	return stamp.text == caption or (caption.is_valid_int() and stamp.text == caption + " n.Chr.")
+	return stamp.text.nocasecmp_to(caption) == 0 or (caption.is_valid_int() and stamp.text == caption + " n.Chr.")
+
+func _update_dates(future: bool) -> void:
+	var year: String = app.interface.date_label.text
+	var cue: String = app.evidence.text
+	var parallel := cue.begins_with("INTUSSEN · ")
+	# A tour shot can span decades while the text describes one event.
+	# Keep the slider's exact map date when exploring the atlas freely.
+	if not future and app.journey != app.Leg.OFF and app.beeld >= 0:
+		if parallel:
+			year = "Intussen · " + cue.trim_prefix("INTUSSEN · ")
+		elif _phone and cue.is_valid_int() and year.trim_suffix(" n.Chr.").is_valid_int():
+			year = cue + (" n.Chr." if year.ends_with(" n.Chr.") else "")
+	var stamp := year + " · toekomstbeeld" if future else year
+	if date.text != stamp:
+		date.text = stamp
+		mini_date.text = stamp
+		_fit_stamp()
+		small_date.text = year + " · scenario" if future else year
+		date.add_theme_font_size_override("font_size", 17 if stamp.length() > 17 else 22)
+	var detail: String = app.presentation.elapsed.text
+	var useful := not detail.is_empty() and detail != "Intussen" and not (_phone and detail.ends_with("jaar verstreken"))
+	elapsed.text = detail
+	small_elapsed.text = detail
+	elapsed.visible = not summary.visible and useful
+	small_elapsed.visible = info.size.x >= 278. and useful
+	category.text = cue
+	category.visible = not cue.is_empty() and not _header_shows(cue)
 
 func tick() -> void:
 	if not is_instance_valid(app): return
@@ -372,6 +467,7 @@ func tick() -> void:
 		_first = false
 		info.visible = not archive and not (_landscape and _wide_map)
 		map.visible = not archive
+		transport_bg.visible = _phone and mini_date.visible and not archive
 		menu.visible = not archive
 		back.visible = archive
 		_fit_surface()
@@ -384,22 +480,13 @@ func tick() -> void:
 	if scenario.visible: scenario.set_value_no_signal(app.board.morgen.seconds)
 	play.text = app.play.text
 	if archive: return
-	var year: String = app.interface.date_label.text
-	var stamp := year + " · toekomstbeeld" if future else year
-	if date.text != stamp:
-		date.text = stamp
-		mini_date.text = stamp
-		# The compact header shares its row with the Atlas button.
-		small_date.text = year + " · scenario" if future else year
-		date.add_theme_font_size_override("font_size", 17 if stamp.length() > 17 else 22)
-	elapsed.text = app.presentation.elapsed.text
-	small_elapsed.text = elapsed.text
+	_update_dates(future)
 	var above: bool = app.board.overhead if app.board.visible else app.field.angle == "top"
 	angle.text = "Schuin" if above else "Boven"
 	credit.visible = app.board.visible and app.board.in_works and app.board.buurten.is_visible_in_tree() and app.board.camera.get_cull_mask_value(19)
 	if credit.visible:
 		var caption: String = app.board.buurten.CREDIT
-		if map.size.x < 390.: caption = caption.replace("  ·  ", "\n")
+		if safe_map.size.x < 390.: caption = caption.replace("  ·  ", "\n")
 		if app.board.buurten.detail: caption = "© 3DBAG by tudelft3d and 3DGI\n" + caption
 		credit.text = caption
 	var story: String = app.topic.text
@@ -407,8 +494,6 @@ func tick() -> void:
 		story_scroll.scroll_vertical = 0
 		_last_story = story
 		_last_body = app.intro.text
-	category.text = app.evidence.text
-	category.visible = not category.text.is_empty() and not _header_shows(category.text)
 	heading.text = story
 	description.text = app.intro.text
 
@@ -421,7 +506,7 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventScreenTouch or event is InputEventScreenDrag): return
 	var touch = event.duplicate()
 	touch.position = (event.position - content.position) / content.scale
-	var result: Dictionary = gestures.feed(touch, Rect2(map.position, map.size))
+	var result: Dictionary = gestures.feed(touch, _touch_map)
 	if not result.handled: return
 	get_viewport().set_input_as_handled()
 	if not is_zero_approx(result.drag.x):

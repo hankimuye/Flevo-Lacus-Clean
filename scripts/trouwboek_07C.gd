@@ -4,7 +4,7 @@ extends Control
 const INKT:=Color("193642")
 const PAPIER:=Color("fff6da")
 const GOUD:=Color("bf9050")
-var mobiel:Control
+var mobiel
 
 func _ready()->void:
 	mouse_filter=MOUSE_FILTER_IGNORE
@@ -12,17 +12,21 @@ func _ready()->void:
 	hide()
 	visibility_changed.connect(formaat)
 	get_parent_control().resized.connect(formaat)
-	if mobiel:mobiel.resized.connect(formaat)
+	if mobiel:mobiel.map_layout_changed.connect(formaat)
 
 func formaat()->void:
 	if not is_visible_in_tree():return
 	# Het kaartvlak wordt op een telefoon soms in één richting uitgerekt.
 	var kaart:=get_parent_control()
-	var vlak:=mobiel.size if mobiel else kaart.size
+	var vlak:Vector2=mobiel.map.size if mobiel else kaart.size
 	if vlak.x<=0. or vlak.y<=0.:return
-	var factor:=minf(vlak.x*.37/size.x,vlak.y*(.36 if mobiel else .33)/size.y)
+	var vrij:Rect2=mobiel.safe_map if mobiel else Rect2(Vector2.ZERO,vlak)
+	var factor:=minf(vrij.size.x*.37/size.x,vrij.size.y*(.36 if mobiel else .33)/size.y)
+	var hoek:=vrij.position+vrij.size*Vector2(.98,.145)-Vector2(size.x*factor,0.)
+	if mobiel and mobiel.mini_date.visible and Rect2(hoek,size*factor).intersects(mobiel.mini_date.get_rect()):
+		hoek.y=mobiel.mini_date.get_rect().end.y+6.
 	scale=kaart.size/vlak*factor
-	position=Vector2(kaart.size.x*.98-size.x*scale.x,kaart.size.y*.145)
+	position=hoek*kaart.size/vlak
 
 func _vlak(punten:Array,kleur:Color)->void:
 	var vorm:=PackedVector2Array()

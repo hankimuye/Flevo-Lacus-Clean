@@ -20,6 +20,23 @@ func _layout(points: Vector2i, top := 0, bottom := 0) -> void:
 	await process_frame
 	await process_frame
 
+func _check_tour() -> void:
+	# Check the actual paragraphs, including longer titles and changes
+	# in the number of date lines, at both orientations of the same phone.
+	for portrait in [true, false]:
+		root.size = Vector2i(1206,2622) if portrait else Vector2i(2622,1206)
+		await process_frame
+		var safe := Rect2(0,186,1206,2334) if portrait else Rect2(186,0,2250,1143)
+		ios.layout(Vector2(root.size), safe, 3.)
+		var frame: Rect2 = ios.map_rect
+		for shot in app.reis.shots:
+			app._seek_trip(app._ijsduur + shot.at + shot.seconds * .45)
+			for i in 4: await process_frame
+			_check(ios.heading.text == shot.copy[1] and ios.description.text == shot.copy[2]
+					and not ios.story_scroll.get_v_scroll_bar().visible and ios.map_rect == frame,
+					"Read full text at %s · %s" % [root.size, shot.copy[1]])
+		print("Checked ", app.reis.shots.size(), " shots at ", root.size)
+
 func _run() -> void:
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	app = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
@@ -58,5 +75,25 @@ func _run() -> void:
 	await process_frame
 	_check(ios.category.is_visible_in_tree() and ios.category.text == "VROEG HOLOCEEN"
 			and ios.heading.text == "Het dal van de Oer-Vecht", "Keep the era alongside the year")
+	ios._home()
+	app._toggle_journey()
+	var checked := 0
+	var frame: Rect2 = ios.map_rect
+	for shot in app.reis.shots:
+		if shot.copy[1] not in ["De familie Zoudenbalch", "Vis te koop"]: continue
+		app._seek_trip(app._ijsduur + shot.at + shot.seconds * .45)
+		app._pause()
+		for i in 6: await process_frame
+		checked += 1
+		var expected := "1479 n.Chr." if shot.copy[1] == "De familie Zoudenbalch" else "Intussen · 1905"
+		_check(ios.small_date.text == expected and not ios.category.is_visible_in_tree()
+				and not ios.small_elapsed.is_visible_in_tree(), "One event date for " + shot.copy[1])
+		_check(ios.map_rect == frame and ios.heading.text == shot.copy[1]
+				and ios.description.text == shot.copy[2] and not ios.story_scroll.get_v_scroll_bar().visible,
+				"Stable map and complete paragraph for " + shot.copy[1])
+		print("Phone ", ios.small_date.text, " · ", ios.heading.text, " map ", ios.map.size,
+				" body ", ios.description.size, " reading area ", ios.story_scroll.size)
+	_check(checked == 2, "Both phone examples exercised")
+	if "--full-tour" in OS.get_cmdline_user_args(): await _check_tour()
 	print("iOS caption failures: ", failures)
 	quit(1 if failures else 0)

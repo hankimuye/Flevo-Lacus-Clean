@@ -112,7 +112,10 @@ func _ready()->void:
 	board.add_child(dienen)
 	board.add_child(bagger)
 	board.add_child(vissersleed)
-	if is_instance_valid(ios_viewer):trouwboek.mobiel=ios_viewer.map
+	if is_instance_valid(ios_viewer):
+		# Rotating can move the safe bounds without resizing the full map.
+		ios_viewer.map_layout_changed.connect(_illustratie.queue_redraw)
+		trouwboek.mobiel=ios_viewer
 	board.add_child(trouwboek)
 	layers.areas.toggled.connect(_kies_gewesten)
 	presentation.hud.visibility_changed.connect(_gewesten_formaat)
@@ -978,14 +981,15 @@ func _voorbeeld(lens:String,elapsed:float,begin:=0.)->void:
 const OTTO_CAPTION:="Otto I · reconstructie"
 
 func _voorbeeld_kader()->Rect2:
-	var pane:=_illustratie.size
 	var mobile:=is_instance_valid(ios_viewer)
+	var safe:Rect2=ios_viewer.safe_map if mobile else Rect2(Vector2.ZERO,_illustratie.size)
+	var pane:=safe.size
 	# Keep desktop controls free below the map. On iOS the transport
 	# lives outside the map, and the wide-view date is at top left.
-	var bottom:=pane.y-(8. if mobile else 62.)
+	var bottom:=safe.end.y-(8. if mobile else 62.)
 	if _kaartje=="mela":
 		var width:=minf(336.,pane.x-24.)
-		var left:=floorf((pane.x-width)*.5) if mobile else 12.
+		var left:=safe.position.x+floorf((pane.x-width)*.5) if mobile else 12.
 		return Rect2(left,bottom-74.,width,74.)
 	var extent:=Vector2(140.,148.)
 	if _kaartje=="otto":
@@ -995,7 +999,12 @@ func _voorbeeld_kader()->Rect2:
 		extent=Vector2(side+8.,side+(44. if side<caption_width else 30.))
 	elif mobile:
 		extent*=clampf(minf(pane.y*.4/148.,pane.x*.32/140.),.72,1.)
-	if mobile:return Rect2(Vector2(pane.x-8.-extent.x,8.),extent)
+	if mobile:
+		var frame:=Rect2(Vector2(safe.end.x-8.-extent.x,safe.position.y+8.),extent)
+		var stamp:Label=ios_viewer.mini_date
+		if stamp.visible and frame.intersects(stamp.get_rect()):
+			frame.position.y=stamp.get_rect().end.y+6.
+		return frame
 	return Rect2(Vector2(12.,bottom-extent.y),extent)
 
 func _teken_voorbeeld()->void:

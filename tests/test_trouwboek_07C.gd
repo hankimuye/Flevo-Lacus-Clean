@@ -14,6 +14,7 @@ func _past()->bool:
 	if is_instance_valid(ios):
 		var punten:Vector2=vak.size/ios.content.scale
 		if not ios.map_rect.encloses(vak) or absf(punten.aspect()-blad.size.aspect())>.005:return false
+		if not ios.content.get_global_rect().grow(.1).encloses(vak):return false
 		return punten.x>=90. and not (ios.mini_date.visible and vak.intersects(ios.mini_date.get_global_rect()))
 	if vak.size.x<190. or not vak.size.is_equal_approx(blad.size*vak.size.x/blad.size.x):return false
 	if app.presentation.active:return not (vak.intersects(app.presentation.tools.get_global_rect()) or vak.intersects(app.presentation.card.get_global_rect()))
@@ -42,7 +43,10 @@ func _run()->void:
 			var tijd:float=app.travel_seconds
 			root.size=maat*2
 			await flush()
-			ios.layout(Vector2(root.size),Rect2(Vector2.ZERO,Vector2(root.size)),2.)
+			var veilig:=Rect2(Vector2.ZERO,Vector2(maat))
+			if maat.x==390:veilig=Rect2(0,47,390,763)
+			if maat.x==844:veilig=Rect2(47,0,750,369)
+			ios.layout(Vector2(root.size),Rect2(veilig.position*2.,veilig.size*2.),2.)
 			await flush()
 			check(_past(),"Inzet op het mobiele kaartvlak "+str(maat))
 			if maat.x>=390 and maat.y>=390:
@@ -51,6 +55,11 @@ func _run()->void:
 				ios._toggle_wide()
 				await flush()
 				check(_past(),"Datum vrij bij brede kaart "+str(maat))
+				if maat.x==844:
+					var rechts:float=app.trouwboek.get_global_rect().end.x
+					ios.layout(Vector2(root.size),Rect2(94,0,1594,738),2.)
+					await flush()
+					check(_past() and app.trouwboek.get_global_rect().end.x>rechts,"Titelblad volgt gewijzigde schermrand")
 				ios._toggle_wide()
 		print("Trouwboek mobiel 07C: %d passed, %d failed"%[passed,failed])
 		quit(1 if failed else 0)

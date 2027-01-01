@@ -20,6 +20,7 @@ var labels:={}
 var expanded:=false
 var compact:=false
 var _pane:=Vector2.ZERO
+var _safe:=Rect2()
 var _date_above:=false
 var _zoom:=1.
 var _origin:=Vector2.ZERO
@@ -36,9 +37,10 @@ func _ready()->void:
 	else:get_viewport().size_changed.connect(formaat)
 	hide()
 
-func fit_mobile(pane:Vector2,date_above:bool)->void:
-	if pane==_pane and date_above==_date_above:return
+func fit_mobile(pane:Vector2,date_above:bool,safe:Rect2)->void:
+	if pane==_pane and date_above==_date_above and safe==_safe:return
 	_pane=pane
+	_safe=safe
 	_date_above=date_above
 	formaat()
 
@@ -47,19 +49,20 @@ func formaat()->void:
 	var host:=get_parent_control()
 	var field:=host.size if host else get_viewport_rect().size
 	var mobile:=_pane.x>0. and _pane.y>0.
-	var pane:=_pane if mobile else field
+	var safe:=_safe if mobile else Rect2(Vector2.ZERO,field)
 	var top:=field.y*.119 if expanded else 62.
 	var bottom:=field.y*.17 if expanded else 65.
 	if mobile:
 		top=48. if _date_above else 6.
 		bottom=6.
-	var room:=pane-Vector2(12.,top+bottom)
+	var room:=safe.size-Vector2(12.,top+bottom)
 	if room.x<=0. or room.y<=0.:return
 	compact=mobile and (room.x<670. or room.y<335.)
 	_layout_content(room)
 	var factor:=minf(room.x/size.x,room.y/size.y)
-	scale=field/pane*factor
-	position=(Vector2(6.,top)+(room-size*factor)*.5)*field/pane
+	var to_field:=field/_pane if mobile else Vector2.ONE
+	scale=to_field*factor
+	position=(safe.position+Vector2(6.,top)+(room-size*factor)*.5)*to_field
 	queue_redraw()
 
 func _layout_content(room:Vector2)->void:

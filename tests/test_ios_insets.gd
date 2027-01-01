@@ -14,7 +14,9 @@ func fits(key: String) -> bool:
 		return false
 	if not canvas.get_global_rect().is_equal_approx(shell.map_rect) or not canvas.get_global_transform().get_scale().is_equal_approx(shell.content.get_global_transform().get_scale()):
 		return false
-	if not Rect2(Vector2.ZERO, shell.map.size).encloses(box):
+	if not Rect2(Vector2.ZERO, shell.map.size).encloses(box) or not shell.safe_map.encloses(box):
+		return false
+	if not shell.content.get_global_rect().grow(.1).encloses(canvas.get_global_transform() * box):
 		return false
 	if shell.mini_date.visible and shell.mini_date.get_rect().intersects(box):
 		return false
@@ -60,6 +62,11 @@ func run() -> void:
 				shell._toggle_wide()
 				await settle()
 				check(fits(entry[1]), "%s with large map at %s" % [entry[1],dims])
+				if dims.x == 874:
+					# Same full screen, different safe rectangle after rotation.
+					shell.layout(Vector2(root.size), Rect2(0,0,2436,1143),3.)
+					await settle()
+					check(fits(entry[1]), "%s with one landscape inset" % entry[1])
 				shell._toggle_wide()
 		shell._home()
 		await settle()
