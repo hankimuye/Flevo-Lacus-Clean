@@ -1,6 +1,7 @@
 extends "res://scripts/landschap_05Z.gd"
 
 const Reis=preload("res://scripts/reis_07C.gd")
+const Startscherm=preload("res://scripts/startscherm_07C.gd")
 const Gewesten=preload("res://scripts/gewesten_07C.gd")
 # Map and story bookmarks share a shot with the tour, including its text,
 # lens and reading time. These dates each identify a single shot start.
@@ -49,8 +50,20 @@ var _illustratie:=Control.new()
 var _illustratie_tijd:=0.
 
 func _ready()->void:
+	# Only the application launch owns the window. An atlas instantiated
+	# inside a different scene must not take over its host's display.
+	var title:Startscherm
+	if get_tree().current_scene==self:
+		title=Startscherm.new()
+		var mode:=process_mode
+		process_mode=Node.PROCESS_MODE_DISABLED
+		add_child(title)
+		await title.before_build()
+		process_mode=mode
 	super._ready()
-	if not unified or not board.view_ready:return
+	if not unified or not board.view_ready:
+		if title:title.queue_free()
+		return
 	reis.build(board)
 	_deelreizen={
 		RAMPJAAR:{"date":Reis.STORM,"start":reis.ramp_start,"end":reis.ramp_eind,
@@ -83,6 +96,9 @@ func _ready()->void:
 	layers.areas.toggled.connect(_kies_gewesten)
 	presentation.hud.visibility_changed.connect(_gewesten_formaat)
 	_feedback()
+	if title:
+		move_child(title,-1)
+		await title.after_build()
 
 func _gewesten_formaat()->void:
 	for kaart in [keulen,dienen,vissersleed]:

@@ -2,9 +2,9 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en loopt via het Urk van nu door naar een mogelijk toekomstbeeld voor 2040.
 
-**Godot-testversie 07C-13** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Godot-testversie 07C-14** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-Bij het starten verschijnt het nieuwe titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht**. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
+Na **F5** blijft het titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht** zichtbaar terwijl de atlas de kaart opbouwt. Zodra de kaart verschijnt, kun je de reis starten. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
 
 **De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 84 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
 

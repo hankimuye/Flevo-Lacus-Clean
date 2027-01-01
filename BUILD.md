@@ -17,7 +17,7 @@ Open [het bronnenpaneel](scripts/source_credits.gd) in Godot. Wijzig de kop van 
 
 | Onderdeel | Begin hier |
 | --- | --- |
-| Icoon en opstartscherm | [Projectinstellingen](project.godot), [vierkant icoon](assets/flevo_lacus_icon.png) en [titelbeeld](assets/flevo_lacus_splash.png) |
+| Icoon en opstartscherm | [Projectinstellingen](project.godot), [vierkant icoon](assets/flevo_lacus_icon.png), [titelbeeld](assets/flevo_lacus_splash.png) en [weergave tijdens het laden](scripts/startscherm_07C.gd) |
 | Opstarten en kaartbestanden | [project.godot](project.godot) en [map_packs.gd](scripts/map_packs.gd) |
 | Hoofdscène en menu | [landschap_05Z.tscn](landschap_05Z.tscn) en [landschap_05Z.gd](scripts/landschap_05Z.gd) |
 | Camera en tijd | [camera_orbit.gd](scripts/camera_orbit.gd) en [presentatie_05Z.gd](scripts/presentatie_05Z.gd) |
@@ -57,6 +57,7 @@ De opdracht vervangt de bijbehorende archieven en [index](maps/index.json) en co
 Voer na de import vanuit de projectmap de belangrijkste controles uit.
 
 ```sh
+godot --headless --path . --script res://tests/test_startscherm_07C.gd res://landschap_05Z.tscn
 godot --headless --path . --script res://tests/test_viewer_06A.gd
 godot --headless --path . --script res://tests/test_landscape_05H.gd
 godot --headless --path . --script res://tests/test_oost_06X2.gd
@@ -75,6 +76,8 @@ godot --headless --path . --script res://tests/test_ios_viewer.gd -- --ios-previ
 ```
 
 De leestijdtest doorloopt **Kort overzicht** via het periodemenu en start de volledige reis met **Afspelen**. De test vergelijkt alle scènes na de ijstijd met het draaiboek. De richttijd bij 1× is vier seconden om je te oriënteren plus de leestijd bij 150 woorden per minuut, met een minimum van tien seconden. Bij een nieuwe titel of alinea begint de meting opnieuw. De test controleert ook of de vier mammoeten en drie rendieren minstens twintig seconden samen goed in beeld zijn. Voer de test opnieuw uit na aanpassingen aan teksten, camerabewegingen of de tijdlijn.
+
+De opstarttest volgt de hoofdscène vanaf het eerste venster. Controleer ook met **F5** op de Mac of het titelbeeld tot de eerste kaart zichtbaar blijft en of de ondertitel bij een andere venstergrootte helemaal in beeld past. De laadtijd telt mee voor de minimale weergavetijd van twee seconden.
 
 De controle van het [exportpakket](MACOS.md) test daarnaast of alle kaartarchieven en vermeldingen de export hebben gehaald. Een visuele proef op het doelapparaat blijft nodig. Controleer met name de oude kerk, het sluiten van de polderdijk, de haven en de oostelijke wijken. Vergelijk bij **Heden** ook de twee standen van **B**.
 
