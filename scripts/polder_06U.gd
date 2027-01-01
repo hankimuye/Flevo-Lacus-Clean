@@ -76,6 +76,8 @@ var greeting:=preload("res://scripts/handdruk_06V.gd").new()
 var cutter:MeshInstance3D
 var quay:MeshInstance3D
 var dredger:MeshInstance3D
+var baggerdek:=preload("res://scripts/baggerdek_07C.gd").new()
+var baggerseconden:=-1.
 var hopper:MeshInstance3D
 var lighter:MeshInstance3D
 var tug:MeshInstance3D
@@ -133,6 +135,7 @@ func install(b)->void:
 	cutter=_add(Fishing.build())
 	quay=_add(Fishing.quay())
 	dredger=_add(Works.dredger())
+	baggerdek.install(dredger)
 	hopper=_add(Works.barge())
 	lighter=_add(hopper.mesh)
 	tug=_add(Works.tug())
@@ -228,6 +231,8 @@ func _port(b,t:float,k:float,s:float)->void:
 	var fleet:=_ramp(1936.97,1937.2,t)*(1.-_ramp(1938.19,1938.9,t))*k
 	a._move(dredger,Vector2(478.,271.),.37,fleet,0.)
 	a._move(hopper,Vector2(479.,280.5),.36,fleet,0.)
+	if dredger.visible:
+		baggerdek.turn(baggerseconden if baggerseconden>=0. else s-15.,fleet>.96)
 	_tow(b,fleet*(1.-_ramp(25.,26.5,s)),s)
 	# A short part of the voyage from the harbour to open water. Stay
 	# between the arms. These silhouettes are not a census of the fleet.
@@ -308,6 +313,7 @@ func clear()->void:
 	dusk=0.
 	lesson=false
 	station_on=false
+	baggerseconden=-1.
 	pompseconden=-1.
 	hide()
 
@@ -350,7 +356,7 @@ func story(t:float)->Array:
 	if t<1935.25:return ["URK","De helling van Roos","Tegenover de havenmond ligt de werf van de familie Roos. Al in 1840 legde Jelle Roos hier drie hellingbanen aan. De timmerlieden trekken botters op het droge om de naden tussen de planken te dichten."]
 	if t<1936.2:return ["URK","Een kotter aan de kade","Tussen de botters ligt een kotter. Zo’n vissersschip heeft een stuurhuis en vaart op de motor. Veel Urkers gebruiken nog een botter met een motor én zeilen."]
 	if t<1937.:return ["URK","De Werkhaven","Ten oosten van de vissershaven begint in 1936 de aanleg van de Werkhaven. Hier kunnen de schepen van de dijkbouwers schuilen en materiaal ophalen."]
-	if t<1938.16:return ["WERKHAVEN","Emmers boven het water","Een baggermolen haalt met een ketting vol emmers grond van de bodem. Via een goot komt de grond in een bak. Een sleepboot trekt zo’n volle bak naar het werk."]
+	if t<1938.16:return ["WERKHAVEN","De baggermolen","Emmers aan een ketting scheppen keileem van de bodem. Bovenaan kantelen ze. Via een goot glijdt de keileem in een bak. Een sleepboot trekt die naar de dijk."]
 	if t<1939.71:return ["IJSSELMEER","Van twee kanten","Vanaf Lemmer en Urk leggen arbeiders de dijk aan. Ook Urker vissers werken mee. De opening tussen de twee uiteinden wordt steeds smaller."]
 	if t<NORTH:return ["WESTERMEERDIJK","De laatste meters","Een drijvende kraan laat met een grijper keileem in het gat vallen. De taaie grond helpt het water tegen te houden. Tussen Urk en Schokland ligt nog open water."]
 	if t<1939.756:return ["WESTERMEERDIJK","3 oktober 1939","De dijk is dicht. Op een plank boven de laatste kuil geven de burgemeesters van Urk en Lemsterland elkaar een hand. Nu kun je van Urk naar Friesland lopen."]

@@ -8,6 +8,14 @@ De [hoogtegegevens van het project](../../data_terrain_05J/manifest.json) dienen
 
 Rond de Ketelbrug en langs de dijken van de Noordoostpolder kan het regionale raster met vakken van 64 meter een smalle blauwe strook achter een dijk geven. Na het droogvallen volgt de grens van land en water daar de bouwlijn van de dijk. Bij Urk blijven de sluis, de haven en de Urkervaart open. Bij de overgang naar de volgende kaart neemt die kaart de oever weer over.
 
+## De baggermolen
+
+In het [Polygoonjournaal uit 1939](https://www.openbeelden.nl/media/27585/Urk_is_geen_eiland_meer.nl) zie je hoe baggermolens bij Urk en Lemmer keileem winnen voor de dijk. De scène bij de Werkhaven in 1937 is een reconstructie van dit werk tijdens de aanleg van de dijk tussen 1937 en 1939. De precieze plek van de molen is gekozen om de samenhang met de haven en de dijk te laten zien.
+
+De emmers zitten aan één doorlopende ketting. Ze scheppen onder water keileem op en gaan langs de bovenkant van de ladder omhoog. Bij de bovenste trommel kantelen ze. De keileem valt in een stortbak en glijdt via een goot in een transportbak die langszij ligt. De lege emmers gaan onder de ladder terug naar de bodem. De werking volgt de [uitleg van de Vereniging van Waterbouwers](https://www.waterbouw.nl/wat-is-waterbouw/informatiemateriaal-waterbouw/emmerbaggermolen).
+
+In de doorsnede staan de goot en de transportbak in hetzelfde vlak als de ketting. We tonen minder en grotere emmers en versnellen de beweging. Zo kun je de emmer met de gele rand in 9,6 seconden één keer helemaal rond zien gaan.
+
 ## De pomp en de brug
 
 De Noordoostpolder gold op 9 september 1942 als droog. Bij Urk kwam de eerste stoommachine op 2 november van dat jaar in bedrijf. Het gemaal houdt ook daarna het water op peil. De doorsnede laat één pomp zien. De verticale as drijft een waaier aan die het water uit de laaggelegen Urkervaart naar het hogere IJsselmeer stuwt. De pijlen geven de stroomrichting aan. Hoogteverschil, draaisnelheid en buizen zijn vereenvoudigd.

@@ -149,6 +149,7 @@ func _run()->void:
 			54:check(board.precinct.phase_pair.x==7. and board.precinct.phase_pair.z==0.,"New basin before the dredger arrives")
 			72:
 				tow=chapter.tug.position
+				check(app.bagger.is_visible_in_tree() and app.bagger.tekst==app.intro.text,"Polder chapter includes the cutaway")
 				check(chapter.pit.visible and chapter.dredger.visible and chapter.hopper.visible and chapter.tug.visible and not chapter.hall.visible,"Work harbour, dredger and excavation")
 			84:check(chapter.tug.position.z>tow.z and chapter.tug.position.z>chapter.lighter.position.z and board.surface.get_shader_parameter("fishing_wake").w>0.,"Moving tug leads the barge")
 			116:check(not chapter.visible and partial("urk_lemmer") and partial("nop_south") and board.water.y==0.,"Regional overview with open dikes")
@@ -207,7 +208,10 @@ func _run()->void:
 	for id in app.POLDER_DATES:
 		if id==app.PLAY_POLDER:continue
 		await work_book(id)
-		check(not app.work_playing and chapter.lesson and absf(board.year-app.POLDER_DATES[id])<.00001,"Menu date "+str(id))
+		if id==app.U_MOLEN:
+			check(app.work_playing and chapter.lesson and app._deel_id==id and absf(board.year-1937.04)<.00001,"The dredger opens its own animated visit")
+		else:
+			check(not app.work_playing and chapter.lesson and absf(board.year-app.POLDER_DATES[id])<.00001,"Menu date "+str(id))
 		check(app.topic.text==chapter.story(board.year)[1] and app.intro.text==chapter.story(board.year)[2],"Side text "+str(id))
 	await work_book(app.U_BEGIN)
 	app._orient(.62)

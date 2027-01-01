@@ -9,6 +9,12 @@ extends RefCounted
 ## Units are drawing metres. Hull centred on X, bow +X, water at y = 0.
 const Ship=preload("res://scripts/kogge_06L.gd")
 const HOOK:=Vector3(17.,13.,0.)
+# Shared by the hull, the moving chain and the falling clay.
+const HEAD:=Vector3(1.65,9.67,0.)
+const FOOT:=Vector3(18.95,-3.78,0.)
+const INLET:=Vector3(-.72,8.48,.59)
+const THROAT:=.71
+const OUTLET:=Vector3(-.26,2.95,9.50)
 
 static func dredger()->ArrayMesh:
 	var s:=Works.new()
@@ -212,52 +218,40 @@ class Works:
 			var foot:=Vector3(1.9,1.38,2.14*s)
 			var top:=Vector3(1.42,11.48,1.7*s)
 			rod(foot,top,.235,RUST,4)
-			rod(top,Vector3(-3.84,1.38,s*2.54),.201,RUST,4)
+			# Brace the headframe above the chute, clear of the stream.
+			rod(top,Vector3(-1.85,9.49,s*1.79),.201,RUST,4)
 			rod(top,crown,.056,CABLE)
 			rod(top,Vector3(-15.88,1.43,s*3.98),.052,CABLE)
 			var box:=Vector3(9.24,1.66,s*2.81)
 			timber(box,Vector3(2.,.55,1.87),STEEL)
 			rod(box+Y*.75-Z*.74,box+Y*.75+Z*.74,.53,CABLE,8)
 			# Port and starboard chutes over the open hopper barges.
-			var a:=Vector3(-.26,8.48,.59*s)
-			var b:=Vector3(-.26,2.95,9.50*s)
-			var edge:=X*.98
-			panel(a+edge,b+edge,b-edge,a-edge,Y,Color("7a6455"))
+			var a:=INLET*Vector3(1.,1.,s)
+			var b:=OUTLET*Vector3(1.,1.,s)
+			var upper:=X*THROAT
+			var lower:=X*.98
+			panel(a+upper,b+lower,b-lower,a-upper,Y,Color("514748"))
 			for t:float in [-1.,1.]:
-				var u:=a+edge*t
-				var v:=b+edge*t
-				panel(u,v,v+Y*.68,u+Y*.68,edge*t,STEEL)
+				var u:=a+upper*t
+				var v:=b+lower*t
+				panel(u,v,v+Y*.68,u+Y*.68,X*t,STEEL)
 				rod(u+Y*.68,v+Y*.68,.084,OCHRE,4)
 				rod(v+Y*.65,Vector3(u.x,11.,s*1.65),.043,CABLE)
 			rod(Vector3(-1.45,11.12,s*1.64),Vector3(1.41,11.12,s*1.64),.18,STEEL,4)
 			rod(Vector3(-1.45,11.12,s*1.64),Vector3(-3.84,1.38,s*2.54),.151,RUST,4)
 		rod(Vector3(13.7,9.31,-1.65),Vector3(13.7,9.31,1.65),.369,STEEL,8)
 		timber(Vector3(.25,11.44,0.),Vector3(4.03,.26,4.03),TEAL)
-		var head_at:=Vector3(1.65,9.67,0.)
-		var bottom:=Vector3(18.95,-3.78,0.)
-		var axis:=(head_at-bottom).normalized()
-		var normal:=axis.cross(Z)
+		# The top tumbler tips each bucket into a receiver. A sloping
+		# diverter plate feeds the chute on the side where the barge lies.
+		var edge:=X*THROAT
+		var lip:=INLET-Z*(2.*INLET.z)+Y*.74
+		panel(lip-edge,lip+edge,INLET+edge,INLET-edge,Y,STEEL)
 		for side:float in [-1.,1.]:
-			lattice(bottom+Z*.73*side,head_at+Z*.73*side,1.16,.138,19)
-			rod(head_at+Z*.74*side,head_at+Z*1.96*side,.94,STEEL,10)
-			rod(head_at+Z*1.94*side,head_at+Z*2.05*side,.42,OCHRE,8)
-		# Loaded cups ascend on top. Empty cups return below the girder.
-		for i in 17:
-			var a:=bottom.lerp(head_at,(i+.55)/17.)
-			if a.y< -1.35:continue
-			for side:float in [-1.,1.]:
-				var p:=a+normal*.56*side
-				var q:=p+normal*.61*side-axis*.44*side
-				var rim:=Z*.59
-				var lip:=p+axis*.47*side
-				var high:=q+axis*.87*side
-				panel(q-rim,q+rim,high+rim,high-rim,normal*side,STEEL)
-				panel(q-rim,q+rim,p+rim,p-rim,-axis*side,STEEL)
-				for v:float in [-1.,1.]:
-					var e:=rim*v
-					panel(p+e,q+e,high+e,lip+e,e,STEEL)
-				rod(high-rim,high+rim,.055,OCHRE,4)
-				if side>0.:panel(high-rim,high+rim,lip+rim,lip-rim,axis,TILL)
+			lattice(FOOT+Z*.73*side,HEAD+Z*.73*side,1.16,.138,19)
+			var a:=INLET+edge*side
+			var b:=lip+edge*side
+			panel(a,b,b+Y*.44,a+Y*.68,X*side,STEEL)
+			rod(a+Y*.68,b+Y*.44,.072,OCHRE,4)
 		hand(Vector3(6.1,1.39,3.36),.44)
 		hand(Vector3(-8.35,1.39,-3.69),1.37)
 

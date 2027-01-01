@@ -23,6 +23,7 @@ const KORT_OVERZICHT:=280266
 var vissersleed:=preload("res://scripts/vissersleed_07C.gd").new()
 var _deelreizen:={}
 var _deel_id:=-1
+var bagger:=preload("res://scripts/baggermolen_07C.gd").new()
 var dienen:=preload("res://scripts/dienen_kaart_07C.gd").new()
 var _kort_begin:=-1.
 var _kort_eind:=-1.
@@ -83,8 +84,10 @@ func _ready()->void:
 		if shot.lens=="vikingen":
 			_deelreizen[VIKINGEN]={"date":shot.start,"start":shot.at,"end":shot.at+shot.seconds,
 				"title":"9e eeuw · Een Vikingschip op het Almere","left":"Begin","right":"Einde"}
-		if shot.start==OLD_TIMES[0][1]:
-			_kaart_start=shot.at
+		if shot.start==OLD_TIMES[0][1]:_kaart_start=shot.at
+		if shot.lens=="bagger":
+			_deelreizen[U_MOLEN]={"date":shot.start,"start":shot.at,"end":shot.at+shot.seconds,
+				"title":"1937 · De baggermolen in werking","left":"Werkhaven","right":"Dijk"}
 			break
 	_perioden()
 	# Range.share propagates the value but not the start/end of a drag.
@@ -101,6 +104,7 @@ func _ready()->void:
 	field.add_child(gewesten)
 	field.add_child(keulen)
 	board.add_child(dienen)
+	board.add_child(bagger)
 	board.add_child(vissersleed)
 	if is_instance_valid(ios_viewer):trouwboek.mobiel=ios_viewer.map
 	board.add_child(trouwboek)
@@ -112,7 +116,7 @@ func _ready()->void:
 		await title.after_build()
 
 func _gewesten_formaat()->void:
-	for kaart in [keulen,dienen,vissersleed]:
+	for kaart in [keulen,dienen,vissersleed,bagger]:
 		kaart.expanded=presentation.active
 		kaart.formaat()
 	gewesten.expanded=presentation.active
@@ -206,6 +210,7 @@ func _process(delta:float)->void:
 	_resume_seek()
 	if is_instance_valid(_illustratie):
 		_illustratie.visible=layers.enabled.habitation and not _kaartje.is_empty()
+		bagger.visible=bagger.actief and layers.enabled.habitation
 
 func _journey_caption()->void:
 	super._journey_caption()
@@ -454,6 +459,11 @@ func _tour_restore(seconds:float,above:bool)->void:
 func _shot_year(shot:Reis.Shot,u:float)->float:
 	var path:Array=[]
 	match shot.lens:
+		"bagger":
+			# Stay at the vessel during the cutaway. Recover the tow and
+			# the original end of the harbour shot before the dike scene.
+			path=board.polder.TIMES
+			u=.28*smoothstep(0.,.26,u)+.72*smoothstep(.71,1.,u)
 		"polder":path=board.polder.TIMES
 		"eiland":path=board.eiland.TIMES
 		"leven":path=board.leven.TIMES
@@ -491,6 +501,8 @@ func _render_tour(seconds:float)->void:
 		var terug:=shot.lens=="keulen_terug"
 		var leg_time:=seconds-(reis.keulen_terug if terug else reis.keulen_start)
 		keulen.toon(terug,int(shot.action.x),elapsed,shot.copy[2],_via_zutphen,leg_time,fraction if _kort_begin<0. else -1.)
+	elif shot.lens=="bagger":
+		bagger.toon(elapsed,shot.copy[2],layers.enabled.habitation)
 	elif shot.lens=="dienen":
 		dienen.toon(seconds-reis.dienen_start,shot.copy[2])
 	elif shot.lens in vissersleed.SCENES:
@@ -533,6 +545,7 @@ func _clear_chapters()->void:
 		node.lesson=false
 	board.grenzen.actief=false
 	board.polder.pompseconden=-1.
+	board.polder.baggerseconden=-1.
 
 func _release_journey()->void:
 	if journey!=Leg.OFF:
@@ -694,7 +707,8 @@ func _chapter_view(lens:String,t:float,phase:float,elapsed:float)->void:
 	board.fish.lesson=lens=="fish"
 	board.dorp.lesson=lens=="dorp"
 	board.eiland.lesson=lens=="eiland"
-	board.polder.lesson=lens in ["polder","pomp"]
+	board.polder.lesson=lens in ["polder","pomp","bagger"]
+	board.polder.baggerseconden=elapsed if lens=="bagger" else -1.
 	board.polder.pompseconden=elapsed if lens=="pomp" else -1.
 	board.leven.lesson=lens=="leven"
 	board.groei.lesson=lens in ["groei","kade"]
@@ -723,6 +737,13 @@ func _reading_span()->float:
 
 func _feedback()->void:
 	super._feedback()
+	# The original polder chapter and its Bagger shortcut have a shorter
+	# clock. Show the same mechanism there, including after a local seek.
+	if journey==Leg.OFF and bagger.is_inside_tree():
+		if board.visible and on_bult and board.polder.lesson and board.year>=1937.04 and board.year<1938.16:
+			var u:=inverse_lerp(board.polder.clock(1937.04),board.polder.clock(1938.16),board.polder.clock(board.year))
+			bagger.toon(u*Reis.BAGGER_DUUR,board.polder.story(board.year)[2],layers.enabled.habitation)
+		elif bagger.actief:bagger.sluit()
 	if unified and is_instance_valid(presentation.play):
 		var tip:="Afspelen of pauzeren bij het gekozen jaar (spatiebalk)"
 		if journey!=Leg.OFF:tip="Pauzeer of vervolg de reis (spatiebalk)"
@@ -800,7 +821,10 @@ func _perioden()->void:
 	book.add_item("1225 · Keulen – Urk en terug via Deventer",KEULEN_REIS)
 	book.add_item("1225 · Keulen – Urk en terug via Zutphen",KEULEN_ZUTPHEN)
 	book.add_item("1225 · Terugreis van Urk naar Keulen",KEULEN_TERUG)
-	for id:int in _deelreizen:book.add_item(_deelreizen[id].title,id)
+	for id:int in _deelreizen:
+		var existing:=book.get_item_index(id)
+		if existing>=0:book.set_item_text(existing,_deelreizen[id].title)
+		else:book.add_item(_deelreizen[id].title,id)
 	var items:=[]
 	for i in range(1,book.item_count):
 		var id:int=book.get_item_id(i)
@@ -915,6 +939,7 @@ func _voorbeeld(lens:String,elapsed:float,begin:=0.)->void:
 	trouwboek.visible=lens=="amstel" and begin==BOEK_BEGIN
 	if lens not in ["keulen_heen","keulen_terug"]:keulen.hide()
 	if lens!="dienen":dienen.hide()
+	if lens!="bagger" and bagger.actief:bagger.sluit()
 	if lens not in vissersleed.SCENES:vissersleed.hide()
 	var show_map:=Gewesten.PAGES.has(lens)
 	if journey==Leg.OFF and show_map:_vrije_kaart=true

@@ -44,6 +44,7 @@ var monument_start:=0.
 var monument_eind:=0.
 var dienen_start:=0.
 var dienen_eind:=0.
+const BAGGER_DUUR:=17.
 var _year:=-9050.
 var _board
 
@@ -332,7 +333,7 @@ func _oorlog()->void:
 	local(1935.25,"polder",1934.94)
 	local(1936.2,"polder",1935.67)
 	local(1937.04,"polder",1936.98)
-	local(1938.16,"polder",1937.4)
+	add(1938.16,"bagger",_board.polder.story(1937.4),Vector2.ZERO,BAGGER_DUUR)
 	local(1939.71,"polder",1939.23)
 	local(1939.+275./365.,"polder",1939.7522)
 	local(1939.756,"polder",1939.755)

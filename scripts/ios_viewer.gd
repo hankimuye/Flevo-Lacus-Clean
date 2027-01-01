@@ -336,6 +336,8 @@ func _fit_surface() -> void:
 		app.keulen.fit_mobile(map.size, mini_date.visible)
 	if is_instance_valid(app.get("dienen")):
 		app.dienen.fit_mobile(map.size, mini_date.visible)
+	if is_instance_valid(app.get("bagger")):
+		app.bagger.fit_mobile(map.size, mini_date.visible)
 	if is_instance_valid(app.get("vissersleed")):
 		app.vissersleed.fit_mobile(map.size, mini_date.visible)
 

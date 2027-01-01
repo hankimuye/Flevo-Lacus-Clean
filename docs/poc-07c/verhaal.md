@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-18
+# Urk door de tijd · de reis van 07C-19
 
 ## De reis bekijken
 
@@ -51,7 +51,8 @@ In de twintigste eeuw lopen veel verhalen tegelijk. De camera blijft bij de bouw
 
 | Teller | Waar je op kunt letten |
 | --- | --- |
-| 53:56 | Vanuit de Werkhaven volgen we de dijkbouwers. Op 3 oktober 1939 geven de twee burgemeesters elkaar de hand. |
+| 53:56 | De werkvloot ligt bij de nieuwe Werkhaven van Urk. |
+| 54:11 | Volg de emmer met de gele rand in de [doorsnede van de baggermolen](water.md#de-baggermolen). Daarna volgen we de keileem naar de dijk. Op 3 oktober 1939 geven de twee burgemeesters elkaar de hand. |
 | 55:33 | De hele Noordoostpolder blijft in beeld tot het land droogvalt. Dan zie je de pomp van gemaal Vissering. |
 | 57:45 | Terug naar 1939. Bij de aanleg van de sluis vallen de drinkwaterputten op Urk droog. Daarna zien we hoe de oorlog het leven op het eiland verandert. |
 | 61:29 | Van de bus naar de twee bruggen bij Ramspol. |
@@ -201,6 +202,7 @@ godot --headless --path . --script tests/test_gewesten_07C.gd
 godot --headless --path . --script tests/test_keulen_07C.gd
 godot --headless --path . --script tests/test_trouwboek_07C.gd
 godot --headless --path . --script tests/test_dienen_07C.gd
+godot --headless --path . --script tests/test_baggermolen_07C.gd
 godot --headless --path . --script tests/test_vissersleed_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_montage_07C.gd

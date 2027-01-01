@@ -65,6 +65,19 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	shell._home()
 	await settle()
 	check(not trip.visible and home(), "Leave Amsterdam " + str(points))
+	app._book_date(app.book.get_item_index(app.U_MOLEN))
+	app._seek_trip(7.)
+	await settle()
+	var dredge: Rect2 = app.bagger.get_global_rect()
+	var section: Vector2 = dredge.size / shell.content.scale
+	check(app.bagger.is_visible_in_tree() and shell.map_rect.encloses(dredge) and absf(section.aspect()-app.bagger.size.aspect())<.0001, "Dredger cutaway fits " + str(points))
+	if points.x>points.y:
+		shell._toggle_wide()
+		await settle()
+		check(app.bagger._date_above and app.bagger._lines.size()<=3 and not app.bagger.get_global_rect().intersects(shell.mini_date.get_global_rect()), "Large cutaway with caption " + str(points))
+	shell._home()
+	await settle()
+	check(not app.bagger.visible, "Leave the dredger " + str(points))
 	var panel = app.vissersleed
 	for episode in [app.RAMPJAAR,app.MONUMENT]:
 		app._book_date(app.book.get_item_index(episode))
