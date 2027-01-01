@@ -14,6 +14,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = re.search(r'config/version="([0-9.]+)"', (ROOT / "project.godot").read_text(encoding="utf-8"))[1]
+# The app uses major.minor for Apple. Keep three components for desktop packages.
+if VERSION.count(".") == 1:
+    VERSION += ".0"
 REPO = "https://github.com/hankimuye/Flevo-Lacus-Clean"
 TARGETS = {
     "Darwin": ("macOS Local", "macOS-universal.zip", "Flevo Lacus.app"),
@@ -66,6 +69,15 @@ Kies één download voor je computer. Je hebt geen Godot of internetverbinding n
 Bewaar de bestanden bij elkaar. De Windows- en Linux-versies hebben het bestand **Flevo-Lacus.pck** naast het programma nodig.
 
 Dit is een openbare testversie. De Mac-app is lokaal ondertekend zonder Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Het systeem kan daarom bij de eerste start een waarschuwing geven. Controleer de herkomst en de SHA-256-controlesom voordat je de app vertrouwt. Zie ook [Apple Support](https://support.apple.com/102445).
+
+## Nieuw sinds de vorige testversie
+
+- Kies op het beginscherm **Afspelen** voor de hele reis, van de ijstijden tot een mogelijk Urk in 2040. Voor de korte route kies je **Ga naar periode → Kort overzicht**.
+- Volg de ijsvlet over de bevroren Zuiderzee, bekijk de baggermolen in werking en ontdek hoe de dienstmeisjes van Urk naar de stad reisden.
+- De bouw van de Ketelbrug blijft in één verhaal bij elkaar. De camera beweegt rustiger langs de nieuwe wijken en wegen.
+- Op de Mac groeit de kaart mee met het venster. De tijdlijn is compacter.
+
+## Zelf verkennen
 
 Sleep de tijdschuif, draai de camera en zoom in op Urk. Vergelijk 1570, 1832, 1942 en het heden. Druk bij het huidige Urk op **B** voor de andere weergave van de gebouwen. Meld fouten [op GitHub]({REPO}/issues) met je besturingssysteem, kaartjaar en de stappen om de fout te herhalen.
 
@@ -149,7 +161,7 @@ def launch(out):
         elif not exe.with_suffix(".pck").is_file():
             raise RuntimeError("Data missing alongside executable")
         log = Path(work) / "launch.log"
-        output = run([exe, "--headless", "--verbose", "--log-file", log, "--quit-after", "8"],
+        output = run([exe, "--headless", "--verbose", "--log-file", log, "--quit-after", "16"],
                      cwd=work, timeout=240)
         recorded = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
         verify(recorded)

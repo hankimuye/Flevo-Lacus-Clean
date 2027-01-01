@@ -2,13 +2,15 @@
 
 Verken het veranderende landschap rond Urk in een interactieve 3D-atlas. Volg de landijskap, de vorming van de Zuiderzee, het verdwijnen van het veen, het eiland en de aanleg van de Noordoostpolder. De reis begint rond 200.000 v.Chr. en loopt via het Urk van nu door naar een mogelijk toekomstbeeld voor 2040.
 
-**Voorbereiding App Store 1.0 · build 1** · Godot 4.8 stable · Nederlandstalig · Werkt offline
+**Desktopversie 1.0.0 · Openbare test** · Godot 4.8 stable · Nederlandstalig · Werkt offline
 
-Deze winkelversie bouwt voort op 07C-21. [Hulp en contact](SUPPORT.md) · [Privacyverklaring](PRIVACY.md) · [Bouwen en publiceren voor Apple](APPSTORE.md)
+[Downloads voor Windows, macOS en Linux](https://github.com/hankimuye/Flevo-Lacus-Clean/releases) · [Hulp en contact](SUPPORT.md) · [Privacyverklaring](PRIVACY.md)
 
-Na **F5** zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht**. Zodra de atlas begint met laden, verschijnt onder de ondertitel een rode laadbalk. De balk schuift op zodra een laadstap klaar is. Bij de gebouwen en de grote kaartlagen kan hij even stilstaan. Zodra de kaart verschijnt, kun je de reis starten. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
+Pak het archief voor jouw computer uit. Op de Mac open je **Flevo Lacus.app**, op Windows **Flevo-Lacus.exe** en op Linux `./Flevo-Lacus`. Laat de bestanden in de uitgepakte map bij elkaar staan. De Mac-app is lokaal ondertekend zonder Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Controleer de SHA-256-controlesom bij de release.
 
-**De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 82 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**. Deze bediening kun je testen in Godot. De bestaande downloads hebben nog de oude bediening.
+Bij het starten zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk in beeld gebracht**. Zodra de atlas begint met laden, verschijnt onder de ondertitel een rode laadbalk. De balk schuift op zodra een laadstap klaar is. Bij de gebouwen en de grote kaartlagen kan hij even stilstaan. Zodra de kaart verschijnt, kun je de reis starten. Je herkent het project in Godot aan de vuurtoren tegen de rode en witte strepen.
+
+**De hele reis starten** · Klik op het beginscherm op de gele knop **Afspelen** of druk op de spatiebalk. De reis duurt ongeveer 82 minuten. Liever de korte versie? Kies **Ga naar periode → Kort overzicht · 27 min**.
 
 **Urk groeit de polder in** · Kijk vanaf **74:18** hoe de camera van de Schipperkade naar de woonwijken gaat. Bij **77:03** komt de gemeentegrens in beeld en bij **78:32** volgen we het koeltransport over de Domineesweg. De wegmarkeringen worden duidelijker naarmate je dichterbij komt.
 
@@ -34,24 +36,12 @@ Na **F5** zie je eerst het titelbeeld **Flevo Lacus – De geschiedenis van Urk 
 
 **Webproef POC-07A** · De eerdere browserproef staat apart. [Bekijk de metingen, schermafbeeldingen en bouwinstructies](docs/poc-07a/).
 
-## Eerdere desktopversies zonder Godot
-
-In versie 0.99.50 start je het volledige verhaal met **Hele reis**. [Download de testversie](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/tag/v0.99.50-test.3) of kies je computer hieronder. De kaarten zitten in de download. Je kunt de atlas daarna zonder internet gebruiken.
-
-| Computer | Download | Eerste keer starten |
-| --- | --- | --- |
-| Mac met Apple Silicon of Intel | [macOS · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/Flevo-Lacus-0.99.50-macOS-universal.zip) | Pak uit, sleep **Flevo Lacus.app** naar Programma’s en open de app. |
-| Windows met Intel of AMD, 64-bit | [Windows · ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/Flevo-Lacus-0.99.50-Windows-x86_64.zip) | Kies **Alles uitpakken** en dubbelklik op **Flevo-Lacus.exe**. |
-| Linux met Intel of AMD, 64-bit | [Linux · tar.gz](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/Flevo-Lacus-0.99.50-Linux-x86_64.tar.gz) | Pak uit en start `./Flevo-Lacus` vanuit de uitgepakte map. |
-
-Laat op Windows en Linux **Flevo-Lacus.pck** en de andere bestanden bij het programma staan. De Mac-app is lokaal ondertekend en heeft geen Apple-notarisatie. De Windows-versie heeft geen uitgeverscertificaat. Een waarschuwing bij het openen is dus mogelijk. Controleer eerst de herkomst en de [SHA-256-controlesommen](https://github.com/hankimuye/Flevo-Lacus-Clean/releases/download/v0.99.50-test.3/SHA256SUMS.txt). Lees bij twijfel de [uitleg van Apple](https://support.apple.com/nl-nl/102445).
-
 Zie je iets dat niet klopt? [Meld het hier](https://github.com/hankimuye/Flevo-Lacus-Clean/issues/new) met je besturingssysteem, het kaartjaar en wat je deed. Een schermafbeelding helpt bij het terugvinden van de plek.
 
 ## Zelf starten in Godot
 
 1. Installeer de standaardversie van [Godot 4.8 stable](https://godotengine.org/download/archive/).
-2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/apple-1.0.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
+2. [Download de broncode als ZIP](https://github.com/hankimuye/Flevo-Lacus-Clean/archive/refs/heads/release/desktop-1.0.0.zip) en pak die één keer uit. Laat de 48 kleinere ZIP-bestanden in `maps/` ingepakt.
 3. Kies **Import** in Godot, open [project.godot](project.godot) en wacht tot het inlezen klaar is.
 4. Druk op **F5** om de atlas te starten.
 
@@ -89,7 +79,7 @@ Het kaartbeeld combineert meetgegevens met historische reconstructies. De tussen
 ## Bouwen en aanpassen
 
 ```sh
-git clone https://github.com/hankimuye/Flevo-Lacus-Clean.git
+git clone --branch release/desktop-1.0.0 https://github.com/hankimuye/Flevo-Lacus-Clean.git
 cd Flevo-Lacus-Clean
 godot --headless --path . --import
 godot --path .
