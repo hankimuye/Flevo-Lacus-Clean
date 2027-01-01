@@ -7,6 +7,7 @@ var habitation:=preload("res://scripts/bewoning_06E.gd").new()
 var app
 var normal:Button
 var expanded:Button
+var areas:Button
 var depths:Button
 var panel:=PanelContainer.new()
 var rows:Dictionary={}
@@ -58,6 +59,7 @@ func install(viewer)->void:
 	# Only available in the period with a fairway. This local chart
 	# setting is separate from the three atlas-wide layers.
 	var titles:=NAMES.duplicate()
+	titles["areas"]="Gewesten"
 	titles["depths"]="Dieptekleuren (Z)"
 	for key:String in titles:
 		var b:Button=app._button(stack,"   "+titles[key],205,true)
@@ -67,7 +69,12 @@ func install(viewer)->void:
 		b.focus_mode=Control.FOCUS_NONE
 		b.set_pressed_no_signal(true)
 		b.draw.connect(_switch.bind(b))
-		if key=="depths":
+		if key=="areas":
+			areas=b
+			b.set_pressed_no_signal(false)
+			b.hide()
+			b.tooltip_text="Toon de streken en gewesten op een schematische kaart met het noorden boven."
+		elif key=="depths":
 			depths=b
 			b.hide()
 			b.tooltip_text="Vergelijk het vaarwater met en zonder de kleuren voor diep en ondiep water."
@@ -109,6 +116,13 @@ func close()->void:
 
 func _off_urk()->bool:
 	return app.board.in_works and app.board.visible and app.board.pilot.visible
+
+func offer_areas(available:bool)->void:
+	if areas.visible==available:return
+	areas.visible=available
+	if not available:areas.set_pressed_no_signal(false)
+	panel.reset_size()
+	_place.call_deferred()
 
 func _offer_depths()->void:
 	var show_now:=_off_urk()

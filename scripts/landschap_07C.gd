@@ -1,6 +1,16 @@
 extends "res://scripts/landschap_05Z.gd"
 
 const Reis=preload("res://scripts/reis_07C.gd")
+const Gewesten=preload("res://scripts/gewesten_07C.gd")
+# Map and story bookmarks share a shot with the tour, including its text,
+# lens and reading time. These dates each identify a single shot start.
+const HEREN:={280240:1000,280241:1080,280242:1280,280243:1300,280244:1328,
+	280245:1331,280246:1350,280247:1364,280248:1381,280249:1412,280250:1415,
+	280251:1439,280252:1476,280253:1479,280254:1567,280255:1599,280256:1600,
+	280257:1616,280258:1644,280259:1660}
+var gewesten:=Gewesten.new()
+var _vrije_kaart:=false
+
 const JAGERS:=280224
 const BEKER:=280225
 const MELA:=280226
@@ -42,6 +52,29 @@ func _ready()->void:
 	_illustratie.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_illustratie.draw.connect(_teken_voorbeeld)
 	_illustratie.resized.connect(_illustratie.queue_redraw)
+	field.add_child(gewesten)
+	layers.areas.toggled.connect(_kies_gewesten)
+	presentation.hud.visibility_changed.connect(_gewesten_formaat)
+
+func _gewesten_formaat()->void:
+	gewesten.expanded=presentation.active
+	gewesten.queue_redraw()
+
+func _kies_gewesten(on:bool)->void:
+	_vrije_kaart=on
+	layers.areas.set_pressed_no_signal(on)
+	gewesten.select(Gewesten.at(selected_date) if on else "")
+	layers.close()
+
+func _vrije_gewesten()->void:
+	if not is_instance_valid(layers.areas):return
+	var available:bool=journey==Leg.OFF and not board.visible and field.shown_source=="model" and not Gewesten.at(selected_date).is_empty()
+	layers.offer_areas(available)
+	if not _vrije_kaart:return
+	if not available:
+		_vrije_kaart=false
+		gewesten.select("")
+	else:gewesten.select(Gewesten.at(selected_date))
 
 func _tour_position()->float:return reis_tijd
 
@@ -96,7 +129,11 @@ func _process(delta:float)->void:
 		_illustratie.visible=layers.enabled.habitation and not _kaartje.is_empty()
 
 func _toggle_journey()->void:
-	if journey==Leg.OFF:_ijsduur=Reis.INTRO
+	if journey==Leg.OFF:
+		_ijsduur=Reis.INTRO
+		_vrije_kaart=false
+		_detail_copy=[]
+		_voorbeeld("",0.)
 	super._toggle_journey()
 
 func _refresh_transport()->void:
@@ -213,6 +250,7 @@ func _toggle_port()->void:
 	super._toggle_port()
 
 func _play()->void:
+	if journey==Leg.OFF and _vrije_kaart:_kies_gewesten(false)
 	if not _detail_copy.is_empty():
 		_detail_copy=[]
 		_voorbeeld("",0.)
@@ -480,6 +518,7 @@ func _reading_span()->float:
 
 func _feedback()->void:
 	super._feedback()
+	if unified and is_instance_valid(gewesten) and gewesten.is_inside_tree():_vrije_gewesten()
 	if journey==Leg.OFF and _detail_copy.is_empty() and unified and canvas.visible:
 		var ledger:bool=not board.visible and field.area=="region" and field.shown_source=="model" and not field.regional.early.inspect
 		if ledger and selected_date>=966. and selected_date<(1000. if _ordinary_story else 985.):
@@ -512,6 +551,7 @@ func _period_key(id:int)->float:
 		14:2000.,15:2027.,HEEL_URK:2027.,OOST_URK:2027.,PLAY_ROADS:1946.,280001:1946.,280002:1964.5,
 		19401114:1940.869,19401129:1940.91,19450805:1945.592,19450809:1945.603,
 		19671011:1967.775,1967:board.dates[14],1968:board.dates[15],1956:board.dates[12],1957:board.dates[13]}
+	if HEREN.has(id):return HEREN[id]
 	if fixed.has(id):return fixed[id]
 	if id>=GRENS and id<GRENS+GRENSJAREN.size():return GRENSJAREN[id-GRENS]
 	if id>=200000 and id<210000:return 1.-id+200000.
@@ -533,6 +573,12 @@ func _perioden()->void:
 	book.add_item("968 · Wichman en het klooster in Elten",ELTEN)
 	book.add_item("1711 · De loterij voor de zeewering",LOTERIJ)
 	for i in GRENSJAREN.size():book.add_item(str(int(GRENSJAREN[i]))+" · De grens van Urk",GRENS+i)
+	for id:int in HEREN:
+		for shot in reis.shots:
+			if shot.start!=HEREN[id]:continue
+			var prefix:="Gewesten · " if Gewesten.PAGES.has(shot.lens) else ""
+			book.add_item(str(HEREN[id])+" · "+prefix+shot.copy[1],id)
+			break
 	var items:=[]
 	for i in range(1,book.item_count):
 		var id:int=book.get_item_id(i)
@@ -560,7 +606,11 @@ func _present_date()->void:
 
 func _book_date(index:int)->void:
 	var id:=book.get_item_id(index)
-	if id not in [JAGERS,BEKER,MELA,LOTERIJ,ELTEN,CHARTER] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
+	if _vrije_kaart:_kies_gewesten(false)
+	if not _detail_copy.is_empty():
+		_detail_copy=[]
+		_voorbeeld("",0.)
+	if not HEREN.has(id) and id not in [JAGERS,BEKER,MELA,LOTERIJ,ELTEN,CHARTER] and not (id>=GRENS and id<GRENS+GRENSJAREN.size()):
 		super._book_date(index)
 		return
 	_pause()
@@ -573,7 +623,12 @@ func _book_date(index:int)->void:
 		_amsterdam(PILES)
 		if presentation.active:presentation.toggle()
 		_visit_lottery(t)
-	elif id>=GRENS:
+	elif HEREN.has(id) and t>=OLD_TIMES[0][1]:
+		_amsterdam(FIREKEEPER)
+		if presentation.active:presentation.toggle()
+		work_clock=LEAD-DURATION_V+_between(bult_timing,t,1)
+		_drive_works()
+	elif id>=GRENS and id<GRENS+GRENSJAREN.size():
 		_open_urk(t,false)
 		_chapter_view("grens",t,0.,3.)
 		selected_date=t
@@ -591,6 +646,15 @@ func _book_date(index:int)->void:
 	for shot in reis.shots:
 		if t>=shot.start and t<shot.finish:
 			_detail_copy=shot.copy
+			if HEREN.has(id) and not board.visible:
+				if shot.lens=="west":
+					field.move_to("urk",field.angle,0.)
+					field.islet.moment=t
+					field.islet.active=true
+					field.show_tick(t)
+				elif shot.lens=="kust":
+					field.regional.coast.inspect=true
+				field.draw_frame()
 			_voorbeeld(shot.lens,3.)
 			_show_story(_detail_copy)
 			break
@@ -601,6 +665,10 @@ func _visit_lottery(t:float)->void:
 
 func _voorbeeld(lens:String,elapsed:float)->void:
 	if not is_instance_valid(_illustratie):return
+	var show_map:=Gewesten.PAGES.has(lens)
+	if journey==Leg.OFF and show_map:_vrije_kaart=true
+	gewesten.select(lens if show_map else (Gewesten.at(selected_date) if _vrije_kaart else ""))
+	if is_instance_valid(layers.areas):layers.areas.set_pressed_no_signal(_vrije_kaart)
 	var key:=lens if lens in ["beker","mela","otto"] else ""
 	if _kaartje==key and (key!="mela" or _illustratie_tijd==elapsed):return
 	_kaartje=key

@@ -29,6 +29,10 @@ RCE · [url=https://data.europa.eu/data/datasets/d5ffa3b1-ec20-44a9-aa21-e7cea02
 [url=https://beeldbank.cultureelerfgoed.nl/]RCE, minuutplan MIN07117A01[/url] · Dorpskern in 1832 · Digitale overtrek [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url]
 [url=https://lokaleregelgeving.overheid.nl/CVDR413313/1]Gemeente Urk[/url] · [url=https://www.urkeruitgaven.nl/canon/het-huys-te-urck/]Stichting Urker Uitgaven[/url] · [url=https://dare.uva.nl/id/7e0a1a69-dc9f-4d7f-9d2e-04469e0b0cbb]K. Post en B. van Geel (2024)[/url] · [url=https://dorpshistorie.nl/Sudergo-Urk-Emelweerd-Kuinreomstreeks1100-1200.pdf#page=7]A. Post (2019)[/url]
 
+[b]De gewesten en de heren van Urk[/b]
+[url=https://pure.knaw.nl/ws/files/466632/Slag_bij_Staveren_PvH.pdf#page=5]J.A. Mol · Friese gouwen[/url] · [url=https://www.nationaalarchief.nl/onderzoeken/archief/3.19.55/beschrijving/context]Nationaal Archief · Urk en Emmeloord[/url]
+[url=https://www.urkeruitgaven.nl/kort-historisch/recht-op-urk/]Stichting Urker Uitgaven · Recht op Urk[/url] · [url=https://github.com/hankimuye/Flevo-Lacus-Clean/blob/poc-07c-chronology/docs/poc-07c/gewesten.md]Toelichting bij de kaarten en verhalen[/url]
+
 [b]Dijken, polders en bruggen[/b]
 Rijkswaterstaat · [url=https://open.rijkswaterstaat.nl/publish/pages/172514/1939_kaart_blad_ii_2_.pdf]Dienst der Zuiderzeewerken[/url] · [url=https://open.rijkswaterstaat.nl/@167213/driemaandelijksch-bericht-betreffende-2/]Knardijk (1957)[/url] · [url=https://open.rijkswaterstaat.nl/publish/pages/162634/1970_2_.pdf#page=18]Ketelbrug[/url]
 Kadaster via Esri Nederland · [url=https://www.arcgis.com/home/item.html?id=94cd3bb2b3bf45d4b0141563acf9daee]Eilandkust (1924)[/url] · [url=https://www.arcgis.com/home/item.html?id=5e4171bff227457a8e14203eb3004d6f]Ramspol (1955)[/url] · [url=https://tiles.arcgis.com/tiles/nSZVuSZjHpEZZbRo/arcgis/rest/services/Historische_tijdreis_1989/MapServer]Houtribdijk (1989)[/url]

@@ -48,7 +48,7 @@ func _guided()->void:
 	var charter_year:=-1
 	var elten_year:=-1
 	var prompts:=false
-	for tick in 4600:
+	for tick in 6000:
 		if tick%60==0:await flush(1)
 		app._process(.125 if app.selected_date<975. else .25)
 		if app.selected_date>=1663.:break
@@ -62,9 +62,14 @@ func _guided()->void:
 		if seen.is_empty() or seen[-1]!=title:seen.append(title)
 	check(elten_year==968,"The second donation first appears in 968")
 	check(charter_year==966,"The charter first appears in 966")
-	check(seen.slice(0,5)==["Een erf aan het water","Urch in de oorkonde","Wichman en het klooster in Elten","Het veen zakt","Zilver in Stavoren"],
+	check(seen.slice(0,7)==["Een erf aan het water","Urch in de oorkonde","Wichman en het klooster in Elten","Naerdinkland en Urk","Het veen zakt","De drie Friese gouwen","Zilver in Stavoren"],
 		"The longer journey explains the landscape and the first rent in sequence")
-	var ordered:=["Bezoek uit Keulen","Zeven paar schoenen","Een kogge bij Urk","De Sterkte","De hoge westkant","De klok van de oude kerk","Fuiken op het oude land","Stenen in het water","Bezoek uit Amsterdam"]
+	var ordered:=["Bezoek uit Keulen","Zeven paar schoenen","De graaf van Holland","Van Sudergo naar Westergo",
+		"Kapers bij Kuinre","De heren van Kuinre","Een kogge bij Urk","De bisschop van Utrecht","De familie Van Voorst",
+		"Dirk van Zwieten","De Sterkte","Herman van Kuinre","Een eed met vijf helpers","De hoge westkant","Alijt van Kuinre",
+		"De klok van de oude kerk","Evert Zoudenbalch","De familie Zoudenbalch","Gerrit Zoudenbalch","Fuiken op het oude land",
+		"Vrouwe Barbara van Essesteyn","Een kerk op de bult","Johan van de Werve","Stenen in het water","De regels van Johan",
+		"Amsterdam wordt heer","Bezoek uit Amsterdam"]
 	var prev:=-1
 	var correct:=true
 	for title in ordered:

@@ -1,4 +1,4 @@
-# Urk door de tijd · de reis van 07C-05
+# Urk door de tijd · de reis van 07C-06
 
 ## De reis bekijken
 
@@ -7,6 +7,14 @@ Met **Hele reis** begint de geschiedenis bij de ijstijden en eindigt ze bij **He
 Met **Afspelen** kun je in de gewone atlas vanaf het gekozen jaar verder kijken. Vanaf het begin duurt dit overzicht op normaal tempo ongeveer 27 minuten. **Pauze** houdt de tekst in beeld. Kies daarna **Afspelen** om dezelfde reis te vervolgen. Met de terugspoelknop kun je de laatste tien seconden opnieuw zien.
 
 In **Ga naar periode** staan de keuzes op tijdsvolgorde. Bij 1385 staat de Sterkte nu tussen de andere middeleeuwse gebeurtenissen. Sommige keuzes openen een stilstaand beeld, andere starten een korte animatie. Wie in het menu een periode kiest, verlaat de rondleiding. De toekomstbeelden na **Heden** zijn apart te bekijken.
+
+### De gewesten en de heren van Urk
+
+In **Hele reis** zie je op vijf momenten een kaart met de streken rond Urk. De kaart staat steeds met het noorden boven. In **Ga naar periode** vind je die kaarten bij **1000**, **1080**, **1280**, **1300** en **1350**. De kaart bij 1080 laat de drie Friese gouwen zien. Vergelijk die met de kaart bij 1300 om te zien wat er met Sudergo gebeurde. De gele markering wijst op beide kaarten Westergo aan. West-Friesland ligt aan de andere kant van het water.
+
+Tijdens het vrij verkennen kun je vanaf 968 tot en met 1499 via **Lagen → Gewesten** dezelfde kaart aanzetten. Op iPhone en iPad staat die keuze in het menu onder **Kaartlagen**. Sleep de tijdschuif om verschillende perioden te vergelijken. Bij het starten van de rondleiding verschijnen de kaarten automatisch op de bijbehorende momenten.
+
+De [toelichting met bronnen](gewesten.md) volgt de wisselingen van het bestuur van Urk en Emmeloord. Je kunt de verhalen ook afzonderlijk openen in **Ga naar periode**. De uitgebreide reis telt 279 passages en duurt op normaal tempo ongeveer 74 minuten.
 
 ### Een animatie opnieuw bekijken
 
@@ -68,6 +76,7 @@ De tests volgen beide routes, controleren de tekst en datum per stap en kijken b
 
 ```sh
 godot --headless --path . --script tests/test_chronology_07C.gd
+godot --headless --path . --script tests/test_gewesten_07C.gd
 godot --headless --path . --script tests/test_leestijd_07C.gd
 godot --headless --path . --script tests/test_reis_07C.gd
 godot --headless --path . --script tests/test_tijdschuif_07C.gd

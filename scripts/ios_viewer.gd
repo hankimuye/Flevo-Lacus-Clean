@@ -330,6 +330,8 @@ func _fit_surface() -> void:
 	var zoom: Vector2 = map_rect.size / app.field.size
 	app.ui.scale = zoom
 	app.ui.position = map_rect.position - app.field.position * zoom
+	if is_instance_valid(app.get("gewesten")):
+		app.gewesten.fit_mobile(map.size, mini_date.visible)
 
 func _process(_delta: float) -> void:
 	if OS.has_feature("ios"): _resize_if_needed()
@@ -522,6 +524,8 @@ func _show_menu() -> void:
 		row.add_theme_color_override("font_color", MINT if on else LIGHT)
 	if credit.visible:
 		_item("Terug naar de basiskaart" if app.board.buurten.detail else "Gebouwen van 3DBAG", _building_detail)
+	if app.layers.areas.visible:
+		_item("Gewesten verbergen" if app.gewesten.visible else "Gewesten tonen", app._kies_gewesten.bind(not app.gewesten.visible))
 	if app.layers._off_urk():
 		_item("Dieptekleuren wisselen", app.layers._colour_depth.bind(not app.board.pilot.depths))
 	if app.shore_key.visible or app.coast_button.visible:

@@ -24,6 +24,17 @@ func exercise_layout(points: Vector2i, insets: Vector4, density: int) -> void:
 	for view: SubViewport in [app.field.wide,app.field.detail.viewport,app.field.chart]:
 		check(absf(Vector2(view.size).aspect() - shell.map.size.aspect()) < .004, "Render aspect " + str(points))
 		check(view.get_visible_rect().size == Vector2(1280,720) and absi(view.size.x * view.size.y - 1280 * 720) < 2100, "Reference and pixel budget " + str(points))
+	app._book_date(app.book.get_item_index(280241))
+	await settle()
+	var chart = app.gewesten
+	var occupied: Rect2 = chart.get_global_transform() * chart.bounds
+	# The viewport rounds the reference canvas to whole pixels on each axis. Compare in display points.
+	var size_points: Vector2 = occupied.size / shell.content.scale
+	var ratio := 486./412. if shell.map.size.x < 700. or shell.map.size.y < 372. else 798./412.
+	check(chart.is_visible_in_tree() and chart.labels.has("Westergo") and shell.map_rect.encloses(occupied) and absf(size_points.aspect()-ratio)<.00001, "Medieval map fits without stretching " + str(points))
+	shell._home()
+	await settle()
+	check(not app.gewesten.visible, "Leave the regional chart " + str(points))
 	print("Layout ",points," map ",shell.map_rect, " controls ", shell.controls.size, " info ",shell.info.size)
 	await click(shell.menu)
 	check(shell.drawer.visible and limits.encloses(shell.panel_close.get_global_rect()), "Drawer fits " + str(points))
