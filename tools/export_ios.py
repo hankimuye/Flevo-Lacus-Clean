@@ -1,4 +1,4 @@
-"""Generate a native, unprovisioned Xcode project with Godot 4.8 on macOS."""
+"""Generate a Godot 4.8 Xcode project or update only its game data."""
 import argparse
 import filecmp
 import os
@@ -7,8 +7,9 @@ import plistlib
 import shutil
 import subprocess
 import sys
+import tempfile
 
-from apple_check import MOBILE, check_bundle
+from apple_check import BUNDLE, MOBILE, check_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "FlevoLacus"
@@ -19,6 +20,38 @@ SDKS = {"device": ("iphoneos", "iOS"), "simulator": ("iphonesimulator", "iOS Sim
 def run(*args):
     print("+", *args, flush=True)
     subprocess.run(args, cwd=ROOT, check=True)
+
+
+def refresh_pack(editor, project):
+    """Deploy script and asset changes without regenerating the signed target."""
+    out = project.parent
+    pbx = project / "project.pbxproj"
+    pack = out / f"{NAME}.pck"
+    if not pbx.is_file() or not pack.is_file() or pack.is_symlink():
+        raise SystemExit("Kies de bestaande exportmap met FlevoLacus.xcodeproj en FlevoLacus.pck.")
+    settings = pbx.read_text(encoding="utf-8")
+    if BUNDLE not in settings or pack.name not in settings:
+        raise SystemExit("Dit Xcode-project verwijst niet naar het verwachte Flevo Lacus-pakket.")
+    version = subprocess.check_output([editor, "--version"], text=True).strip()
+    if not version.startswith("4.8.stable"):
+        raise SystemExit("Gebruik dezelfde Godot 4.8 stable als bij de oorspronkelijke export.")
+    # Stage on the same volume. A failed export or validation must leave the
+    # working package in place. Keep the previous copy outside the Xcode tree.
+    backup = out.with_name(out.name + "-build") / "previous" / pack.name
+    with tempfile.TemporaryDirectory(dir=out.parent, prefix=".flevo-") as work:
+        staged = Path(work) / pack.name
+        run(editor, "--headless", "--path", ROOT, "--import")
+        run(editor, "--headless", "--path", ROOT, "--export-pack", PRESET, staged)
+        if not staged.is_file() or not staged.stat().st_size:
+            raise SystemExit("Godot heeft geen nieuw pakket gemaakt.")
+        run(editor, "--headless", "--main-pack", staged, "--script", ROOT / "tests/check_export.gd")
+        backup.parent.mkdir(exist_ok=True, parents=True)
+        saved = Path(work) / "previous.pck"
+        shutil.copy2(pack, saved)
+        saved.replace(backup)
+        staged.replace(pack)
+    print("Vorige versie:", backup)
+    print("Pakket bijgewerkt. Xcode-instellingen behouden.", pack)
 
 
 def clean_team(project):
@@ -100,19 +133,24 @@ def check_build(project, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("out", type=Path, help="Empty directory outside this checkout")
-    parser.add_argument("--check", choices=(*SDKS, "both"), help="Also compile unsigned Release builds")
+    parser.add_argument("out", type=Path, help="Xcode export directory outside this checkout")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", choices=(*SDKS, "both"), help="Also compile unsigned Release builds")
+    mode.add_argument("--refresh-pack", action="store_true", help="Update only the PCK in an existing Xcode project")
     args = parser.parse_args()
     out = args.out.expanduser().resolve()
     if sys.platform != "darwin":
         parser.error("Use a Mac with Xcode and the Godot 4.8 iOS export template.")
     if out == ROOT or ROOT in out.parents:
         parser.error("Choose an output directory outside this checkout.")
+    editor = os.getenv("GODOT") or shutil.which("godot") or "/Applications/Godot.app/Contents/MacOS/Godot"
+    project = out / f"{NAME}.xcodeproj"
+    if args.refresh_pack:
+        refresh_pack(editor, project)
+        return
     out.mkdir(exist_ok=True, parents=True)
     if any(out.iterdir()):
         parser.error("Choose an empty directory to preserve existing Xcode changes.")
-    editor = os.getenv("GODOT") or shutil.which("godot") or "/Applications/Godot.app/Contents/MacOS/Godot"
-    project = out / f"{NAME}.xcodeproj"
     run(editor, "--headless", "--path", ROOT, "--import")
     run(editor, "--headless", "--path", ROOT, "--export-release", PRESET, project)
     clean_team(project)

@@ -77,7 +77,7 @@ De mobiele opnamen gebruiken de aanraakbediening van de app met gesimuleerde sch
 
 ### iPhone en iPad
 
-Gebruik voor elke export een nieuwe, lege map buiten het project. Voer dit uit in de zojuist gemaakte werkmap.
+Gebruik voor een volledige export een nieuwe, lege map buiten het project. Voer dit uit in de zojuist gemaakte werkmap.
 
 ```sh
 python3 tools/export_ios.py ../FlevoLacusXcode-1 --check device &&
@@ -85,6 +85,18 @@ open ../FlevoLacusXcode-1/FlevoLacus.xcodeproj
 ```
 
 De opdracht maakt een Xcode-project en controleert een ongetekende Release-build voor beide apparaatfamilies. Open het target **FlevoLacus → Signing & Capabilities**. Kies je eigen team en **Automatically manage signing**. Controleer de Bundle ID, versie en het buildnummer. Kies je aangesloten iPhone of iPad en gebruik **Product → Run** om de app te testen. Zie [testpunten voor iPhone en iPad](IOS.md).
+
+#### Bestaand project bijwerken
+
+Bij wijzigingen aan de kaart, scripts, afbeeldingen of teksten kun je het bestaande Xcode-project met dezelfde Godot-versie behouden. Stop de app in Xcode en voer na het ophalen van de nieuwe broncode in de Godot-werkmap de volgende opdracht uit.
+
+```sh
+python3 tools/export_ios.py ../FlevoLacusXcode-1 --refresh-pack
+```
+
+Het script test het nieuwe pakket voordat het `FlevoLacus.pck` vervangt. Het bewaart de vorige versie in `../FlevoLacusXcode-1-build/previous/`. Het Xcode-project, de ondertekening en het buildnummer blijven gelijk. Kies opnieuw **Product → Run**. Maak bij een andere engine, native bibliotheek, app-icoon of gewijzigde Apple-exportinstellingen een volledige export.
+
+#### Naar App Store Connect
 
 Voor de upload kies je een fysieke of generieke iOS-bestemming, vervolgens **Product → Archive**. Controleer het archief in Organizer en kies **Distribute App → App Store Connect**. Volg de validatie en upload. Test de verwerkte versie via TestFlight.
 

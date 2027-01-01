@@ -145,7 +145,7 @@ func bouw_keulen()->void:
 	keulen_eind=duration
 
 func _vroeg()->void:
-	add(-8999.,"dal",["HOLOCEEN","Dichter bij Urk","De paarse stip wijst de plek van Urk aan. Ten zuiden ervan stroomt de voorloper van de Vecht door een breed dal."])
+	add(-8999.,"dal",["HOLOCEEN","Dichter bij Urk","De stip geeft aan waar Urk nu ligt. Ten zuiden ervan stroomt de voorloper van de Vecht door een breed dal."])
 	add(-7499.,"dal",["DOGGERLAND","Jagen langs de rivieren","Ook na de ijstijd wonen er mensen op Doggerland. Ze jagen, vissen en verzamelen planten. Door de stijgende zee worden hun jachtgebieden steeds kleiner."])
 	add(-7125.,"jagers",["MIDDENSTEENTIJD","Kamp op de hoge grond","In het bos en langs het water vinden mensen voedsel. Op een droge hoogte kunnen ze overnachten. Je ziet een voorbeeld van zo’n kamp."])
 	add(-6880.,"jagers",["MIDDENSTEENTIJD","Jagers en verzamelaars","Een groep kan een tijd op dezelfde plek blijven. Als de trek van de vis of het seizoen verandert, trekken de mensen verder."])

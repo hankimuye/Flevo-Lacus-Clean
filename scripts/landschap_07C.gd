@@ -99,7 +99,10 @@ func _ready()->void:
 	for control in controls:
 		control.drag_started.connect(_begin_drag)
 		control.drag_ended.connect(_finish_drag)
-	field.add_child(_illustratie)
+	# The mobile camera changes aspect ratio, but the atlas field still
+	# uses a stretched 16:9 canvas. Draw the insets in screen points.
+	var illustration_parent:Control=ios_viewer.map if is_instance_valid(ios_viewer) else field
+	illustration_parent.add_child(_illustratie)
 	_illustratie.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_illustratie.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_illustratie.draw.connect(_teken_voorbeeld)
@@ -972,6 +975,29 @@ func _voorbeeld(lens:String,elapsed:float,begin:=0.)->void:
 	_illustratie_tijd=elapsed
 	_illustratie.queue_redraw()
 
+const OTTO_CAPTION:="Otto I · reconstructie"
+
+func _voorbeeld_kader()->Rect2:
+	var pane:=_illustratie.size
+	var mobile:=is_instance_valid(ios_viewer)
+	# Keep desktop controls free below the map. On iOS the transport
+	# lives outside the map, and the wide-view date is at top left.
+	var bottom:=pane.y-(8. if mobile else 62.)
+	if _kaartje=="mela":
+		var width:=minf(336.,pane.x-24.)
+		var left:=floorf((pane.x-width)*.5) if mobile else 12.
+		return Rect2(left,bottom-74.,width,74.)
+	var extent:=Vector2(140.,148.)
+	if _kaartje=="otto":
+		var side:=floorf(minf(212.,minf(pane.y*.42,pane.x*.34)))
+		if mobile:side=clampf(floorf(minf(pane.y*.32,pane.x*.35)),84.,192.)
+		var caption_width:=ThemeDB.fallback_font.get_string_size(OTTO_CAPTION,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
+		extent=Vector2(side+8.,side+(44. if side<caption_width else 30.))
+	elif mobile:
+		extent*=clampf(minf(pane.y*.4/148.,pane.x*.32/140.),.72,1.)
+	if mobile:return Rect2(Vector2(pane.x-8.-extent.x,8.),extent)
+	return Rect2(Vector2(12.,bottom-extent.y),extent)
+
 func _teken_voorbeeld()->void:
 	if _kaartje.is_empty():return
 	var c:=_illustratie
@@ -979,22 +1005,21 @@ func _teken_voorbeeld()->void:
 	var ink:=Color("faf3d8")
 	var gold:=Color("efbb60")
 	var sea:=Color("102f39ed")
-	# Keep the entire lower strip clear for the scale and zoom control.
-	var bottom:=c.size.y-62.
-	var origin:=Vector2(12.,bottom-148.)
+	var frame:=_voorbeeld_kader()
+	c.draw_rect(frame,sea)
 	if _kaartje=="otto":
-		var side:=floorf(minf(212.,minf(c.size.y*.42,c.size.x*.34)))
-		var frame:=Rect2(Vector2(12.,bottom-side-30.),Vector2(side+8.,side+30.))
-		c.draw_rect(frame,sea)
+		var side:=frame.size.x-8.
 		c.draw_texture_rect(OTTO_BEELD,Rect2(frame.position+Vector2(4,4),Vector2(side,side)),false)
-		c.draw_string(font,frame.position+Vector2(4,side+21.),"Otto I · reconstructie",HORIZONTAL_ALIGNMENT_CENTER,side,13,ink)
+		if frame.size.y>side+30.:
+			c.draw_string(font,frame.position+Vector2(4,side+19.),"Otto I",HORIZONTAL_ALIGNMENT_CENTER,side,13,ink)
+			c.draw_string(font,frame.position+Vector2(4,side+35.),"reconstructie",HORIZONTAL_ALIGNMENT_CENTER,side,12,ink)
+		else:
+			c.draw_string(font,frame.position+Vector2(4,side+21.),OTTO_CAPTION,HORIZONTAL_ALIGNMENT_CENTER,side,13,ink)
 		return
 	if _kaartje=="mela":
-		var width:=minf(336.,c.size.x-24.)
-		var box:=Rect2(Vector2(12.,bottom-74.),Vector2(width,74.))
-		c.draw_rect(box,sea)
-		c.draw_string(font,box.position+Vector2(12,21),"Mela  ·  schematische verbinding",HORIZONTAL_ALIGNMENT_LEFT,width-18.,14,ink)
-		var start:=box.position+Vector2(44,40)
+		var width:=frame.size.x
+		c.draw_string(font,frame.position+Vector2(12,21),"Mela  ·  schematische verbinding",HORIZONTAL_ALIGNMENT_LEFT,width-18.,14,ink)
+		var start:=frame.position+Vector2(44,40)
 		var gap:=(width-88.)/2.
 		for i in 3:
 			var p:=start+Vector2(i*gap,0.)
@@ -1005,9 +1030,9 @@ func _teken_voorbeeld()->void:
 			c.draw_string(font,p+Vector2(-42,23),["Rijntak","Flevo","Zee"][i],HORIZONTAL_ALIGNMENT_CENTER,84,14,ink)
 		c.draw_circle(start+Vector2(fmod(_illustratie_tijd,6.)*gap/3.,0),4.,ink)
 		return
-	c.draw_rect(Rect2(origin,Vector2(140,148)),sea)
-	c.draw_string(font,origin+Vector2(0,22),"Klokbeker",HORIZONTAL_ALIGNMENT_CENTER,140,16,ink)
-	var p:=origin+Vector2(70,38)
+	c.draw_set_transform(frame.position,0.,frame.size/Vector2(140.,148.))
+	c.draw_string(font,Vector2(0,22),"Klokbeker",HORIZONTAL_ALIGNMENT_CENTER,140,16,ink)
+	var p:=Vector2(70,38)
 	var contour:=PackedVector2Array()
 	var widths:=[40.,27.,26.,35.,38.,32.,19.]
 	for i in widths.size():contour.append(p+Vector2(-widths[i],i*15.))

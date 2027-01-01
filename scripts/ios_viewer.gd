@@ -355,6 +355,14 @@ func _resize_if_needed() -> void:
 	if _last_size != size or r != _last_bounds or _last_scale != maxf(1.,DisplayServer.screen_get_scale()):
 		_resize()
 
+func _header_shows(caption: String) -> bool:
+	# In narrow landscape the interval is only available in the story.
+	var interval := small_elapsed if summary.visible else elapsed
+	if interval.is_visible_in_tree() and interval.text == caption: return true
+	var stamp := small_date if summary.visible else date
+	if not stamp.is_visible_in_tree(): return false
+	return stamp.text == caption or (caption.is_valid_int() and stamp.text == caption + " n.Chr.")
+
 func tick() -> void:
 	if not is_instance_valid(app): return
 	var archive: bool = not app.canvas.visible
@@ -400,6 +408,7 @@ func tick() -> void:
 		_last_story = story
 		_last_body = app.intro.text
 	category.text = app.evidence.text
+	category.visible = not category.text.is_empty() and not _header_shows(category.text)
 	heading.text = story
 	description.text = app.intro.text
 

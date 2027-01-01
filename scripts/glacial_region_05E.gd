@@ -5,6 +5,9 @@ const HASH:="bf4db46a0eb84ca85027f4a285bd979318a9ce620f589c06839426b6b8d6ac3f"
 const FIRST:=-23050.
 const FINAL:=-9050.
 const JOIN:=-8999.
+# The largest DATED-1 distance is 1,725,824 m. In 64 m units it stays
+# below 27,000 even when GLES substitutes RG16F for the requested RG32F.
+const DATED_UNIT_M:=64.
 const OVERVIEW:=Vector3(0.,800000.,-214000.)
 var ages:ImageTexture
 var modern:ImageTexture
@@ -40,7 +43,15 @@ func _asset(item:Dictionary,size:int,format:Image.Format)->ImageTexture:
 	if format==Image.FORMAT_RGF:return _north_texture(img,4)
 	return ImageTexture.create_from_image(img)
 
-func _north_texture(img:Image,_columns:int)->ImageTexture:
+func _north_texture(img:Image,columns:int)->ImageTexture:
+	# The live region has already sampled the original metres for fauna
+	# and labels. Scale signed floats in native code before the GPU upload.
+	# Tile 15 holds dimensionless valley weights, not dated distances.
+	if columns==4 and img.get_format()==Image.FORMAT_RGF:
+		var valley:=Rect2i(1200,1200,400,400)
+		var weights:=img.get_region(valley)
+		img.adjust_bcs(1./DATED_UNIT_M,1.,1.)
+		img.blit_rect(weights,Rect2i(Vector2i.ZERO,valley.size),valley.position)
 	return ImageTexture.create_from_image(img)
 
 func configure()->bool:

@@ -35,7 +35,9 @@ vec2 ice_shore(vec2 uv) {
 		return clamp(field,min(a,b),max(a,b));
 	}
 	float k=min(13.,floor(ice_stop));
-	return mix(age_field(uv,k),age_field(uv,k+1.),ice_stop-k);
+	// Decode only the DATED-1 distances (glacial_region_05E.DATED_UNIT_M).
+	// The older climate grids above store kilometres and share this sampler.
+	return mix(age_field(uv,k),age_field(uv,k+1.),ice_stop-k)*64.;
 }
 // Generalized continental uplands. Height is illustrative. The existing
 // palaeocoast and the ice margin completely determine exposure.

@@ -663,7 +663,7 @@ func _early_caption(t:int)->void:
 		return
 	if _narration()!=Narration.DETAIL:
 		if t> -9050 and t< -8999:
-			_show_story(["BEGIN VAN HET HOLOCEEN","Dichter bij Urk","We kijken nu van dichterbij naar de plek waar later Urk ligt. Zoek de paarse markering."])
+			_show_story(["BEGIN VAN HET HOLOCEEN","Dichter bij Urk","We zoomen in op de plek waar nu Urk ligt. Het dorp bestaat dan nog niet."])
 		elif t>= -11900 and t<= -9050:
 			_show_story([evidence.text,"De zee stijgt","De zee stijgt. In een laatste koude periode groeit er minder bos. Rendieren keren terug naar de open vlakte. Daarna wordt het weer warmer."])
 		return

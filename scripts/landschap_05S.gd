@@ -55,7 +55,7 @@ func _early_caption(t:int)->void:
 	super._early_caption(t)
 	if t< -8999 or t> -1499 or field.area!="region" or _study_weight()>=.50:return
 	if t< -7899:
-		_show_story(["VROEG HOLOCEEN","Het dal van de Oer-Vecht","Zoek Urk bij de paarse hoogte. Ten zuiden ervan ligt een breed, bruin rivierdal. Volg het dal naar het westen."])
+		_show_story(["VROEG HOLOCEEN","Het dal van de Oer-Vecht","Ten zuiden van de plek waar nu Urk ligt, loopt het brede dal van de Oer-Vecht. Volg het dal naar het westen."])
 	elif t< -6550:
 		_show_story(["VROEG HOLOCEEN","De zee komt dichterbij","Na de laatste ijstijd smolt veel landijs en steeg de zeespiegel. Vanuit het westen bereikte het water de lage delen van het dal."])
 	elif t< -5499:
